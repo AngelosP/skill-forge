@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "runId": "execution-v1/exec-1/without_skill/trial-001",
+  "benchmarkId": "execution-v1",
+  "suiteId": "demo-suite",
+  "evalId": "exec-1",
+  "caseKind": "execution",
+  "arm": "without_skill",
+  "trial": 1,
+  "status": "completed",
+  "validForScoring": true,
+  "invalidReasons": [],
+  "model": "claude-haiku-4.5",
+  "sdkVersion": "1.0.34",
+  "runtimeVersion": "1.0.112",
+  "protocolVersion": 3,
+  "skillName": null,
+  "skillSha256": null,
+  "skillMdSha256": null,
+  "fixtureSha256": "38663d62d30d3c5ffece88803e6b3f3e784798e6640270b3272ee8fc95d62062",
+  "promptSha256": "4e4dfa979937a091039d70663c2e7b0f9ecb3a9100a88cb9725e2dec5d523793",
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "finishedAt": "2026-01-01T00:00:00.000Z",
+  "wallTimeMs": 25,
+  "startupMs": 25,
+  "activationMode": "auto",
+  "activation": {
+    "verdict": "not_invoked",
+    "reason": "No skill was visible and none was activated."
+  },
+  "activatedSkills": [],
+  "activationCrossCheck": {
+    "agrees": true,
+    "rpcSkills": []
+  },
+  "skillFilesRead": [],
+  "catalog": {
+    "ok": true,
+    "expected": [],
+    "actual": [],
+    "problems": []
+  },
+  "surface": {
+    "ok": true,
+    "tools": [
+      "view",
+      "glob",
+      "grep",
+      "create",
+      "edit"
+    ],
+    "mcpServers": [
+      {
+        "name": "github-mcp-server",
+        "status": "disabled",
+        "source": "builtin"
+      }
+    ],
+    "problems": []
+  },
+  "tokenUsage": {
+    "input": 1000,
+    "output": 50,
+    "total": 1050,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "apiCalls": 1,
+    "premiumRequests": 0.33,
+    "models": [
+      "claude-haiku-4.5"
+    ]
+  },
+  "permissionsProfile": {
+    "policy": "sandboxed-write",
+    "toolsProfile": "read-write"
+  },
+  "permissions": {
+    "total": 1,
+    "approved": 1,
+    "rejected": 0,
+    "rejections": []
+  },
+  "toolCalls": {
+    "total": 1,
+    "failed": 0,
+    "byTool": {
+      "create": 1
+    }
+  },
+  "mediation": {
+    "fileCalls": 1,
+    "mediated": 1,
+    "unmediated": {
+      "sessionFolder": 0,
+      "inScope": 0,
+      "outside": 0
+    },
+    "sessionFolderWrites": 0,
+    "calls": []
+  },
+  "environment": {
+    "os": "test-os",
+    "node": "v0.0.0",
+    "isolation": "Each trial runs in its own temporary workspace and runtime home. The model is offered a fixed set of file tools (no shell, web or MCP), and a permission callback rejects anything outside the workspace and the skill snapshot. This is not an operating-system sandbox."
+  },
+  "isolation": {
+    "sourceFixtureUnchanged": true,
+    "snapshotUnchanged": null
+  },
+  "outputs": [
+    {
+      "path": "data.csv",
+      "sha256": "87477bae3e1f2998cbbd7e0299f6b9e975dc927404e5d059bfb5be81da050e3e",
+      "bytes": 16,
+      "status": "unchanged",
+      "saved": false
+    },
+    {
+      "path": "report.json",
+      "sha256": "31f48ed33afe7e437efa2c30cbf97fbd62c2de5c0732504077377846fe64973f",
+      "bytes": 11,
+      "status": "created",
+      "saved": true
+    }
+  ],
+  "deletedFixtureFiles": [],
+  "errors": [],
+  "warnings": [],
+  "cleanup": {
+    "disconnected": true,
+    "sessionDeleted": true,
+    "stopped": true,
+    "forced": false,
+    "errors": [],
+    "sandboxRemoved": true
+  },
+  "eventsFile": "cases/exec-1/without_skill/trial-001/events.jsonl",
+  "eventCount": 12,
+  "eventsRedacted": true
+}

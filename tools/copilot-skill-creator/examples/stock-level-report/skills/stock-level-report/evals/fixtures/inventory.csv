@@ -1,0 +1,11 @@
+sku,name,on_hand,reorder_point
+WID-001,Widget,3,10
+WID-002,Widget XL,0,5
+GAD-010,Gadget,50,20
+GAD-011,Gadget Pro,12,15
+BOLT-M6,Bolt M6,500,200
+BOLT-M8,Bolt M8,40,100
+NUT-M6,Nut M6,260,200
+CAB-USB,USB Cable,8,8
+CAB-HDMI,HDMI Cable,2,6
+LAMP-01,Desk Lamp,15,10

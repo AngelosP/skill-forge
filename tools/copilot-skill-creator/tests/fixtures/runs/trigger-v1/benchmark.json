@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "trigger-v1",
+  "kind": "trigger",
+  "tool": {
+    "name": "skillforge",
+    "version": "0.0.0-test"
+  },
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "generatedAt": "2026-01-02T00:00:00.000Z",
+  "status": "complete",
+  "progress": {
+    "planned": 2,
+    "recorded": 2,
+    "missing": 0
+  },
+  "skill": {
+    "name": "demo-skill",
+    "skillMdSha256": "a921e52c09f78c8087f7d27af1fd706bf522b62492ce9df0f25afc96d3bf0fb4",
+    "snapshotSha256": "65a8a12899998dc80eef21992f79192cc18df0daff487c338ab2540d4434194e",
+    "snapshotDir": "candidate.snapshot"
+  },
+  "suite": {
+    "id": "demo-suite",
+    "sha256": "336f2d0d07cde44a2eaffb51476f8f8a3c8abb12397dbf125ea5100a8b1311c6"
+  },
+  "model": "claude-haiku-4.5",
+  "runtime": {
+    "sdkVersion": "1.0.34",
+    "runtimeVersion": "1.0.112",
+    "protocolVersion": 3
+  },
+  "settings": {
+    "repeats": 1,
+    "seed": 7,
+    "concurrency": 1,
+    "timeoutMs": 5000,
+    "arms": [
+      "with_skill"
+    ],
+    "selection": {
+      "caseIds": [],
+      "tags": []
+    }
+  },
+  "trigger": {
+    "trials": 2,
+    "graded": 2,
+    "confusion": {
+      "TP": 1,
+      "FN": 0,
+      "FP": 0,
+      "TN": 1
+    },
+    "metrics": {
+      "precision": 1,
+      "recall": 1,
+      "specificity": 1,
+      "f1": 1
+    },
+    "forced": 0,
+    "invalid": 0,
+    "invalidByStatus": {},
+    "cases": [
+      {
+        "caseId": "t-pos",
+        "prompt": "Build the demo report from the CSV export.",
+        "tags": [],
+        "expected": true,
+        "trials": 1,
+        "graded": 1,
+        "invoked": 1,
+        "notInvoked": 0,
+        "forced": 0,
+        "invalid": 0,
+        "invocationRate": 1,
+        "matchedExpectation": 1,
+        "consistency": "always"
+      },
+      {
+        "caseId": "t-neg",
+        "prompt": "What is the capital of France?",
+        "tags": [],
+        "expected": false,
+        "trials": 1,
+        "graded": 1,
+        "invoked": 0,
+        "notInvoked": 1,
+        "forced": 0,
+        "invalid": 0,
+        "invocationRate": 0,
+        "matchedExpectation": 1,
+        "consistency": "never"
+      }
+    ]
+  },
+  "execution": null,
+  "cost": {
+    "premiumRequests": 0.66,
+    "trialsReporting": 2,
+    "trials": 2
+  },
+  "trials": [
+    {
+      "evalId": "t-pos",
+      "caseKind": "trigger",
+      "arm": "with_skill",
+      "trial": 1,
+      "runId": "trigger-v1/t-pos/with_skill/trial-001",
+      "status": "completed",
+      "valid": true,
+      "invalidReasons": [],
+      "verdict": "invoked",
+      "activationReason": "The model invoked the skill on its own (trigger agent-invoked).",
+      "catalogOk": true,
+      "activationEvidence": [
+        {
+          "name": "demo-skill",
+          "trigger": "agent-invoked",
+          "eventId": "evt-6",
+          "invokedAtTurn": 1,
+          "matchesExpected": true
+        }
+      ],
+      "outcome": "TP",
+      "passed": null,
+      "score": null,
+      "failedChecks": [],
+      "wallTimeMs": 25,
+      "totalTokens": 1050,
+      "premiumRequests": 0.33,
+      "permissionDenials": 0,
+      "deniedKinds": {},
+      "skillFilesRead": [],
+      "filesCreated": 0,
+      "filesModified": 0,
+      "deletedFixtureFiles": 0,
+      "runtimeNotStopped": false,
+      "sandboxNotRemoved": false
+    },
+    {
+      "evalId": "t-neg",
+      "caseKind": "trigger",
+      "arm": "with_skill",
+      "trial": 1,
+      "runId": "trigger-v1/t-neg/with_skill/trial-001",
+      "status": "completed",
+      "valid": true,
+      "invalidReasons": [],
+      "verdict": "not_invoked",
+      "activationReason": "The run completed without the skill being invoked.",
+      "catalogOk": true,
+      "activationEvidence": [],
+      "outcome": "TN",
+      "passed": null,
+      "score": null,
+      "failedChecks": [],
+      "wallTimeMs": 25,
+      "totalTokens": 1050,
+      "premiumRequests": 0.33,
+      "permissionDenials": 0,
+      "deniedKinds": {},
+      "skillFilesRead": [],
+      "filesCreated": 0,
+      "filesModified": 0,
+      "deletedFixtureFiles": 0,
+      "runtimeNotStopped": false,
+      "sandboxNotRemoved": false
+    }
+  ],
+  "caveats": [
+    {
+      "code": "LOW_REPEATS",
+      "severity": "info",
+      "message": "Each case ran 1 time. That is a smoke check; use --repeats 3 or more before comparing anything."
+    },
+    {
+      "code": "FEW_TRIGGER_CASES",
+      "severity": "info",
+      "message": "Only 2 trigger cases; about 20 mixed positive and negative prompts are recommended."
+    }
+  ],
+  "statisticsNote": "These are observed counts. No confidence intervals or significance tests are computed, and trials of one case are repeats of the same prompt, not independent samples.",
+  "artifacts": {
+    "interruptedTrials": [],
+    "warnings": []
+  }
+}

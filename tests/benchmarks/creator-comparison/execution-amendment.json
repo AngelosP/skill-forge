@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "basePlanDigest": "9b25f7e932ed4d947579d7b0ebf6b4faf9ab44299cb92a9f9a20372fc7fa16dc",
+  "holdoutCommitment": "1a22307f0d98a67f53424ed1e1640fef20bd8ed51c0cf5623c08c709139fa1d0",
+  "when": "Before the first authoring or final study prompt; no candidate or outcome had been observed.",
+  "scope": "Operations only. Both creator versions, matched briefs, allowed clarifications, authoring budget, case split and checks, 42-slot order, no-retry rule, threshold, and analysis remain as originally registered.",
+  "approval": "The requester approved execution of the enumerated study and declined repeated general approval requests. Keep exact native command previews and the per-slot start ledger. This is not authorization for additional sessions, installs, changes to accounts, or GitHub publication.",
+  "copilot": "Use unmodified, pinned Skillforge 0.2.0. At the requester's direction the lack of a hard 1,500-AI-credit stop is not a preflight failure. Retain 1,500 as a monitored threshold, report actual credits when available, keep unknowns unknown, and never retry or top up.",
+  "claude": "Keep the separate US$12 study budget. Use a fresh restricted native process, scoped file tools, the existing native sign-in without copying credentials, no subagents or model fallback, no automatic compaction, and a per-command spend stop. Record estimated API-equivalent usage separately from actual charges.",
+  "hostBaseline": {
+    "claudeCode": "2.1.326",
+    "binarySha256": "44e85ac6d3e36b924a0d631d3f69c13a6907491115d71e97c8eb6160c82b2aed",
+    "builtinNames": ["cc-plugin-agents-md", "cc-plugin-privacy", "cc-plugin-plugin-authoring"],
+    "rule": "These are native host entries, not participant plugins. Attest name, literal path 'builtin', and source equal to name plus '@builtin'; match the baseline across arms. Keep all privacy protections. No other external plugin is allowed apart from the one explicitly staged study offering. An empty control must still have zero actual skills, MCP servers, hooks and ambient memory, and exactly the permitted file tools."
+  },
+  "reporting": "Retain this amendment alongside the original preregistration. Bind every execution record to both documents; never present results as spending-capped stock runs or replace the original preflight evidence."
+}

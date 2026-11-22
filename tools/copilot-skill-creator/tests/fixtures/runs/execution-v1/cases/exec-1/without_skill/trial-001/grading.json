@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "execution",
+  "graded": true,
+  "skippedReason": null,
+  "passed": false,
+  "passedCount": 2,
+  "totalCount": 3,
+  "assertions": [
+    {
+      "id": "artifact:report.json",
+      "type": "expected-artifact",
+      "passed": true,
+      "message": "report.json was produced (created)"
+    },
+    {
+      "id": "has-report",
+      "type": "file-exists",
+      "passed": true,
+      "message": "report.json exists (11 bytes)"
+    },
+    {
+      "id": "total-is-two",
+      "type": "json-equals",
+      "passed": false,
+      "message": "report.json at \"/total\" is 0, expected 2 (first difference: expected 2, got 0)"
+    }
+  ]
+}

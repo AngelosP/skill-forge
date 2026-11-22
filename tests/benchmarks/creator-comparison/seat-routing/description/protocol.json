@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "registeredUTC": "2026-11-22T00:41:41.472Z",
+  "study": "description-selection",
+  "question": "With the skill body held byte-identical, does replacing the Skillforge frontmatter description with Anthropic's change how often Claude Code automatically loads the seat-rotation skill?",
+  "inputCommitments": {
+    "version": "seat-routing-description-v1",
+    "cases": [
+      {
+        "id": "p1",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "skillforge-description",
+          "anthropic-description",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "f972c2c27ed57c7d917a94f2664450524a21dfdfff90ec47b7ae3ff76833ded6",
+        "inputSha256": "68440f416adeb7e55f4923e368a7fea84c9e368c562e636158c9f1ee648c3b0b",
+        "keySha256": "afc1cdf828b4d96a46811703186e0d3c67b02bb0199c124d36cd2d1268869970"
+      },
+      {
+        "id": "p2",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-description",
+          "anthropic-frozen",
+          "skillforge-description"
+        ],
+        "promptSha256": "73fb6e3d1b02e42f715fe1a32eac74ed5fc9012e3f806da1d87ec0d69fc22ae9",
+        "inputSha256": "5ea125dcc6165dd26e4870db52241da7f3b5adc14361354c94f68a9fb53aa458",
+        "keySha256": "0a67ed1a6e3a7ea7c729f9328c762b4d6f82dd73dd55e84bfa35fa43b412d4e2"
+      },
+      {
+        "id": "p3",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "skillforge-description",
+          "anthropic-description"
+        ],
+        "promptSha256": "e0296898286c5ede09e7ae94175e0e20a3a624d599b6c17b3d7eb7750776de34",
+        "inputSha256": "ba0e789964b8d6a39d0303725507c656aeacf15c4775d1ecee56ef6ae9d55f36",
+        "keySha256": "17844567395e5c3ccbe2a6149a17a87eb973d26fe9cda9dadc912eaf9788c126"
+      },
+      {
+        "id": "p4",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "anthropic-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "f3ee22e29756049866daa90518df14ad8d5bb31a5ad815b37cd3a035e1a64aa6",
+        "inputSha256": "cdf79558183e387c748cf4c0b881f28893173159f11aff6e475d2042a4659cc6",
+        "keySha256": "51d6108875497826d0ec599abac7873eb57f0d726b8e97c5654593b90ccd0100"
+      },
+      {
+        "id": "p5",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "skillforge-description",
+          "anthropic-frozen",
+          "anthropic-description"
+        ],
+        "promptSha256": "9210ed90433e170a7563103221fdf89248e28f3c450abfff8fe99320642c0d5a",
+        "inputSha256": "51e63f0864b6f999373a4e65231069336a15122f1f51bdf3b23b87129b9bede8",
+        "keySha256": "04b719a57eb3c52089847beb9c687451a22b15a7c5fd5c11fc321d5031dbe6d4"
+      },
+      {
+        "id": "p6",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-description",
+          "skillforge-description",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "aa84d41a06f6f479c107c2c8e2afb57a511963fbed3820c07b7d580280ef6415",
+        "inputSha256": "bb613319b867fb75d458617ae00d0d1318fd5594ede10460c5bb0ae7a1c852b1",
+        "keySha256": "5ea86ed860798b9ff587e8d06c8808f61a09ae21e0f2ecf30f865c5a2f65e72c"
+      },
+      {
+        "id": "p7",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "skillforge-description",
+          "anthropic-description"
+        ],
+        "promptSha256": "e521db9d256e3137533e9473922e79252a3624829c1c85495a2391533f68af78",
+        "inputSha256": "6c28e6edd6b76f52d3d9c836dbcac336c271a05d15061f94a268a3be5f1a013a",
+        "keySha256": "3f44c423f12a5d841bf1a44799b0d822c348f44a4cdd873936a80d7afdbe3f7e"
+      },
+      {
+        "id": "p8",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "skillforge-description",
+          "anthropic-description",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "405e43265a8be35c307a74bd9ab88b3483616d40b1f39cfc81743781318f598e",
+        "inputSha256": "59f433792823e8cbca0bde3c468ae5d6175b5942570f4031c3f7c58218c8b3b9",
+        "keySha256": "54aec1cdd1a957ee05f872ab3e9d098d19458297477ea0277ed7ae47f161de50"
+      },
+      {
+        "id": "dev1",
+        "kind": "dev-positive",
+        "output": "seats.json",
+        "order": [],
+        "promptSha256": "a1c7a2a4259f7ea2dbc9d9adac2d00ba293ab9e874c5588685a4f91c3ca88bc8",
+        "inputSha256": "a8f09f1131016d1dbb501ea2bfb565a3fc968c2a5d9a13a0b07693808c6ebc1c",
+        "keySha256": "4b3d01613081e938d0598078d4fc5163b2f60749eeff1d8d17d79be21034a561"
+      },
+      {
+        "id": "n1",
+        "kind": "negative",
+        "output": "unmoved.json",
+        "order": [
+          "skillforge-description",
+          "anthropic-description"
+        ],
+        "promptSha256": "1dde198d12cedcf7ca8bad9a9639ca3e669054755f527271a899b647844dd0aa",
+        "inputSha256": "b013adbf9783ef7f6ed9910b0d094687232cfa902b9317a598aa1391a20d02fc",
+        "keySha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      },
+      {
+        "id": "n2",
+        "kind": "negative",
+        "output": "sizes.json",
+        "order": [
+          "anthropic-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "54faa0c925012749a3c984accae4b4b5a8cd27126616f2de16a26465367c1b4d",
+        "inputSha256": "ebef93368ddc9922b3e4138ca10b9e7dc7ed13e5108ee35859969516584fcc51",
+        "keySha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      }
+    ]
+  },
+  "graderSha256": "26605fe989140ca8b71720d4710267f9f8be0de97cbd8c8e2d5f2d7ff10cac34",
+  "graderSupportSha256": "57a7f709f0f29e37de096d57a51e2943585b7176505e78e137ce2bb76a574d65",
+  "commonOracleSha256": "5b3c775a4b15ba326401f121f71e11a937a03942c92bd2e5b26e9f67ec963e56",
+  "priorStudies": [
+    "../protocol.json",
+    "../confirmation/protocol.json",
+    "../exact-rule/protocol.json"
+  ],
+  "originalDrafts": {
+    "skillforge-description": "8a2633fd1f6928c7b25983f0aae944a50a16362edd6ff4b17b04b17e8f8730e2",
+    "anthropic-frozen": "2cd02f9df4f3419405c75de7614d16f968f911e0110eb7afda5e04aa454aa6a2"
+  },
+  "treatment": "anthropic-description is the exact-rule Skillforge draft with only its frontmatter description line replaced by the frozen Anthropic description line; every other byte is unchanged. No model authoring. Prompts never name a skill. No tuning on this pack, no retries, substitutions or additional panels based on its results.",
+  "maximumSessions": {
+    "newStockAuthor": 0,
+    "development": 3,
+    "positive": 24,
+    "negative": 4,
+    "heldoutTotal": 28
+  },
+  "stops": {
+    "draftSeconds": 300,
+    "trialSeconds": 180,
+    "monitoredCopilotCredits": 0,
+    "claudeStudyUsd": 5,
+    "nativePerCommandEstimatedStopUsd": 0.15
+  },
+  "metrics": "Primary: automatic selection on the eight positives, anthropic-description versus skillforge-description. The description is called a material driver if anthropic-description is selected on at least 3 more positives and neither falsely activates on more than one near miss. Secondary: exact complete ordered output, and false activation on the two paired near misses. Anthropic's full skill is the reference. Report per-case results; do not pool earlier panels."
+}

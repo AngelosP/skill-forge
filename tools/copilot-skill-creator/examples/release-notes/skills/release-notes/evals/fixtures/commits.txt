@@ -1,0 +1,4 @@
+feat: add dark mode toggle
+fix: resolve memory leak in cache
+feat: improve performance of search
+chore: update dependencies

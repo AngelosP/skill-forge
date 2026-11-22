@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "study": "cc16-native-followup",
+  "reason": "user-requested-uncapped-rerun",
+  "slot": "final:signal-debounce-a:claude:skillforge",
+  "attempt": 2,
+  "registrationSha256": "59dcca90a8787225e8609e29333ee52291554829932e402d8f5187abba6b2a0a",
+  "originalReceiptsSha256": "12daa6bcd425e1a0dccd91316c2f8810aac37cdfd676ff559792157702376501",
+  "commitmentSha256": "7a3424ce82d9fd47206d92cf3723b85f7f48374c80ff8c34e868af19ed6d5d46",
+  "draftLockSha256": "fe439ef730561691170d440d29e91e634fa0e239469c951798043c59a00b3ace",
+  "originalEvidenceSha256": "e52ef42e852507dc0abc8a35170382a7979d2f03668140435c34e760dd2f0bdb",
+  "turnLimit": null,
+  "receipt": {
+    "slot": "final:signal-debounce-a:claude:skillforge",
+    "started": true,
+    "status": "graded",
+    "reason": null,
+    "candidateDigest": "eece79eb3babf8e85bc306a890982ae5008b6811e0eed3958d46b8034531edf7",
+    "cost": null,
+    "estimatedUsd": 0.032894700000000006,
+    "elapsedMs": 26606,
+    "nativeEvidenceDigest": "3f8587ca1b8127bd851472b25792b2e31db052c3e99ba75d9bb09a7990dad26e",
+    "lockDigest": "fe439ef730561691170d440d29e91e634fa0e239469c951798043c59a00b3ace",
+    "delivered": true,
+    "correct": true,
+    "selection": "selected",
+    "artifactSha256": "bf9ec0bdd1bcd139c518341e9da47acd91418f15bc196bd3b576d04ea7ac148c",
+    "nativeReportedTurns": 5
+  }
+}

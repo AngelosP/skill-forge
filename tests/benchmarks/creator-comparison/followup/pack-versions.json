@@ -1,0 +1,13 @@
+{
+  "published": {
+    "markerSha256": "7a3424ce82d9fd47206d92cf3723b85f7f48374c80ff8c34e868af19ed6d5d46",
+    "graderSha256": "afb47462a6e9c5cce3c837abdf5c11210890c7895c5daeeb6c222130cd4ac81f",
+    "nativeSha256": "f5c29c682b50b3d1eec678eb249e1d857e6e0d1f115a06834f50323be76897b6"
+  },
+  "uncapped": {
+    "graderSha256": "1962cd12ceb8e0e2e08507f8882496067e43c7fe9d9fd34a6af86f072fbfa2a6",
+    "nativeSha256": "267ad32983f7dd1fec1d799651ddfa645547a83db5476e2b3321df30e60f63d8"
+  },
+  "sharedPackSha256": "599db60e4335eaefa683dbbba7e3cc70973d4440c21d74a5ad78d2e9aab4b55c",
+  "briefsSha256": "7a5b1f9a7314e2d350a274dd760a25efe2f0697e3f885b2683cbd0dc3d87e836"
+}

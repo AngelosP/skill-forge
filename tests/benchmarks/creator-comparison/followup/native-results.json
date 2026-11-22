@@ -1,0 +1,3020 @@
+{
+  "schema": 2,
+  "amendment": {
+    "schema": 1,
+    "study": "cc16-native-followup",
+    "reason": "user-requested-uncapped-rerun",
+    "slot": "final:signal-debounce-a:claude:skillforge",
+    "attempt": 2,
+    "registrationSha256": "59dcca90a8787225e8609e29333ee52291554829932e402d8f5187abba6b2a0a",
+    "originalReceiptsSha256": "12daa6bcd425e1a0dccd91316c2f8810aac37cdfd676ff559792157702376501",
+    "commitmentSha256": "7a3424ce82d9fd47206d92cf3723b85f7f48374c80ff8c34e868af19ed6d5d46",
+    "draftLockSha256": "fe439ef730561691170d440d29e91e634fa0e239469c951798043c59a00b3ace",
+    "originalEvidenceSha256": "e52ef42e852507dc0abc8a35170382a7979d2f03668140435c34e760dd2f0bdb",
+    "turnLimit": null,
+    "receipt": {
+      "slot": "final:signal-debounce-a:claude:skillforge",
+      "started": true,
+      "status": "graded",
+      "reason": null,
+      "candidateDigest": "eece79eb3babf8e85bc306a890982ae5008b6811e0eed3958d46b8034531edf7",
+      "cost": null,
+      "estimatedUsd": 0.032894700000000006,
+      "elapsedMs": 26606,
+      "nativeEvidenceDigest": "3f8587ca1b8127bd851472b25792b2e31db052c3e99ba75d9bb09a7990dad26e",
+      "lockDigest": "fe439ef730561691170d440d29e91e634fa0e239469c951798043c59a00b3ace",
+      "delivered": true,
+      "correct": true,
+      "selection": "selected",
+      "artifactSha256": "bf9ec0bdd1bcd139c518341e9da47acd91418f15bc196bd3b576d04ea7ac148c",
+      "nativeReportedTurns": 5
+    }
+  },
+  "original": {
+    "schema": 1,
+    "registrationSha256": "59dcca90a8787225e8609e29333ee52291554829932e402d8f5187abba6b2a0a",
+    "scheduled": 42,
+    "started": 42,
+    "statuses": {
+      "frozen": 6,
+      "graded": 35,
+      "infra-invalid": 1
+    },
+    "arms": {
+      "copilot": {
+        "skillforge": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 3,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": 5,
+          "selectedIncludingVerifiedInterrupted": 5,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 0,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 1,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          }
+        },
+        "anthropic": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 2,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": 5,
+          "selectedIncludingVerifiedInterrupted": 5,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 0,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 0,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          }
+        },
+        "none": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 2,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": null,
+          "selectedIncludingVerifiedInterrupted": null,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 0,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 0,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          }
+        }
+      },
+      "claude": {
+        "skillforge": {
+          "scheduled": 6,
+          "graded": 5,
+          "correct": 4,
+          "delivered": 5,
+          "deliveryUnknown": 1,
+          "selectedOnGraded": 1,
+          "selectedIncludingVerifiedInterrupted": 2,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 1,
+              "graded": 1
+            },
+            "seat-rotation": {
+              "correct": 1,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          }
+        },
+        "anthropic": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 6,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": 5,
+          "selectedIncludingVerifiedInterrupted": 5,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 2,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 2,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          }
+        },
+        "none": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 5,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": null,
+          "selectedIncludingVerifiedInterrupted": null,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 2,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 1,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          }
+        }
+      }
+    },
+    "validOnly": {
+      "copilot": {
+        "skillforgeMinusAnthropic": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            3,
+            2
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        },
+        "skillforgeMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            3,
+            2
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        },
+        "anthropicMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            2,
+            2
+          ],
+          "meanPp": 0,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        }
+      },
+      "claude": {
+        "skillforgeMinusAnthropic": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                }
+              ],
+              "effectPp": -50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 5,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            4,
+            5
+          ],
+          "meanPp": -16.666666666666668,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        },
+        "skillforgeMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 5,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            4,
+            4
+          ],
+          "meanPp": 0,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        },
+        "anthropicMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            6,
+            5
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        }
+      },
+      "nativeLiftDifference": {
+        "pairedBriefs": [
+          {
+            "brief": "signal-debounce",
+            "pairs": [
+              {
+                "id": "signal-debounce-a",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              },
+              {
+                "id": "signal-debounce-b",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              }
+            ],
+            "effectPp": 0
+          },
+          {
+            "brief": "seat-rotation",
+            "pairs": [
+              {
+                "id": "seat-rotation-a",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "differencePp": -100
+              },
+              {
+                "id": "seat-rotation-b",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 100
+              }
+            ],
+            "effectPp": 0
+          },
+          {
+            "brief": "folder-rollup",
+            "pairs": [
+              {
+                "id": "folder-rollup-a",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              },
+              {
+                "id": "folder-rollup-b",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              }
+            ],
+            "effectPp": 0
+          }
+        ],
+        "observedGroups": 6,
+        "imputedGroups": 0,
+        "passesByLeg": [
+          3,
+          2,
+          6,
+          5
+        ],
+        "meanPp": 0,
+        "interval95Pp": [
+          -200,
+          200
+        ]
+      }
+    },
+    "startedMissingAsFailure": {
+      "copilot": {
+        "skillforgeMinusAnthropic": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            3,
+            2
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": null
+        },
+        "skillforgeMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            3,
+            2
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": null
+        },
+        "anthropicMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            2,
+            2
+          ],
+          "meanPp": 0,
+          "interval95Pp": null
+        }
+      },
+      "claude": {
+        "skillforgeMinusAnthropic": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": false,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": -50
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                }
+              ],
+              "effectPp": -50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 5,
+          "imputedGroups": 1,
+          "passesByLeg": [
+            4,
+            6
+          ],
+          "meanPp": -33.333333333333336,
+          "interval95Pp": null
+        },
+        "skillforgeMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": false,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": -50
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 5,
+          "imputedGroups": 1,
+          "passesByLeg": [
+            4,
+            5
+          ],
+          "meanPp": -16.666666666666668,
+          "interval95Pp": null
+        },
+        "anthropicMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            6,
+            5
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": null
+        }
+      },
+      "nativeLiftDifference": {
+        "pairedBriefs": [
+          {
+            "brief": "signal-debounce",
+            "pairs": [
+              {
+                "id": "signal-debounce-a",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              },
+              {
+                "id": "signal-debounce-b",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              }
+            ],
+            "effectPp": 0
+          },
+          {
+            "brief": "seat-rotation",
+            "pairs": [
+              {
+                "id": "seat-rotation-a",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "differencePp": -100
+              },
+              {
+                "id": "seat-rotation-b",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 100
+              }
+            ],
+            "effectPp": 0
+          },
+          {
+            "brief": "folder-rollup",
+            "pairs": [
+              {
+                "id": "folder-rollup-a",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              },
+              {
+                "id": "folder-rollup-b",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              }
+            ],
+            "effectPp": 0
+          }
+        ],
+        "observedGroups": 6,
+        "imputedGroups": 0,
+        "passesByLeg": [
+          3,
+          2,
+          6,
+          5
+        ],
+        "meanPp": 0,
+        "interval95Pp": null
+      }
+    },
+    "costs": {
+      "copilot": {
+        "unit": "Copilot AI credits",
+        "all": {
+          "slots": 21,
+          "reportedCharges": 21,
+          "billedTotal": 46.70079500000001,
+          "estimatedUsd": null,
+          "elapsedMs": 349603
+        },
+        "drafts": {
+          "slots": 3,
+          "reportedCharges": 3,
+          "billedTotal": 9.78815,
+          "estimatedUsd": null,
+          "elapsedMs": 84224
+        },
+        "finals": {
+          "skillforge": {
+            "slots": 6,
+            "reportedCharges": 6,
+            "billedTotal": 12.0314,
+            "estimatedUsd": null,
+            "elapsedMs": 86229
+          },
+          "anthropic": {
+            "slots": 6,
+            "reportedCharges": 6,
+            "billedTotal": 12.349445,
+            "estimatedUsd": null,
+            "elapsedMs": 99410
+          },
+          "none": {
+            "slots": 6,
+            "reportedCharges": 6,
+            "billedTotal": 12.531799999999999,
+            "estimatedUsd": null,
+            "elapsedMs": 79740
+          }
+        }
+      },
+      "claude": {
+        "unit": "USD",
+        "all": {
+          "slots": 21,
+          "reportedCharges": 0,
+          "billedTotal": null,
+          "estimatedUsd": 0.4891953500000001,
+          "elapsedMs": 460278
+        },
+        "drafts": {
+          "slots": 3,
+          "reportedCharges": 0,
+          "billedTotal": null,
+          "estimatedUsd": 0.09047999999999999,
+          "elapsedMs": 68382
+        },
+        "finals": {
+          "skillforge": {
+            "slots": 6,
+            "reportedCharges": 0,
+            "billedTotal": null,
+            "estimatedUsd": 0.1410959,
+            "elapsedMs": 141997
+          },
+          "anthropic": {
+            "slots": 6,
+            "reportedCharges": 0,
+            "billedTotal": null,
+            "estimatedUsd": 0.1398699,
+            "elapsedMs": 136520
+          },
+          "none": {
+            "slots": 6,
+            "reportedCharges": 0,
+            "billedTotal": null,
+            "estimatedUsd": 0.11774955,
+            "elapsedMs": 113379
+          }
+        }
+      }
+    }
+  },
+  "current": {
+    "schema": 1,
+    "registrationSha256": "59dcca90a8787225e8609e29333ee52291554829932e402d8f5187abba6b2a0a",
+    "scheduled": 42,
+    "started": 42,
+    "logicalSlots": 42,
+    "actualExecutions": 43,
+    "statuses": {
+      "frozen": 6,
+      "graded": 36
+    },
+    "arms": {
+      "copilot": {
+        "skillforge": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 3,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": 5,
+          "selectedIncludingVerifiedInterrupted": 5,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 0,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 1,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          },
+          "rates": {
+            "correctOnGraded": 0.5,
+            "deliveredOnKnown": 1,
+            "selectedOnGraded": 0.8333333333333334,
+            "verifiedSelectionsOnOfferedStarts": 0.8333333333333334
+          }
+        },
+        "anthropic": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 2,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": 5,
+          "selectedIncludingVerifiedInterrupted": 5,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 0,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 0,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          },
+          "rates": {
+            "correctOnGraded": 0.3333333333333333,
+            "deliveredOnKnown": 1,
+            "selectedOnGraded": 0.8333333333333334,
+            "verifiedSelectionsOnOfferedStarts": 0.8333333333333334
+          }
+        },
+        "none": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 2,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": null,
+          "selectedIncludingVerifiedInterrupted": null,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 0,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 0,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          },
+          "rates": {
+            "correctOnGraded": 0.3333333333333333,
+            "deliveredOnKnown": 1,
+            "selectedOnGraded": null,
+            "verifiedSelectionsOnOfferedStarts": null
+          }
+        }
+      },
+      "claude": {
+        "skillforge": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 5,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": 2,
+          "selectedIncludingVerifiedInterrupted": 2,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 2,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 1,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          },
+          "rates": {
+            "correctOnGraded": 0.8333333333333334,
+            "deliveredOnKnown": 1,
+            "selectedOnGraded": 0.3333333333333333,
+            "verifiedSelectionsOnOfferedStarts": 0.3333333333333333
+          }
+        },
+        "anthropic": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 6,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": 5,
+          "selectedIncludingVerifiedInterrupted": 5,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 2,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 2,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          },
+          "rates": {
+            "correctOnGraded": 1,
+            "deliveredOnKnown": 1,
+            "selectedOnGraded": 0.8333333333333334,
+            "verifiedSelectionsOnOfferedStarts": 0.8333333333333334
+          }
+        },
+        "none": {
+          "scheduled": 6,
+          "graded": 6,
+          "correct": 5,
+          "delivered": 6,
+          "deliveryUnknown": 0,
+          "selectedOnGraded": null,
+          "selectedIncludingVerifiedInterrupted": null,
+          "byBrief": {
+            "signal-debounce": {
+              "correct": 2,
+              "graded": 2
+            },
+            "seat-rotation": {
+              "correct": 1,
+              "graded": 2
+            },
+            "folder-rollup": {
+              "correct": 2,
+              "graded": 2
+            }
+          },
+          "rates": {
+            "correctOnGraded": 0.8333333333333334,
+            "deliveredOnKnown": 1,
+            "selectedOnGraded": null,
+            "verifiedSelectionsOnOfferedStarts": null
+          }
+        }
+      }
+    },
+    "validOnly": {
+      "copilot": {
+        "skillforgeMinusAnthropic": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            3,
+            2
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        },
+        "skillforgeMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            3,
+            2
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        },
+        "anthropicMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            2,
+            2
+          ],
+          "meanPp": 0,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        }
+      },
+      "claude": {
+        "skillforgeMinusAnthropic": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                }
+              ],
+              "effectPp": -50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            5,
+            6
+          ],
+          "meanPp": -16.666666666666668,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        },
+        "skillforgeMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            5,
+            5
+          ],
+          "meanPp": 0,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        },
+        "anthropicMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            6,
+            5
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": [
+            -100,
+            100
+          ]
+        }
+      },
+      "nativeLiftDifference": {
+        "pairedBriefs": [
+          {
+            "brief": "signal-debounce",
+            "pairs": [
+              {
+                "id": "signal-debounce-a",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              },
+              {
+                "id": "signal-debounce-b",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              }
+            ],
+            "effectPp": 0
+          },
+          {
+            "brief": "seat-rotation",
+            "pairs": [
+              {
+                "id": "seat-rotation-a",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "differencePp": -100
+              },
+              {
+                "id": "seat-rotation-b",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 100
+              }
+            ],
+            "effectPp": 0
+          },
+          {
+            "brief": "folder-rollup",
+            "pairs": [
+              {
+                "id": "folder-rollup-a",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              },
+              {
+                "id": "folder-rollup-b",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              }
+            ],
+            "effectPp": 0
+          }
+        ],
+        "observedGroups": 6,
+        "imputedGroups": 0,
+        "passesByLeg": [
+          3,
+          2,
+          6,
+          5
+        ],
+        "meanPp": 0,
+        "interval95Pp": [
+          -200,
+          200
+        ]
+      }
+    },
+    "startedMissingAsFailure": {
+      "copilot": {
+        "skillforgeMinusAnthropic": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            3,
+            2
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": null
+        },
+        "skillforgeMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            3,
+            2
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": null
+        },
+        "anthropicMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    0
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            2,
+            2
+          ],
+          "meanPp": 0,
+          "interval95Pp": null
+        }
+      },
+      "claude": {
+        "skillforgeMinusAnthropic": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                }
+              ],
+              "effectPp": -50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            5,
+            6
+          ],
+          "meanPp": -16.666666666666668,
+          "interval95Pp": null
+        },
+        "skillforgeMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    0,
+                    1
+                  ],
+                  "differencePp": -100
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            5,
+            5
+          ],
+          "meanPp": 0,
+          "interval95Pp": null
+        },
+        "anthropicMinusNone": {
+          "pairedBriefs": [
+            {
+              "brief": "signal-debounce",
+              "pairs": [
+                {
+                  "id": "signal-debounce-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "signal-debounce-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            },
+            {
+              "brief": "seat-rotation",
+              "pairs": [
+                {
+                  "id": "seat-rotation-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    0
+                  ],
+                  "differencePp": 100
+                },
+                {
+                  "id": "seat-rotation-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 50
+            },
+            {
+              "brief": "folder-rollup",
+              "pairs": [
+                {
+                  "id": "folder-rollup-a",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                },
+                {
+                  "id": "folder-rollup-b",
+                  "complete": true,
+                  "legPasses": [
+                    1,
+                    1
+                  ],
+                  "differencePp": 0
+                }
+              ],
+              "effectPp": 0
+            }
+          ],
+          "observedGroups": 6,
+          "imputedGroups": 0,
+          "passesByLeg": [
+            6,
+            5
+          ],
+          "meanPp": 16.666666666666668,
+          "interval95Pp": null
+        }
+      },
+      "nativeLiftDifference": {
+        "pairedBriefs": [
+          {
+            "brief": "signal-debounce",
+            "pairs": [
+              {
+                "id": "signal-debounce-a",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              },
+              {
+                "id": "signal-debounce-b",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              }
+            ],
+            "effectPp": 0
+          },
+          {
+            "brief": "seat-rotation",
+            "pairs": [
+              {
+                "id": "seat-rotation-a",
+                "complete": true,
+                "legPasses": [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "differencePp": -100
+              },
+              {
+                "id": "seat-rotation-b",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                "differencePp": 100
+              }
+            ],
+            "effectPp": 0
+          },
+          {
+            "brief": "folder-rollup",
+            "pairs": [
+              {
+                "id": "folder-rollup-a",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              },
+              {
+                "id": "folder-rollup-b",
+                "complete": true,
+                "legPasses": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "differencePp": 0
+              }
+            ],
+            "effectPp": 0
+          }
+        ],
+        "observedGroups": 6,
+        "imputedGroups": 0,
+        "passesByLeg": [
+          3,
+          2,
+          6,
+          5
+        ],
+        "meanPp": 0,
+        "interval95Pp": null
+      }
+    },
+    "costs": {
+      "copilot": {
+        "unit": "Copilot AI credits",
+        "all": {
+          "slots": 21,
+          "executions": 21,
+          "reportedEstimates": 0,
+          "reportedCharges": 21,
+          "billedTotal": 46.70079500000001,
+          "estimatedUsd": null,
+          "elapsedMs": 349603
+        },
+        "drafts": {
+          "slots": 3,
+          "executions": 3,
+          "reportedEstimates": 0,
+          "reportedCharges": 3,
+          "billedTotal": 9.78815,
+          "estimatedUsd": null,
+          "elapsedMs": 84224
+        },
+        "finals": {
+          "skillforge": {
+            "slots": 6,
+            "executions": 6,
+            "reportedEstimates": 0,
+            "reportedCharges": 6,
+            "billedTotal": 12.0314,
+            "estimatedUsd": null,
+            "elapsedMs": 86229
+          },
+          "anthropic": {
+            "slots": 6,
+            "executions": 6,
+            "reportedEstimates": 0,
+            "reportedCharges": 6,
+            "billedTotal": 12.349445,
+            "estimatedUsd": null,
+            "elapsedMs": 99410
+          },
+          "none": {
+            "slots": 6,
+            "executions": 6,
+            "reportedEstimates": 0,
+            "reportedCharges": 6,
+            "billedTotal": 12.531799999999999,
+            "estimatedUsd": null,
+            "elapsedMs": 79740
+          }
+        }
+      },
+      "claude": {
+        "unit": "USD",
+        "all": {
+          "slots": 21,
+          "executions": 22,
+          "reportedEstimates": 22,
+          "reportedCharges": 0,
+          "billedTotal": null,
+          "estimatedUsd": 0.5220900500000001,
+          "elapsedMs": 486884
+        },
+        "drafts": {
+          "slots": 3,
+          "executions": 3,
+          "reportedEstimates": 3,
+          "reportedCharges": 0,
+          "billedTotal": null,
+          "estimatedUsd": 0.09047999999999999,
+          "elapsedMs": 68382
+        },
+        "finals": {
+          "skillforge": {
+            "slots": 6,
+            "executions": 7,
+            "reportedEstimates": 7,
+            "reportedCharges": 0,
+            "billedTotal": null,
+            "estimatedUsd": 0.1739906,
+            "elapsedMs": 168603
+          },
+          "anthropic": {
+            "slots": 6,
+            "executions": 6,
+            "reportedEstimates": 6,
+            "reportedCharges": 0,
+            "billedTotal": null,
+            "estimatedUsd": 0.1398699,
+            "elapsedMs": 136520
+          },
+          "none": {
+            "slots": 6,
+            "executions": 6,
+            "reportedEstimates": 6,
+            "reportedCharges": 0,
+            "billedTotal": null,
+            "estimatedUsd": 0.11774955,
+            "elapsedMs": 113379
+          }
+        }
+      }
+    }
+  }
+}

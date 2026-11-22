@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "skillName": "release-notes",
+  "description": "Evaluates whether the release-notes skill correctly identifies when to generate markdown release notes from commit subjects and properly executes the transformation.",
+  "cases": [
+    {
+      "id": "trigger_changelog_request",
+      "kind": "trigger",
+      "prompt": "I need to create a changelog from these commit messages. Can you help?",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/commits.txt"
+    },
+    {
+      "id": "trigger_release_notes_from_commits",
+      "kind": "trigger",
+      "prompt": "Generate release notes from the commits.txt file I have here with all the recent changes.",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/commits.txt"
+    },
+    {
+      "id": "trigger_organize_commits_for_release",
+      "kind": "trigger",
+      "prompt": "I want to organize these commit subjects by type (features and fixes) and create release notes in markdown format.",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/commits.txt"
+    },
+    {
+      "id": "trigger_generate_markdown_changelog",
+      "kind": "trigger",
+      "prompt": "Can you generate a markdown changelog from my list of commit messages grouped by type?",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/commits.txt"
+    },
+    {
+      "id": "trigger_release_notes_markdown",
+      "kind": "trigger",
+      "prompt": "I have a commits.txt with conventional commit messages. Please produce a nicely formatted release notes document.",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/commits.txt"
+    },
+    {
+      "id": "negative_editing_commit_message",
+      "kind": "trigger",
+      "prompt": "I'm working on a commit message and want to make sure it follows the conventional commit format. Should I write 'feat: add login feature' or 'add login feature'?",
+      "shouldInvoke": false,
+      "tags": ["near-miss"],
+      "fixture": "fixtures/single_commit.txt"
+    },
+    {
+      "id": "negative_pr_summary",
+      "kind": "trigger",
+      "prompt": "Can you write a summary of this pull request for the changelog?",
+      "shouldInvoke": false,
+      "tags": ["near-miss"]
+    },
+    {
+      "id": "negative_editing_changelog",
+      "kind": "trigger",
+      "prompt": "I need to update our existing CHANGELOG.md file with the new features from this release. Can you help me edit it?",
+      "shouldInvoke": false,
+      "tags": ["near-miss"],
+      "fixture": "fixtures/existing_changelog.md"
+    },
+    {
+      "id": "negative_git_log_output",
+      "kind": "trigger",
+      "prompt": "I have git log output with commits. Can you create release notes from this?",
+      "shouldInvoke": false,
+      "tags": ["near-miss"],
+      "fixture": "fixtures/git_log.txt"
+    },
+    {
+      "id": "negative_deployment_task",
+      "kind": "trigger",
+      "prompt": "We're ready to deploy version 2.1.0 to production. What do I need to do?",
+      "shouldInvoke": false,
+      "tags": ["unrelated"]
+    },
+    {
+      "id": "execution_basic_release_notes",
+      "kind": "execution",
+      "prompt": "I have a commits.txt file with all our recent changes. Can you generate release notes organized by type?",
+      "tags": ["execution", "smoke"],
+      "fixture": "fixtures/execution-1",
+      "expectedArtifacts": ["RELEASE_NOTES.md"],
+      "assertions": [
+        {
+          "id": "has_release_notes_title",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "match": "# Release notes"
+        },
+        {
+          "id": "has_features_section",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "match": "## Features"
+        },
+        {
+          "id": "has_fixes_section",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "match": "## Fixes"
+        },
+        {
+          "id": "has_generated_from_line",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "match": "Generated from"
+        },
+        {
+          "id": "capitalize_feature",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "match": "- Add authentication system"
+        },
+        {
+          "id": "capitalize_fix",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "match": "- Database connection timeout"
+        }
+      ]
+    },
+    {
+      "id": "execution_edge_cases",
+      "kind": "execution",
+      "prompt": "Create release notes from commits.txt, skipping non-feature and non-fix commits and handling any whitespace issues.",
+      "tags": ["execution"],
+      "fixture": "fixtures/execution-2",
+      "expectedArtifacts": ["RELEASE_NOTES.md"],
+      "assertions": [
+        {
+          "id": "skip_chore_commits",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "regex": "^(?![\\s\\S]*dependencies)"
+        },
+        {
+          "id": "skip_docs_commits",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "regex": "^(?![\\s\\S]*API documentation)"
+        },
+        {
+          "id": "handle_empty_lines",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "match": "Generated from 4 commits"
+        },
+        {
+          "id": "has_feature_items",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "regex": "- .+"
+        }
+      ]
+    },
+    {
+      "id": "execution_complex_commits",
+      "kind": "execution",
+      "prompt": "Generate comprehensive release notes from this commits.txt file with various commit types.",
+      "tags": ["execution"],
+      "fixture": "fixtures/execution-3",
+      "expectedArtifacts": ["RELEASE_NOTES.md"],
+      "assertions": [
+        {
+          "id": "has_multiple_features",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "regex": "## Features\\n(- .+\\n)+"
+        },
+        {
+          "id": "has_multiple_fixes",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "regex": "## Fixes\\n(- .+\\n)+"
+        },
+        {
+          "id": "correct_commit_count",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "match": "Generated from 8 commits"
+        },
+        {
+          "id": "proper_capitalization",
+          "type": "file-contains",
+          "path": "RELEASE_NOTES.md",
+          "regex": "- [A-Z]"
+        }
+      ]
+    }
+  ]
+}

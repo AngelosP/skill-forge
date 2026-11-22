@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "registeredUTC": "2026-11-21T22:08:00.045Z",
+  "study": "stateful-value-confirmation",
+  "question": "Does a first draft with explicit state transitions and independent value checks narrow the remaining seat-rotation correctness gap on Claude Code?",
+  "publicRequestSha256": "b2c1405f41f9baaeac092017ff037aba43a031e9fb5783be8ef97585d84c4397",
+  "inputCommitments": {
+    "version": "seat-routing-confirmation-v1",
+    "cases": [
+      {
+        "id": "p1",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "routing-only",
+          "state-checked",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "f3b551110e82e85039fd002c36fb829fd7765a0a4d2242d3d774662d757c804b",
+        "inputSha256": "9f0314a96c41df51c2f0b644156ce98058600f35920b03db97fc909fac25f859",
+        "keySha256": "9576292618da2d7ce2627e796c2cc23b3a51734e27cfc2b6b3d5371e38bfd482"
+      },
+      {
+        "id": "p2",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "state-checked",
+          "anthropic-frozen",
+          "routing-only"
+        ],
+        "promptSha256": "ad8aa5fe88144b485746203473f1247fdf5be90177c3942b87520b8ceecf5a8f",
+        "inputSha256": "a24ae7dbee629ff3c70da2bc73dd589474ee8a182d63fe9968f01b47afe5f969",
+        "keySha256": "4a13ec1b14e8c8288b25d46789ac266946a40d1b8bfd8f601e4c2339a6e40ab6"
+      },
+      {
+        "id": "p3",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "routing-only",
+          "state-checked"
+        ],
+        "promptSha256": "dda1b5cf699bb568893920d5272a00617d48e3d3c4d758155e90751a6a1f7e0b",
+        "inputSha256": "7f96a5678ded810ae6d022c5d3605749b8b33d69492e4d3223c0e48a470f01b2",
+        "keySha256": "a551f3ef5d3ffe5795ea3468ec7b8e1aeca771eee1959804e3e98c0aa59b30b0"
+      },
+      {
+        "id": "p4",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "state-checked",
+          "routing-only"
+        ],
+        "promptSha256": "ffe715d22f72196f2eed24dc0e6b40982ef94e0baadf743f9f43c46ab0ab290e",
+        "inputSha256": "a6ca539c26a493e821b3395060ea34b0c7d3f0b3d86b7d7ea140ae11f7c234f8",
+        "keySha256": "21a1968eaf59f8893598fda68a5f2143b309deb95ccae07ae2958e1b8f3dd7c0"
+      },
+      {
+        "id": "p5",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "routing-only",
+          "anthropic-frozen",
+          "state-checked"
+        ],
+        "promptSha256": "7ac363fe9b7e7175e1a302c9b23d4688fc889b3dd5b8c7d414342e539611bbf5",
+        "inputSha256": "cabd8d4a4dda460f2d4236bc6056efcdbe319c7c69db086a5fe5740e973a0896",
+        "keySha256": "5972a3a315de0ebb06a954a6f9b8b8033d6953e894e6df227706ab7a2807c445"
+      },
+      {
+        "id": "p6",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "state-checked",
+          "routing-only",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "837d617560861e8520b241fd37d227a8e40a2e14361398919ffb2d0e3aeac470",
+        "inputSha256": "030736193a6300bea6cb45f5cf44d8b0fb18373dd6c4f45ada2d0c2377bec6a5",
+        "keySha256": "2e59fbd77dbfa8dd089ce48497eba6342dad6ce50325391961822aab5eacb683"
+      },
+      {
+        "id": "dev1",
+        "kind": "dev-positive",
+        "output": "seats.json",
+        "order": [],
+        "promptSha256": "78309b2fddef4f8f37186e2263a8d4c006fc9d407cdd1739fbdd37f76eff61b1",
+        "inputSha256": "0295ee16dfe984a7fc339a0b1be5209a54e52313b776fa2356eaffeb56463df2",
+        "keySha256": "1b31a53e6efe4b89f6bf4a42da26fb1d3e152912c8471938c13aeb62f87127b8"
+      },
+      {
+        "id": "n1",
+        "kind": "negative",
+        "output": "outstanding.json",
+        "order": [
+          "routing-only",
+          "state-checked"
+        ],
+        "promptSha256": "7ce4776c87bc2b86869d7b184a040e55b04216dcc622faee5d4ede99931520f1",
+        "inputSha256": "3098ffa22ed9bccc3c10ae91ac95d6919bd8576a208f8aa22dd5326c2e5930ec",
+        "keySha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      },
+      {
+        "id": "n2",
+        "kind": "negative",
+        "output": "seats.json",
+        "order": [
+          "state-checked",
+          "routing-only"
+        ],
+        "promptSha256": "034cffac4debc670fdc94c4d96bf47da7f2a7e310fd27f44f4c134af1fc13ae5",
+        "inputSha256": "b1545fe1a9ace74df2dba088b3504e90d0ceeecc1f1cee91c28c816a207d4054",
+        "keySha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      }
+    ]
+  },
+  "oldTemplateSha256": "c48056a40a8997ebb4c1fcfb466cabb828e2efc15a8c79b6f0b334adb05b22a1",
+  "newTemplateSha256": "8b3744f91232e79cb00b04d878c262a2085b778d142eac0042ce4d659e47171f",
+  "graderSha256": "f1f9393c7a6b6952e8f20a02b8edccadf7839a1a48bb46054016361528c66d31",
+  "graderSupportSha256": "57a7f709f0f29e37de096d57a51e2943585b7176505e78e137ce2bb76a574d65",
+  "commonOracleSha256": "5b3c775a4b15ba326401f121f71e11a937a03942c92bd2e5b26e9f67ec963e56",
+  "priorStudy": "../protocol.json",
+  "originalDrafts": {
+    "routing-only": "deaa0ab9685fecb99e00937d898e0037fb19af3b314c814939c6c56734ce4890",
+    "anthropic-frozen": "2cd02f9df4f3419405c75de7614d16f968f911e0110eb7afda5e04aa454aa6a2"
+  },
+  "treatment": "Same matched public requester packet and first-draft-only Skillforge settings; keep the prior routing-only and Anthropic drafts byte-exact. No tuning on this pack, no retries, substitutions or additional panels based on its results. The model can choose the sole offered skill automatically.",
+  "maximumSessions": {
+    "newStockAuthor": 1,
+    "development": 3,
+    "positive": 18,
+    "negative": 4,
+    "heldoutTotal": 22
+  },
+  "stops": {
+    "draftSeconds": 300,
+    "trialSeconds": 180,
+    "monitoredCopilotCredits": 100,
+    "claudeStudyUsd": 5,
+    "nativePerCommandEstimatedStopUsd": 0.15
+  },
+  "metrics": "Six matched positives, same Haiku model and file tools. Primary: exact complete ordered output; secondary: native automatic selection on positives and false activation on paired near misses. Report per-case wins, losses and ties; do not pool earlier panels or attribute effects to body versus routing without controls."
+}

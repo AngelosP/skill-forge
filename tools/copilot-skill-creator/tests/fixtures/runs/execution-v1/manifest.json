@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "execution-v1",
+  "kind": "eval",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "tool": {
+    "name": "skillforge",
+    "version": "0.0.0-test"
+  },
+  "skill": {
+    "name": "demo-skill",
+    "skillMdSha256": "a921e52c09f78c8087f7d27af1fd706bf522b62492ce9df0f25afc96d3bf0fb4",
+    "snapshotSha256": "65a8a12899998dc80eef21992f79192cc18df0daff487c338ab2540d4434194e",
+    "snapshotDir": "candidate.snapshot"
+  },
+  "suite": {
+    "id": "demo-suite",
+    "sha256": "f92f3b93dee07fd6c9faa2205b85a75cfead5436134551a2c7c2dc5a01a92514",
+    "snapshotFile": "suite.snapshot.json"
+  },
+  "model": "claude-haiku-4.5",
+  "repeats": 1,
+  "seed": 7,
+  "concurrency": 1,
+  "timeoutMs": 5000,
+  "maxRuns": 60,
+  "arms": [
+    "with_skill",
+    "without_skill"
+  ],
+  "selection": {
+    "caseIds": [],
+    "tags": []
+  },
+  "runtime": {
+    "sdkVersion": "1.0.34",
+    "runtimeVersion": "1.0.112",
+    "protocolVersion": 3
+  },
+  "environment": {
+    "os": "test-os",
+    "node": "v0.0.0",
+    "tokenSource": null,
+    "variables": [],
+    "addedPathDirs": [],
+    "sandboxRoot": "custom"
+  },
+  "plan": [
+    {
+      "evalId": "exec-1",
+      "caseKind": "execution",
+      "arm": "without_skill",
+      "trial": 1
+    },
+    {
+      "evalId": "exec-1",
+      "caseKind": "execution",
+      "arm": "with_skill",
+      "trial": 1
+    },
+    {
+      "evalId": "exec-2",
+      "caseKind": "execution",
+      "arm": "without_skill",
+      "trial": 1
+    },
+    {
+      "evalId": "exec-2",
+      "caseKind": "execution",
+      "arm": "with_skill",
+      "trial": 1
+    }
+  ]
+}

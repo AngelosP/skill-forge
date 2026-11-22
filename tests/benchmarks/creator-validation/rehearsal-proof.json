@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "registrationDigest": "831e1ec009aa6d4be3a8fe7d5ebf70732e36e5909f1d07578817ae2bf8a989b7",
+  "rehearsalOnly": true,
+  "ready": true,
+  "checks": {
+    "copilotPresteps": true,
+    "nativeAuthor": true,
+    "authorLock": true,
+    "development": true,
+    "noReservations": true
+  },
+  "slotIds": [
+    "author-1-baseline",
+    "author-1-candidate",
+    "author-1-anthropic",
+    "development-dev1-none",
+    "development-dev1-baseline",
+    "development-dev1-candidate"
+  ],
+  "counts": {
+    "copilotDryRuns": 2,
+    "copilotDoctors": 2,
+    "nativeAuthorPreviews": 1,
+    "nativeExecutionPreviews": 3
+  },
+  "generationCommands": 0,
+  "anthropicOffering": {
+    "files": 19,
+    "matchesRegistration": true
+  },
+  "proofDigest": "d41cf74075baa2554432b39710b555d8bd39277197cd539223fbc2c10dfdbde4"
+}

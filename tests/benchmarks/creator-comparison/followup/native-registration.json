@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "study": "cc16-native-followup",
+  "registeredBeforeStudyPromptsUTC": "2026-11-21T10:58:47.500Z",
+  "method": "Direct, unmodified native CLIs and an independent file-output grader; archive separate from the first study. The optional repository operator is not used.",
+  "pins": {
+    "skillforgeRevision": "d7be635e127c44d7399ff74b1a08f0c1884b27d2",
+    "skillforgeTree": "5e520992d6d4410a9b8c998842a6edc65865805f",
+    "version": "0.2.0",
+    "copilotSDK": "1.0.34",
+    "copilotRuntime": "1.0.112",
+    "copilotModel": "claude-haiku-4.5",
+    "anthropicRevision": "2dd6bcc0a4733ede749ff44362114a650b66c33a",
+    "anthropicTree": "86a90c5f5bf01e9ac0adbbda3f32df8bf18808d8",
+    "claudeCode": "2.1.326",
+    "claudeModel": "claude-haiku-4-5-20251001",
+    "claudeBinary": "44e85ac6d3e36b924a0d631d3f69c13a6907491115d71e97c8eb6160c82b2aed"
+  },
+  "commitmentSha256": "7a3424ce82d9fd47206d92cf3723b85f7f48374c80ff8c34e868af19ed6d5d46",
+  "publicBriefsSha256": "7a5b1f9a7314e2d350a274dd760a25efe2f0697e3f885b2683cbd0dc3d87e836",
+  "graderSha256": "afb47462a6e9c5cce3c837abdf5c11210890c7895c5daeeb6c222130cd4ac81f",
+  "developmentCanaries": {
+    "skillforge": {
+      "passed": true,
+      "evidenceSha256": "708c5266cff9994afad5b9517b3a629a35bcba84d21c7bf23f7c1e546ca85239"
+    },
+    "anthropic": {
+      "passed": true,
+      "evidenceSha256": "e292d26f31dce1e237525e4dc1b816fcc2950709785357c18fe23b82a70d2901"
+    }
+  },
+  "authoring": "Same written brief and passive single-skill request on both hosts. One draft, no questions, edits, tuning, tests by author, repairs or retries. Freeze all first-draft dispositions before opening any final cases.",
+  "pairedFinals": "Within each host, the exact same prompt, fixture, model, tools, time and model choice; one offered immutable skill or no skill. Copilot uses an adjacent skill/control pair plus one skill-only call, keeping recorded order. Claude uses three separate fresh restricted jobs. If a candidate cannot run unmodified, mark it ineligible before evaluation and preserve surviving relative order. No unplanned retries.",
+  "correctness": "Grade the requested root file from a verified collection using followup/pack.mjs and its locked key, not presence or activation. Missing required file in a complete collection fails; incomplete or contaminated session is ungraded. Subjective output ungraded.",
+  "metrics": "Primary: Skillforge minus Anthropic paired strict correctness separately within each host. Secondary: each vs shared no-skill; native difference of matched lifts. Report counts and paired results by brief. Equal weight to three briefs, material threshold 10 percentage points. At n=3, descriptive means/ranges plus conservative bounded two-sided 95% Hoeffding interval; no general ranking or parity if it spans both thresholds. Show valid-only and started-missing-as-failure. Selection separately from matching native tool/event; non-selection does not remove a valid grade. No negative prompts.",
+  "limits": {
+    "drafts": 6,
+    "finals": 36,
+    "maximumSessions": 42,
+    "diagnosticRunsCountAsStudy": false,
+    "maxSecondsDraft": 300,
+    "maxSecondsFinal": 180,
+    "repairs": 0,
+    "retries": 0,
+    "copilotMonitoredCredits": 1500,
+    "claudeStudyUsd": 12,
+    "claudeCommandEstimatedStopUsd": 0.15,
+    "claudeMaxTurns": 8,
+    "claude": "Keep costs by host and stage; on subscription label CLI total as API-equivalent. Reserve $1 per serial Claude invocation; terminal estimate counts with 10% margin and unknown consumes its reservation. Refuse a new Claude slot if that reservation doesn't fit."
+  },
+  "outputs": {
+    "signal-debounce": "signals.json",
+    "seat-rotation": "seats.json",
+    "folder-rollup": "folders.json"
+  },
+  "rows": [
+    {
+      "ordinal": 1,
+      "slot": "draft:signal-debounce:skillforge",
+      "phase": "draft",
+      "brief": "signal-debounce",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 2,
+      "slot": "draft:signal-debounce:anthropic",
+      "phase": "draft",
+      "brief": "signal-debounce",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 3,
+      "slot": "draft:seat-rotation:anthropic",
+      "phase": "draft",
+      "brief": "seat-rotation",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 4,
+      "slot": "draft:seat-rotation:skillforge",
+      "phase": "draft",
+      "brief": "seat-rotation",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 5,
+      "slot": "draft:folder-rollup:skillforge",
+      "phase": "draft",
+      "brief": "folder-rollup",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 6,
+      "slot": "draft:folder-rollup:anthropic",
+      "phase": "draft",
+      "brief": "folder-rollup",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 7,
+      "slot": "final:signal-debounce-a:copilot:skillforge",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-a",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 8,
+      "slot": "final:signal-debounce-a:copilot:anthropic",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-a",
+      "host": "copilot",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 9,
+      "slot": "final:signal-debounce-a:copilot:none",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-a",
+      "host": "copilot",
+      "offering": "none"
+    },
+    {
+      "ordinal": 10,
+      "slot": "final:signal-debounce-a:claude:none",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-a",
+      "host": "claude",
+      "offering": "none"
+    },
+    {
+      "ordinal": 11,
+      "slot": "final:signal-debounce-a:claude:anthropic",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-a",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 12,
+      "slot": "final:signal-debounce-a:claude:skillforge",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-a",
+      "host": "claude",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 13,
+      "slot": "final:signal-debounce-b:claude:skillforge",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-b",
+      "host": "claude",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 14,
+      "slot": "final:signal-debounce-b:claude:none",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-b",
+      "host": "claude",
+      "offering": "none"
+    },
+    {
+      "ordinal": 15,
+      "slot": "final:signal-debounce-b:claude:anthropic",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-b",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 16,
+      "slot": "final:signal-debounce-b:copilot:anthropic",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-b",
+      "host": "copilot",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 17,
+      "slot": "final:signal-debounce-b:copilot:none",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-b",
+      "host": "copilot",
+      "offering": "none"
+    },
+    {
+      "ordinal": 18,
+      "slot": "final:signal-debounce-b:copilot:skillforge",
+      "phase": "final",
+      "brief": "signal-debounce",
+      "case": "signal-debounce-b",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 19,
+      "slot": "final:seat-rotation-a:copilot:none",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-a",
+      "host": "copilot",
+      "offering": "none"
+    },
+    {
+      "ordinal": 20,
+      "slot": "final:seat-rotation-a:copilot:skillforge",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-a",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 21,
+      "slot": "final:seat-rotation-a:copilot:anthropic",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-a",
+      "host": "copilot",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 22,
+      "slot": "final:seat-rotation-a:claude:anthropic",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-a",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 23,
+      "slot": "final:seat-rotation-a:claude:skillforge",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-a",
+      "host": "claude",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 24,
+      "slot": "final:seat-rotation-a:claude:none",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-a",
+      "host": "claude",
+      "offering": "none"
+    },
+    {
+      "ordinal": 25,
+      "slot": "final:seat-rotation-b:claude:anthropic",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-b",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 26,
+      "slot": "final:seat-rotation-b:claude:none",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-b",
+      "host": "claude",
+      "offering": "none"
+    },
+    {
+      "ordinal": 27,
+      "slot": "final:seat-rotation-b:claude:skillforge",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-b",
+      "host": "claude",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 28,
+      "slot": "final:seat-rotation-b:copilot:skillforge",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-b",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 29,
+      "slot": "final:seat-rotation-b:copilot:none",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-b",
+      "host": "copilot",
+      "offering": "none"
+    },
+    {
+      "ordinal": 30,
+      "slot": "final:seat-rotation-b:copilot:anthropic",
+      "phase": "final",
+      "brief": "seat-rotation",
+      "case": "seat-rotation-b",
+      "host": "copilot",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 31,
+      "slot": "final:folder-rollup-a:copilot:none",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-a",
+      "host": "copilot",
+      "offering": "none"
+    },
+    {
+      "ordinal": 32,
+      "slot": "final:folder-rollup-a:copilot:anthropic",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-a",
+      "host": "copilot",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 33,
+      "slot": "final:folder-rollup-a:copilot:skillforge",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-a",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 34,
+      "slot": "final:folder-rollup-a:claude:skillforge",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-a",
+      "host": "claude",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 35,
+      "slot": "final:folder-rollup-a:claude:anthropic",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-a",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 36,
+      "slot": "final:folder-rollup-a:claude:none",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-a",
+      "host": "claude",
+      "offering": "none"
+    },
+    {
+      "ordinal": 37,
+      "slot": "final:folder-rollup-b:claude:none",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-b",
+      "host": "claude",
+      "offering": "none"
+    },
+    {
+      "ordinal": 38,
+      "slot": "final:folder-rollup-b:claude:skillforge",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-b",
+      "host": "claude",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 39,
+      "slot": "final:folder-rollup-b:claude:anthropic",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-b",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 40,
+      "slot": "final:folder-rollup-b:copilot:anthropic",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-b",
+      "host": "copilot",
+      "offering": "anthropic"
+    },
+    {
+      "ordinal": 41,
+      "slot": "final:folder-rollup-b:copilot:skillforge",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-b",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "ordinal": 42,
+      "slot": "final:folder-rollup-b:copilot:none",
+      "phase": "final",
+      "brief": "folder-rollup",
+      "case": "folder-rollup-b",
+      "host": "copilot",
+      "offering": "none"
+    }
+  ]
+}

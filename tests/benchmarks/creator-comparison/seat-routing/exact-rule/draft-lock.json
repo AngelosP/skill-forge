@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "protocolSha256": "21968a7f95f6fa68e7536b13ab336a6d0e36ce63ae5581294ef55c8161b2985c",
+  "digests": {
+    "intent-first": "deaa0ab9685fecb99e00937d898e0037fb19af3b314c814939c6c56734ce4890",
+    "exact-rule": "8a2633fd1f6928c7b25983f0aae944a50a16362edd6ff4b17b04b17e8f8730e2",
+    "anthropic-frozen": "2cd02f9df4f3419405c75de7614d16f968f911e0110eb7afda5e04aa454aa6a2"
+  }
+}

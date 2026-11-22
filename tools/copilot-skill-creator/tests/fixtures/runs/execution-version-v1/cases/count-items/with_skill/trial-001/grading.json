@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "kind": "execution",
+  "graded": true,
+  "skippedReason": null,
+  "passed": true,
+  "passedCount": 2,
+  "totalCount": 2,
+  "assertions": [
+    {
+      "id": "artifact:count.json",
+      "type": "expected-artifact",
+      "passed": true,
+      "message": "count.json was produced (created)"
+    },
+    {
+      "id": "item-count",
+      "type": "json-equals",
+      "passed": true,
+      "message": "count.json at \"/items\" equals 2"
+    }
+  ]
+}

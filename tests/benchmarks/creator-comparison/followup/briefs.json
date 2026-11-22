@@ -1,0 +1,14 @@
+[
+  {
+    "id": "signal-debounce",
+    "description": "Reconstruct the stable states of toy display lamps. Read input.json at the workspace root: {threshold,samples:[{lamp,lit}]}. The positive integer threshold applies to every lamp; lamp is a case-sensitive ASCII ID and lit is boolean. All lamps start unlit. Process samples in array order. A lamp switches only after threshold consecutive readings of its new state for that lamp. A reading of its current state cancels its pending change; readings of other lamps neither count nor cancel. On confirmation, record the new state at the confirming sample, not the first sample in the run. Write signals.json beside input.json at the workspace root: a JSON array of {step,lamp,lit}, one row per switch in chronological order. step is the 1-based position in the entire samples array. Use exactly these keys; object key order does not matter."
+  },
+  {
+    "id": "seat-rotation",
+    "description": "Update the seating cards for a tabletop game. Read input.json at the workspace root: {guests:[name],moves:[{seats:[number],steps}]}. Guests are distinct case-sensitive ASCII names; their starting seats are numbered 1 through the guest count in array order. Apply moves in array order. Each seats list is an ordered circle of distinct seat numbers, not a set to sort. Simultaneously move each current occupant forward by the signed integer steps around that circle, wrapping as often as needed; negative steps go backward. Other seats stay put. Write seats.json beside input.json at the workspace root: a JSON array of {guest,seat} in the ORIGINAL guests order, including unchanged guests. seat is the final 1-based seat number. Use exactly these keys; object key order does not matter."
+  },
+  {
+    "id": "folder-rollup",
+    "description": "Total paper slips in an invented folder tree. Use only input.json at the workspace root, not real folders: {folders:[{id,parent,slips,separate}]}. Rows may be out of tree order. IDs are distinct case-sensitive ASCII strings; parent names the parent ID, or is null at the single root. slips is a nonnegative integer held directly in that folder. Each folder's total includes its own slips and the totals of its immediate children, except children marked separate:true. A separate folder still gets its own full total; none of that total goes to its parent. Write folders.json beside input.json at the workspace root: a JSON array of {folder,total}, one row per folder including separate ones, sorted by folder ID in ascending ASCII order. folder is the exact ID and total is an integer. Use exactly these keys; object key order does not matter."
+  }
+]

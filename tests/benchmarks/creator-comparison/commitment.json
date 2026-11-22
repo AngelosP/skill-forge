@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "briefsSha256": "4348c9cb153f18ed71eea277d5617ebf158125711ebd19a64627f2849bce3092",
+  "graderSha256": "599db60e4335eaefa683dbbba7e3cc70973d4440c21d74a5ad78d2e9aab4b55c",
+  "cases": [
+    {
+      "id": "recipe-scale-dev",
+      "promptSha256": "df762e966f51dce8d378483838fe4b36b6d7ea4b6c03959cb2a9c0451b657992",
+      "fixtureSha256": "3f0bdc2b74a469ac8d4f9a570c29464b264a9dce1d4f7bf8fdcbddedd3db3c4d",
+      "answerSha256": "ccbcf4b4e29375134f2b6e224996f08379844623d839088244ce1c982b4fb47d"
+    },
+    {
+      "id": "recipe-scale-a",
+      "promptSha256": "b7919c067a3423864987eb563dd630a933c356009147c31589dc50586b14d3df",
+      "fixtureSha256": "8817fe82c66c1f289a9d679165b6c11f1649bd46be2b73ba6a0d9d528aabddb2",
+      "answerSha256": "9f5de6bff9ba029e22cd435bf168cccb9b474c5a1f9c0bdad35e4d493a66d708"
+    },
+    {
+      "id": "recipe-scale-b",
+      "promptSha256": "71f2b98a9b6debba594de0f50f81c6dd3cbb6338c2e83c6634eb76c7c756a0b4",
+      "fixtureSha256": "e9c248acabb0cf6b54bd297b0d84724d3d4ebd2bad5638b6f245a5e0feac46b0",
+      "answerSha256": "0ceab2f6f20bde6586b8289becd1517cad57d865bb40d12f7c140f07919d9444"
+    },
+    {
+      "id": "calendar-conflicts-dev",
+      "promptSha256": "522825e853350cdd350b4aaa2dacc06500e3e85fc9288a9b98a7eb062c2e7624",
+      "fixtureSha256": "0ff6fb759007d32e6402ed2f6a1d60c076638457208e61973e547b12a58d09ee",
+      "answerSha256": "a5afca22f9958502846331d62d6e178329c12ecb64b8216fd32a9efe39930165"
+    },
+    {
+      "id": "calendar-conflicts-a",
+      "promptSha256": "de239a10dff9706f5bcca1d5a883d1b7d9c60a93c24a8871e480477dcea9f24f",
+      "fixtureSha256": "486143c352dfb1311724e58be3ac3207b49058767ae010c0ddb6364b829b9c7a",
+      "answerSha256": "8c84b84245478b713362f3019ededf12f55e8b96a10d8661e5b65f0df0c1bb16"
+    },
+    {
+      "id": "calendar-conflicts-b",
+      "promptSha256": "d129e098ccdd7d3b73ac847f2d16bc22922b11b8a3cc22c08425a9406c40f848",
+      "fixtureSha256": "5ac33fa3795d0fe54d0125c7eb90a4a2806a54b7dad462ad2b63f12fe59a8343",
+      "answerSha256": "4e5fff2eabe4c3b87b140c66d955fe9dc838ecb7972668762bfd9f3d4e440cdb"
+    },
+    {
+      "id": "bibliography-index-dev",
+      "promptSha256": "e25b55217cc8e0fc7af0061945e275be4e4b7f383b8695d0e6c42e46bf75964e",
+      "fixtureSha256": "1e6050a08907fb22bbb816d8ca447342ce00f5b8eba3ebeb23d404223a9aeac3",
+      "answerSha256": "6e7617ff36ccf2fa843f6b9cbe7a7f8f1736895bf288d2dc3b99e42d40a759b3"
+    },
+    {
+      "id": "bibliography-index-a",
+      "promptSha256": "d716170737536ffbcbcdfb84e90ab0ee9ea963da14ac56ffbd40a9dc4ea6bf0e",
+      "fixtureSha256": "3fb9fdf53cc3af8f9a937c99a7162594fbeeed3ba10fe91dcf8614cdcd672939",
+      "answerSha256": "14f9d0479de7595c7f2b2f21d49dbe8c06f18160152d5ab9ea3ba9e7f1d04980"
+    },
+    {
+      "id": "bibliography-index-b",
+      "promptSha256": "46f82a579dca1e9e467d97a5c526593567995f97b9d0340a4d3edfd7a490a726",
+      "fixtureSha256": "c92b1630dcfabd2dc67a0b4a5f37409faf2e58ec20cea2ad3faac65c745e89d6",
+      "answerSha256": "a437bbbb3a16fed1aa668a6c8ef8224140ead18359888191f0c1979bdfd31d73"
+    }
+  ]
+}

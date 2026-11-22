@@ -1,0 +1,1565 @@
+{
+  "schema": 1,
+  "binding": "BOUND",
+  "planDigest": "9b25f7e932ed4d947579d7b0ebf6b4faf9ab44299cb92a9f9a20372fc7fa16dc",
+  "lockDigest": "61c279dfdb9bf1fbdd2a239ba522a9c890c34efd52df9c0ea20ee5e9b9096c36",
+  "plannedSessions": {
+    "draft": 6,
+    "final": 36,
+    "tuning": 0,
+    "selectionOnly": 0,
+    "judging": 0,
+    "retries": 0,
+    "maximum": 42
+  },
+  "status": "ALL SLOTS ACCOUNTED FOR",
+  "outcome": "EXPLORATORY PAIRED ESTIMATES",
+  "counts": {
+    "scheduled": 42,
+    "receipts": 42,
+    "NOT RUN": 0,
+    "started": 16
+  },
+  "slots": [
+    {
+      "sequence": 1,
+      "slotId": "draft:recipe-scale:skillforge",
+      "status": "frozen",
+      "reason": null
+    },
+    {
+      "sequence": 2,
+      "slotId": "draft:recipe-scale:anthropic",
+      "status": "infra-invalid",
+      "reason": "contamination"
+    },
+    {
+      "sequence": 3,
+      "slotId": "draft:calendar-conflicts:anthropic",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 4,
+      "slotId": "draft:calendar-conflicts:skillforge",
+      "status": "frozen",
+      "reason": null
+    },
+    {
+      "sequence": 5,
+      "slotId": "draft:bibliography-index:skillforge",
+      "status": "frozen",
+      "reason": null
+    },
+    {
+      "sequence": 6,
+      "slotId": "draft:bibliography-index:anthropic",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 7,
+      "slotId": "final:recipe-scale-a:copilot:skillforge",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 8,
+      "slotId": "final:recipe-scale-a:copilot:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 9,
+      "slotId": "final:recipe-scale-a:copilot:none",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 10,
+      "slotId": "final:recipe-scale-a:claude:skillforge",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 11,
+      "slotId": "final:recipe-scale-a:claude:none",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 12,
+      "slotId": "final:recipe-scale-a:claude:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 13,
+      "slotId": "final:recipe-scale-b:claude:none",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 14,
+      "slotId": "final:recipe-scale-b:claude:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 15,
+      "slotId": "final:recipe-scale-b:claude:skillforge",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 16,
+      "slotId": "final:recipe-scale-b:copilot:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 17,
+      "slotId": "final:recipe-scale-b:copilot:none",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 18,
+      "slotId": "final:recipe-scale-b:copilot:skillforge",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 19,
+      "slotId": "final:calendar-conflicts-a:copilot:none",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 20,
+      "slotId": "final:calendar-conflicts-a:copilot:skillforge",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 21,
+      "slotId": "final:calendar-conflicts-a:copilot:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 22,
+      "slotId": "final:calendar-conflicts-a:claude:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 23,
+      "slotId": "final:calendar-conflicts-a:claude:skillforge",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 24,
+      "slotId": "final:calendar-conflicts-a:claude:none",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 25,
+      "slotId": "final:calendar-conflicts-b:claude:skillforge",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 26,
+      "slotId": "final:calendar-conflicts-b:claude:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 27,
+      "slotId": "final:calendar-conflicts-b:claude:none",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 28,
+      "slotId": "final:calendar-conflicts-b:copilot:skillforge",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 29,
+      "slotId": "final:calendar-conflicts-b:copilot:none",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 30,
+      "slotId": "final:calendar-conflicts-b:copilot:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 31,
+      "slotId": "final:bibliography-index-a:copilot:none",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 32,
+      "slotId": "final:bibliography-index-a:copilot:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 33,
+      "slotId": "final:bibliography-index-a:copilot:skillforge",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 34,
+      "slotId": "final:bibliography-index-a:claude:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 35,
+      "slotId": "final:bibliography-index-a:claude:none",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 36,
+      "slotId": "final:bibliography-index-a:claude:skillforge",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 37,
+      "slotId": "final:bibliography-index-b:claude:none",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 38,
+      "slotId": "final:bibliography-index-b:claude:skillforge",
+      "status": "not-started",
+      "reason": "budget"
+    },
+    {
+      "sequence": 39,
+      "slotId": "final:bibliography-index-b:claude:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 40,
+      "slotId": "final:bibliography-index-b:copilot:anthropic",
+      "status": "not-started",
+      "reason": "no-candidate"
+    },
+    {
+      "sequence": 41,
+      "slotId": "final:bibliography-index-b:copilot:skillforge",
+      "status": "graded",
+      "reason": null
+    },
+    {
+      "sequence": 42,
+      "slotId": "final:bibliography-index-b:copilot:none",
+      "status": "graded",
+      "reason": null
+    }
+  ],
+  "arms": [
+    {
+      "phase": "draft",
+      "host": "copilot",
+      "offering": "skillforge",
+      "scheduled": 3,
+      "NOT RUN": 0,
+      "started": 3,
+      "documentedUnstarted": 0,
+      "eligible": 3,
+      "excluded": 0,
+      "dispositions": {
+        "frozen": 3
+      },
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": 79513,
+        "reported": 3,
+        "unknownStarted": 0,
+        "total": 79513
+      },
+      "cost": {
+        "sumKnown": 9.598510000000001,
+        "reported": 3,
+        "unknownStarted": 0,
+        "total": 9.598510000000001
+      },
+      "costUnit": "Copilot AI credits",
+      "failures": {}
+    },
+    {
+      "phase": "draft",
+      "host": "claude",
+      "offering": "anthropic",
+      "scheduled": 3,
+      "NOT RUN": 0,
+      "started": 1,
+      "documentedUnstarted": 2,
+      "eligible": 0,
+      "excluded": 3,
+      "dispositions": {
+        "infra-invalid:contamination": 1,
+        "not-started:budget": 2
+      },
+      "exclusionReasons": {
+        "infra-invalid:contamination": 1,
+        "not-started:budget": 2
+      },
+      "elapsedMs": {
+        "sumKnown": 924,
+        "reported": 1,
+        "unknownStarted": 0,
+        "total": 924
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 1,
+        "total": null
+      },
+      "costUnit": "USD",
+      "failures": {
+        "infra-invalid:contamination": 1
+      }
+    },
+    {
+      "phase": "final",
+      "host": "copilot",
+      "offering": "skillforge",
+      "scheduled": 6,
+      "NOT RUN": 0,
+      "started": 6,
+      "documentedUnstarted": 0,
+      "eligible": 6,
+      "excluded": 0,
+      "dispositions": {
+        "graded": 6
+      },
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": 97709,
+        "reported": 6,
+        "unknownStarted": 0,
+        "total": 97709
+      },
+      "cost": {
+        "sumKnown": 13.273715,
+        "reported": 6,
+        "unknownStarted": 0,
+        "total": 13.273715
+      },
+      "costUnit": "Copilot AI credits",
+      "failures": {
+        "wrong-output": 1
+      },
+      "correctness": {
+        "passed": 5,
+        "failed": 1,
+        "pct": 83.33333333333333,
+        "startedMissingAsFailPct": 83.33333333333333
+      },
+      "delivery": {
+        "delivered": 6,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": 100
+      },
+      "selection": {
+        "selected": 6,
+        "absent": 0,
+        "unknown": 0,
+        "knownPct": 100
+      }
+    },
+    {
+      "phase": "final",
+      "host": "copilot",
+      "offering": "anthropic",
+      "scheduled": 6,
+      "NOT RUN": 0,
+      "started": 0,
+      "documentedUnstarted": 6,
+      "eligible": 0,
+      "excluded": 6,
+      "dispositions": {
+        "not-started:no-candidate": 6
+      },
+      "exclusionReasons": {
+        "not-started:no-candidate": 6
+      },
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "Copilot AI credits",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": {
+        "selected": 0,
+        "absent": 0,
+        "unknown": 0,
+        "knownPct": null
+      }
+    },
+    {
+      "phase": "final",
+      "host": "copilot",
+      "offering": "none",
+      "scheduled": 6,
+      "NOT RUN": 0,
+      "started": 6,
+      "documentedUnstarted": 0,
+      "eligible": 6,
+      "excluded": 0,
+      "dispositions": {
+        "graded": 6
+      },
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": 71731,
+        "reported": 6,
+        "unknownStarted": 0,
+        "total": 71731
+      },
+      "cost": {
+        "sumKnown": 12.63648,
+        "reported": 6,
+        "unknownStarted": 0,
+        "total": 12.63648
+      },
+      "costUnit": "Copilot AI credits",
+      "failures": {
+        "wrong-output": 5
+      },
+      "correctness": {
+        "passed": 1,
+        "failed": 5,
+        "pct": 16.666666666666668,
+        "startedMissingAsFailPct": 16.666666666666668
+      },
+      "delivery": {
+        "delivered": 6,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": 100
+      },
+      "selection": null
+    },
+    {
+      "phase": "final",
+      "host": "claude",
+      "offering": "skillforge",
+      "scheduled": 6,
+      "NOT RUN": 0,
+      "started": 0,
+      "documentedUnstarted": 6,
+      "eligible": 0,
+      "excluded": 6,
+      "dispositions": {
+        "not-started:budget": 6
+      },
+      "exclusionReasons": {
+        "not-started:budget": 6
+      },
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "USD",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": {
+        "selected": 0,
+        "absent": 0,
+        "unknown": 0,
+        "knownPct": null
+      }
+    },
+    {
+      "phase": "final",
+      "host": "claude",
+      "offering": "anthropic",
+      "scheduled": 6,
+      "NOT RUN": 0,
+      "started": 0,
+      "documentedUnstarted": 6,
+      "eligible": 0,
+      "excluded": 6,
+      "dispositions": {
+        "not-started:no-candidate": 6
+      },
+      "exclusionReasons": {
+        "not-started:no-candidate": 6
+      },
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "USD",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": {
+        "selected": 0,
+        "absent": 0,
+        "unknown": 0,
+        "knownPct": null
+      }
+    },
+    {
+      "phase": "final",
+      "host": "claude",
+      "offering": "none",
+      "scheduled": 6,
+      "NOT RUN": 0,
+      "started": 0,
+      "documentedUnstarted": 6,
+      "eligible": 0,
+      "excluded": 6,
+      "dispositions": {
+        "not-started:budget": 6
+      },
+      "exclusionReasons": {
+        "not-started:budget": 6
+      },
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "USD",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": null
+    }
+  ],
+  "spending": {
+    "copilot": {
+      "unit": "Copilot AI credits",
+      "ceiling": 1500,
+      "sumKnown": 35.508705,
+      "reported": 15,
+      "unknownStarted": 0,
+      "total": 35.508705,
+      "started": 15,
+      "noReceipt": 0,
+      "spendStatus": "REPORTED WITHIN CEILING"
+    },
+    "claude": {
+      "unit": "USD",
+      "ceiling": 12,
+      "sumKnown": null,
+      "reported": 0,
+      "unknownStarted": 1,
+      "total": null,
+      "started": 1,
+      "noReceipt": 0,
+      "spendStatus": "UNKNOWN"
+    }
+  },
+  "validOnly": {
+    "hosts": {
+      "copilot": {
+        "skillforgeMinusAnthropic": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        },
+        "skillforgeMinusNone": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [
+                "recipe-scale-a",
+                "recipe-scale-b"
+              ],
+              "pairs": 2,
+              "observedPairs": 2,
+              "imputedPairs": 0,
+              "observedDeltaPp": 100,
+              "imputedDeltaPp": null,
+              "deltaPp": 100,
+              "leftOnly": 2,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": 100,
+              "rightCorrectPct": 0
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [
+                "calendar-conflicts-a",
+                "calendar-conflicts-b"
+              ],
+              "pairs": 2,
+              "observedPairs": 2,
+              "imputedPairs": 0,
+              "observedDeltaPp": 50,
+              "imputedDeltaPp": null,
+              "deltaPp": 50,
+              "leftOnly": 1,
+              "rightOnly": 0,
+              "both": 1,
+              "neither": 0,
+              "leftCorrectPct": 100,
+              "rightCorrectPct": 50
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [
+                "bibliography-index-a",
+                "bibliography-index-b"
+              ],
+              "pairs": 2,
+              "observedPairs": 2,
+              "imputedPairs": 0,
+              "observedDeltaPp": 50,
+              "imputedDeltaPp": null,
+              "deltaPp": 50,
+              "leftOnly": 1,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 1,
+              "leftCorrectPct": 50,
+              "rightCorrectPct": 0
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 3,
+            "meanPp": 66.66666666666667,
+            "rangePp": [
+              50,
+              100
+            ],
+            "interval95Pp": [
+              -90.15338847327043,
+              100
+            ],
+            "interpretation": "DESCRIPTIVE ONLY; INCONCLUSIVE",
+            "observedPairs": 6,
+            "imputedPairs": 0
+          }
+        },
+        "anthropicMinusNone": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        }
+      },
+      "claude": {
+        "skillforgeMinusAnthropic": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        },
+        "skillforgeMinusNone": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        },
+        "anthropicMinusNone": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        }
+      }
+    },
+    "nativeLiftDifference": {
+      "briefs": [
+        {
+          "briefId": "recipe-scale",
+          "matchedCases": [],
+          "pairs": 0,
+          "observedGroups": 0,
+          "imputedGroups": 0,
+          "observedDeltaPp": null,
+          "imputedDeltaPp": null,
+          "deltaPp": null,
+          "copilotSkillforgeLiftPp": null,
+          "claudeAnthropicLiftPp": null
+        },
+        {
+          "briefId": "calendar-conflicts",
+          "matchedCases": [],
+          "pairs": 0,
+          "observedGroups": 0,
+          "imputedGroups": 0,
+          "observedDeltaPp": null,
+          "imputedDeltaPp": null,
+          "deltaPp": null,
+          "copilotSkillforgeLiftPp": null,
+          "claudeAnthropicLiftPp": null
+        },
+        {
+          "briefId": "bibliography-index",
+          "matchedCases": [],
+          "pairs": 0,
+          "observedGroups": 0,
+          "imputedGroups": 0,
+          "observedDeltaPp": null,
+          "imputedDeltaPp": null,
+          "deltaPp": null,
+          "copilotSkillforgeLiftPp": null,
+          "claudeAnthropicLiftPp": null
+        }
+      ],
+      "acrossBriefs": {
+        "independentBriefs": 0,
+        "meanPp": null,
+        "rangePp": null,
+        "interval95Pp": null,
+        "interpretation": "NO RESULT",
+        "observedGroups": 0,
+        "imputedGroups": 0
+      }
+    }
+  },
+  "startedMissingAsFail": {
+    "hosts": {
+      "copilot": {
+        "skillforgeMinusAnthropic": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "changeFromValidOnlyPp": null,
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        },
+        "skillforgeMinusNone": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [
+                "recipe-scale-a",
+                "recipe-scale-b"
+              ],
+              "pairs": 2,
+              "observedPairs": 2,
+              "imputedPairs": 0,
+              "observedDeltaPp": 100,
+              "imputedDeltaPp": null,
+              "deltaPp": 100,
+              "changeFromValidOnlyPp": 0,
+              "leftOnly": 2,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": 100,
+              "rightCorrectPct": 0
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [
+                "calendar-conflicts-a",
+                "calendar-conflicts-b"
+              ],
+              "pairs": 2,
+              "observedPairs": 2,
+              "imputedPairs": 0,
+              "observedDeltaPp": 50,
+              "imputedDeltaPp": null,
+              "deltaPp": 50,
+              "changeFromValidOnlyPp": 0,
+              "leftOnly": 1,
+              "rightOnly": 0,
+              "both": 1,
+              "neither": 0,
+              "leftCorrectPct": 100,
+              "rightCorrectPct": 50
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [
+                "bibliography-index-a",
+                "bibliography-index-b"
+              ],
+              "pairs": 2,
+              "observedPairs": 2,
+              "imputedPairs": 0,
+              "observedDeltaPp": 50,
+              "imputedDeltaPp": null,
+              "deltaPp": 50,
+              "changeFromValidOnlyPp": 0,
+              "leftOnly": 1,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 1,
+              "leftCorrectPct": 50,
+              "rightCorrectPct": 0
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 3,
+            "meanPp": 66.66666666666667,
+            "rangePp": [
+              50,
+              100
+            ],
+            "interval95Pp": null,
+            "interpretation": "SENSITIVITY ONLY; NO INFERENCE",
+            "changeFromValidOnlyPp": 0,
+            "observedPairs": 6,
+            "imputedPairs": 0
+          }
+        },
+        "anthropicMinusNone": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "changeFromValidOnlyPp": null,
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        }
+      },
+      "claude": {
+        "skillforgeMinusAnthropic": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "changeFromValidOnlyPp": null,
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        },
+        "skillforgeMinusNone": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "changeFromValidOnlyPp": null,
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        },
+        "anthropicMinusNone": {
+          "briefs": [
+            {
+              "briefId": "recipe-scale",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "calendar-conflicts",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            },
+            {
+              "briefId": "bibliography-index",
+              "matchedCases": [],
+              "pairs": 0,
+              "observedPairs": 0,
+              "imputedPairs": 0,
+              "observedDeltaPp": null,
+              "imputedDeltaPp": null,
+              "deltaPp": null,
+              "changeFromValidOnlyPp": null,
+              "leftOnly": 0,
+              "rightOnly": 0,
+              "both": 0,
+              "neither": 0,
+              "leftCorrectPct": null,
+              "rightCorrectPct": null
+            }
+          ],
+          "acrossBriefs": {
+            "independentBriefs": 0,
+            "meanPp": null,
+            "rangePp": null,
+            "interval95Pp": null,
+            "interpretation": "NO RESULT",
+            "changeFromValidOnlyPp": null,
+            "observedPairs": 0,
+            "imputedPairs": 0
+          }
+        }
+      }
+    },
+    "nativeLiftDifference": {
+      "briefs": [
+        {
+          "briefId": "recipe-scale",
+          "matchedCases": [],
+          "pairs": 0,
+          "observedGroups": 0,
+          "imputedGroups": 0,
+          "observedDeltaPp": null,
+          "imputedDeltaPp": null,
+          "deltaPp": null,
+          "changeFromValidOnlyPp": null,
+          "copilotSkillforgeLiftPp": null,
+          "claudeAnthropicLiftPp": null
+        },
+        {
+          "briefId": "calendar-conflicts",
+          "matchedCases": [],
+          "pairs": 0,
+          "observedGroups": 0,
+          "imputedGroups": 0,
+          "observedDeltaPp": null,
+          "imputedDeltaPp": null,
+          "deltaPp": null,
+          "changeFromValidOnlyPp": null,
+          "copilotSkillforgeLiftPp": null,
+          "claudeAnthropicLiftPp": null
+        },
+        {
+          "briefId": "bibliography-index",
+          "matchedCases": [],
+          "pairs": 0,
+          "observedGroups": 0,
+          "imputedGroups": 0,
+          "observedDeltaPp": null,
+          "imputedDeltaPp": null,
+          "deltaPp": null,
+          "changeFromValidOnlyPp": null,
+          "copilotSkillforgeLiftPp": null,
+          "claudeAnthropicLiftPp": null
+        }
+      ],
+      "acrossBriefs": {
+        "independentBriefs": 0,
+        "meanPp": null,
+        "rangePp": null,
+        "interval95Pp": null,
+        "interpretation": "NO RESULT",
+        "changeFromValidOnlyPp": null,
+        "observedGroups": 0,
+        "imputedGroups": 0
+      }
+    }
+  },
+  "limits": [
+    "NOT RUN denotes no receipt, not verified zero spend. Incompatible and explicitly unstarted slots are separate; neither is imputed.",
+    "Delivery and automatic selection are not correctness. Absent requires complete telemetry; no negative prompts or specificity estimate.",
+    "Valid-only interval: 95% two-sided Hoeffding for three independent bounded brief means, conditional on observed support. Independence and nonselective missingness are not established. These chosen briefs do not generalize; no ranking or parity claim.",
+    "Started missing-as-fail is an imputed scenario, not a direction-of-effect finding. A four-way native lift difference does not isolate creator quality.",
+    "This offline report validates bindings, not the truth, chronology or completeness of operator evidence. No billing cap is enforced here."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "stock-count-suite",
+  "description": "Synthetic offline fixture for replaying an execution version comparison; no model sessions were used.",
+  "skillName": "stock-count",
+  "cases": [
+    {
+      "id": "count-items",
+      "kind": "execution",
+      "prompt": "Count the items in inventory.csv and save the stock count report.",
+      "fixture": "fixtures/inventory.csv",
+      "expectedArtifacts": [
+        "count.json"
+      ],
+      "assertions": [
+        {
+          "id": "item-count",
+          "type": "json-equals",
+          "path": "count.json",
+          "pointer": "/items",
+          "expected": 2
+        }
+      ]
+    }
+  ]
+}

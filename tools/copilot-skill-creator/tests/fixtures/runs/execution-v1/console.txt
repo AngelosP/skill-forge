@@ -1,0 +1,48 @@
+Skillforge a/b evaluation: demo-skill
+  benchmark  execution-v1
+  model      claude-haiku-4.5
+  runtime    SDK 1.0.34, runtime 1.0.112
+  settings   1 repeat, concurrency 1, timeout 5.0 s, seed 7
+  trials     4 of 4 trials recorded
+  cost       1.32 premium requests (reported by 4 of 4 trials)
+
+Read this first
+  - Each case ran 1 time. That is a smoke check; use --repeats 3 or more before comparing anything.
+
+Evaluation results
+                               WITH SKILL  WITHOUT SKILL
+  scored                       2           2
+  invalid                      0           0
+  passed every check           2/2 (100%)  1/2 (50%)
+  mean share of checks passed  100%        83%
+  mean wall time               0.0 s       0.0 s
+  mean tokens                  1,050       1,050
+  premium requests             0.66        0.66
+
+  pass rate difference (with minus without): +50 pp
+  paired comparisons: 2; only the skill passed 1, only the baseline 0, both 1, neither 0
+
+  CASE    WITH SKILL  WITHOUT SKILL  DIFFERENCE
+  exec-1  1/1 (100%)  0/1 (0%)       +100 pp
+  exec-2  1/1 (100%)  1/1 (100%)     0 pp
+
+Six separate questions (not combined into one score)
+  Was the skill offered to the model?
+    In all 2 with-skill trials the runtime listed exactly the expected skill.
+  Was the skill actually invoked?
+    Across 2 valid with-skill trials: invoked in 2, not invoked in 0.
+  Did it use the skill's own files?
+    0 of 2 trials that used the skill also read a file from its folder.
+  Did it complete the task?
+    With the skill, 2 of 2 scored trials passed every check (100%).
+  Did it do better than no skill?
+    Pass rate 100% with the skill and 50% without (+50 pp), from 2 and 2 scored trials. Of 2 paired (case, trial) comparisons: only the skill passed in 1, only the baseline in 0, both in 1, neither in 0.
+  Did it cause side effects?
+    No permission request was denied; in the trials' sandbox workspaces: 4 files created, 0 modified, no fixture file deleted.
+
+These are observed counts. No confidence intervals or significance tests are computed, and trials of one case are repeats of the same prompt, not independent samples.
+
+Report
+  open in a browser  <run-dir>/review.html
+  markdown           <run-dir>/benchmark.md
+  data               <run-dir>/benchmark.json

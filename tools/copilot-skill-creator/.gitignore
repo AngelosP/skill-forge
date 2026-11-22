@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Made by npm run release.
+release/
+*.tgz
+
+# Generated locally by skillforge: snapshots, run artifacts, caches.
+.skillforge/
+
+# The repository root ignores every prompts/ folder; this one holds the authoring prompts.
+!prompts/

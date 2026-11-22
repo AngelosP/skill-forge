@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-suite",
+  "skillName": "demo-skill",
+  "cases": [
+    {
+      "id": "t-pos",
+      "kind": "trigger",
+      "prompt": "Build the demo report from the CSV export.",
+      "shouldInvoke": true
+    },
+    {
+      "id": "t-neg",
+      "kind": "trigger",
+      "prompt": "What is the capital of France?",
+      "shouldInvoke": false
+    }
+  ]
+}

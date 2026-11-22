@@ -1,0 +1,632 @@
+{
+  "schema": 1,
+  "binding": "BOUND",
+  "planDigest": "9b25f7e932ed4d947579d7b0ebf6b4faf9ab44299cb92a9f9a20372fc7fa16dc",
+  "lockDigest": null,
+  "plannedSessions": {
+    "draft": 6,
+    "final": 36,
+    "tuning": 0,
+    "selectionOnly": 0,
+    "judging": 0,
+    "retries": 0,
+    "maximum": 42
+  },
+  "status": "NOT RUN",
+  "outcome": "NO RESULT",
+  "counts": {
+    "scheduled": 42,
+    "receipts": 0,
+    "NOT RUN": 42,
+    "started": 0
+  },
+  "slots": [
+    {
+      "sequence": 1,
+      "slotId": "draft:recipe-scale:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 2,
+      "slotId": "draft:recipe-scale:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 3,
+      "slotId": "draft:calendar-conflicts:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 4,
+      "slotId": "draft:calendar-conflicts:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 5,
+      "slotId": "draft:bibliography-index:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 6,
+      "slotId": "draft:bibliography-index:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 7,
+      "slotId": "final:recipe-scale-a:copilot:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 8,
+      "slotId": "final:recipe-scale-a:copilot:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 9,
+      "slotId": "final:recipe-scale-a:copilot:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 10,
+      "slotId": "final:recipe-scale-a:claude:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 11,
+      "slotId": "final:recipe-scale-a:claude:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 12,
+      "slotId": "final:recipe-scale-a:claude:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 13,
+      "slotId": "final:recipe-scale-b:claude:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 14,
+      "slotId": "final:recipe-scale-b:claude:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 15,
+      "slotId": "final:recipe-scale-b:claude:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 16,
+      "slotId": "final:recipe-scale-b:copilot:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 17,
+      "slotId": "final:recipe-scale-b:copilot:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 18,
+      "slotId": "final:recipe-scale-b:copilot:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 19,
+      "slotId": "final:calendar-conflicts-a:copilot:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 20,
+      "slotId": "final:calendar-conflicts-a:copilot:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 21,
+      "slotId": "final:calendar-conflicts-a:copilot:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 22,
+      "slotId": "final:calendar-conflicts-a:claude:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 23,
+      "slotId": "final:calendar-conflicts-a:claude:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 24,
+      "slotId": "final:calendar-conflicts-a:claude:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 25,
+      "slotId": "final:calendar-conflicts-b:claude:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 26,
+      "slotId": "final:calendar-conflicts-b:claude:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 27,
+      "slotId": "final:calendar-conflicts-b:claude:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 28,
+      "slotId": "final:calendar-conflicts-b:copilot:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 29,
+      "slotId": "final:calendar-conflicts-b:copilot:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 30,
+      "slotId": "final:calendar-conflicts-b:copilot:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 31,
+      "slotId": "final:bibliography-index-a:copilot:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 32,
+      "slotId": "final:bibliography-index-a:copilot:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 33,
+      "slotId": "final:bibliography-index-a:copilot:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 34,
+      "slotId": "final:bibliography-index-a:claude:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 35,
+      "slotId": "final:bibliography-index-a:claude:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 36,
+      "slotId": "final:bibliography-index-a:claude:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 37,
+      "slotId": "final:bibliography-index-b:claude:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 38,
+      "slotId": "final:bibliography-index-b:claude:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 39,
+      "slotId": "final:bibliography-index-b:claude:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 40,
+      "slotId": "final:bibliography-index-b:copilot:anthropic",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 41,
+      "slotId": "final:bibliography-index-b:copilot:skillforge",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    },
+    {
+      "sequence": 42,
+      "slotId": "final:bibliography-index-b:copilot:none",
+      "status": "NOT RUN",
+      "reason": "no-receipt"
+    }
+  ],
+  "arms": [
+    {
+      "phase": "draft",
+      "host": "copilot",
+      "offering": "skillforge",
+      "scheduled": 3,
+      "NOT RUN": 3,
+      "started": 0,
+      "documentedUnstarted": 0,
+      "eligible": 0,
+      "excluded": 0,
+      "dispositions": {},
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "Copilot AI credits",
+      "failures": {}
+    },
+    {
+      "phase": "draft",
+      "host": "claude",
+      "offering": "anthropic",
+      "scheduled": 3,
+      "NOT RUN": 3,
+      "started": 0,
+      "documentedUnstarted": 0,
+      "eligible": 0,
+      "excluded": 0,
+      "dispositions": {},
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "USD",
+      "failures": {}
+    },
+    {
+      "phase": "final",
+      "host": "copilot",
+      "offering": "skillforge",
+      "scheduled": 6,
+      "NOT RUN": 6,
+      "started": 0,
+      "documentedUnstarted": 0,
+      "eligible": 0,
+      "excluded": 0,
+      "dispositions": {},
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "Copilot AI credits",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": {
+        "selected": 0,
+        "absent": 0,
+        "unknown": 0,
+        "knownPct": null
+      }
+    },
+    {
+      "phase": "final",
+      "host": "copilot",
+      "offering": "anthropic",
+      "scheduled": 6,
+      "NOT RUN": 6,
+      "started": 0,
+      "documentedUnstarted": 0,
+      "eligible": 0,
+      "excluded": 0,
+      "dispositions": {},
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "Copilot AI credits",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": {
+        "selected": 0,
+        "absent": 0,
+        "unknown": 0,
+        "knownPct": null
+      }
+    },
+    {
+      "phase": "final",
+      "host": "copilot",
+      "offering": "none",
+      "scheduled": 6,
+      "NOT RUN": 6,
+      "started": 0,
+      "documentedUnstarted": 0,
+      "eligible": 0,
+      "excluded": 0,
+      "dispositions": {},
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "Copilot AI credits",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": null
+    },
+    {
+      "phase": "final",
+      "host": "claude",
+      "offering": "skillforge",
+      "scheduled": 6,
+      "NOT RUN": 6,
+      "started": 0,
+      "documentedUnstarted": 0,
+      "eligible": 0,
+      "excluded": 0,
+      "dispositions": {},
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "USD",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": {
+        "selected": 0,
+        "absent": 0,
+        "unknown": 0,
+        "knownPct": null
+      }
+    },
+    {
+      "phase": "final",
+      "host": "claude",
+      "offering": "anthropic",
+      "scheduled": 6,
+      "NOT RUN": 6,
+      "started": 0,
+      "documentedUnstarted": 0,
+      "eligible": 0,
+      "excluded": 0,
+      "dispositions": {},
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "USD",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": {
+        "selected": 0,
+        "absent": 0,
+        "unknown": 0,
+        "knownPct": null
+      }
+    },
+    {
+      "phase": "final",
+      "host": "claude",
+      "offering": "none",
+      "scheduled": 6,
+      "NOT RUN": 6,
+      "started": 0,
+      "documentedUnstarted": 0,
+      "eligible": 0,
+      "excluded": 0,
+      "dispositions": {},
+      "exclusionReasons": {},
+      "elapsedMs": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "cost": {
+        "sumKnown": null,
+        "reported": 0,
+        "unknownStarted": 0,
+        "total": null
+      },
+      "costUnit": "USD",
+      "failures": {},
+      "correctness": {
+        "passed": 0,
+        "failed": 0,
+        "pct": null,
+        "startedMissingAsFailPct": null
+      },
+      "delivery": {
+        "delivered": 0,
+        "missing": 0,
+        "unsafe": 0,
+        "unknown": 0,
+        "knownPct": null
+      },
+      "selection": null
+    }
+  ],
+  "spending": {
+    "copilot": {
+      "unit": "Copilot AI credits",
+      "ceiling": 1500,
+      "sumKnown": null,
+      "reported": 0,
+      "unknownStarted": 0,
+      "total": null,
+      "started": 0,
+      "noReceipt": 21,
+      "spendStatus": "UNKNOWN"
+    },
+    "claude": {
+      "unit": "USD",
+      "ceiling": 12,
+      "sumKnown": null,
+      "reported": 0,
+      "unknownStarted": 0,
+      "total": null,
+      "started": 0,
+      "noReceipt": 21,
+      "spendStatus": "UNKNOWN"
+    }
+  },
+  "validOnly": null,
+  "startedMissingAsFail": null,
+  "limits": [
+    "NOT RUN denotes no receipt, not verified zero spend. Incompatible and explicitly unstarted slots are separate; neither is imputed.",
+    "Delivery and automatic selection are not correctness. Absent requires complete telemetry; no negative prompts or specificity estimate.",
+    "Valid-only interval: 95% two-sided Hoeffding for three independent bounded brief means, conditional on observed support. Independence and nonselective missingness are not established. These chosen briefs do not generalize; no ranking or parity claim.",
+    "Started missing-as-fail is an imputed scenario, not a direction-of-effect finding. A four-way native lift difference does not isolate creator quality.",
+    "This offline report validates bindings, not the truth, chronology or completeness of operator evidence. No billing cap is enforced here."
+  ]
+}

@@ -1,0 +1,15 @@
+{"id":"evt-1","timestamp":"2026-01-01T00:00:01.000Z","type":"session.skills_loaded","data":{"skills":[{"name":"demo-skill","description":"Use when the user asks for a demo report built from a CSV export. Writes report.json.","source":"custom","enabled":true,"path":"<benchmark>\\candidate.snapshot\\demo-skill\\SKILL.md"}]}}
+{"id":"evt-2","timestamp":"2026-01-01T00:00:02.000Z","type":"user.message","data":{"content":"Produce the demo report from data.csv.","transformedContent":"[now] Produce the demo report from data.csv."}}
+{"id":"evt-3","timestamp":"2026-01-01T00:00:03.000Z","type":"assistant.turn_start","data":{"turnId":"0"}}
+{"id":"evt-4","timestamp":"2026-01-01T00:00:04.000Z","type":"tool.execution_start","data":{"toolCallId":"call-4","toolName":"skill","arguments":{"skill":"demo-skill"}}}
+{"id":"evt-5","timestamp":"2026-01-01T00:00:05.000Z","type":"tool.execution_complete","data":{"toolCallId":"call-4","success":true,"result":{"content":"Skill loaded"}}}
+{"id":"evt-6","timestamp":"2026-01-01T00:00:06.000Z","type":"skill.invoked","data":{"name":"demo-skill","path":"<benchmark>\\candidate.snapshot\\demo-skill\\SKILL.md","content":"# demo-skill\n","allowedTools":[],"source":"custom","trigger":"agent-invoked","model":"claude-haiku-4.5","invokedAtTurn":1}}
+{"id":"evt-7","timestamp":"2026-01-01T00:00:07.000Z","type":"assistant.usage","data":{"model":"claude-haiku-4.5","inputTokens":1000,"outputTokens":50,"cacheReadTokens":0,"cacheWriteTokens":0,"cost":0.33}}
+{"id":"evt-8","timestamp":"2026-01-01T00:00:08.000Z","type":"tool.execution_start","data":{"toolCallId":"call-8","toolName":"create","arguments":{"path":"report.json","file_text":"{\"total\":2}"}}}
+{"id":"evt-9","timestamp":"2026-01-01T00:00:09.000Z","type":"permission.requested","data":{"requestId":"perm-9","permissionRequest":{"kind":"write","toolCallId":"call-8","fileName":"<sandbox>\\ws\\report.json","intention":"create <sandbox>\\ws\\report.json"}}}
+{"id":"evt-10","timestamp":"2026-01-01T00:00:10.000Z","type":"permission.completed","data":{"requestId":"perm-9","result":{"kind":"approved"}}}
+{"id":"evt-11","timestamp":"2026-01-01T00:00:11.000Z","type":"tool.execution_complete","data":{"toolCallId":"call-8","success":true,"result":{"content":"Created file"}}}
+{"id":"evt-12","timestamp":"2026-01-01T00:00:12.000Z","type":"assistant.message","data":{"messageId":"m-12","content":"Wrote the demo report.","toolRequests":[]}}
+{"id":"evt-13","timestamp":"2026-01-01T00:00:13.000Z","type":"assistant.turn_end","data":{"turnId":"0"}}
+{"id":"evt-14","timestamp":"2026-01-01T00:00:14.000Z","type":"session.idle","data":{"mode":"interactive"}}
+{"id":"evt-15","timestamp":"2026-01-01T00:00:15.000Z","type":"session.shutdown","data":{"shutdownType":"routine","totalPremiumRequests":0.33}}

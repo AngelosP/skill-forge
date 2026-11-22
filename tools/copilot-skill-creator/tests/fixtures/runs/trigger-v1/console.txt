@@ -1,0 +1,40 @@
+Skillforge trigger test: demo-skill
+  benchmark  trigger-v1
+  model      claude-haiku-4.5
+  runtime    SDK 1.0.34, runtime 1.0.112
+  settings   1 repeat, concurrency 1, timeout 5.0 s, seed 7
+  trials     2 of 2 trials recorded
+  cost       0.66 premium requests (reported by 2 of 2 trials)
+
+Read this first
+  - Each case ran 1 time. That is a smoke check; use --repeats 3 or more before comparing anything.
+  - Only 2 trigger cases; about 20 mixed positive and negative prompts are recommended.
+
+Trigger results
+  precision 100%   recall 100%   specificity 100%   F1 100%
+  TP 1  FN 0  FP 0  TN 1   (forced 0 and invalid 0 are not in the matrix)
+
+  CASE   SHOULD  INVOKED  NOT  FORCED  INVALID  PATTERN
+  t-pos  yes     1        0    0       0        always
+  t-neg  no      0        1    0       0        never
+
+Six separate questions (not combined into one score)
+  Was the skill offered to the model?
+    In all 2 with-skill trials the runtime listed exactly the expected skill.
+  Was the skill actually invoked?
+    Across 2 valid with-skill trials: invoked in 1, not invoked in 1.
+  Did it use the skill's own files?
+    0 of 1 trial that used the skill also read a file from its folder.
+  Did it complete the task?
+    Not measured: a trigger test checks activation, not whether the task was done.
+  Did it do better than no skill?
+    Not measured: a trigger test has no baseline arm.
+  Did it cause side effects?
+    No permission request was denied; in the trials' sandbox workspaces: 0 files created, 0 modified, no fixture file deleted.
+
+These are observed counts. No confidence intervals or significance tests are computed, and trials of one case are repeats of the same prompt, not independent samples.
+
+Report
+  open in a browser  <run-dir>/review.html
+  markdown           <run-dir>/benchmark.md
+  data               <run-dir>/benchmark.json

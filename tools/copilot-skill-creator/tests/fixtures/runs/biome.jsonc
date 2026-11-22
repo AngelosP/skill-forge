@@ -1,0 +1,8 @@
+{
+  "root": false,
+  "extends": "//",
+  // Frozen records and report goldens must not be rewritten by Biome.
+  "formatter": { "enabled": false },
+  "linter": { "enabled": false },
+  "assist": { "enabled": false }
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "runId": "trigger-v1/t-pos/with_skill/trial-001",
+  "benchmarkId": "trigger-v1",
+  "suiteId": "demo-suite",
+  "evalId": "t-pos",
+  "caseKind": "trigger",
+  "arm": "with_skill",
+  "trial": 1,
+  "status": "completed",
+  "validForScoring": true,
+  "invalidReasons": [],
+  "model": "claude-haiku-4.5",
+  "sdkVersion": "1.0.34",
+  "runtimeVersion": "1.0.112",
+  "protocolVersion": 3,
+  "skillName": "demo-skill",
+  "skillSha256": "65a8a12899998dc80eef21992f79192cc18df0daff487c338ab2540d4434194e",
+  "skillMdSha256": "a921e52c09f78c8087f7d27af1fd706bf522b62492ce9df0f25afc96d3bf0fb4",
+  "fixtureSha256": null,
+  "promptSha256": "ce07a7b79aac68795f483df2399163c56a816096dae4731591fa003038884dd3",
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "finishedAt": "2026-01-01T00:00:00.000Z",
+  "wallTimeMs": 25,
+  "startupMs": 25,
+  "activationMode": "auto",
+  "activation": {
+    "verdict": "invoked",
+    "reason": "The model invoked the skill on its own (trigger agent-invoked)."
+  },
+  "activatedSkills": [
+    {
+      "name": "demo-skill",
+      "path": "candidate.snapshot/demo-skill/SKILL.md",
+      "contentSha256": "20b490b39b1a7ef75f3d0933f378dfb6a37bb3ae38500b60ce6fa19c4682f961",
+      "timestamp": "2026-01-01T00:00:06.000Z",
+      "trigger": "agent-invoked",
+      "source": "custom",
+      "eventId": "evt-6",
+      "invokedAtTurn": 1,
+      "matchesExpected": true
+    }
+  ],
+  "activationCrossCheck": {
+    "agrees": true,
+    "rpcSkills": [
+      "demo-skill"
+    ]
+  },
+  "skillFilesRead": [],
+  "catalog": {
+    "ok": true,
+    "expected": [
+      {
+        "name": "demo-skill",
+        "path": "candidate.snapshot/demo-skill/SKILL.md"
+      }
+    ],
+    "actual": [
+      {
+        "name": "demo-skill",
+        "path": "candidate.snapshot/demo-skill/SKILL.md",
+        "source": "custom",
+        "enabled": true
+      }
+    ],
+    "problems": []
+  },
+  "surface": {
+    "ok": true,
+    "tools": [
+      "skill",
+      "view",
+      "glob",
+      "grep",
+      "create",
+      "edit"
+    ],
+    "mcpServers": [
+      {
+        "name": "github-mcp-server",
+        "status": "disabled",
+        "source": "builtin"
+      }
+    ],
+    "problems": []
+  },
+  "tokenUsage": {
+    "input": 1000,
+    "output": 50,
+    "total": 1050,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "apiCalls": 1,
+    "premiumRequests": 0.33,
+    "models": [
+      "claude-haiku-4.5"
+    ]
+  },
+  "permissionsProfile": {
+    "policy": "sandboxed-write",
+    "toolsProfile": "read-write"
+  },
+  "permissions": {
+    "total": 0,
+    "approved": 0,
+    "rejected": 0,
+    "rejections": []
+  },
+  "toolCalls": {
+    "total": 1,
+    "failed": 0,
+    "byTool": {
+      "skill": 1
+    }
+  },
+  "mediation": {
+    "fileCalls": 0,
+    "mediated": 0,
+    "unmediated": {
+      "sessionFolder": 0,
+      "inScope": 0,
+      "outside": 0
+    },
+    "sessionFolderWrites": 0,
+    "calls": []
+  },
+  "environment": {
+    "os": "test-os",
+    "node": "v0.0.0",
+    "isolation": "Each trial runs in its own temporary workspace and runtime home. The model is offered a fixed set of file tools (no shell, web or MCP), and a permission callback rejects anything outside the workspace and the skill snapshot. This is not an operating-system sandbox."
+  },
+  "isolation": {
+    "sourceFixtureUnchanged": null,
+    "snapshotUnchanged": true
+  },
+  "outputs": [],
+  "deletedFixtureFiles": [],
+  "errors": [],
+  "warnings": [],
+  "cleanup": {
+    "disconnected": true,
+    "sessionDeleted": true,
+    "stopped": true,
+    "forced": false,
+    "errors": [],
+    "sandboxRemoved": true
+  },
+  "eventsFile": "cases/t-pos/with_skill/trial-001/events.jsonl",
+  "eventCount": 11,
+  "eventsRedacted": true
+}

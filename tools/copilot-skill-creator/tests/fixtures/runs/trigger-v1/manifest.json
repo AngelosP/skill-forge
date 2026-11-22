@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "trigger-v1",
+  "kind": "trigger",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "tool": {
+    "name": "skillforge",
+    "version": "0.0.0-test"
+  },
+  "skill": {
+    "name": "demo-skill",
+    "skillMdSha256": "a921e52c09f78c8087f7d27af1fd706bf522b62492ce9df0f25afc96d3bf0fb4",
+    "snapshotSha256": "65a8a12899998dc80eef21992f79192cc18df0daff487c338ab2540d4434194e",
+    "snapshotDir": "candidate.snapshot"
+  },
+  "suite": {
+    "id": "demo-suite",
+    "sha256": "336f2d0d07cde44a2eaffb51476f8f8a3c8abb12397dbf125ea5100a8b1311c6",
+    "snapshotFile": "suite.snapshot.json"
+  },
+  "model": "claude-haiku-4.5",
+  "repeats": 1,
+  "seed": 7,
+  "concurrency": 1,
+  "timeoutMs": 5000,
+  "maxRuns": 60,
+  "arms": [
+    "with_skill"
+  ],
+  "selection": {
+    "caseIds": [],
+    "tags": []
+  },
+  "runtime": {
+    "sdkVersion": "1.0.34",
+    "runtimeVersion": "1.0.112",
+    "protocolVersion": 3
+  },
+  "environment": {
+    "os": "test-os",
+    "node": "v0.0.0",
+    "tokenSource": null,
+    "variables": [],
+    "addedPathDirs": [],
+    "sandboxRoot": "custom"
+  },
+  "plan": [
+    {
+      "evalId": "t-pos",
+      "caseKind": "trigger",
+      "arm": "with_skill",
+      "trial": 1
+    },
+    {
+      "evalId": "t-neg",
+      "caseKind": "trigger",
+      "arm": "with_skill",
+      "trial": 1
+    }
+  ]
+}

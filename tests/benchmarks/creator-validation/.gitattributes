@@ -1,0 +1,4 @@
+# Registered source pins and canonical JSON records compare exact bytes.
+*.mjs text eol=crlf
+*.md text eol=crlf
+*.json text eol=lf

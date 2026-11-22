@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "registrationDigest": "831e1ec009aa6d4be3a8fe7d5ebf70732e36e5909f1d07578817ae2bf8a989b7",
+  "slotIds": [
+    "final-s1-p1-1-none-0",
+    "final-s1-p1-1-baseline-1",
+    "final-s1-p1-1-candidate-1"
+  ],
+  "concurrency": 3,
+  "proved": true,
+  "reason": null,
+  "effectiveLimit": 3,
+  "checks": {
+    "zeroGeneration": true,
+    "disjointWorkspaces": true,
+    "disjointRecords": true,
+    "disjointRuntimeHomes": true,
+    "attestedCatalogs": true
+  },
+  "previewDigests": [
+    "72ddd46376d8e25694d1ad3ca7c17006a92e799777e045c44fdc111ea8827cf7",
+    "abdbfad45c5ba0cc25d419c85d75c49d49cff8e1a2686113cb171fa8c5497798",
+    "2a8c4c1842cf03020b3060299eeb84b5a2bed48e1631a39ed6f48757ea991994"
+  ],
+  "proofDigest": "0eb348dddcdabfa1d1ce02bbee2c7f3ebdfe82d5bf256f50e24e2359040bb9ae"
+}

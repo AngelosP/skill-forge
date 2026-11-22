@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "registeredUTC": "2026-11-21T21:44:13.438Z",
+  "study": "seat-routing",
+  "question": "Does intent-first initial authoring improve the observed seat-rotation miss on Claude, without indiscriminate activation?",
+  "publicRequestSha256": "b2c1405f41f9baaeac092017ff037aba43a031e9fb5783be8ef97585d84c4397",
+  "inputCommitments": {
+    "version": "seat-routing-v1",
+    "cases": [
+      {
+        "id": "p1",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "skillforge-old",
+          "skillforge-new",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "bbfd22f9fa487a6ca422c199cbae0291911e15c9b5ef0626314db88a1d2334da",
+        "inputSha256": "5ea442c718b1444c3ee94be09af6d29b3f04a3cac6f9908dc07f00646b131b72",
+        "keySha256": "686c1c16588804ed14cc7d52e3359e8a8470cdb72bd9b05fe66acc315a06c688"
+      },
+      {
+        "id": "p2",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "skillforge-new",
+          "anthropic-frozen",
+          "skillforge-old"
+        ],
+        "promptSha256": "9a78458043829ed8b34d7aef2ea0fe0b91eb6486f92f62b76f7b7c43ef5cfd3c",
+        "inputSha256": "83cca267f7b553d8b6030bf5e28304508954f06438bb305df2acf7857b346ab9",
+        "keySha256": "57507cc8ec2c3a02e64ca012682f5f677ae04c3b056888e9a69dba4eba10bc58"
+      },
+      {
+        "id": "p3",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "skillforge-old",
+          "skillforge-new"
+        ],
+        "promptSha256": "95118da9a748e9e05c3a22ff4fe811ed4ef65a48628330561b3fe4498f70b4b4",
+        "inputSha256": "fe1850fed027a387d7d9e66d5452c82caaec5a27936ffb63a917a8573e7d410e",
+        "keySha256": "4a3293240c546298575fa37943ffe216e0edb499c113d59856bb30f1806f10db"
+      },
+      {
+        "id": "p4",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "skillforge-new",
+          "skillforge-old"
+        ],
+        "promptSha256": "a9c33ca2890009126431693dae5814b7872b31f413f145cf163624a2454e4bab",
+        "inputSha256": "505bf533930450c93bff69e6b1f355daea95de4a4f7deefe0c5311968853a802",
+        "keySha256": "d0e6b0fae1071e0e2d788e34a3cc188d46e6eb659e8f628247ba5a5be67e07d1"
+      },
+      {
+        "id": "p5",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "skillforge-new",
+          "skillforge-old",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "4b099b9c0e02e4673d3ed066c164c89fa035027c43e10f2d94341d30ea5a24c2",
+        "inputSha256": "c642baf5a34a6330fd90afbf3e67e2afdd92c0a12be8fb04173c46ca169f763b",
+        "keySha256": "48b5fbc1f216ece83cdd8f0917233deed2b0de6a2c032dbc1b852bd30e393a44"
+      },
+      {
+        "id": "p6",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "skillforge-old",
+          "anthropic-frozen",
+          "skillforge-new"
+        ],
+        "promptSha256": "ec7cf8610ab1221083cf3b0e95b089d095af5b231eff99520f7ddd8967b98095",
+        "inputSha256": "7178cc035525701297c9a7f1bf2b0940ec55128bb43b9788fec827b6f5b9dbba",
+        "keySha256": "6aa99455fcae5d063342342019cc64bdae316c49f928bf45ecdda91dd3149275"
+      },
+      {
+        "id": "n1",
+        "kind": "negative",
+        "output": "reprints.json",
+        "order": [
+          "skillforge-old",
+          "skillforge-new"
+        ],
+        "promptSha256": "0c914d576f82097fda9fcad79e29e237ce9dfd93e62ccacc9abcd3e1338a482a",
+        "inputSha256": "d096dc8f91e094fde80648909c321a15bb1a0f4daffd5b58b3a19ff0a80880ef",
+        "keySha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      },
+      {
+        "id": "n2",
+        "kind": "negative",
+        "output": "seats.json",
+        "order": [
+          "skillforge-new",
+          "skillforge-old"
+        ],
+        "promptSha256": "23300424cfd7a548abffba66119f1bc7796056df6ca9ab66ac36c981c5aa0ea1",
+        "inputSha256": "ffe2a41c56ce7fc78c123ea4bdb5822ef4e0085d85a5ff20cd69288ef08ea728",
+        "keySha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      },
+      {
+        "id": "dev1",
+        "kind": "dev-positive",
+        "output": "seats.json",
+        "order": [],
+        "promptSha256": "9b83e40b7a8bfb827d9092ddebb02522707794ab1f8bcd5d8077ac81bf90feab",
+        "inputSha256": "efa5661293cd9f6cc6d38d31722b1c8f1239d149d7d63dd14de9ba46283e6c1b",
+        "keySha256": "b6c4d884f6a46e404dc517955e8b1f6bcc62ad5c4c9e5bfe433338d9b666af1f"
+      }
+    ]
+  },
+  "oldTemplateSha256": "be9caa5accfdb16ae2b5fa5de172b7379ac6ea8a4cf97a4fd00d1b6daab093f6",
+  "newTemplateSha256": "c48056a40a8997ebb4c1fcfb466cabb828e2efc15a8c79b6f0b334adb05b22a1",
+  "graderSha256": "5b3c775a4b15ba326401f121f71e11a937a03942c92bd2e5b26e9f67ec963e56",
+  "priorStudy": "../followup/RESULTS.md",
+  "originalDrafts": {
+    "skillforge-old": "cdeeedca2802a6b2aac18d95d219e41dbd2facc32b67e12350da935d05586e86",
+    "anthropic-frozen": "2cd02f9df4f3419405c75de7614d16f968f911e0110eb7afda5e04aa454aa6a2"
+  },
+  "treatment": "New Skillforge first draft, same public brief, Haiku 4.5 on Copilot, zero repairs or human edits. Frozen original Skillforge and Anthropic drafts reused verbatim. Compare skills offered (not forced) on Claude Code 2.1.326 with claude-haiku-4-5-20251001, only workspace file tools and offered Skill. No model turn cap and no retries.",
+  "maximumSessions": {
+    "newStockAuthor": 1,
+    "development": 3,
+    "positive": 18,
+    "negative": 4,
+    "heldoutTotal": 22
+  },
+  "stops": {
+    "draftSeconds": 300,
+    "trialSeconds": 180,
+    "monitoredCopilotCredits": 100,
+    "claudeStudyUsd": 5,
+    "nativePerCommandEstimatedStopUsd": 0.15
+  },
+  "metrics": "Primary: every guest, seat and order correct at required destination on six matched fresh positives. Secondary: confirmed automatic selection on positives; incorrect invocations on two near-miss negatives (old vs new). Report paired wins/losses/ties and all missing observations. No causal or population-wide claim from one draft per creator and one task family."
+}

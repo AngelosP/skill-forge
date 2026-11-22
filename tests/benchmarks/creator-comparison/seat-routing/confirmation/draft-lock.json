@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "protocolSha256": "2c1a7938dabcb9188386e7b340560814b9d662c22b23facf49d2f846f3d8d32a",
+  "digests": {
+    "routing-only": "deaa0ab9685fecb99e00937d898e0037fb19af3b314c814939c6c56734ce4890",
+    "state-checked": "532287707c42afa162bb9a88f1a27f63710626fb70d483742de8a89fce468ec0",
+    "anthropic-frozen": "2cd02f9df4f3419405c75de7614d16f968f911e0110eb7afda5e04aa454aa6a2"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-suite",
+  "skillName": "demo-skill",
+  "cases": [
+    {
+      "id": "exec-1",
+      "kind": "execution",
+      "prompt": "Produce the demo report from data.csv.",
+      "fixture": "fixtures/data",
+      "expectedArtifacts": [
+        "report.json"
+      ],
+      "assertions": [
+        {
+          "id": "has-report",
+          "type": "file-exists",
+          "path": "report.json"
+        },
+        {
+          "id": "total-is-two",
+          "type": "json-equals",
+          "path": "report.json",
+          "pointer": "/total",
+          "expected": 2
+        }
+      ]
+    },
+    {
+      "id": "exec-2",
+      "kind": "execution",
+      "prompt": "Produce the demo report from data.csv. Set total to 2.",
+      "fixture": "fixtures/data",
+      "expectedArtifacts": [
+        "report.json"
+      ],
+      "assertions": [
+        {
+          "id": "has-report",
+          "type": "file-exists",
+          "path": "report.json"
+        },
+        {
+          "id": "total-is-two",
+          "type": "json-equals",
+          "path": "report.json",
+          "pointer": "/total",
+          "expected": 2
+        }
+      ]
+    }
+  ]
+}

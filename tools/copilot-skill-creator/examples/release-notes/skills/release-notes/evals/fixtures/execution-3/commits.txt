@@ -1,0 +1,8 @@
+feat: add user profile page
+feat: implement OAuth2 authentication
+feat: add email notifications
+fix: resolve login page redirect issue
+fix: fix typo in error message
+fix: prevent double submission on forms
+chore: update build configuration
+docs: update readme with examples

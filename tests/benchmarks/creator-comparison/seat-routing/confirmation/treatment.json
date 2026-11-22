@@ -1,0 +1,7 @@
+{
+  "baseTemplateSha256": "c48056a40a8997ebb4c1fcfb466cabb828e2efc15a8c79b6f0b334adb05b22a1",
+  "testedTemplateSha256": "8b3744f91232e79cb00b04d878c262a2085b778d142eac0042ce4d659e47171f",
+  "insertAfter": "3. The body is Markdown instructions for the agent that loads the skill, in the imperative, under 150 lines. Cover: when to use it and when not to; the inputs to look for or to ask the user for; the steps, in order; what to produce and where, with exact file names and formats whenever the task writes files, so the result can be checked; what to do when something is missing or ambiguous; one short worked example.",
+  "additionalInstruction": "   For deterministic calculations, ordered transforms or multi-step updates, show how to record the current state and give the rule for computing each destination and its value by hand from the sources. Carry the resulting state into the next step; for simultaneous changes, read all sources from the same prior state before writing. Include a cheap content check, not just counts, ranges or membership: for example, replay one item from the inputs and compare its expected value with the output at its destination. In the worked example, show a nontrivial intermediate state when there is one and demonstrate the check.",
+  "scope": "Private test of a first draft. The paragraph is retained here to reproduce the intervention; it is not the chosen production default."
+}

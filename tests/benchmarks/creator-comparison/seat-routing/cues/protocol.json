@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "registeredUTC": "2026-11-22T01:16:34.195Z",
+  "study": "description-cues",
+  "question": "With the skill body held byte-identical, does a description written under the revised rule 2 (name the concrete data and files a matching request contains) get the seat-rotation skill loaded automatically by Claude Code more often than the current Skillforge description, without loading on near misses?",
+  "publicRequestSha256": "b2c1405f41f9baaeac092017ff037aba43a031e9fb5783be8ef97585d84c4397",
+  "inputCommitments": {
+    "version": "seat-routing-cues-v1",
+    "cases": [
+      {
+        "id": "dev1",
+        "kind": "dev-positive",
+        "output": "seats.json",
+        "order": [],
+        "promptSha256": "10c847e5d5ca672a0ee262a1f17c4a9dd63c8678ffa6cb55115e6aff7ac85e8c",
+        "inputSha256": "e35d61ea5dab54a80c9575bb8ba1d4eeee4246707357d5a773682dcaf7653d66",
+        "keySha256": "510f9aa0551ae90c71b84c6934dc5f293bf697f57f1c530f1fb64236d2494595"
+      },
+      {
+        "id": "n1",
+        "kind": "negative",
+        "output": "largest.json",
+        "order": [
+          "cue-description",
+          "anthropic-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "ef9bb8f5f72f948878c009761fd590b220041731e348b30768f418936471e597",
+        "inputSha256": "3cbce3cce03877d15e5286b124c137b9b9d589a17a47d0efc128b387e5b5122a",
+        "keySha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      },
+      {
+        "id": "n2",
+        "kind": "negative",
+        "output": "repeats.json",
+        "order": [
+          "anthropic-description",
+          "cue-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "e7a34daac77d003fb617e86cdd42f2e20131661b2fdb3be955f93f0ef021c4dc",
+        "inputSha256": "4f3e3060455c5d78bbb211eb4d88f68bf666bc3664445aefdd50240b3baa7907",
+        "keySha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+      },
+      {
+        "id": "p1",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "cue-description",
+          "anthropic-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "8ed53bf2707f8b98c1187df58f187a2251e7953a00b763b401bf3673863e445a",
+        "inputSha256": "88734d412cfe5b9049be1c0551509130f47696b723d8151d30a7bc807bb1dc63",
+        "keySha256": "6ce66bd0bb47d35f2422ada1e6b88fdd40581a7dfee0711c0f731aeb531b1689"
+      },
+      {
+        "id": "p2",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-description",
+          "cue-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "32ae2011af26d8bdefc0bace0c57d11a8361c3ce6655abe79214498a3a61e1c3",
+        "inputSha256": "efbf62044c51e6ef593668dbb8b2ad8c164ecf253303260e16320a509f08f142",
+        "keySha256": "027a6faca683f6fc7da1a73cb6866668bd0a9f813b1cbb1b024fe85a73d82999"
+      },
+      {
+        "id": "p3",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "cue-description",
+          "anthropic-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "93a35afc749bb8079cd5ad2e96ffa2e225202271a1e7bdbf954b214362dd8b39",
+        "inputSha256": "22d2b791b9cdc7e15931f66d9b18978b32b235bdf2ff3c672fe66e6fa7880253",
+        "keySha256": "92a4bdfc2f34dfb57c82243fe399e7aed88d02b25ac5131ef43bbb79e5112f32"
+      },
+      {
+        "id": "p4",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-description",
+          "cue-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "2150ae07f63e93d8124ff57dbd4bd0b455c95f4a303f373dd90b2b417ab17167",
+        "inputSha256": "559827cc899ff6b65a218f65b5392ffb937f4bc065abfe0bcbfdbffe3a099fd5",
+        "keySha256": "7918c99578826b466b7065a08c8fd652d4e12916925e31d36347bb3400a5f490"
+      },
+      {
+        "id": "p5",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "cue-description",
+          "anthropic-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "ae83e0faddcb097c20fa432f0c1ed2b3a2837d93a53fde31e98c3ac14cc42569",
+        "inputSha256": "b2111bfaeff1bf5ce87a957edbcf49701408d166d1a272349b847e91ce8acdbc",
+        "keySha256": "fceffa4a001ced3de5b08012c3394e411622044fa56df78535f8a4206a1e21e9"
+      },
+      {
+        "id": "p6",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-description",
+          "cue-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "dadc17d227e8953c7c005079f1afc77ad3bd968d9d8090933c9c45273c822abc",
+        "inputSha256": "fb63e4c6068b3280e1e6b30ea103be127a3960dffd2c54aaa899a099e0397977",
+        "keySha256": "d652128595ce9b5922914d8be8c6744014c13584c01179dd2300360f9effba70"
+      },
+      {
+        "id": "p7",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "cue-description",
+          "anthropic-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "e0e61da23076065d253d33582d74b7b8d807f25b4163eb7dd894570768a93454",
+        "inputSha256": "a069495d6d7c0562bbf89e3d1a4d4b32bf2a70c59b13a521c4cd6a9006e2a516",
+        "keySha256": "755cd4fd2a69637ce74b40f17a8583e2e1b9d384c8809c3c5ff07200abf54922"
+      },
+      {
+        "id": "p8",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-description",
+          "cue-description",
+          "skillforge-description"
+        ],
+        "promptSha256": "7cb5dee688a3c798553f4f4721f5dd4e269292eb9cb01f3b0a04d519c9bff1cc",
+        "inputSha256": "b9916037663c3a67da2773fd971a96945fcd8a799f0db7e070109a57e552e63a",
+        "keySha256": "2a722f605f04ee18429b2a2e3dd91f65cd91e21f60170595f8b2b73097f3fd18"
+      }
+    ]
+  },
+  "oldTemplateSha256": "df4c8f39210d7c4e76c63d7523ff6af62c538db3716844ddf6e31df67a8e0aa8",
+  "newTemplateSha256": "a1f6eec041ca114437e526f07303072d70f4ae10c4bc2c5cef7f35847fa0b4fa",
+  "graderSha256": "d934a2438975c6e7e0bfab327ec5ec3cb11d38af58daca23c3025ca5314a583a",
+  "graderSupportSha256": "57a7f709f0f29e37de096d57a51e2943585b7176505e78e137ce2bb76a574d65",
+  "commonOracleSha256": "5b3c775a4b15ba326401f121f71e11a937a03942c92bd2e5b26e9f67ec963e56",
+  "priorStudies": [
+    "../protocol.json",
+    "../confirmation/protocol.json",
+    "../exact-rule/protocol.json",
+    "../description/protocol.json"
+  ],
+  "originalDrafts": {
+    "skillforge-description": "8a2633fd1f6928c7b25983f0aae944a50a16362edd6ff4b17b04b17e8f8730e2",
+    "anthropic-description": "fc77b3ccd0389e855f590ebd8a56b9d4ca32d4235b08feca9bc1ebb347f6e4d0"
+  },
+  "treatment": "One new first draft from the same public request and first-draft-only settings as the exact-rule panel, under the revised rule 2. Only its frontmatter description line is transplanted onto the exact-rule body; every other byte of the three arms is identical. Prompts never name a skill. Near misses run before positives, and the current Skillforge description runs last in each case. No tuning on this pack, no retries, restarts, substitutions or additional panels based on its results; if the runner halts, report the completed slots only.",
+  "staticGate": "Before any Claude session: the new description must be a valid one-line frontmatter description, differ from the current Skillforge description, and name at least one concrete thing a request provides or produces (input.json, seats.json, guests or moves). If not, stop and report; no Claude sessions run.",
+  "maximumSessions": {
+    "newStockAuthor": 1,
+    "development": 3,
+    "positive": 24,
+    "negative": 6,
+    "heldoutTotal": 30
+  },
+  "stops": {
+    "draftSeconds": 300,
+    "trialSeconds": 180,
+    "monitoredCopilotCredits": 100,
+    "claudeStudyUsd": 5,
+    "nativePerCommandEstimatedStopUsd": 0.15
+  },
+  "metrics": "Primary: automatic selection on the eight positives, cue-description versus skillforge-description. The revised rule is a material improvement if cue-description is selected on at least 3 more positives and falsely activates on at most one of the two near misses. A halted slot counts as not selected. Secondary: exact complete ordered output, and false activation per arm on the near misses. anthropic-description is the reference. Report per-case results; do not pool earlier panels."
+}

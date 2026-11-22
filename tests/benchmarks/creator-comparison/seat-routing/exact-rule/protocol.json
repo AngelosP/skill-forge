@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "registeredUTC": "2026-11-22T00:17:00.078Z",
+  "study": "exact-rule-execution",
+  "question": "When Claude Code has loaded the seat-rotation skill, does a first draft written under the exact-formula instruction give more correct seatings than the intent-first draft on sign-sensitive cases?",
+  "publicRequestSha256": "b2c1405f41f9baaeac092017ff037aba43a031e9fb5783be8ef97585d84c4397",
+  "inputCommitments": {
+    "version": "seat-routing-exact-rule-v1",
+    "cases": [
+      {
+        "id": "p1",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "intent-first",
+          "exact-rule",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "21ea84e28ab6788c30d6e1031482c771a184d732a6e3bf0ce716bdfe9922746d",
+        "inputSha256": "141de9e52fa6a323ade463567751ca133d571364670739cef7ba70577365a2f3",
+        "keySha256": "02f51a1211af5bc88d1f6ef8e2e9dd809d4c7ae0f6ec6279deecf2aa49379b7d"
+      },
+      {
+        "id": "p2",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "exact-rule",
+          "anthropic-frozen",
+          "intent-first"
+        ],
+        "promptSha256": "a284fecbfc22cbeeda811123c6602e5c0adaa12219dad5c6b790e3576bf1f6a5",
+        "inputSha256": "7dea89975a920dbf93edfb8b15d46f949495b7c8b21decf6acdf9014a45ec597",
+        "keySha256": "07be20df083826368d8039342a7fb80eea426d434d053471fd6b6e1d8b66f86d"
+      },
+      {
+        "id": "p3",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "intent-first",
+          "exact-rule"
+        ],
+        "promptSha256": "c5cdb269adef9ca7b370f626b3dfcd12660d4ae32aa811d6b0057fce11a11636",
+        "inputSha256": "bf24da2970009aeee7f9e22cf2fb3b65e3688510c600331e3bf93925e1f230ce",
+        "keySha256": "b79360a56aa63123198a410c9f50c71ee042452460e6d9a582279d3e9a1bae9d"
+      },
+      {
+        "id": "p4",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "exact-rule",
+          "intent-first"
+        ],
+        "promptSha256": "a8132952ed803686cccfaf3f502ead039e899b43e1ec111f873eae1f074963ae",
+        "inputSha256": "0ec5f72c7987abde47a9156793d6d1949998c2b7b5cb6a881dffabbfb67e63ad",
+        "keySha256": "c8f9a3fac36d8122aa057afd52b6ca8f33708f7d43f8e7dca24727291b2b3018"
+      },
+      {
+        "id": "p5",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "intent-first",
+          "anthropic-frozen",
+          "exact-rule"
+        ],
+        "promptSha256": "40554a63651cd30e6ece40d3ef363712b91356668be2e77bf42183f29467310a",
+        "inputSha256": "191ed67242b64de2082f2b7b958a02843152d3bd6f7a77f357e5fe8a196a1dfc",
+        "keySha256": "f5170772aeed9e65233f72353d798a37d3e1068b10dcac3e0b79d0d7e0ffa4cf"
+      },
+      {
+        "id": "p6",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "exact-rule",
+          "intent-first",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "69b4d3ba1b278c2e0c08c31b0874aec3903ef8daef8051cff1884119cd484038",
+        "inputSha256": "6e4462fac0d7ba5da262fb989a67b712599e1422a32c3b4eb8353b91e17c4dd6",
+        "keySha256": "d60231017920475f4fbd00b7ea692c28af76db2ba32b50e00eec1e299e2f92a2"
+      },
+      {
+        "id": "p7",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "anthropic-frozen",
+          "exact-rule",
+          "intent-first"
+        ],
+        "promptSha256": "48ada56a866ee8b4a9691c9879b470881d49e4d730dd149367038ef207ed63dc",
+        "inputSha256": "40d526f1cf366876bd04fb6926e532d8043121e4a2bdc46cf75e85b011ce40cc",
+        "keySha256": "7543be3daf0a1d3c2b36f2ef3c20dc5118c3b1c5792282c5d9ba3a828e92ac5d"
+      },
+      {
+        "id": "p8",
+        "kind": "positive",
+        "output": "seats.json",
+        "order": [
+          "intent-first",
+          "exact-rule",
+          "anthropic-frozen"
+        ],
+        "promptSha256": "5bf0746e76a08bbee01e63febbc7270597abc2657234c14db9d68dc0dfbecf0c",
+        "inputSha256": "02e6a53c3b0080539e683dc89f06e229e15689e2589b6f3f6d8324c24174ea38",
+        "keySha256": "fe42694b0005a318e572d393e35f1538c92cd0e21aa2ad299d697bfb19040722"
+      },
+      {
+        "id": "dev1",
+        "kind": "dev-positive",
+        "output": "seats.json",
+        "order": [],
+        "promptSha256": "36673668567893f5e03f7656a527db1828263b4e7d50ffff6296368efc380f41",
+        "inputSha256": "297cc92c3c222006c9d861f6359c5ce2cb76e4dbb91db04f8acc1426bb0289a8",
+        "keySha256": "1f1c045f1bd01b9173fdd9346655146bdca8e0e3437d28187cc885f2e49219a9"
+      }
+    ]
+  },
+  "oldTemplateSha256": "c48056a40a8997ebb4c1fcfb466cabb828e2efc15a8c79b6f0b334adb05b22a1",
+  "newTemplateSha256": "df4c8f39210d7c4e76c63d7523ff6af62c538db3716844ddf6e31df67a8e0aa8",
+  "graderSha256": "b396dd1b3bf75a1b353f5ac743d7b92c17cb64d676c02bfa97dd353dfa78ef03",
+  "graderSupportSha256": "57a7f709f0f29e37de096d57a51e2943585b7176505e78e137ce2bb76a574d65",
+  "commonOracleSha256": "5b3c775a4b15ba326401f121f71e11a937a03942c92bd2e5b26e9f67ec963e56",
+  "priorStudies": [
+    "../protocol.json",
+    "../confirmation/protocol.json"
+  ],
+  "originalDrafts": {
+    "intent-first": "deaa0ab9685fecb99e00937d898e0037fb19af3b314c814939c6c56734ce4890",
+    "anthropic-frozen": "2cd02f9df4f3419405c75de7614d16f968f911e0110eb7afda5e04aa454aa6a2"
+  },
+  "treatment": "One added sentence in rule 3 of the first-draft prompt; same public requester packet and first-draft-only Skillforge settings as the confirmation panel. The intent-first and Anthropic drafts stay byte-exact. Every prompt names the seat-rotation skill, so selection is held constant and only the loaded instructions differ; selection is still recorded. No tuning on this pack, no retries, substitutions or additional panels based on its results.",
+  "staticGate": "Before any Claude session: the new draft must state the destination position as an explicit formula and say how negative steps behave. If not, stop and report; no Claude sessions run.",
+  "maximumSessions": {
+    "newStockAuthor": 1,
+    "development": 3,
+    "positive": 24,
+    "negative": 0,
+    "heldoutTotal": 24
+  },
+  "stops": {
+    "draftSeconds": 300,
+    "trialSeconds": 180,
+    "monitoredCopilotCredits": 100,
+    "claudeStudyUsd": 5,
+    "nativePerCommandEstimatedStopUsd": 0.15
+  },
+  "metrics": "Eight matched positives, each with a sign-sensitive negative step; same Haiku model and file tools. Primary: exact complete ordered output. Promote the instruction to the next step if exact-rule minus intent-first per-case wins minus losses is at least 2 and exact-rule is not below intent-first in total. Anthropic is the ceiling and a solvability check. Report per-case wins, losses and ties and the selection rate; do not pool earlier panels. This tests post-load execution only, not automatic selection."
+}

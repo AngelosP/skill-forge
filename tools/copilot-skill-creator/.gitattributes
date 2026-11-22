@@ -1,0 +1,9 @@
+# Keep working-tree line endings stable regardless of core.autocrlf so that
+# formatting checks and content hashes are identical on every machine.
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.skill binary
+
+# Preserve frozen run artifacts byte for byte, including files covered by recorded hashes.
+tests/fixtures/runs/** -text !eol

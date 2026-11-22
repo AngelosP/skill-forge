@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "execution-version-v1",
+  "kind": "eval",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "tool": {
+    "name": "skillforge",
+    "version": "0.0.0-test"
+  },
+  "skill": {
+    "name": "stock-count",
+    "skillMdSha256": "224035c941bbd118a84eea08fdeb0dcd425ce31746f6aa356dee39264ca36c10",
+    "snapshotSha256": "32b6f572385c52cbf189bf15350b9752316b3bb1d49b3411eca34db4493479f4",
+    "snapshotDir": "candidate.snapshot"
+  },
+  "baseline": {
+    "name": "stock-count",
+    "skillMdSha256": "5024817bfd52ca59531a5ead01d22a7789a44742f4f8b356b4de6f3f77b5d820",
+    "snapshotSha256": "aec1d0fd997ea551049dad591f59e6841dc4f8f9d04be64da343e0adeea5b0ed",
+    "snapshotDir": "baseline.snapshot",
+    "storeSnapshotId": "20251231-230000-aec1d0fd"
+  },
+  "suite": {
+    "id": "stock-count-suite",
+    "sha256": "6ec3cf97ca58f530ff8533f49a70e2d94a3e898f8ce22190e37b8d0d4ee88c1f",
+    "snapshotFile": "suite.snapshot.json"
+  },
+  "model": "claude-haiku-4.5",
+  "repeats": 1,
+  "seed": 7,
+  "concurrency": 1,
+  "timeoutMs": 60000,
+  "maxRuns": 60,
+  "arms": [
+    "with_skill",
+    "previous_skill"
+  ],
+  "selection": {
+    "caseIds": [],
+    "tags": []
+  },
+  "runtime": {
+    "sdkVersion": "1.0.34",
+    "runtimeVersion": "1.0.112",
+    "protocolVersion": 3
+  },
+  "environment": {
+    "os": "test-os",
+    "node": "v0.0.0",
+    "tokenSource": null,
+    "variables": [],
+    "addedPathDirs": [],
+    "sandboxRoot": "custom"
+  },
+  "plan": [
+    {
+      "evalId": "count-items",
+      "caseKind": "execution",
+      "arm": "with_skill",
+      "trial": 1
+    },
+    {
+      "evalId": "count-items",
+      "caseKind": "execution",
+      "arm": "previous_skill",
+      "trial": 1
+    }
+  ]
+}

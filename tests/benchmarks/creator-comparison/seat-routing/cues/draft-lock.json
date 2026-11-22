@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "protocolSha256": "af9d6494b901cc1cb6b673039f222ee145c13cd13ac6e7973a0ac30feee63af6",
+  "digests": {
+    "skillforge-description": "8a2633fd1f6928c7b25983f0aae944a50a16362edd6ff4b17b04b17e8f8730e2",
+    "cue-description": "369775bd467590da2c2559e99a1b5ec2ff65258a84b280901cd96a7bf5639156",
+    "anthropic-description": "fc77b3ccd0389e855f590ebd8a56b9d4ca32d4235b08feca9bc1ebb347f6e4d0"
+  }
+}

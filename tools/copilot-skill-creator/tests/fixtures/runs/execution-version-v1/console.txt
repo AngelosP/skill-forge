@@ -1,0 +1,48 @@
+Skillforge a/b evaluation: stock-count
+  benchmark  execution-version-v1
+  baseline   stock-count, store snapshot 20251231-230000-aec1d0fd, snapshot sha256 aec1d0fd997e
+  model      claude-haiku-4.5
+  runtime    SDK 1.0.34, runtime 1.0.112
+  settings   1 repeat, concurrency 1, timeout 60.0 s, seed 7
+  trials     2 of 2 trials recorded
+  cost       0.66 premium requests (reported by 2 of 2 trials)
+
+Read this first
+  - Each case ran 1 time. That is a smoke check; use --repeats 3 or more before comparing anything.
+
+Evaluation results
+                               NEW VERSION  PREVIOUS VERSION
+  scored                       1            1
+  invalid                      0            0
+  passed every check           1/1 (100%)   0/1 (0%)
+  mean share of checks passed  100%         50%
+  mean wall time               16.0 s       16.0 s
+  mean tokens                  1,050        1,050
+  premium requests             0.33         0.33
+
+  pass rate difference (new minus previous): +100 pp
+  paired comparisons: 1; only the new version passed 1, only the previous version passed 0, both passed 0, neither passed 0
+
+  CASE         NEW VERSION  PREVIOUS VERSION  DIFFERENCE
+  count-items  1/1 (100%)   0/1 (0%)          +100 pp
+
+Six separate questions (not combined into one score)
+  Was the skill offered to the model?
+    In all 1 new-version trial the runtime listed exactly the expected skill.
+  Was the skill actually invoked?
+    Across 1 valid new-version trial: invoked in 1, not invoked in 0.
+  Did it use the skill's own files?
+    0 of 1 trial that used the new version also read a file from its folder.
+  Did it complete the task?
+    With the new version, 1 of 1 scored trial passed every check (100%).
+  Did the new version beat the previous version?
+    Pass rate 100% for the new version and 0% for the previous version (+100 pp), from 1 and 1 scored trials. Of 1 paired (case, trial) comparison: only the new version passed 1, only the previous version passed 0, both passed 0, neither passed 0.
+  Did it cause side effects?
+    No permission request was denied; in the trials' sandbox workspaces: 2 files created, 0 modified, no fixture file deleted.
+
+These are observed counts. No confidence intervals or significance tests are computed, and trials of one case are repeats of the same prompt, not independent samples.
+
+Report
+  open in a browser  <run-dir>/review.html
+  markdown           <run-dir>/benchmark.md
+  data               <run-dir>/benchmark.json

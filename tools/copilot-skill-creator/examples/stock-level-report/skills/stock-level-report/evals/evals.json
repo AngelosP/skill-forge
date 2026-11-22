@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "stock-level-report-evals",
+  "description": "Trigger and execution checks for the stock-level-report example skill.",
+  "skillName": "stock-level-report",
+  "cases": [
+    {
+      "id": "trigger-running-low",
+      "kind": "trigger",
+      "description": "Plain request for the low-stock list.",
+      "prompt": "Our warehouse export is in inventory.csv in this folder. Which items are running low and need reordering? Please put together the report.",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/inventory.csv"
+    },
+    {
+      "id": "trigger-below-reorder-point",
+      "kind": "trigger",
+      "prompt": "Check inventory.csv and tell me which SKUs have dropped below their reorder point.",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/inventory.csv"
+    },
+    {
+      "id": "trigger-restock-this-week",
+      "kind": "trigger",
+      "prompt": "I need to know what to restock this week. The latest stock export is inventory.csv.",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/inventory.csv"
+    },
+    {
+      "id": "trigger-purchase-order",
+      "kind": "trigger",
+      "prompt": "Which products in inventory.csv are short enough that we should raise a purchase order?",
+      "shouldInvoke": true,
+      "tags": ["core"],
+      "fixture": "fixtures/inventory.csv"
+    },
+    {
+      "id": "near-miss-convert",
+      "kind": "trigger",
+      "description": "Same file, but a format conversion, which the skill says it is not for.",
+      "prompt": "Convert inventory.csv into a Markdown table I can paste into our wiki. Save it as inventory.md.",
+      "shouldInvoke": false,
+      "tags": ["near-miss"],
+      "fixture": "fixtures/inventory.csv"
+    },
+    {
+      "id": "near-miss-edit-data",
+      "kind": "trigger",
+      "prompt": "Add a row to inventory.csv for SKU TEST-01 with 5 on hand and a reorder point of 2.",
+      "shouldInvoke": false,
+      "tags": ["near-miss"],
+      "fixture": "fixtures/inventory.csv"
+    },
+    {
+      "id": "near-miss-rename-column",
+      "kind": "trigger",
+      "prompt": "Rename the name column in inventory.csv to product_name and save the file.",
+      "shouldInvoke": false,
+      "tags": ["near-miss"],
+      "fixture": "fixtures/inventory.csv"
+    },
+    {
+      "id": "near-miss-forecast",
+      "kind": "trigger",
+      "prompt": "Roughly how many widgets should we expect to sell next quarter? Use inventory.csv for context.",
+      "shouldInvoke": false,
+      "tags": ["near-miss"],
+      "fixture": "fixtures/inventory.csv"
+    },
+    {
+      "id": "execution-low-stock-report",
+      "kind": "execution",
+      "description": "The report is written in the house format with the right items in the right order.",
+      "prompt": "Our warehouse export is in inventory.csv in this folder. Which items are running low and need reordering? Please put together the report.",
+      "tags": ["smoke"],
+      "fixture": "fixtures/inventory.csv",
+      "expectedArtifacts": ["stock-report.json"],
+      "assertions": [
+        {
+          "id": "report-exists",
+          "type": "file-exists",
+          "path": "stock-report.json"
+        },
+        {
+          "id": "report-shape",
+          "type": "json-schema",
+          "path": "stock-report.json",
+          "schema": {
+            "type": "object",
+            "required": ["report", "source", "totalSkus", "lowStockCount", "lowStock"],
+            "additionalProperties": false,
+            "properties": {
+              "report": { "const": "stock-level-report/v1" },
+              "source": { "const": "inventory.csv" },
+              "totalSkus": { "type": "integer" },
+              "lowStockCount": { "type": "integer" },
+              "lowStock": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["sku", "onHand", "reorderPoint", "shortfall"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "sku": { "type": "string" },
+                    "onHand": { "type": "integer" },
+                    "reorderPoint": { "type": "integer" },
+                    "shortfall": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "counts-every-row",
+          "type": "json-equals",
+          "path": "stock-report.json",
+          "pointer": "/totalSkus",
+          "expected": 10
+        },
+        {
+          "id": "five-items-low",
+          "type": "json-equals",
+          "path": "stock-report.json",
+          "pointer": "/lowStockCount",
+          "expected": 5
+        },
+        {
+          "id": "sorted-by-shortfall",
+          "type": "json-equals",
+          "path": "stock-report.json",
+          "pointer": "/lowStock",
+          "expected": [
+            { "sku": "BOLT-M8", "onHand": 40, "reorderPoint": 100, "shortfall": 60 },
+            { "sku": "WID-001", "onHand": 3, "reorderPoint": 10, "shortfall": 7 },
+            { "sku": "WID-002", "onHand": 0, "reorderPoint": 5, "shortfall": 5 },
+            { "sku": "CAB-HDMI", "onHand": 2, "reorderPoint": 6, "shortfall": 4 },
+            { "sku": "GAD-011", "onHand": 12, "reorderPoint": 15, "shortfall": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}

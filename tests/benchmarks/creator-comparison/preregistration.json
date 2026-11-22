@@ -1,0 +1,730 @@
+{
+  "schema": 1,
+  "inputs": {
+    "study.mjs": "fb275090691decfcd411d3e01f21aaff033adc2241a1485d3f8c6434c6eeec77",
+    "README.md": "7c14f67c2c163dfb6ee79f23037f4858d132a69dc411ede874ba72370ed415df",
+    "native.md": "a4733c22b7972f8a5ec2811b82ca2dcc6200ae774122a566f3a9e358ed80440e",
+    "briefs.json": "4348c9cb153f18ed71eea277d5617ebf158125711ebd19a64627f2849bce3092",
+    "pack.mjs": "599db60e4335eaefa683dbbba7e3cc70973d4440c21d74a5ad78d2e9aab4b55c",
+    "commitmentDigest": "1a22307f0d98a67f53424ed1e1640fef20bd8ed51c0cf5623c08c709139fa1d0"
+  },
+  "design": {
+    "creators": {
+      "skillforge": {
+        "version": "0.2.0",
+        "repo": "AngelosP/my-copilot-config",
+        "rev": "d7be635e127c44d7399ff74b1a08f0c1884b27d2",
+        "tree": "5e520992d6d4410a9b8c998842a6edc65865805f"
+      },
+      "anthropic": {
+        "repo": "anthropics/skills",
+        "rev": "2dd6bcc0a4733ede749ff44362114a650b66c33a",
+        "tree": "86a90c5f5bf01e9ac0adbbda3f32df8bf18808d8"
+      }
+    },
+    "hosts": {
+      "copilot": {
+        "sdk": "1.0.34",
+        "runtime": "1.0.112",
+        "requestedModel": "claude-haiku-4.5"
+      },
+      "claude": {
+        "claudeCode": "2.1.326",
+        "requestedModel": "claude-haiku-4-5-20251001"
+      }
+    },
+    "authoring": "Same written brief and rules. First and only draft; no clarifications, edits, optimization or repair.",
+    "freeze": "Commit the independent final pack and analysis before authoring; seal all six draft dispositions before final access.",
+    "evaluation": "Fresh isolated session per slot; one repeat; identical settings and tools within host; offer only the unmodified locked skill or none.",
+    "primary": "Within each host, paired strict correctness: Skillforge minus Anthropic on matched final cases.",
+    "controls": "Pair each offering with its host control. Native comparison is a difference of within-host lifts on four-way matched cases.",
+    "selection": "Automatic selection of the offered snapshot at any time; independent of delivery and correctness. No negative prompt set.",
+    "analysis": "Describe equal-weight brief effects and their range. Conditional 95% bounded Hoeffding interval for three independent valid-only means; started missing-as-fail is a separate descriptive scenario.",
+    "practicalThresholdPp": 10,
+    "repeats": 1,
+    "maxSeconds": {
+      "draft": 300,
+      "final": 180
+    },
+    "budgets": {
+      "copilot": {
+        "unit": "Copilot AI credits",
+        "ceiling": 1500
+      },
+      "claude": {
+        "unit": "USD",
+        "ceiling": 12
+      }
+    },
+    "sessions": {
+      "draft": 6,
+      "final": 36,
+      "tuning": 0,
+      "selectionOnly": 0,
+      "judging": 0,
+      "retries": 0,
+      "maximum": 42
+    },
+    "spending": "Ceilings are separate, not authorization or enforced by this tool. No premium-request conversion. Stop before sending if spend cannot be bounded.",
+    "copilotPreviews": [
+      {
+        "caseId": "recipe-scale-a",
+        "both": [
+          {
+            "offering": "skillforge",
+            "seed": 0,
+            "slotIds": [
+              "final:recipe-scale-a:copilot:skillforge"
+            ]
+          },
+          {
+            "offering": "anthropic",
+            "seed": 2,
+            "slotIds": [
+              "final:recipe-scale-a:copilot:anthropic",
+              "final:recipe-scale-a:copilot:none"
+            ]
+          }
+        ],
+        "skillforgeOnly": [
+          {
+            "offering": "skillforge",
+            "seed": 2,
+            "slotIds": [
+              "final:recipe-scale-a:copilot:skillforge",
+              "final:recipe-scale-a:copilot:none"
+            ]
+          }
+        ],
+        "anthropicOnly": [
+          {
+            "offering": "anthropic",
+            "seed": 2,
+            "slotIds": [
+              "final:recipe-scale-a:copilot:anthropic",
+              "final:recipe-scale-a:copilot:none"
+            ]
+          }
+        ],
+        "neither": []
+      },
+      {
+        "caseId": "recipe-scale-b",
+        "both": [
+          {
+            "offering": "anthropic",
+            "seed": 0,
+            "slotIds": [
+              "final:recipe-scale-b:copilot:anthropic"
+            ]
+          },
+          {
+            "offering": "skillforge",
+            "seed": 2,
+            "slotIds": [
+              "final:recipe-scale-b:copilot:none",
+              "final:recipe-scale-b:copilot:skillforge"
+            ]
+          }
+        ],
+        "skillforgeOnly": [
+          {
+            "offering": "skillforge",
+            "seed": 2,
+            "slotIds": [
+              "final:recipe-scale-b:copilot:none",
+              "final:recipe-scale-b:copilot:skillforge"
+            ]
+          }
+        ],
+        "anthropicOnly": [
+          {
+            "offering": "anthropic",
+            "seed": 0,
+            "slotIds": [
+              "final:recipe-scale-b:copilot:anthropic",
+              "final:recipe-scale-b:copilot:none"
+            ]
+          }
+        ],
+        "neither": []
+      },
+      {
+        "caseId": "calendar-conflicts-a",
+        "both": [
+          {
+            "offering": "skillforge",
+            "seed": 1,
+            "slotIds": [
+              "final:calendar-conflicts-a:copilot:none",
+              "final:calendar-conflicts-a:copilot:skillforge"
+            ]
+          },
+          {
+            "offering": "anthropic",
+            "seed": 0,
+            "slotIds": [
+              "final:calendar-conflicts-a:copilot:anthropic"
+            ]
+          }
+        ],
+        "skillforgeOnly": [
+          {
+            "offering": "skillforge",
+            "seed": 1,
+            "slotIds": [
+              "final:calendar-conflicts-a:copilot:none",
+              "final:calendar-conflicts-a:copilot:skillforge"
+            ]
+          }
+        ],
+        "anthropicOnly": [
+          {
+            "offering": "anthropic",
+            "seed": 1,
+            "slotIds": [
+              "final:calendar-conflicts-a:copilot:none",
+              "final:calendar-conflicts-a:copilot:anthropic"
+            ]
+          }
+        ],
+        "neither": []
+      },
+      {
+        "caseId": "calendar-conflicts-b",
+        "both": [
+          {
+            "offering": "skillforge",
+            "seed": 2,
+            "slotIds": [
+              "final:calendar-conflicts-b:copilot:skillforge",
+              "final:calendar-conflicts-b:copilot:none"
+            ]
+          },
+          {
+            "offering": "anthropic",
+            "seed": 0,
+            "slotIds": [
+              "final:calendar-conflicts-b:copilot:anthropic"
+            ]
+          }
+        ],
+        "skillforgeOnly": [
+          {
+            "offering": "skillforge",
+            "seed": 2,
+            "slotIds": [
+              "final:calendar-conflicts-b:copilot:skillforge",
+              "final:calendar-conflicts-b:copilot:none"
+            ]
+          }
+        ],
+        "anthropicOnly": [
+          {
+            "offering": "anthropic",
+            "seed": 0,
+            "slotIds": [
+              "final:calendar-conflicts-b:copilot:none",
+              "final:calendar-conflicts-b:copilot:anthropic"
+            ]
+          }
+        ],
+        "neither": []
+      },
+      {
+        "caseId": "bibliography-index-a",
+        "both": [
+          {
+            "offering": "anthropic",
+            "seed": 0,
+            "slotIds": [
+              "final:bibliography-index-a:copilot:none",
+              "final:bibliography-index-a:copilot:anthropic"
+            ]
+          },
+          {
+            "offering": "skillforge",
+            "seed": 0,
+            "slotIds": [
+              "final:bibliography-index-a:copilot:skillforge"
+            ]
+          }
+        ],
+        "skillforgeOnly": [
+          {
+            "offering": "skillforge",
+            "seed": 0,
+            "slotIds": [
+              "final:bibliography-index-a:copilot:none",
+              "final:bibliography-index-a:copilot:skillforge"
+            ]
+          }
+        ],
+        "anthropicOnly": [
+          {
+            "offering": "anthropic",
+            "seed": 0,
+            "slotIds": [
+              "final:bibliography-index-a:copilot:none",
+              "final:bibliography-index-a:copilot:anthropic"
+            ]
+          }
+        ],
+        "neither": []
+      },
+      {
+        "caseId": "bibliography-index-b",
+        "both": [
+          {
+            "offering": "anthropic",
+            "seed": 0,
+            "slotIds": [
+              "final:bibliography-index-b:copilot:anthropic"
+            ]
+          },
+          {
+            "offering": "skillforge",
+            "seed": 2,
+            "slotIds": [
+              "final:bibliography-index-b:copilot:skillforge",
+              "final:bibliography-index-b:copilot:none"
+            ]
+          }
+        ],
+        "skillforgeOnly": [
+          {
+            "offering": "skillforge",
+            "seed": 2,
+            "slotIds": [
+              "final:bibliography-index-b:copilot:skillforge",
+              "final:bibliography-index-b:copilot:none"
+            ]
+          }
+        ],
+        "anthropicOnly": [
+          {
+            "offering": "anthropic",
+            "seed": 2,
+            "slotIds": [
+              "final:bibliography-index-b:copilot:anthropic",
+              "final:bibliography-index-b:copilot:none"
+            ]
+          }
+        ],
+        "neither": []
+      }
+    ]
+  },
+  "rows": [
+    {
+      "sequence": 1,
+      "slotId": "draft:recipe-scale:skillforge",
+      "phase": "draft",
+      "briefId": "recipe-scale",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "sequence": 2,
+      "slotId": "draft:recipe-scale:anthropic",
+      "phase": "draft",
+      "briefId": "recipe-scale",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "sequence": 3,
+      "slotId": "draft:calendar-conflicts:anthropic",
+      "phase": "draft",
+      "briefId": "calendar-conflicts",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "sequence": 4,
+      "slotId": "draft:calendar-conflicts:skillforge",
+      "phase": "draft",
+      "briefId": "calendar-conflicts",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "sequence": 5,
+      "slotId": "draft:bibliography-index:skillforge",
+      "phase": "draft",
+      "briefId": "bibliography-index",
+      "host": "copilot",
+      "offering": "skillforge"
+    },
+    {
+      "sequence": 6,
+      "slotId": "draft:bibliography-index:anthropic",
+      "phase": "draft",
+      "briefId": "bibliography-index",
+      "host": "claude",
+      "offering": "anthropic"
+    },
+    {
+      "sequence": 7,
+      "slotId": "final:recipe-scale-a:copilot:skillforge",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-a",
+      "host": "copilot",
+      "offering": "skillforge",
+      "draftSlot": "draft:recipe-scale:skillforge"
+    },
+    {
+      "sequence": 8,
+      "slotId": "final:recipe-scale-a:copilot:anthropic",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-a",
+      "host": "copilot",
+      "offering": "anthropic",
+      "draftSlot": "draft:recipe-scale:anthropic"
+    },
+    {
+      "sequence": 9,
+      "slotId": "final:recipe-scale-a:copilot:none",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-a",
+      "host": "copilot",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 10,
+      "slotId": "final:recipe-scale-a:claude:skillforge",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-a",
+      "host": "claude",
+      "offering": "skillforge",
+      "draftSlot": "draft:recipe-scale:skillforge"
+    },
+    {
+      "sequence": 11,
+      "slotId": "final:recipe-scale-a:claude:none",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-a",
+      "host": "claude",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 12,
+      "slotId": "final:recipe-scale-a:claude:anthropic",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-a",
+      "host": "claude",
+      "offering": "anthropic",
+      "draftSlot": "draft:recipe-scale:anthropic"
+    },
+    {
+      "sequence": 13,
+      "slotId": "final:recipe-scale-b:claude:none",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-b",
+      "host": "claude",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 14,
+      "slotId": "final:recipe-scale-b:claude:anthropic",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-b",
+      "host": "claude",
+      "offering": "anthropic",
+      "draftSlot": "draft:recipe-scale:anthropic"
+    },
+    {
+      "sequence": 15,
+      "slotId": "final:recipe-scale-b:claude:skillforge",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-b",
+      "host": "claude",
+      "offering": "skillforge",
+      "draftSlot": "draft:recipe-scale:skillforge"
+    },
+    {
+      "sequence": 16,
+      "slotId": "final:recipe-scale-b:copilot:anthropic",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-b",
+      "host": "copilot",
+      "offering": "anthropic",
+      "draftSlot": "draft:recipe-scale:anthropic"
+    },
+    {
+      "sequence": 17,
+      "slotId": "final:recipe-scale-b:copilot:none",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-b",
+      "host": "copilot",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 18,
+      "slotId": "final:recipe-scale-b:copilot:skillforge",
+      "phase": "final",
+      "briefId": "recipe-scale",
+      "caseId": "recipe-scale-b",
+      "host": "copilot",
+      "offering": "skillforge",
+      "draftSlot": "draft:recipe-scale:skillforge"
+    },
+    {
+      "sequence": 19,
+      "slotId": "final:calendar-conflicts-a:copilot:none",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-a",
+      "host": "copilot",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 20,
+      "slotId": "final:calendar-conflicts-a:copilot:skillforge",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-a",
+      "host": "copilot",
+      "offering": "skillforge",
+      "draftSlot": "draft:calendar-conflicts:skillforge"
+    },
+    {
+      "sequence": 21,
+      "slotId": "final:calendar-conflicts-a:copilot:anthropic",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-a",
+      "host": "copilot",
+      "offering": "anthropic",
+      "draftSlot": "draft:calendar-conflicts:anthropic"
+    },
+    {
+      "sequence": 22,
+      "slotId": "final:calendar-conflicts-a:claude:anthropic",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-a",
+      "host": "claude",
+      "offering": "anthropic",
+      "draftSlot": "draft:calendar-conflicts:anthropic"
+    },
+    {
+      "sequence": 23,
+      "slotId": "final:calendar-conflicts-a:claude:skillforge",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-a",
+      "host": "claude",
+      "offering": "skillforge",
+      "draftSlot": "draft:calendar-conflicts:skillforge"
+    },
+    {
+      "sequence": 24,
+      "slotId": "final:calendar-conflicts-a:claude:none",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-a",
+      "host": "claude",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 25,
+      "slotId": "final:calendar-conflicts-b:claude:skillforge",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-b",
+      "host": "claude",
+      "offering": "skillforge",
+      "draftSlot": "draft:calendar-conflicts:skillforge"
+    },
+    {
+      "sequence": 26,
+      "slotId": "final:calendar-conflicts-b:claude:anthropic",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-b",
+      "host": "claude",
+      "offering": "anthropic",
+      "draftSlot": "draft:calendar-conflicts:anthropic"
+    },
+    {
+      "sequence": 27,
+      "slotId": "final:calendar-conflicts-b:claude:none",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-b",
+      "host": "claude",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 28,
+      "slotId": "final:calendar-conflicts-b:copilot:skillforge",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-b",
+      "host": "copilot",
+      "offering": "skillforge",
+      "draftSlot": "draft:calendar-conflicts:skillforge"
+    },
+    {
+      "sequence": 29,
+      "slotId": "final:calendar-conflicts-b:copilot:none",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-b",
+      "host": "copilot",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 30,
+      "slotId": "final:calendar-conflicts-b:copilot:anthropic",
+      "phase": "final",
+      "briefId": "calendar-conflicts",
+      "caseId": "calendar-conflicts-b",
+      "host": "copilot",
+      "offering": "anthropic",
+      "draftSlot": "draft:calendar-conflicts:anthropic"
+    },
+    {
+      "sequence": 31,
+      "slotId": "final:bibliography-index-a:copilot:none",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-a",
+      "host": "copilot",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 32,
+      "slotId": "final:bibliography-index-a:copilot:anthropic",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-a",
+      "host": "copilot",
+      "offering": "anthropic",
+      "draftSlot": "draft:bibliography-index:anthropic"
+    },
+    {
+      "sequence": 33,
+      "slotId": "final:bibliography-index-a:copilot:skillforge",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-a",
+      "host": "copilot",
+      "offering": "skillforge",
+      "draftSlot": "draft:bibliography-index:skillforge"
+    },
+    {
+      "sequence": 34,
+      "slotId": "final:bibliography-index-a:claude:anthropic",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-a",
+      "host": "claude",
+      "offering": "anthropic",
+      "draftSlot": "draft:bibliography-index:anthropic"
+    },
+    {
+      "sequence": 35,
+      "slotId": "final:bibliography-index-a:claude:none",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-a",
+      "host": "claude",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 36,
+      "slotId": "final:bibliography-index-a:claude:skillforge",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-a",
+      "host": "claude",
+      "offering": "skillforge",
+      "draftSlot": "draft:bibliography-index:skillforge"
+    },
+    {
+      "sequence": 37,
+      "slotId": "final:bibliography-index-b:claude:none",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-b",
+      "host": "claude",
+      "offering": "none",
+      "draftSlot": null
+    },
+    {
+      "sequence": 38,
+      "slotId": "final:bibliography-index-b:claude:skillforge",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-b",
+      "host": "claude",
+      "offering": "skillforge",
+      "draftSlot": "draft:bibliography-index:skillforge"
+    },
+    {
+      "sequence": 39,
+      "slotId": "final:bibliography-index-b:claude:anthropic",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-b",
+      "host": "claude",
+      "offering": "anthropic",
+      "draftSlot": "draft:bibliography-index:anthropic"
+    },
+    {
+      "sequence": 40,
+      "slotId": "final:bibliography-index-b:copilot:anthropic",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-b",
+      "host": "copilot",
+      "offering": "anthropic",
+      "draftSlot": "draft:bibliography-index:anthropic"
+    },
+    {
+      "sequence": 41,
+      "slotId": "final:bibliography-index-b:copilot:skillforge",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-b",
+      "host": "copilot",
+      "offering": "skillforge",
+      "draftSlot": "draft:bibliography-index:skillforge"
+    },
+    {
+      "sequence": 42,
+      "slotId": "final:bibliography-index-b:copilot:none",
+      "phase": "final",
+      "briefId": "bibliography-index",
+      "caseId": "bibliography-index-b",
+      "host": "copilot",
+      "offering": "none",
+      "draftSlot": null
+    }
+  ],
+  "binding": "BOUND",
+  "planDigest": "9b25f7e932ed4d947579d7b0ebf6b4faf9ab44299cb92a9f9a20372fc7fa16dc"
+}

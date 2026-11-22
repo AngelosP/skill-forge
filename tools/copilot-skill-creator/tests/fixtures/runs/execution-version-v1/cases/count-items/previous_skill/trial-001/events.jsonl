@@ -1,0 +1,19 @@
+{"id":"evt-1","timestamp":"2026-01-01T00:00:24.000Z","type":"session.skills_loaded","data":{"skills":[{"name":"stock-count","description":"Count stock items in a CSV inventory export and save a JSON report.","source":"custom","enabled":true,"path":"<benchmark>\\baseline.snapshot\\stock-count\\SKILL.md"}]}}
+{"id":"evt-2","timestamp":"2026-01-01T00:00:25.000Z","type":"user.message","data":{"content":"Count the items in inventory.csv and save the stock count report.","transformedContent":"[now] Count the items in inventory.csv and save the stock count report."}}
+{"id":"evt-3","timestamp":"2026-01-01T00:00:26.000Z","type":"assistant.turn_start","data":{"turnId":"0"}}
+{"id":"evt-4","timestamp":"2026-01-01T00:00:27.000Z","type":"tool.execution_start","data":{"toolCallId":"call-4","toolName":"skill","arguments":{"skill":"stock-count"}}}
+{"id":"evt-5","timestamp":"2026-01-01T00:00:28.000Z","type":"tool.execution_complete","data":{"toolCallId":"call-4","success":true,"result":{"content":"Skill loaded"}}}
+{"id":"evt-6","timestamp":"2026-01-01T00:00:29.000Z","type":"skill.invoked","data":{"name":"stock-count","path":"<benchmark>\\baseline.snapshot\\stock-count\\SKILL.md","content":"---\nname: stock-count\ndescription: Count stock items in a CSV inventory export and save a JSON report.\n---\n# Stock count\n\nWrite count.json with an items field giving the number of lines in the export.\n","allowedTools":[],"source":"custom","trigger":"agent-invoked","model":"claude-haiku-4.5","invokedAtTurn":1}}
+{"id":"evt-7","timestamp":"2026-01-01T00:00:30.000Z","type":"tool.execution_start","data":{"toolCallId":"call-7","toolName":"view","arguments":{"path":"inventory.csv"}}}
+{"id":"evt-8","timestamp":"2026-01-01T00:00:31.000Z","type":"permission.requested","data":{"requestId":"perm-8","permissionRequest":{"kind":"read","toolCallId":"call-7","path":"<sandbox>\\ws\\inventory.csv","intention":"view <sandbox>\\ws\\inventory.csv"}}}
+{"id":"evt-9","timestamp":"2026-01-01T00:00:32.000Z","type":"permission.completed","data":{"requestId":"perm-8","result":{"kind":"approved"}}}
+{"id":"evt-10","timestamp":"2026-01-01T00:00:33.000Z","type":"tool.execution_complete","data":{"toolCallId":"call-7","success":true,"result":{"content":"ok"}}}
+{"id":"evt-11","timestamp":"2026-01-01T00:00:34.000Z","type":"tool.execution_start","data":{"toolCallId":"call-11","toolName":"create","arguments":{"path":"count.json","file_text":"{\"items\":3}\n"}}}
+{"id":"evt-12","timestamp":"2026-01-01T00:00:35.000Z","type":"permission.requested","data":{"requestId":"perm-12","permissionRequest":{"kind":"write","toolCallId":"call-11","fileName":"<sandbox>\\ws\\count.json","intention":"create <sandbox>\\ws\\count.json"}}}
+{"id":"evt-13","timestamp":"2026-01-01T00:00:36.000Z","type":"permission.completed","data":{"requestId":"perm-12","result":{"kind":"approved"}}}
+{"id":"evt-14","timestamp":"2026-01-01T00:00:37.000Z","type":"tool.execution_complete","data":{"toolCallId":"call-11","success":true,"result":{"content":"Created file"}}}
+{"id":"evt-15","timestamp":"2026-01-01T00:00:38.000Z","type":"assistant.message","data":{"messageId":"m-15","content":"Wrote count.json with 3 items.","toolRequests":[]}}
+{"id":"evt-16","timestamp":"2026-01-01T00:00:39.000Z","type":"assistant.usage","data":{"model":"claude-haiku-4.5","inputTokens":1000,"outputTokens":50,"cacheReadTokens":0,"cacheWriteTokens":0,"cost":0.33}}
+{"id":"evt-17","timestamp":"2026-01-01T00:00:40.000Z","type":"assistant.turn_end","data":{"turnId":"0"}}
+{"id":"evt-18","timestamp":"2026-01-01T00:00:41.000Z","type":"session.idle","data":{"mode":"interactive"}}
+{"id":"evt-19","timestamp":"2026-01-01T00:00:42.000Z","type":"session.shutdown","data":{"shutdownType":"routine","totalPremiumRequests":0.33}}

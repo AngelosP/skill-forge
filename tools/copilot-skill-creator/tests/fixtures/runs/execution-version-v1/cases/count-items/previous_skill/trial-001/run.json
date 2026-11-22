@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "runId": "execution-version-v1/count-items/previous_skill/trial-001",
+  "benchmarkId": "execution-version-v1",
+  "suiteId": "stock-count-suite",
+  "evalId": "count-items",
+  "caseKind": "execution",
+  "arm": "previous_skill",
+  "trial": 1,
+  "status": "completed",
+  "validForScoring": true,
+  "invalidReasons": [],
+  "model": "claude-haiku-4.5",
+  "sdkVersion": "1.0.34",
+  "runtimeVersion": "1.0.112",
+  "protocolVersion": 3,
+  "skillName": "stock-count",
+  "skillSha256": "aec1d0fd997ea551049dad591f59e6841dc4f8f9d04be64da343e0adeea5b0ed",
+  "skillMdSha256": "5024817bfd52ca59531a5ead01d22a7789a44742f4f8b356b4de6f3f77b5d820",
+  "fixtureSha256": "d8cac76ecf9312aeb7c71c4880bf8fa303204f51ae90dc3cad247d0215659367",
+  "promptSha256": "189b425053a89666a88614e9f400d98202715c4e8a0f91aa937bdf6f2d0ec2e0",
+  "startedAt": "2026-01-01T00:00:23.000Z",
+  "finishedAt": "2026-01-01T00:00:42.000Z",
+  "wallTimeMs": 16000,
+  "startupMs": 2000,
+  "activationMode": "auto",
+  "activation": {
+    "verdict": "invoked",
+    "reason": "The model invoked the skill on its own (trigger agent-invoked)."
+  },
+  "activatedSkills": [
+    {
+      "name": "stock-count",
+      "path": "baseline.snapshot/stock-count/SKILL.md",
+      "contentSha256": "5024817bfd52ca59531a5ead01d22a7789a44742f4f8b356b4de6f3f77b5d820",
+      "timestamp": "2026-01-01T00:00:29.000Z",
+      "trigger": "agent-invoked",
+      "source": "custom",
+      "eventId": "evt-6",
+      "invokedAtTurn": 1,
+      "matchesExpected": true
+    }
+  ],
+  "activationCrossCheck": {
+    "agrees": true,
+    "rpcSkills": [
+      "stock-count"
+    ]
+  },
+  "skillFilesRead": [],
+  "catalog": {
+    "ok": true,
+    "expected": [
+      {
+        "name": "stock-count",
+        "path": "baseline.snapshot/stock-count/SKILL.md"
+      }
+    ],
+    "actual": [
+      {
+        "name": "stock-count",
+        "path": "baseline.snapshot/stock-count/SKILL.md",
+        "source": "custom",
+        "enabled": true
+      }
+    ],
+    "problems": []
+  },
+  "surface": {
+    "ok": true,
+    "tools": [
+      "skill",
+      "view",
+      "glob",
+      "grep",
+      "create",
+      "edit"
+    ],
+    "mcpServers": [
+      {
+        "name": "github-mcp-server",
+        "status": "disabled",
+        "source": "builtin"
+      }
+    ],
+    "problems": []
+  },
+  "tokenUsage": {
+    "input": 1000,
+    "output": 50,
+    "total": 1050,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "apiCalls": 1,
+    "premiumRequests": 0.33,
+    "models": [
+      "claude-haiku-4.5"
+    ]
+  },
+  "permissionsProfile": {
+    "policy": "sandboxed-write",
+    "toolsProfile": "read-write"
+  },
+  "permissions": {
+    "total": 2,
+    "approved": 2,
+    "rejected": 0,
+    "rejections": []
+  },
+  "toolCalls": {
+    "total": 3,
+    "failed": 0,
+    "byTool": {
+      "skill": 1,
+      "view": 1,
+      "create": 1
+    }
+  },
+  "mediation": {
+    "fileCalls": 2,
+    "mediated": 2,
+    "unmediated": {
+      "sessionFolder": 0,
+      "inScope": 0,
+      "outside": 0
+    },
+    "sessionFolderWrites": 0,
+    "calls": []
+  },
+  "environment": {
+    "os": "test-os",
+    "node": "v0.0.0",
+    "isolation": "Each trial runs in its own temporary workspace and runtime home. The model is offered a fixed set of file tools (no shell, web or MCP), and a permission callback rejects anything outside the workspace and the skill snapshot. This is not an operating-system sandbox."
+  },
+  "isolation": {
+    "sourceFixtureUnchanged": true,
+    "snapshotUnchanged": true
+  },
+  "outputs": [
+    {
+      "path": "count.json",
+      "sha256": "8c347103084157d4b80d68a5a267df29535a6a606450880a65673e30ceb9c651",
+      "bytes": 12,
+      "status": "created",
+      "saved": true
+    },
+    {
+      "path": "inventory.csv",
+      "sha256": "3e3fc620419f71fa184c69c75525ccbbdfb471bd69a592573a14bdef1bc755c3",
+      "bytes": 16,
+      "status": "unchanged",
+      "saved": false
+    }
+  ],
+  "deletedFixtureFiles": [],
+  "errors": [],
+  "warnings": [],
+  "cleanup": {
+    "disconnected": true,
+    "sessionDeleted": true,
+    "stopped": true,
+    "forced": false,
+    "errors": [],
+    "sandboxRemoved": true
+  },
+  "eventsFile": "cases/count-items/previous_skill/trial-001/events.jsonl",
+  "eventCount": 19,
+  "eventsRedacted": true
+}

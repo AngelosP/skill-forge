@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "runDir": "<run-dir>",
+  "files": {
+    "json": "<run-dir>/benchmark.json",
+    "markdown": "<run-dir>/benchmark.md",
+    "html": "<run-dir>/review.html"
+  },
+  "notes": {
+    "interrupted": [],
+    "warnings": []
+  },
+  "summary": {
+    "schemaVersion": 1,
+    "benchmarkId": "execution-version-v1",
+    "kind": "eval",
+    "tool": {
+      "name": "skillforge",
+      "version": "0.0.0-test"
+    },
+    "startedAt": "2026-01-01T00:00:00.000Z",
+    "generatedAt": "2026-01-02T00:00:00.000Z",
+    "status": "complete",
+    "progress": {
+      "planned": 2,
+      "recorded": 2,
+      "missing": 0
+    },
+    "skill": {
+      "name": "stock-count",
+      "skillMdSha256": "224035c941bbd118a84eea08fdeb0dcd425ce31746f6aa356dee39264ca36c10",
+      "snapshotSha256": "32b6f572385c52cbf189bf15350b9752316b3bb1d49b3411eca34db4493479f4",
+      "snapshotDir": "candidate.snapshot"
+    },
+    "baseline": {
+      "name": "stock-count",
+      "skillMdSha256": "5024817bfd52ca59531a5ead01d22a7789a44742f4f8b356b4de6f3f77b5d820",
+      "snapshotSha256": "aec1d0fd997ea551049dad591f59e6841dc4f8f9d04be64da343e0adeea5b0ed",
+      "snapshotDir": "baseline.snapshot",
+      "storeSnapshotId": "20251231-230000-aec1d0fd",
+      "shortHash": "aec1d0fd997e"
+    },
+    "suite": {
+      "id": "stock-count-suite",
+      "sha256": "6ec3cf97ca58f530ff8533f49a70e2d94a3e898f8ce22190e37b8d0d4ee88c1f"
+    },
+    "model": "claude-haiku-4.5",
+    "runtime": {
+      "sdkVersion": "1.0.34",
+      "runtimeVersion": "1.0.112",
+      "protocolVersion": 3
+    },
+    "settings": {
+      "repeats": 1,
+      "seed": 7,
+      "concurrency": 1,
+      "timeoutMs": 60000,
+      "arms": [
+        "with_skill",
+        "previous_skill"
+      ],
+      "selection": {
+        "caseIds": [],
+        "tags": []
+      }
+    },
+    "trigger": null,
+    "execution": {
+      "arms": {
+        "with_skill": {
+          "arm": "with_skill",
+          "trials": 1,
+          "scored": 1,
+          "invalid": 0,
+          "invalidByStatus": {},
+          "passed": 1,
+          "passRate": 1,
+          "meanScore": 1,
+          "scoreStdDev": null,
+          "wallTimeMs": {
+            "mean": 16000,
+            "stdDev": null
+          },
+          "tokens": {
+            "trialsReporting": 1,
+            "meanInput": 1000,
+            "meanOutput": 50,
+            "meanTotal": 1050
+          },
+          "premiumRequests": {
+            "total": 0.33,
+            "trialsReporting": 1
+          },
+          "verdicts": {
+            "invoked": 1,
+            "not_invoked": 0,
+            "forced": 0,
+            "unknown": 0
+          },
+          "catalog": {
+            "ok": 1,
+            "notOk": 0
+          },
+          "skillFilesRead": {
+            "trials": 0,
+            "files": []
+          },
+          "activationQuality": {
+            "invoked": {
+              "passed": 1,
+              "failed": 0
+            },
+            "forced": {
+              "passed": 0,
+              "failed": 0
+            },
+            "not_invoked": {
+              "passed": 0,
+              "failed": 0
+            }
+          },
+          "sideEffects": {
+            "trialsWithPermissionDenials": 0,
+            "permissionDenials": 0,
+            "deniedByKind": {},
+            "trialsDeletingFixtureFiles": 0,
+            "deletedFixtureFiles": 0
+          }
+        },
+        "without_skill": null,
+        "previous_skill": {
+          "arm": "previous_skill",
+          "trials": 1,
+          "scored": 1,
+          "invalid": 0,
+          "invalidByStatus": {},
+          "passed": 0,
+          "passRate": 0,
+          "meanScore": 0.5,
+          "scoreStdDev": null,
+          "wallTimeMs": {
+            "mean": 16000,
+            "stdDev": null
+          },
+          "tokens": {
+            "trialsReporting": 1,
+            "meanInput": 1000,
+            "meanOutput": 50,
+            "meanTotal": 1050
+          },
+          "premiumRequests": {
+            "total": 0.33,
+            "trialsReporting": 1
+          },
+          "verdicts": {
+            "invoked": 1,
+            "not_invoked": 0,
+            "forced": 0,
+            "unknown": 0
+          },
+          "catalog": {
+            "ok": 1,
+            "notOk": 0
+          },
+          "skillFilesRead": {
+            "trials": 0,
+            "files": []
+          },
+          "activationQuality": {
+            "invoked": {
+              "passed": 0,
+              "failed": 1
+            },
+            "forced": {
+              "passed": 0,
+              "failed": 0
+            },
+            "not_invoked": {
+              "passed": 0,
+              "failed": 0
+            }
+          },
+          "sideEffects": {
+            "trialsWithPermissionDenials": 0,
+            "permissionDenials": 0,
+            "deniedByKind": {},
+            "trialsDeletingFixtureFiles": 0,
+            "deletedFixtureFiles": 0
+          }
+        }
+      },
+      "cases": [
+        {
+          "caseId": "count-items",
+          "prompt": "Count the items in inventory.csv and save the stock count report.",
+          "tags": [],
+          "arms": {
+            "with_skill": {
+              "trials": 1,
+              "scored": 1,
+              "invalid": 0,
+              "passed": 1,
+              "passRate": 1,
+              "meanScore": 1,
+              "failedChecks": []
+            },
+            "without_skill": null,
+            "previous_skill": {
+              "trials": 1,
+              "scored": 1,
+              "invalid": 0,
+              "passed": 0,
+              "passRate": 0,
+              "meanScore": 0.5,
+              "failedChecks": [
+                {
+                  "id": "item-count",
+                  "type": "json-equals",
+                  "failures": 1,
+                  "of": 1
+                }
+              ]
+            }
+          },
+          "passRateDelta": 1
+        }
+      ],
+      "comparison": {
+        "referenceArm": "previous_skill",
+        "nWithSkill": 1,
+        "nWithoutSkill": 1,
+        "passRateDelta": 1,
+        "meanScoreDelta": 0.5,
+        "wallTimeMeanDeltaMs": 0,
+        "meanTotalTokensDelta": 0,
+        "paired": {
+          "pairs": 1,
+          "withSkillOnlyPassed": 1,
+          "withoutSkillOnlyPassed": 0,
+          "bothPassed": 0,
+          "bothFailed": 0,
+          "unpaired": 0
+        },
+        "armLabels": {
+          "with_skill": "New version",
+          "previous_skill": "Previous version"
+        },
+        "pairedTally": "only the new version passed 1, only the previous version passed 0, both passed 0, neither passed 0"
+      }
+    },
+    "cost": {
+      "premiumRequests": 0.66,
+      "trialsReporting": 2,
+      "trials": 2
+    },
+    "trials": [
+      {
+        "evalId": "count-items",
+        "caseKind": "execution",
+        "arm": "with_skill",
+        "trial": 1,
+        "runId": "execution-version-v1/count-items/with_skill/trial-001",
+        "status": "completed",
+        "valid": true,
+        "invalidReasons": [],
+        "verdict": "invoked",
+        "activationReason": "The model invoked the skill on its own (trigger agent-invoked).",
+        "catalogOk": true,
+        "activationEvidence": [
+          {
+            "name": "stock-count",
+            "trigger": "agent-invoked",
+            "eventId": "evt-6",
+            "invokedAtTurn": 1,
+            "matchesExpected": true
+          }
+        ],
+        "outcome": null,
+        "passed": true,
+        "score": 1,
+        "failedChecks": [],
+        "wallTimeMs": 16000,
+        "totalTokens": 1050,
+        "premiumRequests": 0.33,
+        "permissionDenials": 0,
+        "deniedKinds": {},
+        "skillFilesRead": [],
+        "filesCreated": 1,
+        "filesModified": 0,
+        "deletedFixtureFiles": 0,
+        "runtimeNotStopped": false,
+        "sandboxNotRemoved": false
+      },
+      {
+        "evalId": "count-items",
+        "caseKind": "execution",
+        "arm": "previous_skill",
+        "trial": 1,
+        "runId": "execution-version-v1/count-items/previous_skill/trial-001",
+        "status": "completed",
+        "valid": true,
+        "invalidReasons": [],
+        "verdict": "invoked",
+        "activationReason": "The model invoked the skill on its own (trigger agent-invoked).",
+        "catalogOk": true,
+        "activationEvidence": [
+          {
+            "name": "stock-count",
+            "trigger": "agent-invoked",
+            "eventId": "evt-6",
+            "invokedAtTurn": 1,
+            "matchesExpected": true
+          }
+        ],
+        "outcome": null,
+        "passed": false,
+        "score": 0.5,
+        "failedChecks": [
+          "item-count"
+        ],
+        "wallTimeMs": 16000,
+        "totalTokens": 1050,
+        "premiumRequests": 0.33,
+        "permissionDenials": 0,
+        "deniedKinds": {},
+        "skillFilesRead": [],
+        "filesCreated": 1,
+        "filesModified": 0,
+        "deletedFixtureFiles": 0,
+        "runtimeNotStopped": false,
+        "sandboxNotRemoved": false
+      }
+    ],
+    "caveats": [
+      {
+        "code": "LOW_REPEATS",
+        "severity": "info",
+        "message": "Each case ran 1 time. That is a smoke check; use --repeats 3 or more before comparing anything."
+      }
+    ],
+    "statisticsNote": "These are observed counts. No confidence intervals or significance tests are computed, and trials of one case are repeats of the same prompt, not independent samples."
+  }
+}

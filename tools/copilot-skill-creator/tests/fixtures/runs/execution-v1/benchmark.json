@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "benchmarkId": "execution-v1",
+  "kind": "eval",
+  "tool": {
+    "name": "skillforge",
+    "version": "0.0.0-test"
+  },
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "generatedAt": "2026-01-02T00:00:00.000Z",
+  "status": "complete",
+  "progress": {
+    "planned": 4,
+    "recorded": 4,
+    "missing": 0
+  },
+  "skill": {
+    "name": "demo-skill",
+    "skillMdSha256": "a921e52c09f78c8087f7d27af1fd706bf522b62492ce9df0f25afc96d3bf0fb4",
+    "snapshotSha256": "65a8a12899998dc80eef21992f79192cc18df0daff487c338ab2540d4434194e",
+    "snapshotDir": "candidate.snapshot"
+  },
+  "suite": {
+    "id": "demo-suite",
+    "sha256": "f92f3b93dee07fd6c9faa2205b85a75cfead5436134551a2c7c2dc5a01a92514"
+  },
+  "model": "claude-haiku-4.5",
+  "runtime": {
+    "sdkVersion": "1.0.34",
+    "runtimeVersion": "1.0.112",
+    "protocolVersion": 3
+  },
+  "settings": {
+    "repeats": 1,
+    "seed": 7,
+    "concurrency": 1,
+    "timeoutMs": 5000,
+    "arms": [
+      "with_skill",
+      "without_skill"
+    ],
+    "selection": {
+      "caseIds": [],
+      "tags": []
+    }
+  },
+  "trigger": null,
+  "execution": {
+    "arms": {
+      "with_skill": {
+        "arm": "with_skill",
+        "trials": 2,
+        "scored": 2,
+        "invalid": 0,
+        "invalidByStatus": {},
+        "passed": 2,
+        "passRate": 1,
+        "meanScore": 1,
+        "scoreStdDev": 0,
+        "wallTimeMs": {
+          "mean": 25,
+          "stdDev": 0
+        },
+        "tokens": {
+          "trialsReporting": 2,
+          "meanInput": 1000,
+          "meanOutput": 50,
+          "meanTotal": 1050
+        },
+        "premiumRequests": {
+          "total": 0.66,
+          "trialsReporting": 2
+        },
+        "verdicts": {
+          "invoked": 2,
+          "not_invoked": 0,
+          "forced": 0,
+          "unknown": 0
+        },
+        "catalog": {
+          "ok": 2,
+          "notOk": 0
+        },
+        "skillFilesRead": {
+          "trials": 0,
+          "files": []
+        },
+        "activationQuality": {
+          "invoked": {
+            "passed": 2,
+            "failed": 0
+          },
+          "forced": {
+            "passed": 0,
+            "failed": 0
+          },
+          "not_invoked": {
+            "passed": 0,
+            "failed": 0
+          }
+        },
+        "sideEffects": {
+          "trialsWithPermissionDenials": 0,
+          "permissionDenials": 0,
+          "deniedByKind": {},
+          "trialsDeletingFixtureFiles": 0,
+          "deletedFixtureFiles": 0
+        }
+      },
+      "without_skill": {
+        "arm": "without_skill",
+        "trials": 2,
+        "scored": 2,
+        "invalid": 0,
+        "invalidByStatus": {},
+        "passed": 1,
+        "passRate": 0.5,
+        "meanScore": 0.8333333333333333,
+        "scoreStdDev": 0.23570226039551587,
+        "wallTimeMs": {
+          "mean": 25,
+          "stdDev": 0
+        },
+        "tokens": {
+          "trialsReporting": 2,
+          "meanInput": 1000,
+          "meanOutput": 50,
+          "meanTotal": 1050
+        },
+        "premiumRequests": {
+          "total": 0.66,
+          "trialsReporting": 2
+        },
+        "verdicts": {
+          "invoked": 0,
+          "not_invoked": 2,
+          "forced": 0,
+          "unknown": 0
+        },
+        "catalog": {
+          "ok": 2,
+          "notOk": 0
+        },
+        "skillFilesRead": {
+          "trials": 0,
+          "files": []
+        },
+        "activationQuality": {
+          "invoked": {
+            "passed": 0,
+            "failed": 0
+          },
+          "forced": {
+            "passed": 0,
+            "failed": 0
+          },
+          "not_invoked": {
+            "passed": 1,
+            "failed": 1
+          }
+        },
+        "sideEffects": {
+          "trialsWithPermissionDenials": 0,
+          "permissionDenials": 0,
+          "deniedByKind": {},
+          "trialsDeletingFixtureFiles": 0,
+          "deletedFixtureFiles": 0
+        }
+      }
+    },
+    "cases": [
+      {
+        "caseId": "exec-1",
+        "prompt": "Produce the demo report from data.csv.",
+        "tags": [],
+        "arms": {
+          "with_skill": {
+            "trials": 1,
+            "scored": 1,
+            "invalid": 0,
+            "passed": 1,
+            "passRate": 1,
+            "meanScore": 1,
+            "failedChecks": []
+          },
+          "without_skill": {
+            "trials": 1,
+            "scored": 1,
+            "invalid": 0,
+            "passed": 0,
+            "passRate": 0,
+            "meanScore": 0.6666666666666666,
+            "failedChecks": [
+              {
+                "id": "total-is-two",
+                "type": "json-equals",
+                "failures": 1,
+                "of": 1
+              }
+            ]
+          }
+        },
+        "passRateDelta": 1
+      },
+      {
+        "caseId": "exec-2",
+        "prompt": "Produce the demo report from data.csv. Set total to 2.",
+        "tags": [],
+        "arms": {
+          "with_skill": {
+            "trials": 1,
+            "scored": 1,
+            "invalid": 0,
+            "passed": 1,
+            "passRate": 1,
+            "meanScore": 1,
+            "failedChecks": []
+          },
+          "without_skill": {
+            "trials": 1,
+            "scored": 1,
+            "invalid": 0,
+            "passed": 1,
+            "passRate": 1,
+            "meanScore": 1,
+            "failedChecks": []
+          }
+        },
+        "passRateDelta": 0
+      }
+    ],
+    "comparison": {
+      "nWithSkill": 2,
+      "nWithoutSkill": 2,
+      "passRateDelta": 0.5,
+      "meanScoreDelta": 0.16666666666666674,
+      "wallTimeMeanDeltaMs": 0,
+      "meanTotalTokensDelta": 0,
+      "paired": {
+        "pairs": 2,
+        "withSkillOnlyPassed": 1,
+        "withoutSkillOnlyPassed": 0,
+        "bothPassed": 1,
+        "bothFailed": 0,
+        "unpaired": 0
+      }
+    }
+  },
+  "cost": {
+    "premiumRequests": 1.32,
+    "trialsReporting": 4,
+    "trials": 4
+  },
+  "trials": [
+    {
+      "evalId": "exec-1",
+      "caseKind": "execution",
+      "arm": "with_skill",
+      "trial": 1,
+      "runId": "execution-v1/exec-1/with_skill/trial-001",
+      "status": "completed",
+      "valid": true,
+      "invalidReasons": [],
+      "verdict": "invoked",
+      "activationReason": "The model invoked the skill on its own (trigger agent-invoked).",
+      "catalogOk": true,
+      "activationEvidence": [
+        {
+          "name": "demo-skill",
+          "trigger": "agent-invoked",
+          "eventId": "evt-6",
+          "invokedAtTurn": 1,
+          "matchesExpected": true
+        }
+      ],
+      "outcome": null,
+      "passed": true,
+      "score": 1,
+      "failedChecks": [],
+      "wallTimeMs": 25,
+      "totalTokens": 1050,
+      "premiumRequests": 0.33,
+      "permissionDenials": 0,
+      "deniedKinds": {},
+      "skillFilesRead": [],
+      "filesCreated": 1,
+      "filesModified": 0,
+      "deletedFixtureFiles": 0,
+      "runtimeNotStopped": false,
+      "sandboxNotRemoved": false
+    },
+    {
+      "evalId": "exec-1",
+      "caseKind": "execution",
+      "arm": "without_skill",
+      "trial": 1,
+      "runId": "execution-v1/exec-1/without_skill/trial-001",
+      "status": "completed",
+      "valid": true,
+      "invalidReasons": [],
+      "verdict": "not_invoked",
+      "activationReason": "No skill was visible and none was activated.",
+      "catalogOk": true,
+      "activationEvidence": [],
+      "outcome": null,
+      "passed": false,
+      "score": 0.6666666666666666,
+      "failedChecks": [
+        "total-is-two"
+      ],
+      "wallTimeMs": 25,
+      "totalTokens": 1050,
+      "premiumRequests": 0.33,
+      "permissionDenials": 0,
+      "deniedKinds": {},
+      "skillFilesRead": [],
+      "filesCreated": 1,
+      "filesModified": 0,
+      "deletedFixtureFiles": 0,
+      "runtimeNotStopped": false,
+      "sandboxNotRemoved": false
+    },
+    {
+      "evalId": "exec-2",
+      "caseKind": "execution",
+      "arm": "with_skill",
+      "trial": 1,
+      "runId": "execution-v1/exec-2/with_skill/trial-001",
+      "status": "completed",
+      "valid": true,
+      "invalidReasons": [],
+      "verdict": "invoked",
+      "activationReason": "The model invoked the skill on its own (trigger agent-invoked).",
+      "catalogOk": true,
+      "activationEvidence": [
+        {
+          "name": "demo-skill",
+          "trigger": "agent-invoked",
+          "eventId": "evt-6",
+          "invokedAtTurn": 1,
+          "matchesExpected": true
+        }
+      ],
+      "outcome": null,
+      "passed": true,
+      "score": 1,
+      "failedChecks": [],
+      "wallTimeMs": 25,
+      "totalTokens": 1050,
+      "premiumRequests": 0.33,
+      "permissionDenials": 0,
+      "deniedKinds": {},
+      "skillFilesRead": [],
+      "filesCreated": 1,
+      "filesModified": 0,
+      "deletedFixtureFiles": 0,
+      "runtimeNotStopped": false,
+      "sandboxNotRemoved": false
+    },
+    {
+      "evalId": "exec-2",
+      "caseKind": "execution",
+      "arm": "without_skill",
+      "trial": 1,
+      "runId": "execution-v1/exec-2/without_skill/trial-001",
+      "status": "completed",
+      "valid": true,
+      "invalidReasons": [],
+      "verdict": "not_invoked",
+      "activationReason": "No skill was visible and none was activated.",
+      "catalogOk": true,
+      "activationEvidence": [],
+      "outcome": null,
+      "passed": true,
+      "score": 1,
+      "failedChecks": [],
+      "wallTimeMs": 25,
+      "totalTokens": 1050,
+      "premiumRequests": 0.33,
+      "permissionDenials": 0,
+      "deniedKinds": {},
+      "skillFilesRead": [],
+      "filesCreated": 1,
+      "filesModified": 0,
+      "deletedFixtureFiles": 0,
+      "runtimeNotStopped": false,
+      "sandboxNotRemoved": false
+    }
+  ],
+  "caveats": [
+    {
+      "code": "LOW_REPEATS",
+      "severity": "info",
+      "message": "Each case ran 1 time. That is a smoke check; use --repeats 3 or more before comparing anything."
+    }
+  ],
+  "statisticsNote": "These are observed counts. No confidence intervals or significance tests are computed, and trials of one case are repeats of the same prompt, not independent samples.",
+  "artifacts": {
+    "interruptedTrials": [],
+    "warnings": []
+  }
+}

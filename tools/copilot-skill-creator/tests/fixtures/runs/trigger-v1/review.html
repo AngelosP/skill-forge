@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skillforge benchmark trigger-v1</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0;
+  --panel: #f6f8fa; --code: #eaeef2; --warn-bg: #fff8c5; --warn: #9a6700; --bad: #a40e26; --good: #116329; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1;
+  --line: #3d444d; --panel: #151b23; --code: #262c36; --warn-bg: #272115; --warn: #d29922;
+  --bad: #ff7b72; --good: #7ee787; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+h2 { font-size: 1.2rem; margin: 32px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+h4 { font-size: 1rem; margin: 0 0 6px; }
+h5 { font-size: .9rem; margin: 12px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+p { margin: 6px 0; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+th, td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: var(--panel); font-weight: 600; }
+code, pre { font: 13px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+code { background: var(--code); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px;
+  margin: 6px 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 480px; }
+.muted { color: var(--muted); }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 6px 12px; margin: 6px 0; }
+.notice.info { border-left-color: var(--line); background: var(--panel); }
+.pill { display: inline-block; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 12px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+.pill.good { border-color: var(--good); color: var(--good); }
+.pill.bad { border-color: var(--bad); color: var(--bad); }
+.pill.warn { border-color: var(--warn); color: var(--warn); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 12px; margin: 8px 0 16px; }
+.trial { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px 12px; background: var(--panel); min-width: 0; }
+.trial table { background: var(--bg); }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 6px 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+summary { cursor: pointer; }
+nav a { margin-right: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Skillforge benchmark</h1>
+<p class="muted"><code>trigger-v1</code></p>
+<nav><a href="#questions">Six questions</a><a href="#results">Results</a><a href="#cases">Cases and trials</a><a href="#about">About these numbers</a></nav>
+<h2 id="overview">Read this first</h2>
+<div class="notice info"><strong>Note:</strong> Each case ran 1 time. That is a smoke check; use --repeats 3 or more before comparing anything.</div><div class="notice info"><strong>Note:</strong> Only 2 trigger cases; about 20 mixed positive and negative prompts are recommended.</div>
+<dl class="facts"><dt>Kind</dt><dd>Trigger test</dd><dt>Status</dt><dd>complete: 2 trials recorded</dd><dt>Skill</dt><dd><code>demo-skill</code>, SKILL.md sha256 <code>a921e52c09f7</code></dd><dt>Suite</dt><dd><code>demo-suite</code>, sha256 <code>336f2d0d07cd</code></dd><dt>Model</dt><dd><code>claude-haiku-4.5</code></dd><dt>Runtime</dt><dd>SDK 1.0.34, runtime 1.0.112, protocol 3</dd><dt>Settings</dt><dd>1 repeat, seed 7, concurrency 1, timeout 5.0 s, arms with_skill, selection all cases</dd><dt>Premium requests</dt><dd>0.66 (reported by 2 of 2 trials)</dd><dt>Started</dt><dd>2026-01-01T00:00:00.000Z</dd><dt>Report generated</dt><dd>2026-01-02T00:00:00.000Z</dd><dt>Tool</dt><dd>skillforge 0.0.0-test</dd></dl>
+
+<h2 id="questions">Six separate questions</h2>
+<p class="muted">Each is answered on its own and they are deliberately not combined into one quality score.</p>
+<table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Basis and limits</th></tr></thead><tbody><tr><td><strong>Was the skill offered to the model?</strong></td><td>In all 2 with-skill trials the runtime listed exactly the expected skill.</td><td><span class="muted">Each trial&#39;s run.json records the runtime&#39;s skill catalog.</span></td></tr><tr><td><strong>Was the skill actually invoked?</strong></td><td>Across 2 valid with-skill trials: invoked in 1, not invoked in 1.</td><td><span class="muted">The runtime&#39;s skill.invoked events, shown under each trial. A skill that was injected rather than chosen (forced) is not counted as triggering.</span></td></tr><tr><td><strong>Did it use the skill&#39;s own files?</strong></td><td>0 of 1 trial that used the skill also read a file from its folder.</td><td><span class="muted">Successful view calls on files inside the skill folder. Reading a file does not show its instructions were followed.</span></td></tr><tr><td><strong>Did it complete the task?</strong></td><td>Not measured: a trigger test checks activation, not whether the task was done.</td><td><span class="muted">An A/B evaluation (skillforge eval run) checks the files each run produces.</span></td></tr><tr><td><strong>Did it do better than no skill?</strong></td><td>Not measured: a trigger test has no baseline arm.</td><td><span class="muted">An A/B evaluation (skillforge eval run) runs each case with and without the skill.</span></td></tr><tr><td><strong>Did it cause side effects?</strong></td><td>No permission request was denied; in the trials&#39; sandbox workspaces: 0 files created, 0 modified, no fixture file deleted.</td><td><span class="muted">What the permission callback and the workspace comparison observed. The counts describe each trial&#39;s own disposable workspace; the source fixture is checked again after every trial, and a trial that changed it is reported as invalid. This is not an operating-system sandbox audit.</span></td></tr></tbody></table>
+<h2 id="results">Results</h2>
+
+<h3>Trigger results</h3>
+<p>2 of 2 trials were graded. Forced trials (0) and invalid trials (0) are reported but never enter the matrix. A metric shows n/a where its denominator is zero.</p>
+<table><thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Basis</th></tr></thead><tbody><tr><td>Precision</td><td>100%</td><td>TP / (TP + FP) = 1 / 1</td></tr><tr><td>Recall</td><td>100%</td><td>TP / (TP + FN) = 1 / 1</td></tr><tr><td>Specificity</td><td>100%</td><td>TN / (TN + FP) = 1 / 1</td></tr><tr><td>F1</td><td>100%</td><td>2 TP / (2 TP + FP + FN) = 2 / 2</td></tr></tbody></table>
+<table><thead><tr><th scope="col"></th><th scope="col">Skill invoked</th><th scope="col">Skill not invoked</th></tr></thead><tbody><tr><td>Should invoke</td><td>TP 1</td><td>FN 0</td></tr><tr><td>Should not invoke</td><td>FP 0</td><td>TN 1</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Case</th><th scope="col">Should invoke</th><th scope="col">Invoked</th><th scope="col">Not invoked</th><th scope="col">Forced</th><th scope="col">Invalid</th><th scope="col">As expected</th><th scope="col">Pattern</th></tr></thead><tbody><tr><td><code>t-pos</code></td><td>yes</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1/1</td><td>always</td></tr><tr><td><code>t-neg</code></td><td>no</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1/1</td><td>never</td></tr></tbody></table>
+
+
+<h2 id="cases">Cases and trials</h2>
+<p class="muted">Each card is one trial. Nothing here is marked as correct on the strength of a final answer: a trigger result comes only from the runtime&#39;s skill.invoked events.</p>
+<section>
+<h3><code>t-pos</code> <span class="pill">trigger</span></h3>
+
+<pre>Build the demo report from the CSV export.</pre>
+<p><strong>Expected:</strong> the skill should be invoked.</p>
+<div class="pair">
+<article class="trial">
+<h4>With skill, trial 1 <span class="pill good">TP</span></h4>
+<dl class="facts"><dt>Run status</dt><dd>completed</dd><dt>Valid for scoring</dt><dd>yes</dd><dt>Skill activation</dt><dd>invoked: The model invoked the skill on its own (trigger agent-invoked).</dd><dt>Skill files read</dt><dd>none</dd><dt>Result</dt><dd>TP: the skill was expected and was invoked</dd><dt>Time, tokens, premium</dt><dd>0.0 s, 1,050 tokens, 0.33 premium requests</dd><dt>Hashes</dt><dd>prompt <code>ce07a7b79aac</code>, skill <code>65a8a1289999</code>, fixture <code>n/a</code></dd></dl>
+<h5>skill.invoked events</h5>
+<table><thead><tr><th scope="col">Skill</th><th scope="col">How</th><th scope="col">Event</th><th scope="col">Turn</th><th scope="col">Time</th><th scope="col">As expected</th><th scope="col">Content sha256</th></tr></thead><tbody><tr><td><code>demo-skill</code></td><td>agent-invoked</td><td><code>evt-6</code></td><td>1</td><td>2026-01-01T00:00:06.000Z</td><td>yes</td><td><code>20b490b39b1a</code></td></tr></tbody></table>
+<p class="muted">The runtime&#39;s own skill list agrees.</p>
+
+<h5>Files</h5>
+<p class="muted">The run created or changed no files.</p>
+<h5>Permissions and tools</h5>
+<p>0 permission requests: 0 approved, 0 rejected. 1 tool call, 0 failed: skill ×1.</p>
+
+
+<details><summary>Tool and activity trace</summary><pre># Trial transcript: trigger-v1/t-pos/with_skill/trial-001
+
+| | |
+| --- | --- |
+| Case | `t-pos` (trigger) |
+| Arm | with_skill |
+| Trial | 1 |
+| Model | claude-haiku-4.5 |
+| Run status | completed |
+| Valid for scoring | yes |
+| Skill activation | invoked – The model invoked the skill on its own (trigger agent-invoked). |
+
+## Prompt
+
+```text
+Build the demo report from the CSV export.
+```
+
+## What happened
+
+### 2026-01-01T00:00:04.000Z — tool `skill` (ok)
+
+```json
+{
+  &quot;skill&quot;: &quot;demo-skill&quot;
+}
+```
+
+Result (preview):
+
+```text
+Skill loaded
+```
+
+### 2026-01-01T00:00:08.000Z — assistant
+
+```text
+Done.
+```
+
+## Permission decisions
+
+None were requested.
+
+## Final answer
+
+```text
+Done.
+```
+</pre></details>
+</article></div></section><section>
+<h3><code>t-neg</code> <span class="pill">trigger</span></h3>
+
+<pre>What is the capital of France?</pre>
+<p><strong>Expected:</strong> the skill should not be invoked.</p>
+<div class="pair">
+<article class="trial">
+<h4>With skill, trial 1 <span class="pill good">TN</span></h4>
+<dl class="facts"><dt>Run status</dt><dd>completed</dd><dt>Valid for scoring</dt><dd>yes</dd><dt>Skill activation</dt><dd>not invoked: The run completed without the skill being invoked.</dd><dt>Skill files read</dt><dd>none</dd><dt>Result</dt><dd>TN: the skill was not expected and was not invoked</dd><dt>Time, tokens, premium</dt><dd>0.0 s, 1,050 tokens, 0.33 premium requests</dd><dt>Hashes</dt><dd>prompt <code>115049a29853</code>, skill <code>65a8a1289999</code>, fixture <code>n/a</code></dd></dl>
+<h5>skill.invoked events</h5>
+<p class="muted">No skill.invoked event was recorded.</p>
+<p class="muted">The runtime&#39;s own skill list agrees.</p>
+
+<h5>Files</h5>
+<p class="muted">The run created or changed no files.</p>
+<h5>Permissions and tools</h5>
+<p>0 permission requests: 0 approved, 0 rejected. 0 tool calls, 0 failed.</p>
+
+
+<details><summary>Tool and activity trace</summary><pre># Trial transcript: trigger-v1/t-neg/with_skill/trial-001
+
+| | |
+| --- | --- |
+| Case | `t-neg` (trigger) |
+| Arm | with_skill |
+| Trial | 1 |
+| Model | claude-haiku-4.5 |
+| Run status | completed |
+| Valid for scoring | yes |
+| Skill activation | not_invoked – The run completed without the skill being invoked. |
+
+## Prompt
+
+```text
+What is the capital of France?
+```
+
+## What happened
+
+### 2026-01-01T00:00:05.000Z — assistant
+
+```text
+Done.
+```
+
+## Permission decisions
+
+None were requested.
+
+## Final answer
+
+```text
+Done.
+```
+</pre></details>
+</article></div></section>
+<h2 id="about">About these numbers</h2>
+<p>These are observed counts. No confidence intervals or significance tests are computed, and trials of one case are repeats of the same prompt, not independent samples.</p>
+<p class="muted">Derived from the run artifacts in this folder (manifest.json, and each trial's run.json and grading.json). <code>skillforge report</code> regenerates it.</p></main>
+</body>
+</html>

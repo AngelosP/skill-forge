@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skillforge benchmark execution-v1</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0;
+  --panel: #f6f8fa; --code: #eaeef2; --warn-bg: #fff8c5; --warn: #9a6700; --bad: #a40e26; --good: #116329; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1;
+  --line: #3d444d; --panel: #151b23; --code: #262c36; --warn-bg: #272115; --warn: #d29922;
+  --bad: #ff7b72; --good: #7ee787; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+h2 { font-size: 1.2rem; margin: 32px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+h4 { font-size: 1rem; margin: 0 0 6px; }
+h5 { font-size: .9rem; margin: 12px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+p { margin: 6px 0; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+th, td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+th { background: var(--panel); font-weight: 600; }
+code, pre { font: 13px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+code { background: var(--code); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px;
+  margin: 6px 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 480px; }
+.muted { color: var(--muted); }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 6px 12px; margin: 6px 0; }
+.notice.info { border-left-color: var(--line); background: var(--panel); }
+.pill { display: inline-block; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 12px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+.pill.good { border-color: var(--good); color: var(--good); }
+.pill.bad { border-color: var(--bad); color: var(--bad); }
+.pill.warn { border-color: var(--warn); color: var(--warn); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 12px; margin: 8px 0 16px; }
+.trial { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px 12px; background: var(--panel); min-width: 0; }
+.trial table { background: var(--bg); }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 6px 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+summary { cursor: pointer; }
+nav a { margin-right: 14px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Skillforge benchmark</h1>
+<p class="muted"><code>execution-v1</code></p>
+<nav><a href="#questions">Six questions</a><a href="#results">Results</a><a href="#cases">Cases and trials</a><a href="#about">About these numbers</a></nav>
+<h2 id="overview">Read this first</h2>
+<div class="notice info"><strong>Note:</strong> Each case ran 1 time. That is a smoke check; use --repeats 3 or more before comparing anything.</div>
+<dl class="facts"><dt>Kind</dt><dd>A/B evaluation</dd><dt>Status</dt><dd>complete: 4 trials recorded</dd><dt>Skill</dt><dd><code>demo-skill</code>, SKILL.md sha256 <code>a921e52c09f7</code></dd><dt>Suite</dt><dd><code>demo-suite</code>, sha256 <code>f92f3b93dee0</code></dd><dt>Model</dt><dd><code>claude-haiku-4.5</code></dd><dt>Runtime</dt><dd>SDK 1.0.34, runtime 1.0.112, protocol 3</dd><dt>Settings</dt><dd>1 repeat, seed 7, concurrency 1, timeout 5.0 s, arms with_skill, without_skill, selection all cases</dd><dt>Premium requests</dt><dd>1.32 (reported by 4 of 4 trials)</dd><dt>Started</dt><dd>2026-01-01T00:00:00.000Z</dd><dt>Report generated</dt><dd>2026-01-02T00:00:00.000Z</dd><dt>Tool</dt><dd>skillforge 0.0.0-test</dd></dl>
+
+<h2 id="questions">Six separate questions</h2>
+<p class="muted">Each is answered on its own and they are deliberately not combined into one quality score.</p>
+<table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Basis and limits</th></tr></thead><tbody><tr><td><strong>Was the skill offered to the model?</strong></td><td>In all 2 with-skill trials the runtime listed exactly the expected skill.</td><td><span class="muted">Each trial&#39;s run.json records the runtime&#39;s skill catalog.</span></td></tr><tr><td><strong>Was the skill actually invoked?</strong></td><td>Across 2 valid with-skill trials: invoked in 2, not invoked in 0.</td><td><span class="muted">The runtime&#39;s skill.invoked events, shown under each trial. A skill that was injected rather than chosen (forced) is not counted as triggering.</span></td></tr><tr><td><strong>Did it use the skill&#39;s own files?</strong></td><td>0 of 2 trials that used the skill also read a file from its folder.</td><td><span class="muted">Successful view calls on files inside the skill folder. Reading a file does not show its instructions were followed.</span></td></tr><tr><td><strong>Did it complete the task?</strong></td><td>With the skill, 2 of 2 scored trials passed every check (100%).</td><td><span class="muted">Deterministic checks on the files the run produced, listed under each trial. A final answer alone never counts as success.</span></td></tr><tr><td><strong>Did it do better than no skill?</strong></td><td>Pass rate 100% with the skill and 50% without (+50 pp), from 2 and 2 scored trials. Of 2 paired (case, trial) comparisons: only the skill passed in 1, only the baseline in 0, both in 1, neither in 0.</td><td><span class="muted">Pass rates of the two arms over the same cases. Observed counts only: no significance is claimed.</span></td></tr><tr><td><strong>Did it cause side effects?</strong></td><td>No permission request was denied; in the trials&#39; sandbox workspaces: 4 files created, 0 modified, no fixture file deleted.</td><td><span class="muted">What the permission callback and the workspace comparison observed. The counts describe each trial&#39;s own disposable workspace; the source fixture is checked again after every trial, and a trial that changed it is reported as invalid. This is not an operating-system sandbox audit.</span></td></tr></tbody></table>
+<h2 id="results">Results</h2>
+
+
+<h3>Evaluation results</h3>
+<table><thead><tr><th scope="col"></th><th scope="col">With skill</th><th scope="col">Without skill</th></tr></thead><tbody><tr><td>Trials</td><td>2</td><td>2</td></tr><tr><td>Scored (valid)</td><td>2</td><td>2</td></tr><tr><td>Invalid, not scored</td><td>0</td><td>0</td></tr><tr><td>Passed every check</td><td>2/2 (100%)</td><td>1/2 (50%)</td></tr><tr><td>Mean score (share of checks passed)</td><td>1.00</td><td>0.83</td></tr><tr><td>Mean wall time (scored trials)</td><td>0.0 s</td><td>0.0 s</td></tr><tr><td>Mean tokens (trials reporting)</td><td>1,050</td><td>1,050</td></tr><tr><td>Skill activation (all trials)</td><td>invoked 2, not invoked 0, forced 0, unknown 0</td><td>invoked 0, not invoked 2, forced 0, unknown 0</td></tr></tbody></table>
+<h3>With skill compared with without</h3><table><thead><tr><th scope="col"></th><th scope="col">Difference (with minus without)</th></tr></thead><tbody><tr><td>Pass rate</td><td>+50 pp</td></tr><tr><td>Mean score</td><td>+0.17</td></tr><tr><td>Mean wall time</td><td>0.0 s</td></tr><tr><td>Mean tokens</td><td>0</td></tr><tr><td>Paired (case, trial) comparisons</td><td>2 pairs: only the skill passed 1, only the baseline passed 0, both passed 1, neither passed 0; 0 could not be paired</td></tr></tbody></table>
+<table><thead><tr><th scope="col">Case</th><th scope="col">With skill</th><th scope="col">Without skill</th><th scope="col">Difference</th><th scope="col">Checks that failed (with skill)</th></tr></thead><tbody><tr><td><code>exec-1</code></td><td>1/1 (100%)</td><td>0/1 (0%)</td><td>+100 pp</td><td>none</td></tr><tr><td><code>exec-2</code></td><td>1/1 (100%)</td><td>1/1 (100%)</td><td>0 pp</td><td>none</td></tr></tbody></table>
+
+<h2 id="cases">Cases and trials</h2>
+<p class="muted">The two arms of a trial sit side by side. Nothing here is marked as passed on the strength of a final answer: a result comes only from the checks.</p>
+<section>
+<h3><code>exec-1</code> <span class="pill">execution</span></h3>
+
+<pre>Produce the demo report from data.csv.</pre>
+<p><strong>Expected:</strong> the run produces the files below, and every check passes.</p><ul><li>produces <code>report.json</code></li><li><code>has-report</code> (file-exists) on <code>report.json</code></li><li><code>total-is-two</code> (json-equals) on <code>report.json</code></li></ul>
+<p class="muted">Fixture: <code>fixtures/data</code></p><div class="pair">
+<article class="trial">
+<h4>With skill, trial 1 <span class="pill good">✓ passed every check</span></h4>
+<dl class="facts"><dt>Run status</dt><dd>completed</dd><dt>Valid for scoring</dt><dd>yes</dd><dt>Skill activation</dt><dd>invoked: The model invoked the skill on its own (trigger agent-invoked).</dd><dt>Skill files read</dt><dd>none</dd><dt>Result</dt><dd>3 of 3 checks passed</dd><dt>Time, tokens, premium</dt><dd>0.0 s, 1,050 tokens, 0.33 premium requests</dd><dt>Hashes</dt><dd>prompt <code>4e4dfa979937</code>, skill <code>65a8a1289999</code>, fixture <code>38663d62d30d</code></dd></dl>
+<h5>skill.invoked events</h5>
+<table><thead><tr><th scope="col">Skill</th><th scope="col">How</th><th scope="col">Event</th><th scope="col">Turn</th><th scope="col">Time</th><th scope="col">As expected</th><th scope="col">Content sha256</th></tr></thead><tbody><tr><td><code>demo-skill</code></td><td>agent-invoked</td><td><code>evt-6</code></td><td>1</td><td>2026-01-01T00:00:06.000Z</td><td>yes</td><td><code>20b490b39b1a</code></td></tr></tbody></table>
+<p class="muted">The runtime&#39;s own skill list agrees.</p>
+<h5>Checks</h5><table><thead><tr><th scope="col">Check</th><th scope="col">Type</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody><tr><td><code>artifact:report.json</code></td><td>expected-artifact</td><td>✓ passed</td><td>report.json was produced (created)</td></tr><tr><td><code>has-report</code></td><td>file-exists</td><td>✓ passed</td><td>report.json exists (11 bytes)</td></tr><tr><td><code>total-is-two</code></td><td>json-equals</td><td>✓ passed</td><td>report.json at &quot;/total&quot; equals 2</td></tr></tbody></table>
+<h5>Files</h5>
+<table><thead><tr><th scope="col">File</th><th scope="col">Status</th><th scope="col">Bytes</th><th scope="col">sha256</th></tr></thead><tbody><tr><td><code>data.csv</code></td><td>unchanged</td><td>16</td><td><code>87477bae3e1f</code></td></tr><tr><td><code>report.json</code></td><td>created</td><td>11</td><td><code>3aefbf1f1cb0</code></td></tr></tbody></table>
+<h5>Permissions and tools</h5>
+<p>1 permission request: 1 approved, 0 rejected. 2 tool calls, 0 failed: skill ×1, create ×1.</p>
+
+
+<details><summary>Tool and activity trace</summary><pre># Trial transcript: execution-v1/exec-1/with_skill/trial-001
+
+| | |
+| --- | --- |
+| Case | `exec-1` (execution) |
+| Arm | with_skill |
+| Trial | 1 |
+| Model | claude-haiku-4.5 |
+| Run status | completed |
+| Valid for scoring | yes |
+| Skill activation | invoked – The model invoked the skill on its own (trigger agent-invoked). |
+
+## Prompt
+
+```text
+Produce the demo report from data.csv.
+```
+
+## What happened
+
+### 2026-01-01T00:00:04.000Z — tool `skill` (ok)
+
+```json
+{
+  &quot;skill&quot;: &quot;demo-skill&quot;
+}
+```
+
+Result (preview):
+
+```text
+Skill loaded
+```
+
+### 2026-01-01T00:00:08.000Z — tool `create` (ok)
+
+```json
+{
+  &quot;path&quot;: &quot;report.json&quot;,
+  &quot;file_text&quot;: &quot;{\&quot;total\&quot;:2}&quot;
+}
+```
+
+Result (preview):
+
+```text
+Created file
+```
+
+### 2026-01-01T00:00:12.000Z — assistant
+
+```text
+Wrote the demo report.
+```
+
+## Permission decisions
+
+| Time | Kind | Target | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 2026-01-01T00:00:00.000Z | write | &lt;sandbox&gt;\ws\report.json | approved | write inside the workspace |
+
+## Final answer
+
+```text
+Wrote the demo report.
+```
+</pre></details>
+</article>
+<article class="trial">
+<h4>Without skill, trial 1 <span class="pill bad">✗ failed a check</span></h4>
+<dl class="facts"><dt>Run status</dt><dd>completed</dd><dt>Valid for scoring</dt><dd>yes</dd><dt>Skill activation</dt><dd>not invoked: No skill was visible and none was activated.</dd><dt>Result</dt><dd>2 of 3 checks passed</dd><dt>Time, tokens, premium</dt><dd>0.0 s, 1,050 tokens, 0.33 premium requests</dd><dt>Hashes</dt><dd>prompt <code>4e4dfa979937</code>, skill <code>n/a</code>, fixture <code>38663d62d30d</code></dd></dl>
+<h5>skill.invoked events</h5>
+<p class="muted">No skill.invoked event was recorded.</p>
+<p class="muted">The runtime&#39;s own skill list agrees.</p>
+<h5>Checks</h5><table><thead><tr><th scope="col">Check</th><th scope="col">Type</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody><tr><td><code>artifact:report.json</code></td><td>expected-artifact</td><td>✓ passed</td><td>report.json was produced (created)</td></tr><tr><td><code>has-report</code></td><td>file-exists</td><td>✓ passed</td><td>report.json exists (11 bytes)</td></tr><tr><td><code>total-is-two</code></td><td>json-equals</td><td>✗ failed</td><td>report.json at &quot;/total&quot; is 0, expected 2 (first difference: expected 2, got 0)</td></tr></tbody></table>
+<h5>Files</h5>
+<table><thead><tr><th scope="col">File</th><th scope="col">Status</th><th scope="col">Bytes</th><th scope="col">sha256</th></tr></thead><tbody><tr><td><code>data.csv</code></td><td>unchanged</td><td>16</td><td><code>87477bae3e1f</code></td></tr><tr><td><code>report.json</code></td><td>created</td><td>11</td><td><code>31f48ed33afe</code></td></tr></tbody></table>
+<h5>Permissions and tools</h5>
+<p>1 permission request: 1 approved, 0 rejected. 1 tool call, 0 failed: create ×1.</p>
+
+
+<details><summary>Tool and activity trace</summary><pre># Trial transcript: execution-v1/exec-1/without_skill/trial-001
+
+| | |
+| --- | --- |
+| Case | `exec-1` (execution) |
+| Arm | without_skill |
+| Trial | 1 |
+| Model | claude-haiku-4.5 |
+| Run status | completed |
+| Valid for scoring | yes |
+| Skill activation | not_invoked – No skill was visible and none was activated. |
+
+## Prompt
+
+```text
+Produce the demo report from data.csv.
+```
+
+## What happened
+
+### 2026-01-01T00:00:05.000Z — tool `create` (ok)
+
+```json
+{
+  &quot;path&quot;: &quot;report.json&quot;,
+  &quot;file_text&quot;: &quot;{\&quot;total\&quot;:0}&quot;
+}
+```
+
+Result (preview):
+
+```text
+Created file
+```
+
+### 2026-01-01T00:00:09.000Z — assistant
+
+```text
+Wrote the demo report.
+```
+
+## Permission decisions
+
+| Time | Kind | Target | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 2026-01-01T00:00:00.000Z | write | &lt;sandbox&gt;\ws\report.json | approved | write inside the workspace |
+
+## Final answer
+
+```text
+Wrote the demo report.
+```
+</pre></details>
+</article></div></section><section>
+<h3><code>exec-2</code> <span class="pill">execution</span></h3>
+
+<pre>Produce the demo report from data.csv. Set total to 2.</pre>
+<p><strong>Expected:</strong> the run produces the files below, and every check passes.</p><ul><li>produces <code>report.json</code></li><li><code>has-report</code> (file-exists) on <code>report.json</code></li><li><code>total-is-two</code> (json-equals) on <code>report.json</code></li></ul>
+<p class="muted">Fixture: <code>fixtures/data</code></p><div class="pair">
+<article class="trial">
+<h4>With skill, trial 1 <span class="pill good">✓ passed every check</span></h4>
+<dl class="facts"><dt>Run status</dt><dd>completed</dd><dt>Valid for scoring</dt><dd>yes</dd><dt>Skill activation</dt><dd>invoked: The model invoked the skill on its own (trigger agent-invoked).</dd><dt>Skill files read</dt><dd>none</dd><dt>Result</dt><dd>3 of 3 checks passed</dd><dt>Time, tokens, premium</dt><dd>0.0 s, 1,050 tokens, 0.33 premium requests</dd><dt>Hashes</dt><dd>prompt <code>ce2a7f33e183</code>, skill <code>65a8a1289999</code>, fixture <code>38663d62d30d</code></dd></dl>
+<h5>skill.invoked events</h5>
+<table><thead><tr><th scope="col">Skill</th><th scope="col">How</th><th scope="col">Event</th><th scope="col">Turn</th><th scope="col">Time</th><th scope="col">As expected</th><th scope="col">Content sha256</th></tr></thead><tbody><tr><td><code>demo-skill</code></td><td>agent-invoked</td><td><code>evt-6</code></td><td>1</td><td>2026-01-01T00:00:06.000Z</td><td>yes</td><td><code>20b490b39b1a</code></td></tr></tbody></table>
+<p class="muted">The runtime&#39;s own skill list agrees.</p>
+<h5>Checks</h5><table><thead><tr><th scope="col">Check</th><th scope="col">Type</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody><tr><td><code>artifact:report.json</code></td><td>expected-artifact</td><td>✓ passed</td><td>report.json was produced (created)</td></tr><tr><td><code>has-report</code></td><td>file-exists</td><td>✓ passed</td><td>report.json exists (11 bytes)</td></tr><tr><td><code>total-is-two</code></td><td>json-equals</td><td>✓ passed</td><td>report.json at &quot;/total&quot; equals 2</td></tr></tbody></table>
+<h5>Files</h5>
+<table><thead><tr><th scope="col">File</th><th scope="col">Status</th><th scope="col">Bytes</th><th scope="col">sha256</th></tr></thead><tbody><tr><td><code>data.csv</code></td><td>unchanged</td><td>16</td><td><code>87477bae3e1f</code></td></tr><tr><td><code>report.json</code></td><td>created</td><td>11</td><td><code>3aefbf1f1cb0</code></td></tr></tbody></table>
+<h5>Permissions and tools</h5>
+<p>1 permission request: 1 approved, 0 rejected. 2 tool calls, 0 failed: skill ×1, create ×1.</p>
+
+
+<details><summary>Tool and activity trace</summary><pre># Trial transcript: execution-v1/exec-2/with_skill/trial-001
+
+| | |
+| --- | --- |
+| Case | `exec-2` (execution) |
+| Arm | with_skill |
+| Trial | 1 |
+| Model | claude-haiku-4.5 |
+| Run status | completed |
+| Valid for scoring | yes |
+| Skill activation | invoked – The model invoked the skill on its own (trigger agent-invoked). |
+
+## Prompt
+
+```text
+Produce the demo report from data.csv. Set total to 2.
+```
+
+## What happened
+
+### 2026-01-01T00:00:04.000Z — tool `skill` (ok)
+
+```json
+{
+  &quot;skill&quot;: &quot;demo-skill&quot;
+}
+```
+
+Result (preview):
+
+```text
+Skill loaded
+```
+
+### 2026-01-01T00:00:08.000Z — tool `create` (ok)
+
+```json
+{
+  &quot;path&quot;: &quot;report.json&quot;,
+  &quot;file_text&quot;: &quot;{\&quot;total\&quot;:2}&quot;
+}
+```
+
+Result (preview):
+
+```text
+Created file
+```
+
+### 2026-01-01T00:00:12.000Z — assistant
+
+```text
+Wrote the demo report.
+```
+
+## Permission decisions
+
+| Time | Kind | Target | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 2026-01-01T00:00:00.000Z | write | &lt;sandbox&gt;\ws\report.json | approved | write inside the workspace |
+
+## Final answer
+
+```text
+Wrote the demo report.
+```
+</pre></details>
+</article>
+<article class="trial">
+<h4>Without skill, trial 1 <span class="pill good">✓ passed every check</span></h4>
+<dl class="facts"><dt>Run status</dt><dd>completed</dd><dt>Valid for scoring</dt><dd>yes</dd><dt>Skill activation</dt><dd>not invoked: No skill was visible and none was activated.</dd><dt>Result</dt><dd>3 of 3 checks passed</dd><dt>Time, tokens, premium</dt><dd>0.0 s, 1,050 tokens, 0.33 premium requests</dd><dt>Hashes</dt><dd>prompt <code>ce2a7f33e183</code>, skill <code>n/a</code>, fixture <code>38663d62d30d</code></dd></dl>
+<h5>skill.invoked events</h5>
+<p class="muted">No skill.invoked event was recorded.</p>
+<p class="muted">The runtime&#39;s own skill list agrees.</p>
+<h5>Checks</h5><table><thead><tr><th scope="col">Check</th><th scope="col">Type</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody><tr><td><code>artifact:report.json</code></td><td>expected-artifact</td><td>✓ passed</td><td>report.json was produced (created)</td></tr><tr><td><code>has-report</code></td><td>file-exists</td><td>✓ passed</td><td>report.json exists (11 bytes)</td></tr><tr><td><code>total-is-two</code></td><td>json-equals</td><td>✓ passed</td><td>report.json at &quot;/total&quot; equals 2</td></tr></tbody></table>
+<h5>Files</h5>
+<table><thead><tr><th scope="col">File</th><th scope="col">Status</th><th scope="col">Bytes</th><th scope="col">sha256</th></tr></thead><tbody><tr><td><code>data.csv</code></td><td>unchanged</td><td>16</td><td><code>87477bae3e1f</code></td></tr><tr><td><code>report.json</code></td><td>created</td><td>11</td><td><code>3aefbf1f1cb0</code></td></tr></tbody></table>
+<h5>Permissions and tools</h5>
+<p>1 permission request: 1 approved, 0 rejected. 1 tool call, 0 failed: create ×1.</p>
+
+
+<details><summary>Tool and activity trace</summary><pre># Trial transcript: execution-v1/exec-2/without_skill/trial-001
+
+| | |
+| --- | --- |
+| Case | `exec-2` (execution) |
+| Arm | without_skill |
+| Trial | 1 |
+| Model | claude-haiku-4.5 |
+| Run status | completed |
+| Valid for scoring | yes |
+| Skill activation | not_invoked – No skill was visible and none was activated. |
+
+## Prompt
+
+```text
+Produce the demo report from data.csv. Set total to 2.
+```
+
+## What happened
+
+### 2026-01-01T00:00:05.000Z — tool `create` (ok)
+
+```json
+{
+  &quot;path&quot;: &quot;report.json&quot;,
+  &quot;file_text&quot;: &quot;{\&quot;total\&quot;:2}&quot;
+}
+```
+
+Result (preview):
+
+```text
+Created file
+```
+
+### 2026-01-01T00:00:09.000Z — assistant
+
+```text
+Wrote the demo report.
+```
+
+## Permission decisions
+
+| Time | Kind | Target | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| 2026-01-01T00:00:00.000Z | write | &lt;sandbox&gt;\ws\report.json | approved | write inside the workspace |
+
+## Final answer
+
+```text
+Wrote the demo report.
+```
+</pre></details>
+</article></div></section>
+<h2 id="about">About these numbers</h2>
+<p>These are observed counts. No confidence intervals or significance tests are computed, and trials of one case are repeats of the same prompt, not independent samples.</p>
+<p class="muted">Derived from the run artifacts in this folder (manifest.json, and each trial's run.json and grading.json). <code>skillforge report</code> regenerates it.</p></main>
+</body>
+</html>
