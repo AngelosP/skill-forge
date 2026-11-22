@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { runSeatRoutingSlot } from '../claude-slot.mjs';
 import { loadPanel } from './panels.mjs';
+import { OUTSIDE_ACCESS, UNATTRIBUTABLE, sessionDisposition, unknownSessionTally } from '../study-stops.mjs';
 
 const cli = fileURLToPath(new URL('./run.mjs', import.meta.url));
 const invoke = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
@@ -68,5 +69,24 @@ test('the native entry point refuses substituted prompts, cases or drafts before
     assert.equal(result.status, 'not-started');
     assert.equal(result.cleanup.processStarted, false);
     assert.match(result.missingFact, why);
+  }
+});
+
+test('a seat-routing panel stops only on a breach or too many unknown sessions, never on a refused outside request', () => {
+  const ended = (reason, more = {}) => ({ started: true, status: reason ? 'infra-invalid' : 'completed', reason,
+    cleanup: { descendantsAbsent: true }, observations: { outputLimitHits: 0, outsideRequestRefused: 0 }, ...more });
+  const refused = sessionDisposition(ended(null, { observations: { outputLimitHits: 1, outsideRequestRefused: 1 } }));
+  assert.deepEqual(refused, { kind: 'session', observations: { outputLimitHits: 1, outsideRequestRefused: 1 } });
+  assert.equal(sessionDisposition(ended(OUTSIDE_ACCESS, { missingFact: 'not refused' })).kind, 'stop');
+  assert.equal(sessionDisposition(ended(UNATTRIBUTABLE, { cleanup: { descendantsAbsent: null } })).kind, 'stop');
+  assert.equal(sessionDisposition(ended('session-error')).kind, 'session');
+  const unknown = sessionDisposition(ended(UNATTRIBUTABLE, { unattributable: { check: 'foreign, replayed or synthetic study event' } }));
+  assert.equal(unknown.kind, 'unknown');
+  // 12 planned sessions: the cap is 2; 40 planned: 10% (4).
+  for (const [planned, allowed] of [[12, 2], [40, 4]]) {
+    const tally = unknownSessionTally(planned);
+    for (let i = 0; i < allowed; i++) tally.record(unknown);
+    tally.record(refused);
+    assert.throws(() => tally.record(unknown), /unknown sessions exceed the cap/);
   }
 });

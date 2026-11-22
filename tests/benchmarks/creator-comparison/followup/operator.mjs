@@ -8,7 +8,7 @@ import { isDeepStrictEqual as equal } from 'node:util';
 import { report as receiptReport } from '../study.mjs';
 import * as claude from '../claude-slot.mjs';
 import { allocation, accounting, collectCopilot, collectClaude, checkPreview, nativeArgs, stockPins,
-  local, disjoint, privateRoot, bytes, read, mkdir, put, save, names, inventory, treeDigest, copyListed, exists } from '../execute-study.mjs';
+  local, disjoint, privateRoot, bytes, read, mkdir, put, save, names, inventory, treeDigest, copyListed, exists, contaminationReason } from '../execute-study.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.resolve(here, '../../../..');
 const stock = path.join(repo, 'tools', 'copilot-skill-creator');
@@ -362,7 +362,7 @@ function claudeDraft(c, r, preview) {
     row.elapsedMs = count(r.elapsedMs) ? r.elapsedMs : null;
     if (r.status === 'timeout' || r.elapsedMs > 300000) row.status = 'timeout';
     else if (r.status === 'infra-invalid') Object.assign(row, { status: r.status, reason:
-      ['runtime', 'catalog', 'tools', 'snapshot', 'fixture', 'forced', 'contamination', 'compatibility', 'session-error', 'collection'].includes(r.reason) ? r.reason : 'harness' });
+      ['runtime', 'catalog', 'tools', 'snapshot', 'fixture', 'forced', 'contamination', 'compatibility', 'session-error', 'collection'].includes(contaminationReason(r.reason)) ? contaminationReason(r.reason) : 'harness' });
     else if (!r.preflightOK || !r.catalogOK || !r.toolsOK || !r.uncontaminated || !r.cleanup.rootExitedCleanly ||
       r.observedModel !== c.model || !equal(r.command, preview.command) || r.promptSha256 !== c.pins.promptSha256 || !count(r.elapsedMs)) {
       Object.assign(row, { status: 'infra-invalid', reason: 'harness' });

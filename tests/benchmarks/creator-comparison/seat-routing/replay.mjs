@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const hex = s => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s);
 const count = (xs, f) => xs.filter(f).length;
-const sum = xs => xs.reduce((a, b) => a + b, 0);
+const sum = xs => xs.reduce((a, b) => a + (b ?? 0), 0);
 
 function panel(prefix, before, after, reference = 'anthropic-frozen') {
   const read = file => readFileSync(new URL(prefix + file, import.meta.url));
@@ -33,7 +33,8 @@ function panel(prefix, before, after, reference = 'anthropic-frozen') {
   for (const r of rows) {
     assert.equal(r.kind, cases.find(c => c.id === r.case).kind);
     assert.ok(hex(r.nativeEvidenceSha256) && ['selected', 'absent', 'unknown'].includes(r.selection));
-    assert.ok(Number.isFinite(r.estimatedUsd) && r.estimatedUsd >= 0);
+    // A session ended as unattributable may stop before Claude Code reports its estimate.
+    assert.ok((Number.isFinite(r.estimatedUsd) && r.estimatedUsd >= 0) || (r.estimatedUsd === null && r.status !== 'graded'));
     if (r.status === 'graded') {
       assert.equal(typeof r.delivered, 'boolean');
       if (r.kind === 'negative') assert.equal(r.correct, null);

@@ -20,7 +20,7 @@ const PROOF_KEYS = ['schema', 'registrationDigest', 'slotIds', 'concurrency', 'p
   'checks', 'previewDigests', 'proofDigest'];
 // runner.mjs stopReasons.
 export const STOP_REASONS = Object.freeze(['preflight', 'custody', 'contamination', 'unproved-shutdown', 'runner-exception',
-  'allocation-exhausted', 'operator-interruption', 'source-change', INCOMPLETE_REASON]);
+  'allocation-exhausted', 'operator-interruption', 'source-change', INCOMPLETE_REASON, 'unknown-session-cap']);
 // Every terminalReason runner.mjs can persist: stop reasons (stopped and
 // exception results), runner literals including postNativeCheck, protocol.mjs
 // post-limit reasons, and the native status/reason fallbacks from
@@ -33,7 +33,7 @@ export const TERMINAL_REASONS = Object.freeze([...STOP_REASONS,
   'hang-timeout', 'unsuccessful-native-result', 'budget-backstop',
   'completed', 'timeout', 'infra-invalid', 'not-started',
   'preflight-failed', 'preview-only', 'budget', 'snapshot', 'fixture', 'runtime', 'tools', 'compatibility',
-  'collection', 'catalog', 'harness', 'session-error', 'forced']);
+  'collection', 'catalog', 'harness', 'session-error', 'forced', 'unattributable', 'outside-access']);
 const CLI_EXIT = /^cli-exit-(?:0|-?[1-9]\d{0,9})$/;
 // runner.mjs previewChecks keys, in its order.
 const PROOF_CHECKS = ['zeroGeneration', 'disjointWorkspaces', 'disjointRecords', 'disjointRuntimeHomes', 'attestedCatalogs'];
@@ -96,6 +96,21 @@ const stall = (source, target) => {
   }
   return target;
 };
+// Optional: receipts written before study-stops.mjs carry neither field.
+const sessionFields = (source, target) => {
+  if (own(source, 'unattributable')) {
+    need(typeof source.unattributable === 'boolean', 'Invalid receipt unattributable');
+    target.unattributable = source.unattributable;
+  }
+  if (own(source, 'observations')) {
+    const o = source.observations;
+    need(o === null || (typeof o === 'object' && !Array.isArray(o) &&
+      Object.keys(o).sort().join() === 'outputLimitHits,outsideRequestRefused' && Object.values(o).every(v => v === null || int(v))),
+    'Invalid receipt observations');
+    target.observations = o && { outputLimitHits: o.outputLimitHits, outsideRequestRefused: o.outsideRequestRefused };
+  }
+  return target;
+};
 
 export function pickRow(row, slot) {
   object(row, 'Missing analysis row');
@@ -145,7 +160,7 @@ export function pickReceipt(receipt, slot, lockDigest) {
     [null, true, false].includes(picked.shutdownProven), 'Invalid receipt value');
   need(own(receipt, 'command'), 'Missing receipt command');
   picked.command = pickCommand(receipt.command, slot);
-  stall(receipt, picked);
+  stall(receipt, picked); sessionFields(receipt, picked);
   picked.row = pickRow(receipt.row, slot);
   receiptInvariants(picked);
   return picked;

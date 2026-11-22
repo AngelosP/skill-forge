@@ -4,6 +4,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { nativeGuards as g } from '../creator-comparison/claude-native.mjs';
 import { runCreatorValidationSlot, offline as nativeChecks } from '../creator-comparison/claude-slot.mjs';
+import { UNATTRIBUTABLE, OUTSIDE_ACCESS, sessionObservations, unknownCapExceeded } from '../creator-comparison/study-stops.mjs';
 import { analyze } from './analysis.mjs';
 import { gradeSeatOutput } from './grader.mjs';
 import { loadCommittedCase } from './custody.mjs';
@@ -20,8 +21,8 @@ const amount = value => Number.isFinite(value) && value >= 0 ? value : null;
 const empty = value => Array.isArray(value) && value.length === 0;
 const exists = file => fs.lstatSync(file, { throwIfNoEntry: false }) !== undefined;
 const stopReasons = ['preflight', 'custody', 'contamination', 'unproved-shutdown', 'runner-exception',
-  'allocation-exhausted', 'operator-interruption', 'source-change', 'persistence-or-report-failure'];
-const contaminated = reason => ['catalog', 'tools', 'snapshot', 'fixture', 'contamination', 'forced'].includes(reason);
+  'allocation-exhausted', 'operator-interruption', 'source-change', 'persistence-or-report-failure', 'unknown-session-cap'];
+const contaminated = reason => ['catalog', 'tools', 'snapshot', 'fixture', 'contamination', 'forced', OUTSIDE_ACCESS].includes(reason);
 class StudyStop extends Error {
   constructor(reason) { super(reason); this.reason = reason; }
 }
@@ -336,6 +337,8 @@ function nativeEvidence(native) {
       native.cleanup?.descendantsAbsent === true && native.cleanup?.privateStageRemoved === true &&
         typeof native.cleanup?.rootExitedCleanly === 'boolean' : null,
     terminalReason, nativeTerminalReason: terminalReason,
+    // An unattributable session is excluded from scoring and the study continues (study-stops.mjs).
+    unattributable: native.reason === UNATTRIBUTABLE, observations: sessionObservations(native),
     contamination, infrastructureUnknown: native.postLimitCollection?.infrastructureUnknown === true ||
       (native.started === true && !nativeUsable(native) && !contamination) };
 }
@@ -375,6 +378,7 @@ function persistReceipt(root, registration, slot, result, lockDigest = null) {
     infrastructureUnknown: result.infrastructureUnknown === true, started: result.started === true,
     shutdownProven: result.shutdownProven ?? null, command: result.command ?? null,
     runnerMaxStallMs: result.runnerMaxStallMs ?? null,
+    unattributable: result.unattributable === true, observations: result.observations ?? null,
     row: analysisRow(slot, result) };
   writeNew(pathsFor(root, slot).receipt, receipt);
   return receipt;
@@ -604,6 +608,10 @@ export async function runStudyWith(deps, input = {}) {
       infrastructureUnknown: consumed, terminalReason: reason, stopReason: reason };
   };
   const finish = (slot, result) => {
+    const unknown = receipts.filter(r => r.unattributable).length + (result.unattributable === true ? 1 : 0);
+    if (result.unattributable === true && stopReasonFor(result) === null && unknownCapExceeded(unknown, registration.slots.length)) {
+      result = { ...result, stopReason: 'unknown-session-cap' };
+    }
     const reason = stopReasonFor(result);
     if (reason) halt(reason);
     if (result.started) actualConcurrency = Math.max(actualConcurrency, 1);

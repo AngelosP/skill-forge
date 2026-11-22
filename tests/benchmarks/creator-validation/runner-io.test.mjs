@@ -281,6 +281,10 @@ function fakeStudyDeps(f, mode) {
           fs.appendFileSync(f.aliases.get(path.join(PUBLIC, 'runner.mjs')), 'synthetic mutation');
           result.status = 'infra-invalid'; result.reason = 'collection'; result.selection = slot.arm === 'none' ? null : 'unknown';
         }
+        if (mode === 'unknown-cap') {
+          result.status = 'infra-invalid'; result.reason = 'unattributable'; result.selection = slot.arm === 'none' ? null : 'unknown';
+          result.uncontaminated = false; result.observations = { outputLimitHits: 1, outsideRequestRefused: 0 };
+        }
         active--;
       }
       result.inventory = [...treeFiles(p.workspace)].map(([file, bytes]) => ({ path: file, sha256: sha256(bytes), bytes: bytes.length }));
@@ -293,7 +297,7 @@ function fakeStudyDeps(f, mode) {
 test('the actual study dispatcher runs complete and stopped studies with offline, binder-realistic results', { timeout: 300000 }, async t => {
   const f = studyFixture(t);
   for (const mode of ['complete', 'near-miss-timeout', 'failed-authors', 'fixture-stop', 'unsafe-fixture', 'binding-stop',
-    'author-binding-stop', 'last-source-change']) {
+    'author-binding-stop', 'unknown-cap', 'last-source-change']) {
     await t.test(mode, { timeout: 300000 }, async () => {
       const fake = fakeStudyDeps(f, mode), root = path.join(f.home, mode);
       const report = await runStudyWith(fake.deps, { root, registrationDigest: f.registration.registrationDigest,
@@ -337,6 +341,16 @@ test('the actual study dispatcher runs complete and stopped studies with offline
           assert.equal(receipt.row.status, slot.arm === 'baseline' ? 'author-failed' : 'not-started');
           assert.equal(receipt.stopReason, null);
         }
+      } else if (mode === 'unknown-cap') {
+        // Each unknown session only drops out of scoring until the cap (more than 36.4 of 364) is exceeded.
+        const unknown = report.receipts.filter(r => r.unattributable);
+        assert.equal(unknown.filter(r => r.stopReason === null).length, 36);
+        assert.ok(unknown.length >= 37 && unknown.every(r => [null, 'unknown-session-cap'].includes(r.stopReason)));
+        assert.ok(unknown.every(r => r.contamination === false && r.infrastructureUnknown === true && r.row.status === 'infra-invalid'));
+        assert.ok(unknown.every(r => r.observations.outputLimitHits === 1));
+        assert.equal(report.stopped, true);
+        assert.equal(report.stopReason, 'unknown-session-cap');
+        assert.ok(finalCalls.length < 40);
       } else {
         const terminalReason = mode === 'fixture-stop' ? 'fixture' : mode === 'unsafe-fixture' ? 'post-slot-unverified' :
           mode.includes('binding') ? 'binding-changed' : 'source-change';

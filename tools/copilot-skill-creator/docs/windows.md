@@ -33,7 +33,7 @@ If PowerShell says that running scripts is disabled on this system, its executio
 
 ## PowerShell
 
-- **Quote with single quotes.** Windows PowerShell 5.1 passes double quotes inside an argument to a program such as Node incorrectly. Use single quotes, keep double quotes out of the text, and put long text in a file, as with `create --context <file>`.
+- **Double quotes inside arguments.** Windows PowerShell 5.1 passes double quotes inside an argument to a program such as Node incorrectly: `node … create 'say "hi there"'` reaches Node as different arguments. The skill's launcher, `skillforge.ps1`, corrects for this when it runs Node itself or a `skillforge` program (`.exe`) found on `PATH`, so arguments given to it, including double quotes, blank lines and empty strings, reach skillforge unchanged. A `skillforge.cmd` found on `PATH` still goes through the Windows command prompt, which cuts an argument at a line break, expands `%VAR%` and may act on `&` and `|`. When you run Node or `npm run skillforge` yourself, or an npm-installed `skillforge` command, use single quotes, keep double quotes out of the text, and put long text in a file, as with `create --context <file>`.
 - **Separate npm's arguments.** `npm run skillforge -- <command>` needs the `--`, or npm takes the options as its own.
 - **Read the exit code** from `$LASTEXITCODE`. The codes are in [cli.md](cli.md#exit-codes).
 - **Capture output as UTF-8.** skillforge writes UTF-8. A console window shows it correctly, but when PowerShell 5.1 captures a program's output, for example `$result = skillforge … --json | ConvertFrom-Json`, it decodes it with the console's code page. With the default code page 437, `café …` becomes `caf├⌐ ΓÇª`. Run this first in that session:

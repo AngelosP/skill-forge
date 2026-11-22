@@ -3,6 +3,7 @@ import path from 'node:path';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { nativeGuards as g } from '../claude-native.mjs';
 import { offline, runSeatRoutingSlot } from '../claude-slot.mjs';
+import { sessionDisposition, unknownSessionTally } from '../study-stops.mjs';
 import { loadPanel, sha } from './panels.mjs';
 import { summarizePanel } from './replay.mjs';
 
@@ -73,7 +74,7 @@ async function run(name, panel, { pack, frozen, skills }, root) {
   privateDir(dir);
   const { protocolSha256, draftLockSha256, protocol } = panel;
   setJson(path.join(dir, 'run.json'), { panel: name, protocolSha256, draftLockSha256, startedAt: new Date().toISOString() });
-  const rows = [];
+  const rows = [], tally = unknownSessionTally(panel.slots.length);
   let reserved = 0;
   for (const slot of panel.slots) {
     if (reserved + 1 > protocol.stops.claudeStudyUsd) throw Error('Study budget reached; completed receipts were kept.');
@@ -95,7 +96,9 @@ async function run(name, panel, { pack, frozen, skills }, root) {
       status: native.status === 'completed' ? 'graded' : native.status,
       reason: native.reason, started: native.started, selection: native.selection,
       estimatedUsd: native.estimatedUsd, elapsedMs: native.elapsedMs, turns: native.numTurns ?? null,
-      delivered: null, correct: null, artifactSha256: null };
+      delivered: null, correct: null, artifactSha256: null,
+      // Excluded from scoring: the stream guard rejected a frame it could not attribute (which check, flag names only).
+      unattributable: native.unattributable ?? null, observations: native.observations ?? null };
     try {
       Object.assign(row, gradeOutput(panel, slot, workspace, () => inputFile(source, 'expected.json', test.keySha256), native));
     } catch (error) {
@@ -105,9 +108,10 @@ async function run(name, panel, { pack, frozen, skills }, root) {
     setJson(path.join(trial, 'receipt.json'), row);
     rows.push(row);
     console.log(`${slotId}: ${row.status}${row.correct === null ? '' : row.correct ? ' (correct)' : ' (incorrect)'}`);
-    if (native.cleanup.descendantsAbsent !== true || !native.started) {
-      throw Error(`${slotId}: cannot continue (${native.missingFact ?? native.reason ?? 'shutdown not proved'}).`);
-    }
+    // Stops only on an integrity breach or too many unknown sessions; a refused outside request is only an observation.
+    const disposition = sessionDisposition(native);
+    if (disposition.kind === 'stop') throw Error(`${slotId}: cannot continue (${disposition.why}).`);
+    try { tally.record(disposition); } catch (error) { throw Error(`${slotId}: ${error.message}`); }
   }
   const known = rows.map(r => r.estimatedUsd).filter(value => value !== null);
   const summary = { study: protocol.study, protocolSha256, draftLockSha256,

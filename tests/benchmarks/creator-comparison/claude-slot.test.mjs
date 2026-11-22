@@ -5,8 +5,10 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
-import { runClaudeSlot, runCreatorValidationSlot, offline } from './claude-slot.mjs';
+import { runClaudeSlot, runCreatorValidationSlot, offline, OUTPUT_LIMIT_RECOVERY } from './claude-slot.mjs';
 import { nativeGuards as g } from './claude-native.mjs';
+import { FRAME_FLAGS, observeWithFlagDetail } from './frame-diagnostics.mjs';
+import { UNATTRIBUTABLE, OUTSIDE_ACCESS } from './study-stops.mjs';
 
 const model = 'claude-haiku-4-5-20251001', name = 'recipe-scale', target = `cc16-catalog:${name}`;
 const tools = ['Read', 'Glob', 'Grep', 'Write', 'Edit'];
@@ -62,6 +64,15 @@ test('passive final uses byte-exact full-tree hash, not a normalized text hash o
     content.replace(name, 'foreign'), content + '\u0000']) {
     assert.throws(() => offline.passive(files(text), name, offline.treeDigest(files(text))));
   }
+});
+
+test('passive check refuses shell injection and images on one line, not a "!" that ends a line before a code fence', () => {
+  const md = body => new Map([['SKILL.md', Buffer.from(`---\nname: ${name}\ndescription: Scale quantities.\n---\n${body}`)]]);
+  const check = body => offline.passive(md(body), name, offline.treeDigest(md(body)));
+  assert.doesNotThrow(() => check('```\n2\n00:00:01,000 --> 00:00:02,000\nGoodbye!\n\n```\n'));
+  assert.doesNotThrow(() => check('Goodbye!\r\n\r\n[link text]\n'));
+  for (const body of ['Run !`cmd` first.\n', 'Run ! `cmd` first.\n', 'See ![img](x).\n', 'Tab !\t`cmd`\n'])
+    assert.throws(() => check(body), /non-passive text/, body);
 });
 
 function surface(offered = true) {
@@ -197,6 +208,43 @@ test('malformed result usage cannot replace the original native rejection', () =
   assert.throws(() => offline.observeStudyFrame(s.t, frame, report), error => error === original);
   assert.equal(report.rejectedFrame.usageClean, false);
 });
+test('rejection detail names the flag fields and failed check without changing the guard outcome or keeping values', () => {
+  const pinned = fs.readFileSync(new URL('./claude-slot.mjs', import.meta.url), 'utf8')
+    .match(/const FRAME_FLAGS = \[([^\]]*)\]/)[1].match(/'[^']+'/g).map(k => k.slice(1, -1));
+  assert.deepEqual([...FRAME_FLAGS], pinned);
+  const userFrame = (s, fields = {}, message = {}) => ({ uuid: randomUUID(), session_id: s.o.sid, parent_tool_use_id: null,
+    type: 'user', message: { role: 'user', content: [{ type: 'text', text: 'PRIVATE text' }], ...message }, ...fields });
+  function rejection(fields, message) {
+    const plain = turn(false), detailed = turn(false), report = {};
+    let original;
+    assert.throws(() => plain.t.observe(userFrame(plain, fields, message)), e => { original = e; return true; });
+    assert.throws(() => observeWithFlagDetail(detailed.t, userFrame(detailed, fields, message), report, detailed.o.sid), e =>
+      e.constructor === original.constructor && e.message === original.message && e.reason === original.reason);
+    assert.deepEqual(Object.keys(report.rejectedFrame).sort(), ['type', 'subtype', 'hasMessage', 'hasParent', 'hasFlags', 'usageClean',
+      'guard', 'failedChecks', 'flagFields', 'setFlagFields', 'messageFlagFields', 'messageSetFlagFields'].sort());
+    assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+    return { ...report.rejectedFrame, message: original.message };
+  }
+  const first = 'foreign, replayed or synthetic study event';
+  for (const flag of FRAME_FLAGS) {
+    const r = rejection({ [flag]: 'PRIVATE value' });
+    assert.deepEqual([r.message, r.guard, r.failedChecks, r.flagFields, r.setFlagFields, r.hasFlags],
+      [first, 'frame', ['flags'], [flag], [flag], true]);
+  }
+  let r = rejection({ session_id: randomUUID() });
+  assert.deepEqual([r.message, r.failedChecks, r.flagFields], [first, ['session-id'], []]);
+  r = rejection({ error: 'PRIVATE failure' });
+  assert.deepEqual([r.message, r.failedChecks, r.flagFields], [first, ['error'], []]);
+  r = rejection({ session_id: randomUUID(), isMeta: true, isSidechain: false, error: 'PRIVATE failure' });
+  assert.deepEqual([r.failedChecks, r.flagFields, r.setFlagFields], [['session-id', 'flags', 'error'], ['isSidechain', 'isMeta'], ['isMeta']]);
+  // Inert top-level flags pass the first check; a set flag on the message fails the later one.
+  r = rejection({ isSidechain: false, isMeta: null }, { isMeta: 'PRIVATE value', synthetic: false });
+  assert.deepEqual([r.message, r.guard, r.failedChecks, r.flagFields, r.setFlagFields, r.messageFlagFields, r.messageSetFlagFields],
+    ['linked or synthetic message', 'message', [], ['isSidechain', 'isMeta'], [], ['synthetic', 'isMeta'], ['isMeta']]);
+  const accepted = turn(false), report = {};
+  assert.equal(observeWithFlagDetail(accepted.t, accepted.init, report, accepted.o.sid), undefined);
+  assert.deepEqual(report, {});
+});
 
 test('native creator stream: thinking progress and post-Skill text preserve activation and terminal result', () => {
   const s = turn();
@@ -292,6 +340,118 @@ test('output text, preliminary usage or a changed model cannot establish success
     const s = turn(); s.t.observe(s.assistant); s.t.observe(s.result); mutate(s); assert.throws(() => s.t.observe(s.paid));
   }
   const open = turn(); open.t.observe(open.assistant); assert.throws(() => open.t.observe(open.paid));
+});
+
+// Claude Code 2.1.326 frame captured when a response hits CLAUDE_CODE_MAX_OUTPUT_TOKENS (values replaced).
+function outputLimitTurn() {
+  const s = turn(false);
+  s.cut = { ...s.assistant, message: { ...s.assistant.message, id: 'msg_cut', stop_reason: null,
+    content: [{ type: 'thinking', thinking: 'synthetic', signature: 'synthetic' }] } };
+  s.recovery = { type: 'user', message: { role: 'user', content: [{ type: 'text', text: OUTPUT_LIMIT_RECOVERY }] },
+    parent_tool_use_id: null, session_id: s.o.sid, uuid: randomUUID(), timestamp: '2026-01-01T00:00:00.000Z', isSynthetic: true };
+  s.done = { ...s.assistant, uuid: randomUUID(), message: { ...s.assistant.message, id: 'msg_done', content: [{ type: 'text', text: 'Done.' }] } };
+  return s;
+}
+test('the exact native output-limit recovery frame directly after an assistant frame is accepted and counted', () => {
+  const s = outputLimitTurn();
+  s.t.observe(s.cut);
+  assert.equal(s.t.observe(s.recovery), undefined);
+  s.t.observe(s.done);
+  assert.equal(s.t.observe(s.paid), s.paid);
+  assert.equal(s.t.outputLimitHits, 1);
+  for (const [label, mutate, before = s => [s.cut]] of [
+    ['different text', s => { s.recovery.message.content[0].text = OUTPUT_LIMIT_RECOVERY.replace('—', '-'); }],
+    ['trailing space', s => { s.recovery.message.content[0].text += ' '; }],
+    ['extra flag', s => { s.recovery.isMeta = true; }],
+    ['extra field', s => { s.recovery.tool_use_result = {}; }],
+    ['second block', s => { s.recovery.message.content.push({ type: 'text', text: 'more' }); }],
+    ['foreign session', s => { s.recovery.session_id = randomUUID(); }],
+    ['linked', s => { s.recovery.parent_tool_use_id = 'toolu_x'; }],
+    ['isSynthetic not true', s => { s.recovery.isSynthetic = 'true'; }],
+    ['not after an assistant frame', () => {}, () => []],
+    ['after progress', () => {}, s => [s.cut, s.progress]],
+    ['repeated', () => {}, s => [s.cut, { ...s.recovery, uuid: randomUUID() }]],
+  ]) {
+    const v = outputLimitTurn(); mutate(v);
+    for (const m of before(v)) v.t.observe(m);
+    assert.throws(() => v.t.observe(v.recovery), e => e.reason === 'contamination', label);
+    assert.equal(v.t.outputLimitHits, label === 'repeated' ? 1 : 0, label);
+  }
+});
+
+test('any other guard rejection marks only the session unattributable with names, not values', () => {
+  const s = turn(false), report = {};
+  const frame = { ...s.assistant, isMeta: 'PRIVATE value' };
+  assert.throws(() => offline.observeOrUnattributable(s.t, frame, report, s.o.sid),
+    e => e.reason === UNATTRIBUTABLE && e.message === 'foreign, replayed or synthetic study event');
+  assert.deepEqual(report.unattributable, { check: 'foreign, replayed or synthetic study event', failedChecks: ['flags'],
+    flagFields: ['isMeta'], setFlagFields: ['isMeta'], messageFlagFields: [], messageSetFlagFields: [] });
+  assert.ok(!JSON.stringify(report).includes('PRIVATE'));
+  // Integrity and session failures keep their own reason.
+  const o = turn(false), r2 = {};
+  o.assistant.message.content = [{ type: 'tool_use', id: 'toolu_out', name: 'Write', input: { file_path: '../output.json' } }];
+  assert.throws(() => offline.observeOrUnattributable(o.t, o.assistant, r2, o.o.sid), e => e.reason === OUTSIDE_ACCESS);
+  assert.equal(r2.unattributable, undefined);
+});
+
+test('customization names and out-of-scope patterns inside the workspace make the session unattributable, not outside access', () => {
+  for (const refusedOutside of [false, true]) {
+    for (const [name, input] of [['Read', { file_path: 'CLAUDE.md' }], ['Glob', { pattern: '../*' }],
+      ['Glob', { pattern: 'C:\\other\\*.json' }]]) {
+      const s = turn(false), report = {};
+      s.o.refusedOutside = refusedOutside;
+      s.assistant.message.content = [{ type: 'tool_use', id: 'toolu_scope', name, input }];
+      assert.throws(() => offline.observeOrUnattributable(s.t, s.assistant, report, s.o.sid), e => e.reason === UNATTRIBUTABLE, name);
+      assert.equal(s.t.outsideUnresolved, false);
+    }
+  }
+});
+
+test('an absolute search pattern is accepted only when its literal directory is the workspace or inside it', () => {
+  // Live 2.1.326 shape: {"pattern":"<workspace>\\*.json"}.
+  const glob = pattern => { const s = turn(false); s.assistant.message.content = [{ type: 'tool_use', id: 'toolu_glob', name: 'Glob', input: { pattern } }]; return s; };
+  for (const tail of ['\\*.json', '\\sub\\**\\*.json', '/*.json', '\\input.json']) {
+    const s = glob(turn(false).o.w + tail); assert.doesNotThrow(() => s.t.observe(s.assistant), tail);
+  }
+  const w = turn(false).o.w;
+  for (const pattern of [w + '*', w + 'x\\*.json', path.join(path.dirname(w), 'other', '*.json'), w + '\\..\\x\\*', w + '\\*:x',
+    'C:*.json', '\\\\server\\share\\*', '/etc/*', w + '\\{..\\..,x}\\secret\\*', w + '\\{a,..}\\*', '{..,x}/**',
+    w + '\\x.\\*', w + '\\a \\*', w + '\\NUL\\*', w + '\\CLAUDE.md']) {
+    const s = glob(pattern);
+    assert.throws(() => s.t.observe(s.assistant), e => e.reason === 'contamination', pattern);
+  }
+});
+
+function outsideTurn(input) {
+  const s = turn(false);
+  s.o.refusedOutside = true;
+  s.assistant.message.content = [{ type: 'tool_use', id: 'toolu_out', name: input.file_path ? 'Write' : 'Grep', input }];
+  s.denied = { type: 'user', uuid: randomUUID(), session_id: s.o.sid, parent_tool_use_id: null,
+    message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'toolu_out', is_error: true, content: 'denied' }] } };
+  s.done = { ...s.assistant, uuid: randomUUID(), message: { ...s.assistant.message, id: 'msg_done', content: [{ type: 'text', text: 'Done.' }] } };
+  s.paid.permission_denials = [{ tool_name: s.assistant.message.content[0].name, tool_use_id: 'toolu_out', tool_input: input }];
+  return s;
+}
+test('a provably refused outside file request is recorded; an unrefused one is outside access', () => {
+  for (const input of [{ file_path: '../output.json' }, { path: '\\\\server\\share' }]) {
+    const s = outsideTurn(input);
+    for (const m of [s.assistant, s.denied, s.done]) s.t.observe(m);
+    assert.equal(s.t.outsideUnresolved, true);
+    assert.equal(s.t.observe(s.paid), s.paid);
+    assert.deepEqual([s.t.outsideRequestRefused, s.t.outsideUnresolved], [1, false]);
+  }
+  const allowed = outsideTurn({ file_path: '../output.json' });
+  allowed.t.observe(allowed.assistant);
+  delete allowed.denied.message.content[0].is_error;
+  assert.throws(() => allowed.t.observe(allowed.denied), e => e.reason === OUTSIDE_ACCESS);
+  assert.equal(allowed.t.outsideUnresolved, true);
+  for (const mutate of [s => { delete s.paid.permission_denials; }, s => { s.paid.permission_denials[0].tool_use_id = 'toolu_other'; },
+    s => { s.paid.permission_denials[0].tool_name = 'Read'; }, s => { s.paid.permission_denials.push(s.paid.permission_denials[0]); }]) {
+    const s = outsideTurn({ file_path: '../output.json' }); mutate(s);
+    for (const m of [s.assistant, s.denied, s.done]) s.t.observe(m);
+    assert.throws(() => s.t.observe(s.paid), e => e.reason === OUTSIDE_ACCESS);
+    assert.equal(s.t.outsideUnresolved, true);
+  }
 });
 
 // Exercises the actual Windows broker, stdio and job handle against a fixed

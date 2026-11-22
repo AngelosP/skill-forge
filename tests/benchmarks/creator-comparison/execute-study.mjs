@@ -7,6 +7,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual as equal } from 'node:util';
 import { plan, report } from './study.mjs';
 import { nativeGuards } from './claude-native.mjs';
+import { OUTSIDE_ACCESS, UNATTRIBUTABLE } from './study-stops.mjs';
+// The transport's newer guard reasons are recorded under this study's original 'contamination' label.
+export const contaminationReason = reason => [OUTSIDE_ACCESS, UNATTRIBUTABLE].includes(reason) ? 'contamination' : reason;
 
 const here = path.dirname(fileURLToPath(import.meta.url)), checkout = path.resolve(here, '..', '..', '..');
 const AMENDMENT = '4fa596004d8618da07e267f67c5578b15ee97c6f370a15a1b971c0952c381b76';
@@ -395,7 +398,7 @@ async function collectClaude(c, r, preview) {
     Object.assign(row, { elapsedMs: count(r.elapsedMs) ? r.elapsedMs : null, selection: s.draftSlot ? 'unknown' : null });
     if (r.status !== 'completed') {
       const reasons = ['runtime', 'catalog', 'tools', 'snapshot', 'fixture', 'forced', 'contamination', 'compatibility', 'session-error', 'collection', 'harness'];
-      Object.assign(row, { status: r.status, ...(r.status === 'timeout' ? {} : { reason: reasons.includes(r.reason) ? r.reason : 'harness' }) });
+      Object.assign(row, { status: r.status, ...(r.status === 'timeout' ? {} : { reason: reasons.includes(contaminationReason(r.reason)) ? contaminationReason(r.reason) : 'harness' }) });
     } else {
       try {
         need(count(r.elapsedMs) && r.elapsedMs <= 180000 && r.cleanup.rootExitedCleanly && r.preflightOK === true &&

@@ -45,6 +45,34 @@ function Get-RootProblem([string]$Root) {
     $null
 }
 
+# Whether PowerShell builds the program's command line the legacy way: by joining the arguments
+# and adding quotes around any with whitespace, without escaping the double quotes inside them
+# and dropping empty ones. Windows PowerShell 5.1 and PowerShell 6 to 7.2 always do; 7.3 and later
+# do with $PSNativeCommandArgumentPassing set to Legacy, or set to Windows for batch files.
+function Test-LegacyArgumentPassing([string]$Program) {
+    $mode = Get-Variable PSNativeCommandArgumentPassing -ValueOnly -ErrorAction SilentlyContinue
+    if ($null -eq $mode -or "$mode" -eq 'Legacy') { return $true }
+    "$mode" -eq 'Windows' -and [IO.Path]::GetExtension($Program) -in @('.bat', '.cmd')
+}
+
+# Quotes an argument so the legacy command line carries it to the program unchanged, by the rules
+# of the C runtime that Node and most programs use. Backslashes before a quote, or at the end, are
+# doubled. PowerShell adds quotes of its own around an argument with whitespace outside quotes, so
+# each double quote inside is written the way that keeps the whitespace inside quotes for this
+# PowerShell: as "" (one quote to the C runtime) for Windows PowerShell 5.1, which counts every
+# quote, and as \" for PowerShell 6 and later, which skip a quote that follows a backslash.
+function ConvertTo-LegacyArgument([string]$Value) {
+    if ($Value -ne '' -and $Value -notmatch '[\s"]') { return $Value }
+    $quote = if ($PSVersionTable.PSVersion.Major -ge 6) { '\"' } else { '""' }
+    '"' + ($Value -replace '(\\*)"', ('$1$1' + $quote) -replace '(\\+)\z', '$1$1') + '"'
+}
+
+function Get-ProgramArguments([string]$Program, [object[]]$Arguments) {
+    if (-not (Test-LegacyArgumentPassing $Program)) { return , $Arguments }
+    # An array argument, as in 'create a,b', is passed as separate arguments, as PowerShell would.
+    , @($Arguments | ForEach-Object { $_ } | ForEach-Object { ConvertTo-LegacyArgument "$_" })
+}
+
 $root = $null
 if (-not [string]::IsNullOrWhiteSpace($env:SKILLFORGE_ROOT)) {
     # An explicit setting that is wrong is an error, never a reason to look elsewhere.
@@ -63,7 +91,10 @@ if (-not $root) {
         Select-Object -First 1
     if (-not $command) { Stop-Unavailable "Cannot find the skillforge tool. $SetupHint" }
     $ErrorActionPreference = 'Continue'
-    & $command.Source @args
+    # A script gets the arguments as they are; a program gets them through a command line.
+    $forwarded = $args
+    if ($command.CommandType -eq 'Application') { $forwarded = Get-ProgramArguments $command.Source $args }
+    & $command.Source @forwarded
     exit $LASTEXITCODE
 }
 
@@ -78,5 +109,6 @@ if (-not (Test-Path -LiteralPath (Join-Path $root 'node_modules\@github\copilot-
     Stop-Unavailable "The tool's dependencies are not installed. Run 'npm install' in $root."
 }
 $ErrorActionPreference = 'Continue'
-& $node.Source (Join-Path $root 'src\cli\index.ts') @args
+$forwarded = Get-ProgramArguments $node.Source $args
+& $node.Source (Join-Path $root 'src\cli\index.ts') @forwarded
 exit $LASTEXITCODE

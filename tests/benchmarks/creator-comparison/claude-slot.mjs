@@ -8,6 +8,8 @@ import { nativeGuards as g } from './claude-native.mjs';
 import { loadPanel } from './seat-routing/panels.mjs';
 import { nativeRequest } from '../creator-validation/storage.mjs';
 import { validationNativeOptions, recoveryReason, validationCollectionResult, validationCollectionFailure } from '../creator-validation/protocol.mjs';
+import { flagDiagnostics } from './frame-diagnostics.mjs';
+import { UNATTRIBUTABLE, OUTSIDE_ACCESS } from './study-stops.mjs';
 
 // One private, operator-owned slot. The operator owns the whole-study ledger,
 // lock, ordering and grading. Neither a CLI stop nor an API estimate is a bill.
@@ -22,6 +24,12 @@ const AUTHOR_HASHES = Object.freeze({
 });
 const MODEL = 'claude-haiku-4-5-20251001', PLUGIN = 'cc16-catalog';
 const TOOLS = ['Read', 'Glob', 'Grep', 'Write', 'Edit'], MAX_USD = 0.15;
+// Per-response output cap this harness gives Claude Code (CLAUDE_CODE_MAX_OUTPUT_TOKENS).
+// Studies registered before this constant existed (#17, follow-up, seat-routing panels) ran with 4096.
+export const OUTPUT_TOKEN_CAP = 16000;
+// Claude Code 2.1.326 sends exactly this synthetic user frame when a response hits that cap.
+export const OUTPUT_LIMIT_RECOVERY = 'Output token limit hit. Resume directly — no apology, no recap of what you were doing. ' +
+  'Pick up mid-thought if that is where the cut happened. Break remaining work into smaller pieces.';
 const PREVIEW = 'claude-preview.json', SEAL = 'claude-start.json', RESULT = 'claude-result.json';
 const sha = b => createHash('sha256').update(b).digest('hex');
 const digest = value => sha(JSON.stringify(value));
@@ -209,7 +217,7 @@ function passive(files, name, expected) {
   let main;
   for (const [k, b] of files) {
     let s; try { s = decoder.decode(b); } catch { throw new Refused('candidate is not UTF-8 text', 'snapshot'); }
-    check(!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufeff]|!\s*(?:`|\[)|^#!|\$\{|\$ARGUMENTS|\$\d|(?:https?|file|ftp):\/\/|<script\b/im.test(s),
+    check(!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufeff]|![ \t]*(?:`|\[)|^#!|\$\{|\$ARGUMENTS|\$\d|(?:https?|file|ftp):\/\/|<script\b/im.test(s),
       'candidate contains non-passive text or an external resource', 'snapshot');
     if (k === 'SKILL.md') main = s.replaceAll('\r\n', '\n');
   }
@@ -348,7 +356,8 @@ function command(o, sid) {
     '--permission-prompts', 'none', '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}',
     '--tools', o.tools.join(','), '--settings', JSON.stringify(o.settings), ...(o.plugin ? ['--plugin-dir', o.plugin] : [])];
 }
-function startJob(o, root, exe, files) {
+// `inputs` are the workspace files locked for the session: the slot fixture by default.
+function startJob(o, root, exe, files, inputs = o.authoring ? [] : ['input.json']) {
   const win = 'C:\\Windows', sys = path.join(win, 'System32'), ps = path.join(sys, 'WindowsPowerShell', 'v1.0');
   const home = path.join(root, 'home'), config = path.join(root, 'config'), tmp = path.join(root, 'scratch');
   for (const d of [home, config, tmp]) fs.mkdirSync(d);
@@ -361,7 +370,7 @@ function startJob(o, root, exe, files) {
       for (let d = path.dirname(f); !dirs.includes(d); d = path.dirname(d)) dirs.push(d);
     }
   }
-  if (!o.authoring) locks.push(path.join(o.w, 'input.json'));
+  for (const f of inputs) locks.push(path.join(o.w, f));
   g.requirePrivate(root, home, config, tmp, ...dirs, ...locks);
   const env = {
     SystemRoot: win, WINDIR: win, ProgramFiles: process.env.ProgramFiles, ComSpec: path.join(sys, 'cmd.exe'),
@@ -372,7 +381,7 @@ function startJob(o, root, exe, files) {
     GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: 'NUL', GIT_TERMINAL_PROMPT: '0',
     DISABLE_AUTOUPDATER: '1', CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
     DISABLE_AUTO_COMPACT: '1', DISABLE_COMPACT: '1', CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1',
-    CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION: '0', CLAUDE_CODE_MAX_RETRIES: '0', ANTHROPIC_MAX_RETRIES: '0', CLAUDE_CODE_MAX_OUTPUT_TOKENS: '4096',
+    CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION: '0', CLAUDE_CODE_MAX_RETRIES: '0', ANTHROPIC_MAX_RETRIES: '0', CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(OUTPUT_TOKEN_CAP),
     CC16_JOB: JSON.stringify({ parent: process.pid, exe, args: command(o, o.sid).map(quoteArg).join(' '),
       pin: o.hostBaseline.binarySha256, cwd: o.w, locks, dirs, stop, done, horizon: (o.seconds + 100) * 1000 }),
   };
@@ -473,37 +482,63 @@ function skillSupplement(m) {
     exactFields(block, ['type', 'text']) && block.type === 'text' && typeof block.text === 'string' &&
     block.text.length > 0 && Buffer.byteLength(block.text) <= 64 * 1024;
 }
+// The same synthetic frame shape, but only with the exact native recovery text.
+const outputLimitRecovery = (m, sid) => m.session_id === sid && skillSupplement(m) && m.message.content[0].text === OUTPUT_LIMIT_RECOVERY;
+// A search pattern may be relative, or absolute only when its literal directory prefix (up to the
+// last separator before the first glob metacharacter) is the scoped workspace or inside it. Any '..'
+// is refused outright, since brace alternatives such as {..,x} can hide a parent step.
+function scopedPattern(o, pattern) {
+  if (pattern === undefined) return true;
+  if (typeof pattern !== 'string' || pattern.length === 0 || pattern.length >= 2048 ||
+    pattern.includes('..')) return false;
+  if (!/^[\\/]|[:\x00]/.test(pattern)) return true;
+  if (!/^[a-z]:[\\/]/i.test(pattern)) return false;
+  const meta = pattern.search(/[*?[{]/), end = meta < 0 ? pattern.length : meta;
+  const cut = Math.max(pattern.lastIndexOf('\\', end - 1), pattern.lastIndexOf('/', end - 1));
+  const dir = pattern.slice(0, cut + 1), rest = pattern.slice(cut + 1);
+  if (/[:*?"<>|\x00-\x1f]/.test(dir.slice(3)) || /[:\x00]/.test(rest) || !inside(o.w, path.resolve(dir))) return false;
+  const parts = path.relative(o.w, path.resolve(dir)).split(path.sep).filter(Boolean);
+  return plainNames(meta < 0 && rest ? [...parts, rest] : parts);
+}
+const plainNames = parts => parts.every(n => segment(n) && !/^(?:agents|claude)\.md$/i.test(n));
 function scopedTool(o, name, input) {
   const f = ['Read', 'Write', 'Edit'].includes(name) ? input.file_path : input.path ?? '.';
   check(typeof f === 'string' && f.length > 0 && f.length < 2048 &&
     !/^(?:~|\$|[\\/]{2}|[A-Za-z]:(?![\\/]))/.test(f) && !/[:*?"<>|\x00-\x1f]/.test(f.replace(/^[a-z]:[\\/]/i, '')) &&
     !f.split(/[\\/]/).some(s => s === '..') && inside(o.w, path.resolve(o.w, f)),
-  'native file request outside scoped workspace', 'contamination');
+  'native file request outside scoped workspace', OUTSIDE_ACCESS);
+  // Name and pattern failures are not outside access: they make only the session unattributable.
   const parts = path.relative(o.w, path.resolve(o.w, f)).split(path.sep).filter(Boolean);
-  check(parts.every(n => segment(n) && !/^(?:agents|claude)\.md$/i.test(n)), 'ambiguous or customization file request', 'contamination');
+  check(plainNames(parts), 'ambiguous or customization file request', 'contamination');
   if (name === 'Glob' || name === 'Grep') {
-    const pattern = name === 'Glob' ? input.pattern : input.glob;
-    check(pattern === undefined || (typeof pattern === 'string' && !/^[\\/]|[:\x00]|(?:^|[\\/])\.\.(?:[\\/]|$)/.test(pattern)),
-      'out-of-scope search pattern', 'contamination');
+    check(scopedPattern(o, name === 'Glob' ? input.pattern : input.glob), 'out-of-scope search pattern', 'contamination');
   }
 }
+// A file request outside the scoped workspace is OUTSIDE_ACCESS on sight, unless o.refusedOutside:
+// then Claude Code must refuse it (error result) and list it in permission_denials; anything less is OUTSIDE_ACCESS.
 function trace(o, pre) {
-  const target = pre.observed[0]?.name, pending = new Map(), used = new Set(), ids = new Set();
-  let selected = false, maySupplement = false, actual = null, calls = 0;
+  const target = pre.observed[0]?.name, pending = new Map(), used = new Set(), ids = new Set(), outside = new Map();
+  let selected = false, maySupplement = false, afterAssistant = false, actual = null, calls = 0, outputLimitHits = 0, refused = 0;
   return {
     get model() { return actual; },
     get selected() { return selected; },
+    get outputLimitHits() { return outputLimitHits; },
+    get outsideRequestRefused() { return refused; },
+    get outsideUnresolved() { return outside.size > refused; },
     observe(m) {
       // Only the very next frame after an attested Skill result can carry its text.
       const supplement = maySupplement && skillSupplement(m);
-      maySupplement = false;
-      check(m.session_id === o.sid && (cleanFrame(m) || supplement) && !m.error, 'foreign, replayed or synthetic study event', 'contamination');
+      // The native output-limit recovery prompt can only directly follow an assistant frame.
+      const recovery = afterAssistant && outputLimitRecovery(m, o.sid);
+      maySupplement = afterAssistant = false;
+      check(m.session_id === o.sid && (cleanFrame(m) || supplement || recovery) && !m.error, 'foreign, replayed or synthetic study event', 'contamination');
       if (m.type === 'system' && m.subtype === 'init') {
         check(calls === 0 && equal(g.systemInit(m, o, pre.observed), pre.host), 'study init differs from local preflight', 'tools');
         return;
       }
       check(uuid(m.uuid) && !ids.has(m.uuid.toLowerCase()), 'missing or repeated native event identity', 'runtime'); ids.add(m.uuid.toLowerCase());
       if (supplement) return; // Neither a user task nor evidence of activation or output.
+      if (recovery) { outputLimitHits++; return; }
       if (m.type === 'system' && m.subtype === 'thinking_tokens') {
         check(exactFields(m, ['type', 'subtype', 'uuid', 'session_id', 'estimated_tokens', 'estimated_tokens_delta']) &&
           Number.isSafeInteger(m.estimated_tokens) && m.estimated_tokens >= 0 &&
@@ -517,14 +552,22 @@ function trace(o, pre) {
         return; // Informational only: neither a model turn nor an activation.
       }
       if (m.type === 'result') {
-        const u = m.modelUsage?.[MODEL];
+        const u = m.modelUsage?.[MODEL], denials = m.permission_denials ?? [];
+        if (outside.size) {
+          // Every outside request needs its error result and exactly one matching native denial record.
+          check([...outside.values()].every(r => r.errored) && Array.isArray(denials) && denials.length === outside.size &&
+            new Set(denials.map(d => d?.tool_use_id)).size === outside.size &&
+            denials.every(d => object(d) && outside.get(d.tool_use_id)?.name === d.tool_name),
+          'native file request outside scoped workspace without a matching refusal record', OUTSIDE_ACCESS);
+          refused = outside.size;
+        }
         check(actual === MODEL && m.subtype === 'success' && m.is_error === false &&
           Number.isSafeInteger(m.num_turns) && m.num_turns >= 1 &&
           object(m.modelUsage) && equal(Object.keys(m.modelUsage), [MODEL]) &&
           Number.isSafeInteger(u?.outputTokens) && u.outputTokens > 0 && (u.webSearchRequests ?? 0) === 0 &&
           Number.isFinite(m.total_cost_usd) && m.total_cost_usd >= 0 && Number.isFinite(u.costUSD) && u.costUSD >= 0 &&
           Math.abs(u.costUSD - m.total_cost_usd) < .000001 && !pending.size &&
-          equal(m.permission_denials ?? [], []), 'incomplete or unsuccessful model, usage or tool result', 'session-error');
+          (outside.size > 0 || equal(denials, [])), 'incomplete or unsuccessful model, usage or tool result', 'session-error');
         check(!o.authoring || selected, 'pinned authoring creator never successfully activated', 'compatibility');
         return m;
       }
@@ -539,14 +582,25 @@ function trace(o, pre) {
           check(b.type === 'tool_use' && [...o.tools, ...pre.host.preTools.lifecycle].includes(b.name) && object(b.input) &&
             /^toolu_[A-Za-z0-9_-]+$/.test(b.id) && !used.has(b.id), 'unexpected, foreign or duplicated tool use', 'tools');
           if (b.name === 'Skill') check(target && b.input.skill === target, 'foreign skill activation', 'contamination');
-          else if (TOOLS.includes(b.name)) scopedTool(o, b.name, b.input);
+          else if (TOOLS.includes(b.name)) {
+            try { scopedTool(o, b.name, b.input); }
+            catch (e) {
+              if (!(e instanceof Refused) || e.reason !== OUTSIDE_ACCESS || o.refusedOutside !== true) throw e;
+              outside.set(b.id, { name: b.name, errored: false });
+            }
+          }
           pending.set(b.id, b.name); used.add(b.id);
         }
+        afterAssistant = true;
       } else {
         check(m.type === 'user' && msg.role === 'user' && msg.content.length > 0, 'unexpected non-native study event', 'contamination');
         for (const b of msg.content) {
           check(b.type === 'tool_result' && pending.has(b.tool_use_id) && (b.is_error === undefined || typeof b.is_error === 'boolean'),
             'unattributed, repeated or missing tool result', 'contamination');
+          if (outside.has(b.tool_use_id)) {
+            check(b.is_error === true, 'native file request outside scoped workspace was not refused', OUTSIDE_ACCESS);
+            outside.get(b.tool_use_id).errored = true;
+          }
           if (pending.get(b.tool_use_id) === 'Skill' && b.is_error !== true) {
             check(msg.content.length === 1 && m.tool_use_result?.success === true && m.tool_use_result.commandName === target,
               'successful native activation of the catalog identity not attested', 'catalog');
@@ -702,16 +756,26 @@ export async function runSeatRoutingSlot(panelName, input) {
     check(o.seconds === panel.protocol.stops.trialSeconds && o.candidateDigest === panel.lock.digests[o.row.offering],
       'seat-rotation trial settings or draft differ from the lock', 'snapshot');
     finalPins(o, { promptSha256: o.row.case.promptSha256, fixtureSha256: o.row.case.inputSha256 });
-    return { ...o, hostBaseline: FOLLOWUP_CLAUDE };
+    return { ...o, hostBaseline: FOLLOWUP_CLAUDE, refusedOutside: true };
   });
+}
+
+// A guard rejection that is not an integrity breach makes only this session unattributable.
+function observeOrUnattributable(t, m, r, sid) {
+  try { return observeStudyFrame(t, m, r); }
+  catch (e) {
+    if (!(e instanceof Refused) || e.reason !== 'contamination') throw e;
+    r.unattributable = { check: e.message, ...flagDiagnostics(m, sid) };
+    throw new Refused(e.message, UNATTRIBUTABLE);
+  }
 }
 
 async function dispatchSlot(input, boundOptions) {
   const r = { status: 'not-started', reason: 'preflight-failed', missingFact: null, started: false, elapsedMs: null,
     cost: null, estimatedUsd: null, observedModel: null, selection: null, preflightOK: false, catalogOK: false, localCommand: null,
-    toolsOK: false, uncontaminated: false, inventory: null, saveWarnings: null,
+    toolsOK: false, uncontaminated: false, inventory: null, saveWarnings: null, observations: null, unattributable: null,
     cleanup: { processStarted: false, rootExitedCleanly: null, descendantsAbsent: null, privateStageRemoved: null } };
-  let o, claim, job, start, proof, files, preview, output, startSeal, bound, error, done = false, paidFinished = false;
+  let o, claim, job, start, proof, files, preview, output, startSeal, bound, error, t, done = false, paidFinished = false;
   try {
     o = boundOptions(input);
     for (const k of ['slotId', 'planDigest', 'amendmentSha256', 'candidateDigest', 'fixtureSha256', 'promptSha256']) r[k] = o[k];
@@ -747,7 +811,7 @@ async function dispatchSlot(input, boundOptions) {
     r.command = { commandDigest: bound.commandDigest, model: MODEL, maxUsd: o.maxUsd, seconds: o.seconds,
       tools: o.tools, restricted: true, permissionMode: 'dontAsk', localCommand: '/context' };
     if (!o.dryRun) {
-      const t = trace(o, pre);
+      t = trace(o, pre);
       startSeal.put({ binding: bound, releaseAuthorized: true }); // Durable before attempting the write; ambiguity consumes the slot.
       start = performance.now(); r.started = true; r.selection = o.name && !o.authoring ? 'unknown' : null;
       io.end = start + o.seconds * 1000;
@@ -758,7 +822,7 @@ async function dispatchSlot(input, boundOptions) {
         if (m.type === 'result' && m.session_id === o.sid && cleanFrame(m) && Number.isFinite(m.total_cost_usd) && m.total_cost_usd >= 0) {
           r.estimatedUsd = m.total_cost_usd;
         }
-        paid = observeStudyFrame(t, m, r); r.observedModel = t.model;
+        paid = observeOrUnattributable(t, m, r, o.sid); r.observedModel = t.model;
         if (t.selected && o.name && !o.authoring) r.selection = 'selected';
       }
       r.numTurns = paid.num_turns;
@@ -798,6 +862,7 @@ async function dispatchSlot(input, boundOptions) {
       try { claim.remove(); r.cleanup.privateStageRemoved = true; } catch (e) { done = false; error ??= e; }
     }
     if (r.started) r.elapsedMs ??= Math.ceil(performance.now() - start);
+    if (t) r.observations = { outputLimitHits: t.outputLimitHits, outsideRequestRefused: t.outsideRequestRefused };
     if (done) {
       r.catalogOK = r.toolsOK = r.uncontaminated = true; r.reason = null;
       r.status = o.dryRun ? 'dry-run' : 'completed';
@@ -805,6 +870,9 @@ async function dispatchSlot(input, boundOptions) {
       r.missingFact = error instanceof Refused ? error.message : g.fact(error);
       let why = error instanceof Refused ? error.reason : 'harness';
       if (why === 'timeout' && paidFinished) why = 'runtime';
+      // An outside request still awaiting its refusal when the session ended is never benign.
+      if (t?.outsideUnresolved) why = OUTSIDE_ACCESS;
+      if (why !== UNATTRIBUTABLE) r.unattributable = null;
       r.status = r.started ? (why === 'timeout' ? 'timeout' : 'infra-invalid') : 'not-started';
       r.reason = r.started ? (why === 'timeout' ? null : why) : (why === 'budget' ? 'budget' : 'preflight-failed');
       if (r.started && o.name && !o.authoring && !(r.selection === 'selected' && ['timeout', 'session-error'].includes(why))) r.selection = 'unknown';
@@ -823,5 +891,9 @@ async function dispatchSlot(input, boundOptions) {
 
 // Pure, synthetic protocol checks only. The live callback has no injectable
 // executable, settings, event source, guard, approval callback or transcript.
-export const offline = Object.freeze({ options, verifyFollowupPlan, passive, treeDigest, trace, observeStudyFrame, preflight, localContext,
-  brokerSource: BROKER, quoteArg });
+export const offline = Object.freeze({ options, verifyFollowupPlan, passive, treeDigest, trace, observeStudyFrame, observeOrUnattributable,
+  preflight, localContext, brokerSource: BROKER, quoteArg });
+
+// The owned-job launch, control channel and shutdown, for studies that end a session early
+// (trigger/claude-trigger.mjs). Same broker, environment, locks and shutdown attestation as the slots.
+export const transport = Object.freeze({ command, startJob, channel, shutdown, before });
