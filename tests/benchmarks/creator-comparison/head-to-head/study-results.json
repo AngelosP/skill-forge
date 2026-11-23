@@ -1,0 +1,7118 @@
+{
+  "analysis": {
+    "complete": 32,
+    "planned": 32,
+    "rows": [
+      {
+        "task": "delay-repay-claims",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "disk-alerts",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "tool-return-fees",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 5.555555555555555,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 5.555555555555555,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "clearance-markdowns",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 6,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.16666666666666666,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 11.11111111111111,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 11.11111111111111,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "chore-points",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 8,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2222222222222222,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 21,
+            "posAny": 22,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 0.875,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9166666666666666
+          }
+        },
+        "diff": {
+          "ft": -19.444444444444443,
+          "rec": 12.5,
+          "cor": 0
+        },
+        "sensitivityFt": -19.444444444444443,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "regatta-series",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 14,
+            "cor": 3,
+            "correct": 2,
+            "strict": 2,
+            "failed": [],
+            "FT": 0.3888888888888889,
+            "REC": 1,
+            "COR": 0.6666666666666666,
+            "STRICT": 0.6666666666666666,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -27.77777777777778,
+          "rec": 4.1666666666666625,
+          "cor": -33.333333333333336
+        },
+        "sensitivityFt": -27.77777777777778,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "allotment-offers",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 6,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.16666666666666666,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 12,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.3333333333333333,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 16.666666666666664,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 16.666666666666664,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "print-quota",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 10,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2777777777777778,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 8,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2222222222222222,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -5.555555555555558,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -5.555555555555558,
+        "ideal": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "return-refunds",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "stationery-issue",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 7,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.19444444444444445,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 8,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2222222222222222,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777763,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777763,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "class-register",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 9,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.25,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 8,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2222222222222222,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -2.777777777777779,
+          "rec": -4.1666666666666625,
+          "cor": 0
+        },
+        "sensitivityFt": -2.777777777777779,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "excess-baggage",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "taxi-fare-rules",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 6,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.16666666666666666,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -8.333333333333332,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -8.333333333333332,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "fuel-log-economy",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 8,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2222222222222222,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 16.666666666666664,
+          "rec": -4.1666666666666625,
+          "cor": 0
+        },
+        "sensitivityFt": 16.666666666666664,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "backup-retention",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 22,
+            "posAny": 23,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 0.9166666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9583333333333334
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -2.7777777777777777,
+          "rec": -8.333333333333337,
+          "cor": 0
+        },
+        "sensitivityFt": -2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "enrolment-caps",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 9,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.25,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 6,
+            "cor": 3,
+            "correct": 3,
+            "strict": 2,
+            "failed": [],
+            "FT": 0.16666666666666666,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 0.6666666666666666,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -8.333333333333334,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -8.333333333333334,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "stop-departure-board",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 22,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 0.9166666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -2.7777777777777777,
+          "rec": -8.333333333333337,
+          "cor": 0
+        },
+        "sensitivityFt": -2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "golf-stableford",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 21,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 2,
+            "strict": 2,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 0.875,
+            "COR": 0.6666666666666666,
+            "STRICT": 0.6666666666666666,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 5,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1388888888888889,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.777777777777779,
+          "rec": -12.5,
+          "cor": -33.333333333333336
+        },
+        "sensitivityFt": 2.777777777777779,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "loyalty-points",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "cert-renewals",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 23,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9583333333333334
+          }
+        },
+        "diff": {
+          "ft": -11.11111111111111,
+          "rec": 4.1666666666666625,
+          "cor": 0
+        },
+        "sensitivityFt": -11.11111111111111,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "flaky-tests",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 22,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 0.9166666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 8.333333333333337,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "toll-road-charges",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "fridge-shelf-check",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 9,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.25,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -16.666666666666668,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -16.666666666666668,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "bin-rota-plan",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 5,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1388888888888889,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 5,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1388888888888889,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "coupon-checkout",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 0,
+            "strict": 0,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 0,
+            "STRICT": 0,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 22,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 2,
+            "strict": 2,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9166666666666666,
+            "COR": 0.6666666666666666,
+            "STRICT": 0.6666666666666666,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -5.555555555555555,
+          "rec": 8.333333333333337,
+          "cor": -66.66666666666666
+        },
+        "sensitivityFt": -5.555555555555555,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "telescope-slots",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 5,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1388888888888889,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 6,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.16666666666666666,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777763,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777763,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "pager-rota",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 8.333333333333332,
+          "rec": -4.1666666666666625,
+          "cor": 0
+        },
+        "sensitivityFt": 8.333333333333332,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "gift-card-ledger",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 6,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.16666666666666666,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 5,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1388888888888889,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -2.7777777777777763,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -2.7777777777777763,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "cinema-showtimes",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 10,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2777777777777778,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 15,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.4166666666666667,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 13.88888888888889,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 13.88888888888889,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "price-match",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 8,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2222222222222222,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -13.88888888888889,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -13.88888888888889,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "swim-heats",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 11.11111111111111,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 11.11111111111111,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "bouldering-scorecard",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 13,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.3611111111111111,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 10,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.2777777777777778,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": -8.333333333333332,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": -8.333333333333332,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      }
+    ],
+    "bounds": {
+      "ft": {
+        "n": 32,
+        "mean": -1.7361111111111107,
+        "sd": 9.996763713678176,
+        "t": 1.6955187825458609,
+        "lower": -4.732423176732254,
+        "upper": 1.260200954510033
+      },
+      "rec": {
+        "n": 32,
+        "mean": -0.1302083333333331,
+        "sd": 4.671605369612323,
+        "t": 1.6955187825458609,
+        "lower": -1.5304202354749814,
+        "upper": 1.2700035688083153
+      },
+      "cor": {
+        "n": 32,
+        "mean": -4.166666666666666,
+        "sd": 14.040392319570534,
+        "t": 1.6955187825458609,
+        "lower": -8.374968284881543,
+        "upper": 0.04163495154821106
+      }
+    },
+    "sensitivity": {
+      "n": 32,
+      "mean": -1.7361111111111107,
+      "sd": 9.996763713678176,
+      "t": 1.6955187825458609,
+      "lower": -4.732423176732254,
+      "upper": 1.260200954510033,
+      "tasksDropped": 0
+    },
+    "verdict": "NOT WORSE",
+    "tests": {
+      "primary": false,
+      "recall": true,
+      "correct": true,
+      "worse": false
+    },
+    "why": null
+  },
+  "extras": {
+    "authoring": {
+      "skillforge": {
+        "drafts": 96,
+        "frozen": 96,
+        "failed": 0,
+        "meanCostUsd": 0.04587469791666667,
+        "meanMs": 18382.854166666668
+      },
+      "anthropic": {
+        "drafts": 96,
+        "frozen": 96,
+        "failed": 0,
+        "meanCostUsd": 0.07110317708333334,
+        "meanMs": 20679.833333333332
+      }
+    },
+    "spend": {
+      "chargedUsd": 18.79709,
+      "reportedUsd": 18.79709,
+      "unreportedUnits": 0
+    },
+    "stop": null,
+    "deviations": [],
+    "tasks": [
+      {
+        "task": "delay-repay-claims",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.077046,
+            "elapsedMs": 16841,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.048394,
+            "elapsedMs": 16960,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064512,
+            "elapsedMs": 16274,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.042574,
+            "elapsedMs": 16591,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.07385,
+            "elapsedMs": 21993,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.045707,
+            "elapsedMs": 18623,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "disk-alerts",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.073914,
+            "elapsedMs": 16076,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.042715,
+            "elapsedMs": 14880,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.061455,
+            "elapsedMs": 17140,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.039015,
+            "elapsedMs": 14684,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.061188,
+            "elapsedMs": 17074,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.037784,
+            "elapsedMs": 14214,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "tool-return-fees",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.079774,
+            "elapsedMs": 18050,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.05012,
+            "elapsedMs": 17746,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064895,
+            "elapsedMs": 16706,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.04401,
+            "elapsedMs": 16760,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.065367,
+            "elapsedMs": 15294,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.057478,
+            "elapsedMs": 24330,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "clearance-markdowns",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.079503,
+            "elapsedMs": 20828,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.04216,
+            "elapsedMs": 17345,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064351,
+            "elapsedMs": 17373,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.048999,
+            "elapsedMs": 21001,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.067288,
+            "elapsedMs": 19662,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.047152,
+            "elapsedMs": 19853,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "chore-points",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.088686,
+            "elapsedMs": 24231,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.053105,
+            "elapsedMs": 20842,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.069617,
+            "elapsedMs": 18525,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 7
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.05915,
+            "elapsedMs": 27645,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.078632,
+            "elapsedMs": 24577,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 7
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.077405,
+            "elapsedMs": 36547,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 4
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "regatta-series",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.096088,
+            "elapsedMs": 29614,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.052144,
+            "elapsedMs": 23267,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 6,
+                "anyTime": 8
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.080763,
+            "elapsedMs": 31272,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.06369,
+            "elapsedMs": 28916,
+            "correctness": {
+              "scored": 1,
+              "correct": 0,
+              "strict": 0
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.081878,
+            "elapsedMs": 30866,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.053823,
+            "elapsedMs": 24891,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 6
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "allotment-offers",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.081676,
+            "elapsedMs": 19635,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.041429,
+            "elapsedMs": 12705,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.071927,
+            "elapsedMs": 20619,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 9,
+                "anyTime": 10
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.038312,
+            "elapsedMs": 13668,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.069347,
+            "elapsedMs": 18817,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 5
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.039222,
+            "elapsedMs": 13953,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "print-quota",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.07438,
+            "elapsedMs": 15807,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.044649,
+            "elapsedMs": 15994,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064311,
+            "elapsedMs": 16814,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.043222,
+            "elapsedMs": 17090,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064521,
+            "elapsedMs": 16760,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.040095,
+            "elapsedMs": 14989,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 6
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "return-refunds",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.072394,
+            "elapsedMs": 16066,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.041546,
+            "elapsedMs": 14498,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.055914,
+            "elapsedMs": 11547,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.038011,
+            "elapsedMs": 14299,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064621,
+            "elapsedMs": 18058,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.035878,
+            "elapsedMs": 13691,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "stationery-issue",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.076517,
+            "elapsedMs": 16482,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 5
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.046993,
+            "elapsedMs": 18267,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.065213,
+            "elapsedMs": 18181,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.039049,
+            "elapsedMs": 14990,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.06661,
+            "elapsedMs": 16820,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.040503,
+            "elapsedMs": 15525,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "class-register",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.081158,
+            "elapsedMs": 28485,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.044558,
+            "elapsedMs": 17767,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.069939,
+            "elapsedMs": 20949,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.053786,
+            "elapsedMs": 25468,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 5
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.071231,
+            "elapsedMs": 24589,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.046899,
+            "elapsedMs": 19794,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 5
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "excess-baggage",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.065524,
+            "elapsedMs": 17653,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.039678,
+            "elapsedMs": 13592,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064444,
+            "elapsedMs": 18709,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.036341,
+            "elapsedMs": 13585,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.063997,
+            "elapsedMs": 18994,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.034056,
+            "elapsedMs": 13073,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "taxi-fare-rules",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.084013,
+            "elapsedMs": 29546,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 5
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.047013,
+            "elapsedMs": 19221,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.077163,
+            "elapsedMs": 23747,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.041268,
+            "elapsedMs": 15242,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.083285,
+            "elapsedMs": 25384,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.051538,
+            "elapsedMs": 22637,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 5
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "fuel-log-economy",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.066137,
+            "elapsedMs": 16657,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.043904,
+            "elapsedMs": 15969,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 5
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.063068,
+            "elapsedMs": 18149,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 6
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.040962,
+            "elapsedMs": 16888,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064505,
+            "elapsedMs": 16521,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.042142,
+            "elapsedMs": 17283,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 3
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "backup-retention",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.066917,
+            "elapsedMs": 19089,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.036498,
+            "elapsedMs": 14133,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.067042,
+            "elapsedMs": 19738,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.037423,
+            "elapsedMs": 14380,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064343,
+            "elapsedMs": 16751,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.035416,
+            "elapsedMs": 13722,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 6,
+                "anyTime": 7
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "enrolment-caps",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.072472,
+            "elapsedMs": 22251,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 0
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 6
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.041285,
+            "elapsedMs": 16501,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.071564,
+            "elapsedMs": 23054,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.043929,
+            "elapsedMs": 17834,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.080122,
+            "elapsedMs": 25688,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.038671,
+            "elapsedMs": 14941,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 6
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "stop-departure-board",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.077784,
+            "elapsedMs": 24848,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.052855,
+            "elapsedMs": 20864,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.073891,
+            "elapsedMs": 22570,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.048133,
+            "elapsedMs": 19803,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.072851,
+            "elapsedMs": 19936,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.052345,
+            "elapsedMs": 23501,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "golf-stableford",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.067317,
+            "elapsedMs": 19231,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.037901,
+            "elapsedMs": 13120,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.06446,
+            "elapsedMs": 19106,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.034049,
+            "elapsedMs": 13409,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 5,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.063837,
+            "elapsedMs": 18901,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 5
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.036939,
+            "elapsedMs": 15080,
+            "correctness": {
+              "scored": 1,
+              "correct": 0,
+              "strict": 0
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 4
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "loyalty-points",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.060042,
+            "elapsedMs": 14735,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.04369,
+            "elapsedMs": 16634,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.05989,
+            "elapsedMs": 14676,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.038922,
+            "elapsedMs": 15388,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.061122,
+            "elapsedMs": 16578,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.040555,
+            "elapsedMs": 15925,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "cert-renewals",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.064883,
+            "elapsedMs": 16118,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 7
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.042715,
+            "elapsedMs": 14084,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.060963,
+            "elapsedMs": 15341,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.034155,
+            "elapsedMs": 12289,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.05389,
+            "elapsedMs": 11905,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.040569,
+            "elapsedMs": 15428,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "flaky-tests",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.072139,
+            "elapsedMs": 19123,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.048164,
+            "elapsedMs": 17070,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.066749,
+            "elapsedMs": 16343,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.046557,
+            "elapsedMs": 18084,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.070454,
+            "elapsedMs": 18801,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.045904,
+            "elapsedMs": 16893,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "toll-road-charges",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.073511,
+            "elapsedMs": 21300,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.053329,
+            "elapsedMs": 22603,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.068666,
+            "elapsedMs": 19259,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.040569,
+            "elapsedMs": 15969,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.074509,
+            "elapsedMs": 24130,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.048199,
+            "elapsedMs": 19288,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "fridge-shelf-check",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.066885,
+            "elapsedMs": 15281,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.058281,
+            "elapsedMs": 23963,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.069095,
+            "elapsedMs": 17967,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.052246,
+            "elapsedMs": 21794,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.069285,
+            "elapsedMs": 17471,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.05614,
+            "elapsedMs": 22816,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "bin-rota-plan",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.067042,
+            "elapsedMs": 19683,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.039674,
+            "elapsedMs": 14299,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.069167,
+            "elapsedMs": 21250,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.04234,
+            "elapsedMs": 18223,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.081705,
+            "elapsedMs": 24319,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.032773,
+            "elapsedMs": 12679,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "coupon-checkout",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.086101,
+            "elapsedMs": 26388,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 6,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.055921,
+            "elapsedMs": 22987,
+            "correctness": {
+              "scored": 1,
+              "correct": 0,
+              "strict": 0
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.082821,
+            "elapsedMs": 27167,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.042454,
+            "elapsedMs": 16726,
+            "correctness": {
+              "scored": 1,
+              "correct": 0,
+              "strict": 0
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.084183,
+            "elapsedMs": 27851,
+            "correctness": {
+              "scored": 1,
+              "correct": 0,
+              "strict": 0
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.056354,
+            "elapsedMs": 25835,
+            "correctness": {
+              "scored": 1,
+              "correct": 0,
+              "strict": 0
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "telescope-slots",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.085751,
+            "elapsedMs": 22477,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.042536,
+            "elapsedMs": 16693,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.06248,
+            "elapsedMs": 14433,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 4,
+                "anyTime": 6
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.043223,
+            "elapsedMs": 17508,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.063642,
+            "elapsedMs": 15402,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.04247,
+            "elapsedMs": 16288,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "pager-rota",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.07046,
+            "elapsedMs": 32059,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.047874,
+            "elapsedMs": 19926,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.07211,
+            "elapsedMs": 23318,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.048454,
+            "elapsedMs": 21767,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 0
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.070972,
+            "elapsedMs": 21633,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.061026,
+            "elapsedMs": 30053,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 7,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "gift-card-ledger",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.059788,
+            "elapsedMs": 16271,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.041566,
+            "elapsedMs": 15373,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.067293,
+            "elapsedMs": 21394,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.038143,
+            "elapsedMs": 15237,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 7
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.057755,
+            "elapsedMs": 45359,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 5
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.037171,
+            "elapsedMs": 14565,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 3
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "cinema-showtimes",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.068351,
+            "elapsedMs": 17862,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 6
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.04523,
+            "elapsedMs": 16397,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 7
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.068035,
+            "elapsedMs": 21011,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 7
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.03537,
+            "elapsedMs": 13318,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 6
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.063673,
+            "elapsedMs": 16473,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 5
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.036555,
+            "elapsedMs": 14209,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 4
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "price-match",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.073686,
+            "elapsedMs": 18858,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.052756,
+            "elapsedMs": 20285,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.074026,
+            "elapsedMs": 21028,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.052163,
+            "elapsedMs": 21934,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.072745,
+            "elapsedMs": 43342,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.051678,
+            "elapsedMs": 22393,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 2
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "swim-heats",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.090264,
+            "elapsedMs": 29282,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 2
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.076461,
+            "elapsedMs": 33272,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.089014,
+            "elapsedMs": 29483,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.071433,
+            "elapsedMs": 32481,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.095634,
+            "elapsedMs": 32774,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 2,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.067121,
+            "elapsedMs": 29316,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 0,
+                "anyTime": 1
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "bouldering-scorecard",
+        "drafts": [
+          {
+            "creator": "anthropic",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.069725,
+            "elapsedMs": 16345,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 6,
+                "anyTime": 7
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 1,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.051324,
+            "elapsedMs": 18677,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 4
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.065785,
+            "elapsedMs": 15324,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 1,
+                "anyTime": 1
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 2,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.043694,
+            "elapsedMs": 16127,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 7
+              }
+            }
+          },
+          {
+            "creator": "anthropic",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.068312,
+            "elapsedMs": 16902,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 3,
+                "anyTime": 3
+              }
+            }
+          },
+          {
+            "creator": "skillforge",
+            "draft": 3,
+            "outcome": "frozen",
+            "reason": null,
+            "costUsd": 0.046289,
+            "elapsedMs": 17387,
+            "correctness": {
+              "scored": 1,
+              "correct": 1,
+              "strict": 1
+            },
+            "trigger": {
+              "positives": {
+                "scored": 8,
+                "loaded": 8,
+                "anyTime": 8
+              },
+              "nearMisses": {
+                "scored": 12,
+                "loaded": 5,
+                "anyTime": 5
+              }
+            }
+          }
+        ],
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      }
+    ]
+  }
+}
