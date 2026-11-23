@@ -6,7 +6,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import * as realIo from '../execute-study.mjs';
 import { loadTasks } from './operator.mjs';
-import { seal, screen, mainPhase, analyseStudy, studyMain, seedOrder, seededShuffle, unscoredStop, screenDecision, manifestDiff, estimate } from './operator-study.mjs';
+import { seal, screen, mainPhase, analyseStudy, studyMain, seedOrder, seededShuffle, unscoredStop, startedTasks, screenDecision, manifestDiff, estimate } from './operator-study.mjs';
 import { STUDY } from './operator-config.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), SEED = 'study-test-seed';
@@ -46,20 +46,21 @@ test('time estimate for the full run at concurrency 2', () => {
 
 // ------------------------------------------------------------------ fake hosts for a whole rehearsal
 const caseOf = id => makeCase(TASKS.find(t => t.id === id), SEED);
-function fakes({ controlCorrect = [], anthropicThrowsAt = null, failEvals = () => false } = {}) {
+function fakes({ controlCorrect = [], anthropicThrowsAt = null, failEvals = () => false, caseFor = caseOf, costs = {} } = {}) {
+  const usd = { anthropic: 0.25, skillforgeCredits: 4.5, execCredits: 1.5, triggerCredits: 1.5, ...costs };
   const calls = { anthropic: 0, skillforge: 0, validate: 0, evalLive: 0, triggerLive: 0, units: [] };
-  const io = { ...realIo, schemas: { manifestSchema: { parse: x => x }, runRecordSchema: { parse: x => x } }, accounting: () => ({ cost: 1.5 }) };
+  const io = { ...realIo, schemas: { manifestSchema: { parse: x => x }, runRecordSchema: { parse: x => x } }, accounting: events => ({ cost: events.some(e => e.type === 'user.message') ? usd.execCredits : usd.triggerCredits }) };
   const anthropic = async ({ workspace, name }) => {
     calls.anthropic++;
     if (calls.anthropic === anthropicThrowsAt) throw new Error('simulated crash inside a draft session');
     write(path.join(workspace, name, 'SKILL.md'), `---\nname: ${name}\ndescription: Anthropic draft.\n---\nAnthropic.\n`);
-    return { outcome: 'drafted', costUsd: 0.25, activation: { attested: true, via: 'slash' }, observedModels: { init: 'claude-sonnet-5-5', assistant: ['claude-sonnet-5-5'] }, elapsedMs: 20000 };
+    return { outcome: 'drafted', costUsd: usd.anthropic, activation: { attested: true, via: 'slash' }, observedModels: { init: 'claude-sonnet-5-5', assistant: ['claude-sonnet-5-5'] }, elapsedMs: 20000 };
   };
   const skillforge = ({ io: i, c }) => {
     calls.skillforge++;
     write(path.join(c.frozen, 'SKILL.md'), `---\nname: ${c.task}\ndescription: Skillforge draft.\n---\nSkillforge.\n`);
     const files = i.inventory(c.frozen);
-    return { row: { status: 'frozen', costCredits: 4.5, candidateDigest: i.treeDigest(files), files, directories: [], elapsedMs: 19000 }, exitCode: 0, wallMs: 1, observedModel: 'claude-sonnet-5.5' };
+    return { row: { status: 'frozen', costCredits: usd.skillforgeCredits, candidateDigest: i.treeDigest(files), files, directories: [], elapsedMs: 19000 }, exitCode: 0, wallMs: 1, observedModel: 'claude-sonnet-5.5' };
   };
   const evalRun = args => {
     const opt = k => args[args.indexOf(k) + 1], skill = args[2], out = opt('--out'), task = opt('--case'), repeats = Number(opt('--repeats'));
@@ -70,7 +71,7 @@ function fakes({ controlCorrect = [], anthropicThrowsAt = null, failEvals = () =
     if (failEvals(calls.evalLive)) return { status: 1, stderr: 'boom', stdout: JSON.stringify({ command: 'eval run', planned: n, recorded: 0, aborted: true, leftovers: [] }) };
     const suiteBytes = fs.readFileSync(opt('--suite')), prompt = JSON.parse(suiteBytes).cases[0].prompt;
     const fixture = fs.readFileSync(path.join(path.dirname(opt('--suite')), 'fixture', 'input.json'));
-    const kase = caseOf(task), id = `bench-${calls.evalLive}`, root = path.join(out, id), snap = 'd'.repeat(64);
+    const kase = caseFor(task), id = `bench-${calls.evalLive}`, root = path.join(out, id), snap = 'd'.repeat(64);
     write(path.join(root, 'manifest.json'), JSON.stringify({ model: opt('--model'), repeats, seed: Number(opt('--seed')), skill: { name: task, snapshotSha256: snap }, suite: { sha256: sha(suiteBytes) } }));
     for (const arm of arms) for (let trial = 1; trial <= repeats; trial++) {
       const rel = `${task}/${arm}/trial-00${trial}`, dir = path.join(root, 'cases', ...rel.split('/'));
@@ -240,4 +241,41 @@ test('unscored stop: three unscored trials in a row stop the study', async () =>
   const r = await screen({ ...s.o, rehearsal: true }, deps);
   assert.match(r.stopped, /3 unscored trials in a row/);
   assert.match(JSON.parse(fs.readFileSync(path.join(s.study, 'concurrency.json'), 'utf8')).reason, /unscored/);
+}));
+
+// Prototype ledgers: Sonnet drafts ~$0.043 (Skillforge) and ~$0.064 (Anthropic); Haiku trials ~$0.003 (correctness) and ~$0.0016 (skill choice).
+const REAL = { anthropic: 0.064, skillforgeCredits: 4.3, execCredits: 0.3, triggerCredits: 0.16 };
+
+test('hold-back: screened tasks whose study units have not begun do not count as started', async () => withBase(async base => {
+  const [a, b] = ORDER, s = await setup(base, [a, b]), { calls, deps } = fakes({ costs: REAL });
+  await sealIt(s, deps);
+  assert.equal((await screen({ ...s.o, rehearsal: true }, deps)).done, true);
+  assert.deepEqual(startedTasks(ledgerOf(s), [a, b], a), []);
+  // $5 holds one task's $4.14 at a time, never both: counting b's screening as a start would stop before any draft.
+  const r = await mainPhase('run-all', { ...s.o, maxUsd: 5, rehearsal: true }, deps);
+  assert.equal(r.done, true, r.stopped); assert.deepEqual([calls.anthropic, calls.skillforge], [6, 6]);
+  assert.deepEqual(startedTasks(ledgerOf(s), [a, b], null), [a, b]);
+}));
+
+test('whole study simulated: 41 screened, 32 selected, $30 ceiling, ~$18 at prototype costs, every task complete, no stop', async () => withBase(async base => {
+  const STUDY_MODULE = path.join(HERE, 'tasks-study.mjs'), STUDY_IDEAL = path.join(HERE, 'ideal-skills-study');
+  const { tasks, makeCase: mk } = await loadTasks(STUDY_MODULE), ids = tasks.map(t => t.id), order = seedOrder(SEED, ids);
+  assert.ok(order.length >= 42, `${order.length} study tasks`);
+  const easy = order.slice(0, 41).filter((_, i) => i % 4 === 1).slice(0, 9); // 9 drops among the first 41, so the 32nd keep is the 41st screened
+  const s = await setup(base, ids), cases = new Map(tasks.map(t => [t.id, mk(t, SEED)]));
+  const { calls, deps } = fakes({ controlCorrect: easy, caseFor: id => cases.get(id), costs: REAL });
+  assert.equal((await seal({ study: s.study, rehearsal: true, seed: SEED, tasksModule: STUDY_MODULE, idealSkills: STUDY_IDEAL, requests: s.requests, protocol: s.protocol }, deps)).sealed, true);
+  const r = await mainPhase('run-all', { ...s.o, rehearsal: true }, deps).catch(e => e), stopFile = path.join(s.study, 'stop.json');
+  assert.ok(r instanceof Error && /screening has not finished/.test(r.message)); // run-all via the CLI screens first; here, screen explicitly
+  assert.equal(fs.existsSync(stopFile), false);
+  assert.equal((await screen({ ...s.o, rehearsal: true }, deps)).done, true);
+  const sel = JSON.parse(fs.readFileSync(path.join(s.study, 'screen', 'selection.json'), 'utf8'));
+  assert.equal(sel.screened.length, 41); assert.equal(sel.selected.length, 32); assert.equal(sel.shortfall, 0);
+  const done = await mainPhase('run-all', { ...s.o, rehearsal: true }, deps);
+  assert.equal(done.done, true, done.stopped); assert.equal(fs.existsSync(stopFile), false);
+  assert.deepEqual([calls.anthropic, calls.skillforge, calls.triggerLive], [96, 96, 192]);
+  const a = analyseStudy({ study: s.study }).analysis;
+  assert.equal(a.complete, 32);
+  const spent = done.spentUsd;
+  assert.ok(spent > 15 && spent < 21, `spent $${spent}`);
 }));

@@ -435,10 +435,16 @@ export function remainingUsd(ctx, id) {
   const u = mainUnits(id);
   return round6([...u.drafts, ...u.exec, ...u.trigger].filter(x => !exists(path.join(unitDir(ctx.dir, x.unit), 'receipt.json')) && !hasEntry(ctx, x.unit)).reduce((s, x) => s + x.reserveUsd, 0));
 }
+export const MAIN_KINDS = new Set(['draft', 'exec', 'trig']);
+/** A study task has started once any of its draft, correctness or skill-choice units has a ledger entry; screening is
+ *  its own unit and does not start a task. */
+export const startedTasks = (entries, selected, except) => selected.filter(t => t !== except && entries.some(e => {
+  const [kind, id] = e.unit.split(':'); return id === t && MAIN_KINDS.has(kind);
+}));
 /** protocol.md "Hold-back": a study task starts only if what is spent, what started tasks still need and this task's
  *  remaining reservation all fit under the ceiling. */
 function holdBack(ctx, id, selected) {
-  const started = selected.filter(t => t !== id && ctx.ledger.entries.some(e => e.unit.split(':')[1] === t));
+  const started = startedTasks(ctx.ledger.entries, selected, id);
   const needUsd = round6([...started, id].reduce((s, t) => s + remainingUsd(ctx, t), 0));
   return ctx.ledger.fits(needUsd) ? null : ctx.stop(`hold-back: $${ctx.ledger.spent()} spent; ${id} and the started tasks still reserve $${needUsd}`, 'budget');
 }
