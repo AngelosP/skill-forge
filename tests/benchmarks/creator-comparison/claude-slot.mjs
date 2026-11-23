@@ -23,6 +23,8 @@ const AUTHOR_HASHES = Object.freeze({
   'bibliography-index': '4a33cd523b9b158799d96103c192cfb9614b5eab17322f2d5c87723802419fd8',
 });
 const MODEL = 'claude-haiku-4-5-20251001', PLUGIN = 'cc16-catalog';
+// A caller-owned session may pin another model (o.model); every registered study keeps the default.
+const modelOf = o => o?.model ?? MODEL;
 const TOOLS = ['Read', 'Glob', 'Grep', 'Write', 'Edit'], MAX_USD = 0.15;
 // Per-response output cap this harness gives Claude Code (CLAUDE_CODE_MAX_OUTPUT_TOKENS).
 // Studies registered before this constant existed (#17, follow-up, seat-routing panels) ran with 4096.
@@ -351,7 +353,7 @@ ${JOB}
 const quoteArg = s => '"' + s.replace(/(\\*)"/g, '$1$1\\"').replace(/\\+$/g, '$&$&') + '"';
 function command(o, sid) {
   return ['--print', '--restricted', '--verbose', '--input-format', 'stream-json', '--output-format', 'stream-json',
-    '--session-id', sid, '--no-session-persistence', '--model', MODEL, '--max-budget-usd', String(o.maxUsd),
+    '--session-id', sid, '--no-session-persistence', '--model', modelOf(o), '--max-budget-usd', String(o.maxUsd),
     '--prompt-suggestions', 'false', '--permission-mode', 'dontAsk',
     '--permission-prompts', 'none', '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}',
     '--tools', o.tools.join(','), '--settings', JSON.stringify(o.settings), ...(o.plugin ? ['--plugin-dir', o.plugin] : [])];
@@ -424,22 +426,33 @@ function channel(child) {
   return io;
 }
 const userFrame = (o, content) => ({ type: 'user', session_id: o.sid, parent_tool_use_id: null, message: { role: 'user', content } });
+// The native guards attest the default model only. For a caller-pinned model, the exact pinned model is checked here and
+// the guards receive a copy that differs from the report in that one field, so every other native check still applies.
+function asDefaultModel(v, o) {
+  if (modelOf(o) === MODEL || !object(v)) return v;
+  check(v.model === o.model, 'unattested or unexpected model', 'runtime');
+  return { ...v, model: MODEL };
+}
+const nativeCatalog = (c, o) => g.catalog(asDefaultModel(c, o), o);
+const nativeInit = (m, o, observed) => g.systemInit(asDefaultModel(m, o), o, observed);
+const nativeGrants = (settings, live, hooks, o) =>
+  g.grants(object(settings) ? { ...settings, applied: asDefaultModel(settings.applied, o) } : settings, live, hooks, o);
 async function surfaces(io, o) {
-  const observed = g.catalog(await io.control('get_context_usage', { detail: 'summary' }), o);
+  const observed = nativeCatalog(await io.control('get_context_usage', { detail: 'summary' }), o);
   check(equal((await io.control('mcp_status')).mcpServers, []), 'nonempty or missing MCP status', 'tools');
-  g.grants(await io.control('get_settings'), await io.control('list_permission_rules'), await io.control('get_hooks_listing'), o);
+  nativeGrants(await io.control('get_settings'), await io.control('list_permission_rules'), await io.control('get_hooks_listing'), o);
   return observed;
 }
 async function localContext(io, o, observed, paid = null) {
   await io.send(userFrame(o, '/context'));
   const native = await io.next();
-  const attestation = g.systemInit(native, o, observed);
+  const attestation = nativeInit(native, o, observed);
   const m = await io.next(); g.localOutput(m, o.sid);
   const c = m.context_usage;
   // /context presents display rows; only the separate summary RPC attests
   // absolute skill paths, blocked memory/MCP and disabled compaction.
   const skills = c.skills === undefined ? [] : c.skills;
-  check(c.model === MODEL && Array.isArray(skills) && skills.length === observed.length &&
+  check(c.model === modelOf(o) && Array.isArray(skills) && skills.length === observed.length &&
     skills.every((s, i) => s?.name === observed[i].name && s.source === observed[i].source &&
       s.plugin_name === PLUGIN && Number.isSafeInteger(s.tokens) && s.tokens >= 0 &&
       Object.keys(s).every(k => ['name', 'source', 'plugin_name', 'tokens'].includes(k))) &&
@@ -461,7 +474,7 @@ async function preflight(io, o, pid) {
   // A matched round trip after the terminal local result is the release
   // barrier. A second result, pending model event, EOF, or a one-shot /context
   // process must fail here, not after writing the study prompt.
-  check(equal(g.catalog(await io.control('get_context_usage', { detail: 'summary' }), o), observed),
+  check(equal(nativeCatalog(await io.control('get_context_usage', { detail: 'summary' }), o), observed),
     'catalog changed following the free local command', 'catalog');
   return { observed, host, localCommand };
 }
@@ -533,7 +546,7 @@ function trace(o, pre) {
       maySupplement = afterAssistant = false;
       check(m.session_id === o.sid && (cleanFrame(m) || supplement || recovery) && !m.error, 'foreign, replayed or synthetic study event', 'contamination');
       if (m.type === 'system' && m.subtype === 'init') {
-        check(calls === 0 && equal(g.systemInit(m, o, pre.observed), pre.host), 'study init differs from local preflight', 'tools');
+        check(calls === 0 && equal(nativeInit(m, o, pre.observed), pre.host), 'study init differs from local preflight', 'tools');
         return;
       }
       check(uuid(m.uuid) && !ids.has(m.uuid.toLowerCase()), 'missing or repeated native event identity', 'runtime'); ids.add(m.uuid.toLowerCase());
@@ -552,7 +565,7 @@ function trace(o, pre) {
         return; // Informational only: neither a model turn nor an activation.
       }
       if (m.type === 'result') {
-        const u = m.modelUsage?.[MODEL], denials = m.permission_denials ?? [];
+        const u = m.modelUsage?.[modelOf(o)], denials = m.permission_denials ?? [];
         if (outside.size) {
           // Every outside request needs its error result and exactly one matching native denial record.
           check([...outside.values()].every(r => r.errored) && Array.isArray(denials) && denials.length === outside.size &&
@@ -561,9 +574,9 @@ function trace(o, pre) {
           'native file request outside scoped workspace without a matching refusal record', OUTSIDE_ACCESS);
           refused = outside.size;
         }
-        check(actual === MODEL && m.subtype === 'success' && m.is_error === false &&
+        check(actual === modelOf(o) && m.subtype === 'success' && m.is_error === false &&
           Number.isSafeInteger(m.num_turns) && m.num_turns >= 1 &&
-          object(m.modelUsage) && equal(Object.keys(m.modelUsage), [MODEL]) &&
+          object(m.modelUsage) && equal(Object.keys(m.modelUsage), [modelOf(o)]) &&
           Number.isSafeInteger(u?.outputTokens) && u.outputTokens > 0 && (u.webSearchRequests ?? 0) === 0 &&
           Number.isFinite(m.total_cost_usd) && m.total_cost_usd >= 0 && Number.isFinite(u.costUSD) && u.costUSD >= 0 &&
           Math.abs(u.costUSD - m.total_cost_usd) < .000001 && !pending.size &&
@@ -574,7 +587,7 @@ function trace(o, pre) {
       const msg = m.message;
       check(m.parent_tool_use_id === null && Array.isArray(msg?.content) && cleanFrame(msg), 'linked or synthetic message', 'contamination');
       if (m.type === 'assistant') {
-        check(msg.role === 'assistant' && msg.type === 'message' && msg.model === MODEL && /^msg_[A-Za-z0-9_-]+$/.test(msg.id) &&
+        check(msg.role === 'assistant' && msg.type === 'message' && msg.model === modelOf(o) && /^msg_[A-Za-z0-9_-]+$/.test(msg.id) &&
           !m.subtype && msg.content.length > 0, 'unattested or unexpected assistant model', 'runtime');
         actual = msg.model; calls++;
         for (const b of msg.content) {
@@ -673,9 +686,9 @@ function binding(o, sid, files, exe) {
       cwd: o.w, args: command(o, sid), appData: process.env.APPDATA, localAppData: process.env.LOCALAPPDATA,
       programFiles: process.env.ProgramFiles, transport: sha(pub('claude-slot.mjs')), guards: sha(pub('claude-native.mjs')) }),
     workspaceIdentity: o.wid, recordIdentity: o.rid,
-    sid, model: MODEL, maxUsd: o.maxUsd, seconds: o.seconds };
+    sid, model: modelOf(o), maxUsd: o.maxUsd, seconds: o.seconds };
 }
-async function shutdown(job, failed) {
+async function shutdown(job, failed, proofMs = 6000) {
   if (failed) {
     // No OS-wide lookup, signal-by-PID or recursive taskkill. Only the holder
     // of this private job handle may attest that collection is safe.
@@ -684,7 +697,7 @@ async function shutdown(job, failed) {
   }
   job.child.stdin.end();
   try {
-    check(await before(job.closed, performance.now() + 6000), 'owned job supervisor did not attest shutdown', 'collection');
+    check(await before(job.closed, performance.now() + proofMs), 'owned job supervisor did not attest shutdown', 'collection');
     const proof = JSON.parse(g.bytes(job.done, 128));
     check(proof.empty === true && typeof proof.clean === 'boolean', 'owned job accounting missing', 'collection');
     return proof;
@@ -808,7 +821,7 @@ async function dispatchSlot(input, boundOptions) {
     claim.verify(); preWorkspace(o); staged(o, files);
     if (files) check(treeDigest(candidate(o)) === bound.offeredDigest, 'source changed before dispatch', 'snapshot');
     r.preflightOK = true;
-    r.command = { commandDigest: bound.commandDigest, model: MODEL, maxUsd: o.maxUsd, seconds: o.seconds,
+    r.command = { commandDigest: bound.commandDigest, model: modelOf(o), maxUsd: o.maxUsd, seconds: o.seconds,
       tools: o.tools, restricted: true, permissionMode: 'dontAsk', localCommand: '/context' };
     if (!o.dryRun) {
       t = trace(o, pre);
