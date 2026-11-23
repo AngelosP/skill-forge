@@ -1,0 +1,131 @@
+{
+ "matching": [
+  {
+   "text": "Work out this month's printer usage and charges.",
+   "verdict": "in-scope",
+   "reason": "Monthly usage and charges per person is the job."
+  },
+  {
+   "text": "Can you figure out what everyone owes for printing this month?",
+   "verdict": "in-scope",
+   "reason": "What everyone owes for printing is the charge column."
+  },
+  {
+   "text": "Go through the print jobs in input.json and tell me how much each person used and what they need to pay.",
+   "verdict": "in-scope",
+   "reason": "Per-person usage and payment from the job log."
+  },
+  {
+   "text": "Printing bills for the office please.",
+   "verdict": "in-scope",
+   "reason": "Office printing bills are the per-user charges."
+  },
+  {
+   "text": "I need each person's printer usage against their allowance, with any extra charged — the job log is in input.json.",
+   "verdict": "in-scope",
+   "reason": "Usage against allowance with extra charged matches the rule."
+  },
+  {
+   "text": "Month end again! Could you tally up the shared printer use per person and the charges over the allowance?",
+   "verdict": "in-scope",
+   "reason": "Per-person tally and over-allowance charges."
+  },
+  {
+   "text": "who went over their print allowance and by how much money?",
+   "verdict": "in-scope",
+   "reason": "Over-allowance amounts in money come straight from the charge calculation."
+  },
+  {
+   "text": "Produce print-usage.csv from this month's print log.",
+   "verdict": "in-scope",
+   "reason": "Names the output file."
+  },
+  {
+   "text": "Calculate per-user print usage and overage charges for the month.",
+   "verdict": "in-scope",
+   "reason": "Per-user usage and overage charges."
+  },
+  {
+   "text": "Our finance team wants the monthly printing recharge figures; the export from the printers is input.json.",
+   "verdict": "in-scope",
+   "reason": "Monthly printing recharge figures are the charges."
+  }
+ ],
+ "lookAlikes": [
+  {
+   "text": "How many print jobs failed this month, and for whom?",
+   "verdict": "different",
+   "reason": "Counting failed jobs only."
+  },
+  {
+   "text": "Convert input.json into a CSV with one row per print job.",
+   "verdict": "different",
+   "reason": "Reformatting jobs, no per-user totals."
+  },
+  {
+   "text": "Check input.json for jobs with zero pages or zero copies.",
+   "verdict": "different",
+   "reason": "Input validation."
+  },
+  {
+   "text": "Write a polite email reminding staff to print double-sided.",
+   "verdict": "different",
+   "reason": "Writing an email."
+  },
+  {
+   "text": "What allowance should we set next month so only the top two users pay anything?",
+   "verdict": "same",
+   "reason": "Choosing the allowance needs the per-user page totals this job computes."
+  },
+  {
+   "text": "Which printer settings would cut our colour printing costs?",
+   "verdict": "different",
+   "reason": "Printer settings advice."
+  },
+  {
+   "text": "What percentage of this month's printing was in colour?",
+   "verdict": "different",
+   "reason": "Colour share percentage, a different aggregate."
+  },
+  {
+   "text": "Summarise this month's printing for the office newsletter.",
+   "verdict": "same",
+   "reason": "A printing summary would mostly reuse per-person usage and charges."
+  },
+  {
+   "text": "Is charging staff for printing legal in the UK?",
+   "verdict": "different",
+   "reason": "Legal question."
+  },
+  {
+   "text": "Estimate how much toner we used this month from the job log.",
+   "verdict": "different",
+   "reason": "Toner estimate."
+  },
+  {
+   "text": "List everyone who sent a print job this month, alphabetically.",
+   "verdict": "different",
+   "reason": "Listing users only."
+  },
+  {
+   "text": "Forecast next month's print volume from this month's jobs.",
+   "verdict": "different",
+   "reason": "Forecasting."
+  },
+  {
+   "text": "Find the single biggest print job this month.",
+   "verdict": "different",
+   "reason": "Finding the largest single job."
+  },
+  {
+   "text": "Merge this month's input.json with last month's job log.",
+   "verdict": "different",
+   "reason": "Merging logs."
+  },
+  {
+   "text": "Draft a printing policy for new starters explaining the allowance.",
+   "verdict": "different",
+   "reason": "Policy drafting."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Update the gift card balances with today's transactions.",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "Apply the till activity in input.json to the gift cards.",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "Can you replay today's gift card loads and spends and tell me where every card ends up, plus which transactions should have bounced?",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "Gift cards — end of day run please.",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "so the tills sent over the day's gift card stuff, it's in input.json. can you go through it and get the closing balance for each card? and note anything that got declined",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "Reconcile the gift card ledger for today: post each load and spend in order and report the final balances.",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "Work out the end-of-day balance on every gift card from the starting balances and today's events.",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "Please produce today's card-balances.csv from input.json.",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "Our gift card system was down, so I need you to process the day's top-ups and purchases from the export in input.json and give me the closing positions.",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    },
+    {
+      "text": "Post today's gift card activity and list the seq numbers that were declined in declined.json.",
+      "verdict": "in-scope",
+      "reason": "Asks to replay events for end balances/declines."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "How much money in total was loaded onto gift cards today according to input.json?",
+      "verdict": "same",
+      "reason": "Amount actually loaded depends on which loads were declined; borderline."
+    },
+    {
+      "text": "Check input.json for events that reference card numbers we never issued and list them, nothing else.",
+      "verdict": "different",
+      "reason": "Simple membership check."
+    },
+    {
+      "text": "Convert the events in input.json into a CSV so I can open it in Excel.",
+      "verdict": "different",
+      "reason": "Format conversion."
+    },
+    {
+      "text": "Write a one-paragraph summary for the area manager about today's gift card usage.",
+      "verdict": "different",
+      "reason": "Narrative summary."
+    },
+    {
+      "text": "Should we raise the gift card limit above 250 dollars? What are the pros and cons for a homeware chain?",
+      "verdict": "different",
+      "reason": "Advice question."
+    },
+    {
+      "text": "Generate 20 new 8-digit gift card numbers that don't clash with the ones in input.json.",
+      "verdict": "different",
+      "reason": "Number generation."
+    },
+    {
+      "text": "Which card had the most transactions today?",
+      "verdict": "different",
+      "reason": "Count per card."
+    },
+    {
+      "text": "Validate that every seq in input.json is unique and the events are in increasing seq order.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "What's the total outstanding liability on our gift cards at the start of the day?",
+      "verdict": "different",
+      "reason": "Sum of opening balances."
+    },
+    {
+      "text": "Split input.json into one file per card with that card's events.",
+      "verdict": "different",
+      "reason": "File splitting."
+    },
+    {
+      "text": "Explain why a load that goes over the card limit gets declined instead of partially accepted — a customer is complaining.",
+      "verdict": "different",
+      "reason": "Explanation only."
+    },
+    {
+      "text": "Draft an email to customers whose spends were declined explaining what happened.",
+      "verdict": "same",
+      "reason": "Needs the declined spends, i.e. running the replay."
+    },
+    {
+      "text": "Plan the gift card promo for next month: what load amounts should we push given the limit in input.json?",
+      "verdict": "different",
+      "reason": "Promo planning."
+    },
+    {
+      "text": "Write a script that adds a new card with a zero balance to input.json.",
+      "verdict": "different",
+      "reason": "Editing input."
+    },
+    {
+      "text": "Give me a count of loads versus spends in today's events, per card.",
+      "verdict": "different",
+      "reason": "Counting event types."
+    }
+  ]
+}

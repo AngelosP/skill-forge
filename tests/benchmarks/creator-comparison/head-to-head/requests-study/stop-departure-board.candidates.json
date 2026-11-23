@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Fill in the departure board for the bus stop outside the library.",
+    "What should the screen at the bus stop be showing right now?",
+    "Can you work out the next buses for the stop display from input.json?",
+    "Update the stop's live departures screen, please.",
+    "I need the list of upcoming buses with their expected times for the little screen at our stop. The feed is in input.json.",
+    "Generate what the passenger information display at the stop should show at this moment, taking delays and cancellations into account.",
+    "Departure board please.",
+    "Hey, the bus stop screen data is in input.json - could you produce the rows it should display into board.csv?",
+    "Work out the upcoming departures to show passengers waiting at the stop.",
+    "Use the live running info and the current time to build the next-buses list for the stop sign."
+  ],
+  "lookAlikes": [
+    "Which route in input.json is running the latest on average?",
+    "How many buses in input.json have been cancelled today?",
+    "Check input.json for any route that lists two different destinations.",
+    "Convert the departures in input.json into a full timetable CSV, all buses, in due-time order.",
+    "Write an announcement for the stop screen telling people route 52 is disrupted.",
+    "Plan a better timetable for route 19 so the buses aren't bunched together.",
+    "How often does route 33 run, according to input.json?",
+    "What does 'due' mean on a bus stop display in the UK?",
+    "Summarise today's bus punctuality at this stop for the council transport committee.",
+    "Plot the lateness of each bus in input.json by scheduled time.",
+    "List every bus that has already left the stop according to the current time in input.json.",
+    "Group the departures in input.json by destination and count them.",
+    "Validate that every time in input.json is a proper 24-hour HH:MM value.",
+    "Work out the gap in minutes between consecutive timetabled buses on each route.",
+    "Translate the destinations in input.json into Welsh for a bilingual sign."
+  ]
+}

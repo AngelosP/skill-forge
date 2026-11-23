@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Score the Stableford comp please.",
+    "Can you do the points table for today's nine-hole Stableford? Everyone's cards are in input.json.",
+    "Need the Stableford results from this morning's round, ranked with places.",
+    "Our club ran a 9-hole Stableford today and I've dumped all the scorecards into input.json, handicaps and all. Could you work out everyone's points and put them in order, winner at the top? Write it to stableford.csv.",
+    "Who won the Stableford? Work out the full leaderboard from the cards.",
+    "Turn these golf scorecards into a Stableford leaderboard, countback for ties.",
+    "hey, can u tally up stableford points for the lads from input.json and rank them",
+    "I'm the comp secretary and need to post the Stableford results on the noticeboard. The holes and every player's strokes are in input.json. Please produce the final placings.",
+    "Calculate net Stableford points for each player in input.json and list them highest first.",
+    "Results for the nine-hole Stableford, please, as a CSV with place, name and points."
+  ],
+  "lookAlikes": [
+    "Work out everyone's gross stroke total for the nine holes in input.json and rank them, lowest first.",
+    "Convert this Stableford comp into a medal (stroke play) result using net scores instead of points.",
+    "Which hole played hardest today? Average the strokes over par per hole from input.json.",
+    "Can you check input.json for mistakes, like a stroke index used twice or a handicap out of range?",
+    "Write a short, friendly recap of this morning's competition for the club newsletter.",
+    "How does stroke index work in golf, and why does hole 1 have index 1 here?",
+    "Suggest new handicaps for each player based on today's round.",
+    "Turn input.json into a printable scorecard per player, one hole per column.",
+    "Make up tee times and pairings for next week's Stableford using these players.",
+    "Count how many birdies, pars and pick-ups each player had.",
+    "Run a betterball pairs Stableford: pair the players up and score the best ball on each hole.",
+    "Who had the best score on the back three holes only? Just a quick answer.",
+    "Export the players and handicaps from input.json into a simple list for the handicap secretary.",
+    "Explain the difference between Stableford and modified Stableford scoring.",
+    "Is Holly Shaw's handicap right? She seems to be getting too many shots."
+  ]
+}

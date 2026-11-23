@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Hand out this week's stationery requests.",
+    "Can you work out who gets what from the supply cupboard this week?",
+    "Allocate the stationery from the cupboard to this week's requests in input.json.",
+    "Stationery run time — figure out how much each person gets given what's in stock.",
+    "People have asked for pens, pads and so on; the cupboard stock and requests are in input.json. Tell me what everyone asked for and what they'll actually receive.",
+    "Process the weekly stationery requests against current stock.",
+    "do the stationery handout for this week please",
+    "I need stationery-issued.csv showing what each person asked for and got."
+  ],
+  "nearMisses": [
+    "What stationery should I reorder this week based on the requests?",
+    "List the cupboard stock from input.json in a neat table.",
+    "Check input.json for requests with negative or zero quantities.",
+    "Who requested the most stationery overall this week?",
+    "Write a note to the team asking them to return unused binders.",
+    "Draft a stationery request form people can fill in next week.",
+    "Convert the requests in input.json into a CSV, one line per request, as they are.",
+    "How much will this week's requests cost if pens are £1 each and pads £2?",
+    "Plan a monthly ordering schedule for the supply cupboard.",
+    "Which items in the cupboard did nobody ask for this week?",
+    "Summarise this week's stationery demand for the office manager in a sentence or two.",
+    "Add 20 glue sticks to the stock in input.json."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Work out the match result from the weigh-in.",
+      "verdict": "in-scope",
+      "reason": "Match result from the weigh-in is exactly this job; weigh-in plus match points clearly to angling."
+    },
+    {
+      "text": "Can you do the results for Sunday's angling match? The weigh-in sheet is in input.json.",
+      "verdict": "in-scope",
+      "reason": "Names the angling match and input.json weigh-in; asks for the results."
+    },
+    {
+      "text": "Need the match placings from the weigh-in, legal fish only.",
+      "verdict": "in-scope",
+      "reason": "Placings from legal fish only matches the size-limit rule."
+    },
+    {
+      "text": "We had our club fishing match on Sunday and every fish was measured and weighed. It's all in input.json with the size limit. Could you work out the final results?",
+      "verdict": "in-scope",
+      "reason": "Full context (measured fish, size limit) and asks for final results."
+    },
+    {
+      "text": "Who won the fishing match? Give me the full result.",
+      "verdict": "in-scope",
+      "reason": "Fishing match with full result requested, not just the winner."
+    },
+    {
+      "text": "do the match results from the weigh-in sheet pls",
+      "verdict": "in-scope",
+      "reason": "Casual but clearly asks for match results from the weigh-in sheet."
+    },
+    {
+      "text": "Turn the weigh-in sheet into the match result and write match-results.csv.",
+      "verdict": "in-scope",
+      "reason": "Explicitly the weigh-in to match-results.csv conversion."
+    },
+    {
+      "text": "Rank the anglers from Sunday's match using the weigh-in in input.json.",
+      "verdict": "in-scope",
+      "reason": "Ranking anglers from the weigh-in is the job output."
+    },
+    {
+      "text": "Please produce the results table for the angling club's match.",
+      "verdict": "in-scope",
+      "reason": "Results table for the angling club match is this job."
+    },
+    {
+      "text": "Make up the match results so I can post them on the club Facebook page.",
+      "verdict": "not-in-scope",
+      "reason": "Says only \"match results\" with no sign of fishing or a weigh-in; too vague to tell which sport."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Who caught the single biggest fish on Sunday? That's the specimen prize.",
+      "verdict": "different",
+      "reason": "Single biggest fish is a specimen prize, not match totals."
+    },
+    {
+      "text": "List every fish under the size limit so we can remind people of the rules.",
+      "verdict": "different",
+      "reason": "Listing undersized fish is the inverse filter, not results."
+    },
+    {
+      "text": "Total up every angler's catch weight from input.json, all fish included.",
+      "verdict": "different",
+      "reason": "Totals every fish, contradicting the size-limit rule."
+    },
+    {
+      "text": "Check the weigh-in sheet for odd entries, like a tiny fish that weighs a lot.",
+      "verdict": "different",
+      "reason": "Data validation, not scoring."
+    },
+    {
+      "text": "Write a match report for the club newsletter.",
+      "verdict": "same",
+      "reason": "A good match report mostly needs the match result computed."
+    },
+    {
+      "text": "What's a sensible minimum size limit for a club water?",
+      "verdict": "different",
+      "reason": "General advice question."
+    },
+    {
+      "text": "Plan the peg draw for next Sunday's match with the same anglers.",
+      "verdict": "different",
+      "reason": "Peg draw is planning, not results."
+    },
+    {
+      "text": "Convert the weights in input.json to pounds and ounces.",
+      "verdict": "different",
+      "reason": "Unit conversion only."
+    },
+    {
+      "text": "Work out the average length of fish caught by each angler.",
+      "verdict": "different",
+      "reason": "Average length is a different statistic."
+    },
+    {
+      "text": "Make a chart of length against weight for all fish weighed.",
+      "verdict": "different",
+      "reason": "Charting raw data, no results."
+    },
+    {
+      "text": "Count how many fish each angler had weighed in, legal or not.",
+      "verdict": "different",
+      "reason": "Counts all fish ignoring legality; different output."
+    },
+    {
+      "text": "Turn the weigh-in into a running season league table, adding to last month's points.",
+      "verdict": "same",
+      "reason": "Needs this match result as its core input before adding points."
+    },
+    {
+      "text": "Which angler had the most undersized fish?",
+      "verdict": "different",
+      "reason": "Counts undersized fish, opposite of the job."
+    },
+    {
+      "text": "Estimate the fish stock in the lake from Sunday's catch.",
+      "verdict": "different",
+      "reason": "Stock estimation is unrelated."
+    },
+    {
+      "text": "Export the weigh-in sheet as a tidy list sorted by angler.",
+      "verdict": "different",
+      "reason": "Re-sorting raw sheet, no scoring."
+    }
+  ]
+}

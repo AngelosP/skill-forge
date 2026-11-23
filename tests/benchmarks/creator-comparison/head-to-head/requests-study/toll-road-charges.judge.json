@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Bill the business accounts for their toll road trips this month.",
+      "verdict": "in-scope",
+      "reason": "Billing the business accounts for toll trips is the job."
+    },
+    {
+      "text": "Can you work out what each fleet account owes for its motorway journeys?",
+      "verdict": "in-scope",
+      "reason": "What each fleet account owes for motorway journeys."
+    },
+    {
+      "text": "Toll statements please.",
+      "verdict": "in-scope",
+      "reason": "Terse but asks for the toll statements."
+    },
+    {
+      "text": "I've got this month's journey log in input.json - can you charge each trip and give me per-account totals?",
+      "verdict": "in-scope",
+      "reason": "Charge each trip plus per-account totals - both outputs."
+    },
+    {
+      "text": "Our accounts team needs the toll charges for every journey plus a total per business customer. The data's in input.json in this folder.",
+      "verdict": "in-scope",
+      "reason": "Per-journey charges and per-customer totals from input.json."
+    },
+    {
+      "text": "Run the monthly toll billing for the corporate customers, would you?",
+      "verdict": "in-scope",
+      "reason": "Monthly toll billing for corporate customers."
+    },
+    {
+      "text": "Price up every trip on the toll road from the journeys file and roll it up by account.",
+      "verdict": "in-scope",
+      "reason": "Price every trip and roll up by account."
+    },
+    {
+      "text": "Hey, end of month again - need the per-journey charges and account totals for the motorway customers so I can send invoices out. Everything's in input.json.",
+      "verdict": "in-scope",
+      "reason": "Per-journey charges and account totals for invoicing."
+    },
+    {
+      "text": "Work out the charges for the vans, cars and lorries our business accounts ran on the toll road, and write them to tolls.csv with the account totals alongside.",
+      "verdict": "in-scope",
+      "reason": "Charges by vehicle class into tolls.csv with account totals."
+    },
+    {
+      "text": "Could you produce the account statements for the toll road from input.json? Per-trip charge and a total for each company.",
+      "verdict": "in-scope",
+      "reason": "Account statements: per-trip charge and company totals."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which account drove the most kilometres on the toll road this month? Just tell me, using input.json.",
+      "verdict": "different",
+      "reason": "Distance per account, no charges."
+    },
+    {
+      "text": "Check input.json for any journeys where the entry and exit marker posts are the same.",
+      "verdict": "different",
+      "reason": "Data check on equal marker posts."
+    },
+    {
+      "text": "Convert the journeys in input.json into a spreadsheet-friendly CSV, no pricing, just the raw fields.",
+      "verdict": "different",
+      "reason": "Raw conversion, explicitly no pricing."
+    },
+    {
+      "text": "How many of the journeys in input.json happened during the peak window? Give me a count per vehicle class.",
+      "verdict": "different",
+      "reason": "Peak-window counts by class, not billing."
+    },
+    {
+      "text": "Draft a friendly email to Cobalt Logistics explaining how our peak surcharge works.",
+      "verdict": "different",
+      "reason": "Explanatory email."
+    },
+    {
+      "text": "We're thinking of raising the lorry rate next quarter - can you model what revenue would look like at a few different rates using input.json?",
+      "verdict": "same",
+      "reason": "Modelling revenue at other lorry rates would mostly mean running the toll billing with changed rates."
+    },
+    {
+      "text": "Is a 35% peak surcharge typical for motorway tolls in Europe?",
+      "verdict": "different",
+      "reason": "Industry benchmark question."
+    },
+    {
+      "text": "Plot the number of toll road entries by hour of the day from input.json.",
+      "verdict": "different",
+      "reason": "Entries-by-hour chart."
+    },
+    {
+      "text": "Validate input.json: every journey should have a known vehicle class and HH:MM time.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "Write a short summary for the board of how busy the toll road was this month, based on input.json.",
+      "verdict": "different",
+      "reason": "Traffic summary for the board."
+    },
+    {
+      "text": "What peak window should we set next month so fewer journeys fall in it? Suggest something from the data.",
+      "verdict": "different",
+      "reason": "Peak-window policy suggestion."
+    },
+    {
+      "text": "Find duplicate refs or accounts with two journeys at the same time in input.json.",
+      "verdict": "different",
+      "reason": "Duplicate/conflict check."
+    },
+    {
+      "text": "Work out the average trip length per account from the journeys file.",
+      "verdict": "different",
+      "reason": "Average trip length per account."
+    },
+    {
+      "text": "Turn this month's toll journeys into a JSON lookup keyed by ref so the app can display them.",
+      "verdict": "different",
+      "reason": "JSON lookup of raw journeys for an app."
+    },
+    {
+      "text": "Our auditor wants to know which marker posts are the most common entry points. Can you tally that from input.json?",
+      "verdict": "different",
+      "reason": "Entry-point tally."
+    }
+  ]
+}

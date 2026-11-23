@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Do the results for this morning's road race.",
+      "verdict": "in-scope",
+      "reason": "Results for the road race is the job."
+    },
+    {
+      "text": "Can you produce the race results from input.json? Runners started in waves.",
+      "verdict": "in-scope",
+      "reason": "Results from input.json with wave starts."
+    },
+    {
+      "text": "Need the results sheet: places and times, with wave starts taken into account.",
+      "verdict": "in-scope",
+      "reason": "Places and times with wave starts accounted."
+    },
+    {
+      "text": "We held our club 10k this morning with staggered wave starts. Finish clock times and bibs are in input.json. Could you work out the proper results, including DNFs?",
+      "verdict": "in-scope",
+      "reason": "Full context including DNFs."
+    },
+    {
+      "text": "Who won the road race once you allow for the waves?",
+      "verdict": "not-in-scope",
+      "reason": "Asks only who won, not the results sheet."
+    },
+    {
+      "text": "race results pls, from input.json",
+      "verdict": "in-scope",
+      "reason": "Casual request for race results from input.json."
+    },
+    {
+      "text": "Turn the finish times into a results list with places and write race-results.csv.",
+      "verdict": "in-scope",
+      "reason": "Results list with places to race-results.csv."
+    },
+    {
+      "text": "Work out each runner's real time and the finishing order for today's race.",
+      "verdict": "in-scope",
+      "reason": "Real (net) times and finishing order."
+    },
+    {
+      "text": "Please produce the official results for the club road race.",
+      "verdict": "in-scope",
+      "reason": "Official results for the club road race."
+    },
+    {
+      "text": "Make the results table for the race so I can send it round the club.",
+      "verdict": "in-scope",
+      "reason": "Results table to circulate."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Who crossed the line first on the clock? Just the name.",
+      "verdict": "different",
+      "reason": "Gun-time first finisher ignores waves."
+    },
+    {
+      "text": "List the runners who didn't finish.",
+      "verdict": "different",
+      "reason": "DNF list only."
+    },
+    {
+      "text": "Check input.json for runners assigned to a wave that doesn't exist.",
+      "verdict": "different",
+      "reason": "Validation."
+    },
+    {
+      "text": "Write a short race report for the club website.",
+      "verdict": "same",
+      "reason": "A race report mostly needs the results."
+    },
+    {
+      "text": "How should a club decide which runners go in which wave?",
+      "verdict": "different",
+      "reason": "Advice on wave assignment."
+    },
+    {
+      "text": "Assign waves for next month's race based on today's times.",
+      "verdict": "different",
+      "reason": "Seeding future waves."
+    },
+    {
+      "text": "Work out each runner's pace per kilometre for a 10k.",
+      "verdict": "same",
+      "reason": "Pace needs net times, the core calculation."
+    },
+    {
+      "text": "Convert all finish times to seconds after midnight.",
+      "verdict": "different",
+      "reason": "Clock conversion."
+    },
+    {
+      "text": "Give me the average finishing time per wave.",
+      "verdict": "same",
+      "reason": "Per-wave averages need net times from this job."
+    },
+    {
+      "text": "Make age-category results once I add ages.",
+      "verdict": "same",
+      "reason": "Category results are the same ranking split by group."
+    },
+    {
+      "text": "Export the bib numbers and names into a registration list.",
+      "verdict": "different",
+      "reason": "Registration list export."
+    },
+    {
+      "text": "How many runners were in each wave?",
+      "verdict": "different",
+      "reason": "Counting runners per wave."
+    },
+    {
+      "text": "Compare today's times with last year's race and show who improved.",
+      "verdict": "same",
+      "reason": "Comparison mostly needs today's net results first."
+    },
+    {
+      "text": "Make a chart of finish times across the morning.",
+      "verdict": "different",
+      "reason": "Chart of clock finish times."
+    },
+    {
+      "text": "Is it fairer to rank by gun time or chip time? Explain.",
+      "verdict": "different",
+      "reason": "Explanation question."
+    }
+  ]
+}

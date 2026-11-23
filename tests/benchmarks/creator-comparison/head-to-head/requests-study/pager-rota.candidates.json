@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Who got paged for each alert?",
+    "Work out the paging for last night's alerts.",
+    "Can you go through the alerts in input.json and tell me which on-call engineer was paged for each one, and how many pages each person took?",
+    "Assign each overnight alert to the engineer who would have been paged.",
+    "Figure out the on-call page load from last night's watch.",
+    "hey, need to settle an argument — who actually got woken up for which alert overnight? the rota and alerts are in input.json",
+    "Map the alerts to the on-call engineers and count pages per person.",
+    "Reconstruct who was paged during the overnight watch.",
+    "Build pages.csv for the overnight alerts.",
+    "Run the paging rotation over these alerts and show me the load per engineer."
+  ],
+  "lookAlikes": [
+    "Which service raised the most alerts last night?",
+    "Convert the alerts in input.json into a CSV with id, service and minute.",
+    "Draft next week's on-call rota so everyone gets a fair share of nights.",
+    "What was the busiest ten-minute stretch of the watch?",
+    "Check input.json for duplicate alert ids or alerts out of time order.",
+    "Write a postmortem summary of last night's incidents for management.",
+    "How long was the gap between the first and last alert overnight?",
+    "Suggest alert thresholds so the db service pages us less often.",
+    "List the engineers in the rota alphabetically.",
+    "Explain how escalation policies usually work in PagerDuty.",
+    "Turn the alert minutes in input.json into clock times assuming the watch began at 22:00.",
+    "Which alerts look like noise we could silence?",
+    "Set up a Slack message template for when someone gets paged.",
+    "Plot alerts per service over the course of the night.",
+    "Count how many alerts came in each hour of the watch."
+  ]
+}

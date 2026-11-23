@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Score the autumn regatta series.",
+      "verdict": "in-scope",
+      "reason": "Scoring the autumn regatta series is the job."
+    },
+    {
+      "text": "Can you work out the series standings from the race officer's sheets in input.json?",
+      "verdict": "in-scope",
+      "reason": "Series standings from the race sheets."
+    },
+    {
+      "text": "Need overall results for the dinghy series with the discard applied, and who won each race.",
+      "verdict": "in-scope",
+      "reason": "Overall results with discard plus race winners match both outputs."
+    },
+    {
+      "text": "We've finished the autumn series at the sailing club. All the finishing orders and the DNF, DSQ and penalty codes are in input.json. Could you produce the final series table and a list of race winners?",
+      "verdict": "in-scope",
+      "reason": "Full context with codes; series table and winners."
+    },
+    {
+      "text": "Low-point scoring for our regatta please, ranks and nets.",
+      "verdict": "in-scope",
+      "reason": "Low-point ranks and nets is this scoring."
+    },
+    {
+      "text": "who won the series?? results are in input.json, can you do the full table",
+      "verdict": "in-scope",
+      "reason": "Full series table from input.json."
+    },
+    {
+      "text": "Produce the series results sheet with each race's points and the dropped race in brackets.",
+      "verdict": "in-scope",
+      "reason": "Results sheet with discard in brackets matches the format."
+    },
+    {
+      "text": "Calculate the regatta series results from these race sheets and write series.csv.",
+      "verdict": "in-scope",
+      "reason": "Regatta series results to series.csv."
+    },
+    {
+      "text": "Please do the standings for the club's autumn racing, tie-breaks and all.",
+      "verdict": "in-scope",
+      "reason": "Standings with tie-breaks."
+    },
+    {
+      "text": "Turn the race sheets into the final series results and race winners for the prize-giving.",
+      "verdict": "in-scope",
+      "reason": "Final series results and race winners."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Who finished race 3 in first place across the line? Just tell me.",
+      "verdict": "different",
+      "reason": "Line honours for one race is a lookup, not scoring."
+    },
+    {
+      "text": "Score only race 2 from input.json; I don't need the series.",
+      "verdict": "same",
+      "reason": "Scoring a single race is the core of this job's per-race scoring."
+    },
+    {
+      "text": "Check the race sheets in input.json for errors, like a boat coded DNF that also appears in the finishers.",
+      "verdict": "different",
+      "reason": "Sheet validation."
+    },
+    {
+      "text": "Write a short report on the autumn series for the club newsletter.",
+      "verdict": "same",
+      "reason": "A series report mostly needs the series results."
+    },
+    {
+      "text": "What's the difference between OCS and DNS in the racing rules?",
+      "verdict": "different",
+      "reason": "Rules explanation."
+    },
+    {
+      "text": "Make the entry list for next season's series from the boats in input.json.",
+      "verdict": "different",
+      "reason": "Entry list for next season."
+    },
+    {
+      "text": "Work out each boat's average finishing position, ignoring codes.",
+      "verdict": "different",
+      "reason": "Average position ignoring codes is different."
+    },
+    {
+      "text": "Draft a protest form for the DSQ in race 3.",
+      "verdict": "different",
+      "reason": "Protest paperwork."
+    },
+    {
+      "text": "Re-score the series using the high-point system instead.",
+      "verdict": "different",
+      "reason": "High-point system changes the rules."
+    },
+    {
+      "text": "Turn input.json into a spreadsheet of finishing orders, one column per race.",
+      "verdict": "different",
+      "reason": "Raw finishing orders, no scoring."
+    },
+    {
+      "text": "How many boats started each race? Give me just the counts.",
+      "verdict": "different",
+      "reason": "Starter counts only."
+    },
+    {
+      "text": "Should our club use two discards next year? What do the rules recommend?",
+      "verdict": "different",
+      "reason": "Policy advice on discards."
+    },
+    {
+      "text": "Plan a start sequence and course for the next race day.",
+      "verdict": "different",
+      "reason": "Race management planning."
+    },
+    {
+      "text": "Which boat improved the most from race 1 to the final race?",
+      "verdict": "same",
+      "reason": "Improvement across races needs per-race scores from this job."
+    },
+    {
+      "text": "List every scoring penalty and disqualification by boat name.",
+      "verdict": "different",
+      "reason": "Listing codes by boat."
+    }
+  ]
+}

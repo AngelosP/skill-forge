@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Work out the late fees for the tool library.",
+      "verdict": "in-scope",
+      "reason": "Asks for the late fees, exactly the job."
+    },
+    {
+      "text": "Who owes us for late returns? The returns are in input.json.",
+      "verdict": "in-scope",
+      "reason": "Who owes for late returns from input.json."
+    },
+    {
+      "text": "Can you charge up the late tools from this batch of returns?",
+      "verdict": "in-scope",
+      "reason": "Charging the late tools is computing the fees."
+    },
+    {
+      "text": "I volunteer at our neighbourhood tool library. Could you go through the returns in input.json and work out what each member owes for bringing things back late?",
+      "verdict": "in-scope",
+      "reason": "Volunteer asks what each member owes for late returns."
+    },
+    {
+      "text": "late return fees please",
+      "verdict": "in-scope",
+      "reason": "Terse but names late return fees."
+    },
+    {
+      "text": "Calculate each member's late fee from the tool returns and save it as late-fees.csv.",
+      "verdict": "in-scope",
+      "reason": "Per-member late fee saved as late-fees.csv."
+    },
+    {
+      "text": "Go through the returned tools and tell me who's due a fine and how much.",
+      "verdict": "in-scope",
+      "reason": "Who owes a fine and how much, the output."
+    },
+    {
+      "text": "Using input.json, figure out what members owe the tool library for overdue returns.",
+      "verdict": "in-scope",
+      "reason": "What members owe for overdue returns from input.json."
+    },
+    {
+      "text": "Some of the tools came back late again. Can you total up the fees per member?",
+      "verdict": "in-scope",
+      "reason": "Totals fees per member, the CSV's content."
+    },
+    {
+      "text": "Sort out the overdue charges for this round of tool returns.",
+      "verdict": "in-scope",
+      "reason": "Overdue charges for this batch of returns."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which tool gets borrowed most often according to input.json?",
+      "verdict": "different",
+      "reason": "Borrowing popularity."
+    },
+    {
+      "text": "Write a polite email reminding members of our loan periods.",
+      "verdict": "different",
+      "reason": "Reminder email."
+    },
+    {
+      "text": "Check input.json for returns where the back day is before the out day.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "List the tools that are currently on short three-day loans.",
+      "verdict": "different",
+      "reason": "Lists short loans."
+    },
+    {
+      "text": "What's the average loan length for each tool?",
+      "verdict": "different",
+      "reason": "Average loan length."
+    },
+    {
+      "text": "Turn the returns list into a printable logbook sorted by tool.",
+      "verdict": "different",
+      "reason": "Printable logbook."
+    },
+    {
+      "text": "Should a tool library charge late fees at all, or does that put people off borrowing?",
+      "verdict": "different",
+      "reason": "Policy opinion."
+    },
+    {
+      "text": "Which members borrowed more than one tool this period?",
+      "verdict": "different",
+      "reason": "Multi-borrower list."
+    },
+    {
+      "text": "Plan the loan periods for some new tools we're getting: a tile cutter and a cement mixer.",
+      "verdict": "different",
+      "reason": "Plans loan periods."
+    },
+    {
+      "text": "Summarise this month's borrowing for our newsletter.",
+      "verdict": "different",
+      "reason": "Newsletter summary."
+    },
+    {
+      "text": "Work out a damage deposit for each tool based on its replacement cost.",
+      "verdict": "different",
+      "reason": "Damage deposits."
+    },
+    {
+      "text": "Make a list of due-back days for every loan so we can send reminders.",
+      "verdict": "different",
+      "reason": "Due-back reminder list, no fees."
+    },
+    {
+      "text": "Convert input.json to a spreadsheet with one row per loan.",
+      "verdict": "different",
+      "reason": "Format conversion."
+    },
+    {
+      "text": "How many tools were returned on time versus late? Just the counts, no money.",
+      "verdict": "different",
+      "reason": "On-time vs late counts, explicitly no money."
+    },
+    {
+      "text": "Suggest a fairer loan length for ladders based on how long people actually keep them.",
+      "verdict": "different",
+      "reason": "Suggests loan lengths."
+    }
+  ]
+}

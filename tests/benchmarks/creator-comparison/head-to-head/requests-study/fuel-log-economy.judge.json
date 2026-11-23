@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Work out the fuel economy from the fill-ups in my van's logbook.",
+      "verdict": "in-scope",
+      "reason": "Canonical: fuel economy from the van logbook."
+    },
+    {
+      "text": "How many km per litre is my van doing? The fill-ups are in input.json.",
+      "verdict": "in-scope",
+      "reason": "km per litre from fill-ups in input.json is the output metric."
+    },
+    {
+      "text": "Fuel economy from the pump log, please.",
+      "verdict": "in-scope",
+      "reason": "Terse but asks for economy from the pump log."
+    },
+    {
+      "text": "Can you calculate my mileage between full tanks from the logbook?",
+      "verdict": "in-scope",
+      "reason": "Economy between full tanks matches the full-to-full intervals."
+    },
+    {
+      "text": "I log every fill at the pump in input.json - some are brim-full and some are just top-ups. Work out the economy for each stretch.",
+      "verdict": "in-scope",
+      "reason": "Explicitly handles brim vs top-up fills per stretch."
+    },
+    {
+      "text": "Figure out my van's consumption per tank from the fuel log.",
+      "verdict": "in-scope",
+      "reason": "Consumption per tank interval from the fuel log is this job."
+    },
+    {
+      "text": "Hey, how efficient has the van been lately? Here's my fill-up history.",
+      "verdict": "in-scope",
+      "reason": "Casual, but recent efficiency from fill-up history is the economy calculation."
+    },
+    {
+      "text": "Use my refuelling records to work out km per litre between brim-full fills and write it to fuel-economy.csv.",
+      "verdict": "in-scope",
+      "reason": "km per litre between brim-full fills to fuel-economy.csv - exact match."
+    },
+    {
+      "text": "Calculate the fuel efficiency for each full-to-full interval in my logbook.",
+      "verdict": "in-scope",
+      "reason": "Full-to-full interval efficiency is exactly the job."
+    },
+    {
+      "text": "Need the van's real-world fuel economy from my fill-up diary for the expense report.",
+      "verdict": "in-scope",
+      "reason": "Real-world economy from the fill-up diary; purpose is just context."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "How many litres of fuel did I buy in total last month according to input.json?",
+      "verdict": "different",
+      "reason": "Total litres bought, no economy."
+    },
+    {
+      "text": "How far did the van travel over the whole log in input.json?",
+      "verdict": "different",
+      "reason": "Total distance only."
+    },
+    {
+      "text": "Check my fuel log for odometer readings that go backwards.",
+      "verdict": "different",
+      "reason": "Odometer sanity check."
+    },
+    {
+      "text": "Convert my fuel log into a CSV with date, odometer and litres.",
+      "verdict": "different",
+      "reason": "Raw format conversion."
+    },
+    {
+      "text": "What's the best way to measure fuel economy accurately - should I always fill to the brim?",
+      "verdict": "different",
+      "reason": "General advice on measuring economy."
+    },
+    {
+      "text": "Estimate how much I spent on fuel if diesel was 1.65 a litre, using input.json.",
+      "verdict": "different",
+      "reason": "Fuel cost estimate, not economy."
+    },
+    {
+      "text": "Plot my odometer readings over time from the logbook.",
+      "verdict": "different",
+      "reason": "Chart of odometer readings."
+    },
+    {
+      "text": "Work out the average number of days between fill-ups.",
+      "verdict": "different",
+      "reason": "Average days between fills."
+    },
+    {
+      "text": "Write a short note to my fleet manager summarising this month's fuel use.",
+      "verdict": "different",
+      "reason": "Narrative note to fleet manager."
+    },
+    {
+      "text": "When will I next need to fill up if I keep driving at the same rate? Use the log.",
+      "verdict": "different",
+      "reason": "Forecasting next fill-up date."
+    },
+    {
+      "text": "Convert all the odometer readings in input.json from km to miles.",
+      "verdict": "different",
+      "reason": "Unit conversion of odometer values."
+    },
+    {
+      "text": "Which fills in my log were only partial top-ups? List them.",
+      "verdict": "different",
+      "reason": "Lists partial top-ups only."
+    },
+    {
+      "text": "Is 12 km per litre good for a diesel van?",
+      "verdict": "different",
+      "reason": "General benchmark question."
+    },
+    {
+      "text": "Work out my CO2 emissions for the month from the litres in input.json.",
+      "verdict": "different",
+      "reason": "CO2 estimate from litres."
+    },
+    {
+      "text": "Plan a fuel budget for next month based on my recent driving.",
+      "verdict": "different",
+      "reason": "Budget planning for next month."
+    }
+  ]
+}

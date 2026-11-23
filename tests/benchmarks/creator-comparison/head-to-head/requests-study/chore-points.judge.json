@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Score this week's chore chart.",
+      "verdict": "in-scope",
+      "reason": "Asks to score the chore chart, exactly the job."
+    },
+    {
+      "text": "Tally up everyone's chore points for the week from input.json.",
+      "verdict": "in-scope",
+      "reason": "Tally each person's points from input.json."
+    },
+    {
+      "text": "Who won the chore chart this week?",
+      "verdict": "in-scope",
+      "reason": "The winner comes straight from the week's scores."
+    },
+    {
+      "text": "We've got a points chart for chores in our shared house and I've typed up this week's log in input.json. Can you work out everyone's score?",
+      "verdict": "in-scope",
+      "reason": "Detailed request for everyone's score from the log."
+    },
+    {
+      "text": "chore points for the house please",
+      "verdict": "in-scope",
+      "reason": "Terse but names chore points for the house."
+    },
+    {
+      "text": "Add up the week's chore log and write chore-points.csv.",
+      "verdict": "in-scope",
+      "reason": "Asks for the chore-points.csv this job writes."
+    },
+    {
+      "text": "Can you total the chore chart so we can see who did their share?",
+      "verdict": "in-scope",
+      "reason": "Totals the chart per person."
+    },
+    {
+      "text": "Work out each housemate's points from what they logged this week.",
+      "verdict": "in-scope",
+      "reason": "Each housemate's points from the week's log."
+    },
+    {
+      "text": "Week's done. Could you score the chores everyone did and rank us?",
+      "verdict": "in-scope",
+      "reason": "Scores and ranks, which the ordered output provides."
+    },
+    {
+      "text": "Turn the chore log into a points table for the house.",
+      "verdict": "in-scope",
+      "reason": "Points table from the log is the output file."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which chore got done most often this week?",
+      "verdict": "different",
+      "reason": "Most frequent chore, not per-person points."
+    },
+    {
+      "text": "Draw up next week's chore assignments so everyone gets a fair share.",
+      "verdict": "different",
+      "reason": "Plans next week's assignments."
+    },
+    {
+      "text": "Check the log in input.json for chores that aren't on the chart or names that aren't housemates.",
+      "verdict": "different",
+      "reason": "Validates the log."
+    },
+    {
+      "text": "Suggest new point values for the chores so bathroom cleaning is more rewarding.",
+      "verdict": "different",
+      "reason": "Redesigns point values."
+    },
+    {
+      "text": "List which days nobody did any chores.",
+      "verdict": "different",
+      "reason": "Finds idle days."
+    },
+    {
+      "text": "Convert the chore log into a weekly grid with days as columns.",
+      "verdict": "different",
+      "reason": "Reformats the log as a day grid."
+    },
+    {
+      "text": "Write a light-hearted message to the house group chat about keeping the kitchen tidy.",
+      "verdict": "different",
+      "reason": "Writes a chat message."
+    },
+    {
+      "text": "How do other shared houses split chores fairly? Give me a few systems.",
+      "verdict": "different",
+      "reason": "General advice on chore systems."
+    },
+    {
+      "text": "Count how many chores each housemate logged, ignoring points.",
+      "verdict": "different",
+      "reason": "Plain counts per person, ignoring points."
+    },
+    {
+      "text": "Make a printable blank chore chart for next week with the same chores.",
+      "verdict": "different",
+      "reason": "Blank printable chart."
+    },
+    {
+      "text": "Which housemate hasn't done the bathroom in the last month?",
+      "verdict": "different",
+      "reason": "Month-long bathroom history query."
+    },
+    {
+      "text": "Summarise the chore log in plain English for our house meeting.",
+      "verdict": "different",
+      "reason": "Prose summary of the log."
+    },
+    {
+      "text": "Add a new chore, 'garden', worth 3 points to input.json.",
+      "verdict": "different",
+      "reason": "Edits the chart in the input."
+    },
+    {
+      "text": "Work out who owes money into the cleaning-supplies kitty this month.",
+      "verdict": "different",
+      "reason": "Money kitty, not chore points."
+    },
+    {
+      "text": "Rotate the chores so nobody does the same one two weeks running.",
+      "verdict": "different",
+      "reason": "Plans a rotation."
+    }
+  ]
+}

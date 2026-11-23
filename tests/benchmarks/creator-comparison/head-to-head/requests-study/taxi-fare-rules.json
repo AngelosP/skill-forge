@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Price up the taxi co-op's journeys from last night.",
+    "Can you work out the fares for each of last night's cab journeys and what each driver took?",
+    "Fares and driver takings for the night shift, please - the journeys are in input.json.",
+    "Work out what every passenger should have paid using our fare card, and total it up per driver.",
+    "Need last night's fares calculated so I can reconcile with the drivers. Journey log is input.json.",
+    "Run the fare card over yesterday's jobs.",
+    "I've exported the night's trips to input.json - meter, surcharges, concessions and booking fees all need applying. Give me a fare per trip and driver totals.",
+    "Calculate the takings per driver for the evening and the fare for each ride, in working-day order."
+  ],
+  "nearMisses": [
+    "How many of last night's journeys in input.json were airport pick-ups?",
+    "Which driver covered the most kilometres last night? Use input.json.",
+    "Check input.json for journeys with impossible values, like zero passengers or negative km.",
+    "Write a new fare card for the cab doors that explains the night tariff in plain English.",
+    "Convert the trips in input.json to a CSV with just ref, driver and start time.",
+    "How much did the dispatch line earn in booking fees last night? Only that number please.",
+    "Make a chart of journeys per hour across the night from input.json.",
+    "Summarise last night's shift for the co-op newsletter - busiest hour, longest trip, that kind of thing.",
+    "Plan next week's driver rota so we have more cabs on around the busiest start times in input.json.",
+    "Is it legal for a taxi co-operative to charge a booking fee on top of the metered fare?",
+    "List the concession card journeys from input.json so we can claim them back from the council.",
+    "Find any two journeys in input.json that start at the same time."
+  ]
+}

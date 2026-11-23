@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Which disks need an alert?",
+    "Check the disk readings and raise alerts where needed.",
+    "Can you look at input.json and tell me which servers are currently warning or critical on disk space?",
+    "Give me the current disk space alerts across our servers.",
+    "We're getting paged about storage — which hosts are actually running hot on disk right now?",
+    "Make the disk alert list from the latest monitoring data.",
+    "hey, before the weekend can you check which boxes are close to full? readings are in input.json, I just want the alert list with levels",
+    "Flag the servers whose data disks are too full right now."
+  ],
+  "nearMisses": [
+    "Which host had the highest disk usage at any point in input.json?",
+    "Plot each server's disk usage over time.",
+    "What's the average disk usage per host across all readings?",
+    "Convert input.json into a CSV with host, minute and used percent.",
+    "Check input.json for readings above 100 percent or below zero.",
+    "Predict when each server's disk will be completely full at the current growth rate.",
+    "Which hosts stopped reporting partway through monitoring?",
+    "Write a runbook entry on how to free up disk space on a Linux server.",
+    "Recommend sensible warning and critical thresholds for our disk monitoring.",
+    "Set up a Prometheus alert rule for disk usage above 85%.",
+    "Which servers had their disk usage drop sharply? Probably someone cleaned up.",
+    "How many readings did each host send?"
+  ]
+}

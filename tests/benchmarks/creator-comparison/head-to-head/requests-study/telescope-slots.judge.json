@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Plan tonight's observing.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Schedule the telescope requests for tonight.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Can you take the requests in input.json and lay out tonight's observing schedule, with start and end times, and tell me who misses out?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Fit as many observing requests as we can into tonight's dark time.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Work out the night's telescope queue from the submitted requests.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Clear skies forecast tonight! Could you sort out who gets the telescope when, going by the requests in input.json?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Which targets get observed tonight and when?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Build tonight's observing timetable and list anything that won't fit.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Write observing-plan.csv for tonight.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Fill tonight's dark period with the queued observation requests.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "How many minutes of observing time were requested in total?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Convert the requests in input.json into a CSV with target, priority and minutes.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which of these targets are actually visible from our latitude in November?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Check input.json for duplicate targets or requests with zero minutes.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Write a friendly email to users explaining how priority levels work at the observatory.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "What fraction of tonight's dark time would the priority 1 requests use on their own?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Find the coordinates (RA and Dec) for every target in input.json.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Plan a week of observing so every request gets time eventually.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which user submitted the most requests?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Suggest exposure times for imaging each target with our 8-inch scope.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Sort the requests in input.json by priority and show them as a table.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Estimate the moon's interference for tonight's targets.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Summarise tonight's request queue for the observatory newsletter.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "What would be the best order to observe these targets to minimise slewing?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "List the requests that are longer than two hours.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    }
+  ]
+}

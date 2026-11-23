@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Do the standings for tonight's bouldering comp.",
+    "Can you turn the wall's attempt log in input.json into the competition standings?",
+    "Need the bouldering results: tops and attempts per climber, ranked.",
+    "We ran a bouldering night and logged every attempt on the wall as it happened. It's all in input.json. Could you rank the climbers properly?",
+    "Who won the boulder comp tonight? Work out the full ranking.",
+    "score the bouldering comp from the attempt log pls",
+    "Make the leaderboard for our bouldering competition from input.json.",
+    "Rank everyone from tonight's climbing comp using the attempt log, and write standings.csv.",
+    "Turn this list of tops and falls into final standings for the bouldering competition.",
+    "Please work out the bouldering scorecard results so I can announce the winners."
+  ],
+  "lookAlikes": [
+    "Which problem was the hardest tonight? Rank the problems by how often they were topped.",
+    "Count the total number of attempts each climber made, falls included.",
+    "Check the attempt log for typos in climber or problem names.",
+    "Write a fun recap of tonight's comp for the gym's Instagram.",
+    "How does IFSC bouldering scoring work with zones?",
+    "Set up the problem rotation for next week's comp using the same climbers.",
+    "Turn input.json into a grid of climbers by problems showing top or fall.",
+    "Who flashed a problem tonight? Just list them.",
+    "Work out each climber's success rate (tops divided by attempts) for the whole night.",
+    "Suggest grades for each problem based on how many climbers topped it.",
+    "Export all the falls from the attempt log into a separate list for the route setters.",
+    "Split the climbers into beginner and advanced groups for next time based on tonight.",
+    "How many attempts were logged on each problem?",
+    "Was the comp fair? Did everyone try every problem?",
+    "Make a timeline of the night showing who was on the wall when."
+  ]
+}

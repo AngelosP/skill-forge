@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Score the autumn regatta series.",
+    "Can you work out the series standings from the race officer's sheets in input.json?",
+    "Need overall results for the dinghy series with the discard applied, and who won each race.",
+    "We've finished the autumn series at the sailing club. All the finishing orders and the DNF, DSQ and penalty codes are in input.json. Could you produce the final series table and a list of race winners?",
+    "Low-point scoring for our regatta please, ranks and nets.",
+    "who won the series?? results are in input.json, can you do the full table",
+    "Produce the series results sheet with each race's points and the dropped race in brackets.",
+    "Calculate the regatta series results from these race sheets and write series.csv."
+  ],
+  "nearMisses": [
+    "Who finished race 3 in first place across the line? Just tell me.",
+    "Check the race sheets in input.json for errors, like a boat coded DNF that also appears in the finishers.",
+    "What's the difference between OCS and DNS in the racing rules?",
+    "Make the entry list for next season's series from the boats in input.json.",
+    "Work out each boat's average finishing position, ignoring codes.",
+    "Draft a protest form for the DSQ in race 3.",
+    "Re-score the series using the high-point system instead.",
+    "Turn input.json into a spreadsheet of finishing orders, one column per race.",
+    "How many boats started each race? Give me just the counts.",
+    "Should our club use two discards next year? What do the rules recommend?",
+    "Plan a start sequence and course for the next race day.",
+    "List every scoring penalty and disqualification by boat name."
+  ]
+}

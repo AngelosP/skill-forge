@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Work out the fuel economy from the fill-ups in my van's logbook.",
+    "How many km per litre is my van doing? The fill-ups are in input.json.",
+    "Fuel economy from the pump log, please.",
+    "Can you calculate my mileage between full tanks from the logbook?",
+    "I log every fill at the pump in input.json - some are brim-full and some are just top-ups. Work out the economy for each stretch.",
+    "Figure out my van's consumption per tank from the fuel log.",
+    "Hey, how efficient has the van been lately? Here's my fill-up history.",
+    "Use my refuelling records to work out km per litre between brim-full fills and write it to fuel-economy.csv."
+  ],
+  "nearMisses": [
+    "How many litres of fuel did I buy in total last month according to input.json?",
+    "How far did the van travel over the whole log in input.json?",
+    "Check my fuel log for odometer readings that go backwards.",
+    "Convert my fuel log into a CSV with date, odometer and litres.",
+    "What's the best way to measure fuel economy accurately - should I always fill to the brim?",
+    "Estimate how much I spent on fuel if diesel was 1.65 a litre, using input.json.",
+    "Plot my odometer readings over time from the logbook.",
+    "Work out the average number of days between fill-ups.",
+    "Write a short note to my fleet manager summarising this month's fuel use.",
+    "When will I next need to fill up if I keep driving at the same rate? Use the log.",
+    "Convert all the odometer readings in input.json from km to miles.",
+    "Which fills in my log were only partial top-ups? List them."
+  ]
+}

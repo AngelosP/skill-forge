@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Plan today's analyser runs.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Work out which specimens go on which run today and which get rejected.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Can you process the reception log in input.json and tell me, tube by tube, whether it runs, waits for tomorrow or is rejected?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Batch the accepted specimens into chemistry and haematology runs per the handbook.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Morning! Reception has logged everything into input.json — could you sort out the run plan for both analysers and give me the totals?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Go through today's specimens, apply the reception checks and assign the runs.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "I need the specimen log and run summary for today's lab work.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Which tubes make it onto the analysers today, and in which run?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Fill in specimen-log.csv for today's reception list.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Using the reception handbook rules, decide the chem and hema runs from the specimens in input.json, and count how many were held or rejected and why.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "How many chemistry versus haematology specimens arrived today?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Convert input.json into a spreadsheet with one row per specimen.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "What's the average time between collection and arrival for today's specimens?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Check input.json for specimens whose arrival minute is before their collection minute.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Write a short reminder for the wards about minimum sample volumes for each test.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which hour of the day had the most specimens arriving at reception?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Estimate how many analyser runs we'll need tomorrow if volumes grow by 20%.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Draft a staff rota for reception so the hatch is always covered.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Explain why chilled chemistry samples stay stable longer.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "List all the stat specimens in input.json with their arrival times.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Turn the arrival minutes in input.json into normal clock times.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Summarise today's reception activity for the lab manager in a few sentences.",
+      "verdict": "same",
+      "reason": "Summarising reception activity would largely mean runs, held and rejections"
+    },
+    {
+      "text": "Should we increase the analyser run size? Look at today's input.json and give me your opinion.",
+      "verdict": "same",
+      "reason": "Judging run size well means simulating the run plan; borderline"
+    },
+    {
+      "text": "Find every specimen ID that was logged more than once and show me both entries side by side.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Make a chart of specimen volumes by test type.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    }
+  ]
+}

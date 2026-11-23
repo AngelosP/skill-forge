@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Seed this event into heats.",
+      "verdict": "in-scope",
+      "reason": "Seeding the event into heats is the job."
+    },
+    {
+      "text": "Can you do the heats and lanes for this event at the gala? Entries are in input.json.",
+      "verdict": "in-scope",
+      "reason": "Heats and lanes from input.json."
+    },
+    {
+      "text": "Need the heat sheet for our club gala, fastest swimmers in the last heat.",
+      "verdict": "in-scope",
+      "reason": "Heat sheet with fastest in the last heat matches seeding."
+    },
+    {
+      "text": "We're running a club swimming gala on Saturday and I've got the entry times for one event in input.json, a few with no time. Could you seed them into heats and assign lanes?",
+      "verdict": "in-scope",
+      "reason": "Full context including no-time swimmers."
+    },
+    {
+      "text": "Work out heats and lane draw for this race please.",
+      "verdict": "in-scope",
+      "reason": "Heats and lane draw for the race."
+    },
+    {
+      "text": "seed the swimmers pls, lanes + heats",
+      "verdict": "in-scope",
+      "reason": "Casual request for lanes and heats."
+    },
+    {
+      "text": "Make the start list for this event, heat by heat and lane by lane.",
+      "verdict": "in-scope",
+      "reason": "Start list by heat and lane is the heat sheet."
+    },
+    {
+      "text": "Put these swimmers into heats with the quickest in the middle lanes and write heats.csv.",
+      "verdict": "in-scope",
+      "reason": "Quickest in middle lanes matches the seeding pattern."
+    },
+    {
+      "text": "Turn the entries in input.json into a seeded heat sheet for the gala.",
+      "verdict": "in-scope",
+      "reason": "Seeded heat sheet from input.json."
+    },
+    {
+      "text": "Please do the seeding for this event so the officials can call the heats.",
+      "verdict": "in-scope",
+      "reason": "Seeding so officials can call heats."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Rank the swimmers by entry time so I can see who's fastest.",
+      "verdict": "different",
+      "reason": "Plain ranking, no heat/lane assignment."
+    },
+    {
+      "text": "Who has no entry time? Just list them.",
+      "verdict": "different",
+      "reason": "Listing NT swimmers only."
+    },
+    {
+      "text": "Check input.json for duplicate names or impossible entry times.",
+      "verdict": "different",
+      "reason": "Validation."
+    },
+    {
+      "text": "Write a short preview of this event for the gala programme.",
+      "verdict": "different",
+      "reason": "Programme prose, not a heat sheet."
+    },
+    {
+      "text": "How does circle seeding work in big swim meets?",
+      "verdict": "different",
+      "reason": "Explaining a different seeding method."
+    },
+    {
+      "text": "Work out the results of the event once I give you the final times.",
+      "verdict": "different",
+      "reason": "Results from final times."
+    },
+    {
+      "text": "Convert the entry times to minutes and seconds format.",
+      "verdict": "different",
+      "reason": "Time format conversion."
+    },
+    {
+      "text": "Plan the whole gala's order of events and estimate how long it will run.",
+      "verdict": "different",
+      "reason": "Whole-gala planning."
+    },
+    {
+      "text": "Split the swimmers into age groups for the gala.",
+      "verdict": "different",
+      "reason": "Age grouping."
+    },
+    {
+      "text": "What's the average entry time for this event?",
+      "verdict": "different",
+      "reason": "Average statistic."
+    },
+    {
+      "text": "Build the relay teams from these swimmers, four per team, as evenly matched as possible.",
+      "verdict": "different",
+      "reason": "Relay team building."
+    },
+    {
+      "text": "How many lanes does a standard short-course pool have?",
+      "verdict": "different",
+      "reason": "General question."
+    },
+    {
+      "text": "Make a timekeepers' rota: one person per lane.",
+      "verdict": "different",
+      "reason": "Timekeeper rota."
+    },
+    {
+      "text": "Export the swimmer names from input.json into a sign-in sheet.",
+      "verdict": "different",
+      "reason": "Sign-in sheet export."
+    },
+    {
+      "text": "Which swimmers are within one second of each other on entry time?",
+      "verdict": "different",
+      "reason": "Close-times analysis."
+    }
+  ]
+}

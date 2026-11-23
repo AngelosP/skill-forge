@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Seed this event into heats.",
+    "Can you do the heats and lanes for this event at the gala? Entries are in input.json.",
+    "Need the heat sheet for our club gala, fastest swimmers in the last heat.",
+    "We're running a club swimming gala on Saturday and I've got the entry times for one event in input.json, a few with no time. Could you seed them into heats and assign lanes?",
+    "Work out heats and lane draw for this race please.",
+    "seed the swimmers pls, lanes + heats",
+    "Make the start list for this event, heat by heat and lane by lane.",
+    "Put these swimmers into heats with the quickest in the middle lanes and write heats.csv.",
+    "Turn the entries in input.json into a seeded heat sheet for the gala.",
+    "Please do the seeding for this event so the officials can call the heats."
+  ],
+  "lookAlikes": [
+    "Rank the swimmers by entry time so I can see who's fastest.",
+    "Who has no entry time? Just list them.",
+    "Check input.json for duplicate names or impossible entry times.",
+    "Write a short preview of this event for the gala programme.",
+    "How does circle seeding work in big swim meets?",
+    "Work out the results of the event once I give you the final times.",
+    "Convert the entry times to minutes and seconds format.",
+    "Plan the whole gala's order of events and estimate how long it will run.",
+    "Split the swimmers into age groups for the gala.",
+    "What's the average entry time for this event?",
+    "Build the relay teams from these swimmers, four per team, as evenly matched as possible.",
+    "How many lanes does a standard short-course pool have?",
+    "Make a timekeepers' rota: one person per lane.",
+    "Export the swimmer names from input.json into a sign-in sheet.",
+    "Which swimmers are within one second of each other on entry time?"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Update the babysitting co-op token balances after this week.",
+    "Work out everyone's new token balance from this week's sits in input.json.",
+    "Can you settle up the babysitting tokens for the week?",
+    "I keep the books for our babysitting circle. This week's sits and everyone's starting tokens are in input.json. Could you work out where everyone stands now?",
+    "token balances for the sitting co-op please",
+    "Apply this week's babysitting evenings to the members' token balances and write token-balances.csv.",
+    "Who's up and who's down on tokens after this week's babysitting?",
+    "Please tally up the sits from input.json and give me each family's balance afterwards.",
+    "We had a busy week of babysitting swaps. Can you update the token ledger?",
+    "Recalculate the co-op balances now that this week's sits are in."
+  ],
+  "lookAlikes": [
+    "Which member did the most hours of sitting this week?",
+    "Check input.json for any sits where a family sat for itself or the end time is before the start.",
+    "Draft the co-op's rules about how many tokens a new family gets when it joins.",
+    "Make a timeline of this week's sits for each evening.",
+    "Which families are low on tokens and might need to do some sitting soon? Just look at the starting balances.",
+    "Convert the sits list into a calendar file we can import.",
+    "Suggest pairings for next week's sitting so the tokens even out.",
+    "Write a short newsletter paragraph thanking this week's sitters.",
+    "How do babysitting co-ops usually handle members who hoard tokens?",
+    "Total the minutes each family's children were looked after this week.",
+    "Turn the members list into a phone tree, ordered alphabetically.",
+    "Is there a time overlap where one sitter was booked for two families at once?",
+    "Export this week's sits as a CSV with sitter, family and duration.",
+    "What would balances look like if we gave every member a 2-token bonus for the holidays?",
+    "Plan which members should cover the three evenings next week when the school has a concert."
+  ]
+}

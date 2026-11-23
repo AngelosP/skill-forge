@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Can you sort out the bin rota for the next few weeks?",
+    "Work out whose turn it is to take the bins out each week, input.json has who's away.",
+    "We take turns wheeling all the bins on the close up to the main road. Could you plan the coming weeks? Some people are away and some weeks the garden bins go out too.",
+    "bin rota please",
+    "Plan the street's bin duty for the weeks in input.json and tell me how many turns each household ends up doing.",
+    "I keep losing track of whose turn it is with the bins. Using the household order and the away list in input.json, can you draw up the schedule?",
+    "Make the bin-rota.csv for our cul-de-sac for the weeks listed.",
+    "Who's on bins each week? We start with the household named in the file, and double weeks need two people.",
+    "Could you plan out bin duty for the next stretch of weeks and count everyone's turns?",
+    "Draw up the bin rota from input.json, skipping anyone who's away."
+  ],
+  "lookAlikes": [
+    "Which households are away the most over these weeks, according to input.json?",
+    "Write a cheerful WhatsApp message reminding the street how the bin rota works.",
+    "Check input.json for problems, such as an away list naming someone who isn't on the street.",
+    "Which weeks are garden-bin weeks? Just list the week numbers.",
+    "Turn the households list into an alphabetical contact sheet.",
+    "Is it fairer to rotate bin duty or let each household do its own bins? Give me pros and cons.",
+    "Our council is changing collection days. Help me write to them asking about garden waste collection dates.",
+    "Add a new household, the Patels, to input.json between Quinn and Yilmaz.",
+    "How many weeks in the file are double weeks versus single weeks?",
+    "Make a printable calendar of the collection weeks, without assigning anyone.",
+    "Plan a rota for cleaning the shared hallway instead, one household per month.",
+    "Someone complained they always get the double weeks. Could you look at past rotas and tell me whether that's true?",
+    "Convert input.json into YAML.",
+    "What time should bins be out on the main road for our council's collections?",
+    "Summarise for the residents' meeting who was away when, in plain English."
+  ]
+}

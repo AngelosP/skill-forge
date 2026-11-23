@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Process today's returns queue.",
+    "Can you work out the refunds for the returns in input.json?",
+    "Returns desk backlog is in input.json — figure out who gets money back and how much, and which ones we have to turn away.",
+    "Run the returns.",
+    "hey, end of shift and the returns pile is still sitting in input.json. could you go through it and settle what each customer is owed back? also flag the ones that don't qualify",
+    "Please handle the pending return requests: decide which are accepted, compute the refund amounts, and list the refused ones.",
+    "Work out the refund owed on each item people brought back today, and put the refusals in refused.json.",
+    "I need the refund figures for today's returns so finance can pay them out. Data's in the usual input file."
+  ],
+  "nearMisses": [
+    "Which product category had the most returns in input.json? Just give me a count per category.",
+    "Convert the returns list in input.json into a spreadsheet with one row per return and all the fields as columns.",
+    "Check input.json for data problems: duplicate refs, returnedDay before boughtDay, negative prices.",
+    "Write a short note for the store manager summarising today's returns activity in plain English.",
+    "What's a sensible restocking fee percentage for opened electronics? Our current one is in input.json.",
+    "We're thinking of extending the clothing return window to 120 days next season. Draft the policy change wording for staff.",
+    "Pull out just the opened items from input.json into a separate file.",
+    "What's the average number of days customers keep an item before bringing it back, by category?",
+    "Sort input.json's returns by price, most expensive first, and save it back.",
+    "Explain to a new hire how the return window and restocking fee work at our store.",
+    "Build me a small web form so desk staff can type in a return and see it added to input.json.",
+    "Add up the total value of all returned items in input.json at full price."
+  ]
+}

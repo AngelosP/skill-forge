@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you do the flat electricity bills for this quarter?",
+    "Bill each flat for the electricity it used, readings are in input.json.",
+    "Quarter's over, I've put everyone's meter readings in input.json. Can you work out what each flat owes us for electricity, including the standing charge?",
+    "electricity bills for the co-op flats please",
+    "I'm the treasurer for our little housing co-op and it's billing time again. The meter readings, tariff and days are all in input.json — could you turn that into a bill for each flat and an overall total?",
+    "Work out each flat's electricity charge from the start and end meter readings and write it up as flat-bills.csv.",
+    "Need the per-flat power bills for this quarter plus a quick summary of the totals.",
+    "Using the readings in input.json, how much does each flat owe for electricity this quarter? Please save the bills next to it."
+  ],
+  "nearMisses": [
+    "Which flat used the most electricity this quarter? Just tell me, I don't need bills.",
+    "Check input.json for meter readings that look wrong — for example, a reading that went backwards when it shouldn't have.",
+    "Convert input.json into a simple spreadsheet of flat, previous reading and current reading so I can print it.",
+    "Write a friendly note to residents explaining how our two-band electricity tariff works.",
+    "Set up a template for next quarter's meter readings with this quarter's current readings as the new previous ones.",
+    "What's the average daily electricity usage per flat this quarter?",
+    "Is our standing charge in line with typical UK electricity standing charges right now?",
+    "Split the co-op's single supplier invoice equally between the flats, ignoring the meters.",
+    "Plot each flat's units used as a bar chart.",
+    "Draft a reminder email to flats that haven't paid last quarter's electricity.",
+    "Validate that every flat in input.json has a 'days' value between 80 and 95 and flag any that don't.",
+    "How do five-digit meters roll over and how should we record it in the logbook?"
+  ]
+}

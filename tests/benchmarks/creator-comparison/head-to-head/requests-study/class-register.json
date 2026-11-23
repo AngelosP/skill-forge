@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Summarise the class register and flag who we need to follow up on.",
+    "Can you go through the register and tell me attendance per pupil?",
+    "Look at the attendance marks in input.json and pick out the pupils with worrying absences.",
+    "I've got the register for the half term in input.json. Could you total up present and absent for each child and tell me who needs an absence follow-up?",
+    "Do the register summary please.",
+    "Attendance summary for my class plus any absence alerts.",
+    "which kids have been off a lot in a row? and give me the totals too",
+    "Please create register-summary.csv from the register data."
+  ],
+  "nearMisses": [
+    "What's the class's overall attendance percentage?",
+    "How many times was each pupil late?",
+    "Convert the register in input.json to a table with one column per day.",
+    "Check input.json for any marks that aren't P, L, A or E.",
+    "Write a letter to parents about the importance of good attendance.",
+    "Which day had the most pupils absent?",
+    "What counts as an authorised absence under school attendance guidance?",
+    "Plan a reward scheme for pupils with full attendance next term.",
+    "Add a new pupil, Kit, to the register with all present marks.",
+    "Sort the pupils in input.json alphabetically.",
+    "List the pupils who had any authorised absence.",
+    "Turn input.json into a heat-map style chart of attendance."
+  ]
+}

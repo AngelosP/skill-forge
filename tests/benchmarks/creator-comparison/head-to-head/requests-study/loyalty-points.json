@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Work out this week's loyalty points.",
+    "How many points did each card holder earn this week? Purchases are in input.json.",
+    "Can you tally up the points card rewards for everyone who shopped with us this week and rank them?",
+    "Points for the week, please.",
+    "hi! it's the end of the week at the garden centre and I need to credit everyone's points card. the purchases are in input.json — could you sort it out?",
+    "Calculate the points each member has earned from this week's purchases.",
+    "Turn this week's purchases into a points table per card holder.",
+    "Please produce loyalty-points.csv from the purchases in input.json."
+  ],
+  "nearMisses": [
+    "How much did each member spend in total this week? Just the money, no points.",
+    "Who was our biggest spender this week according to input.json?",
+    "Convert input.json into a CSV with one row per purchase.",
+    "Check input.json for purchases with zero or negative amounts.",
+    "Write a cheerful email to our card holders telling them about the points scheme.",
+    "Should we give double points on big purchases or a flat bonus instead? What do other garden centres do?",
+    "What's the average purchase value this week?",
+    "Plan a double-points weekend promotion for next month and estimate how many people it would reach.",
+    "List the members who shopped more than once this week.",
+    "Merge this week's input.json with last week's purchases file into one list.",
+    "Explain to a till assistant how customers earn points on their card.",
+    "Draft the terms and conditions for our loyalty card."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Which of our certs need attention?",
+    "Check the TLS certificates for anything expired or about to expire.",
+    "Can you go through input.json and list the certificates we actually have to renew ourselves, plus any that have already lapsed?",
+    "We got bitten by an expired cert last month again. Please flag what needs renewing now.",
+    "Make me the renewal list for our certificates, with how many days each one has left.",
+    "Certificate check please — expired ones and the ones coming due that the platform won't handle.",
+    "hi! ops review is tomorrow and I need the cert renewal to-do list from the inventory in input.json, with counts of expired vs to-renew",
+    "Work out which domains need a new certificate soon.",
+    "Generate renewals.csv from our certificate inventory.",
+    "Look at the certificate inventory and tell me what's expired and what's due for manual renewal in the next month."
+  ],
+  "lookAlikes": [
+    "How many distinct domains are in input.json?",
+    "Turn the certificate list in input.json into a table sorted by domain name.",
+    "Which certificates have auto-renew switched off? Just list them all.",
+    "Explain the difference between DV, OV and EV certificates and which we should buy.",
+    "Check input.json for domains that have more than one certificate and show me the duplicates.",
+    "Write a short email to the platform team asking them to enable auto-renew everywhere.",
+    "Set up a calendar of certificate expiry dates for the next year.",
+    "What's the average remaining lifetime of our certificates?",
+    "Should we move all these domains to Let's Encrypt? What would that involve?",
+    "Generate a certbot command for each domain in input.json.",
+    "Validate input.json: are all domain names lower case and all expiry days whole numbers?",
+    "Which subdomains could we cover with a single wildcard certificate?",
+    "Plan a rollout to switch every certificate to auto-renew over the next quarter.",
+    "Summarise our certificate inventory for the security audit in a paragraph or two.",
+    "How do I check a live site's certificate expiry from the command line?"
+  ]
+}

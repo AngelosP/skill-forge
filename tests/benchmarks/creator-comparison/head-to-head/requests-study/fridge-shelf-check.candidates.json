@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "What needs to come out of the community fridge today?",
+    "Check the fridge items in input.json and tell me what to remove and what can stay.",
+    "Morning fridge check please.",
+    "I'm on fridge duty this morning. Could you go through the list in input.json and sort out what has to come out and what can still be given away?",
+    "Which items in the community fridge should be thrown out today?",
+    "Do today's fridge check and write it to fridge-check.json.",
+    "Sort the fridge into remove and keep lists for today.",
+    "Go through what's in the fridge (input.json) and flag anything past it, including the loose veg that's been sitting there.",
+    "Can you help me with the daily clear-out of the community fridge?",
+    "Run through the shared fridge stock and tell me what's no longer OK to give away."
+  ],
+  "lookAlikes": [
+    "Which donor has given us the most items this week?",
+    "Make a poster listing what people are allowed to donate to the community fridge.",
+    "Convert the fridge list in input.json to a CSV with item, donor and use-by.",
+    "Check input.json for items whose use-by date is before the day they were added.",
+    "Write a thank-you message to each donor listed in input.json.",
+    "How many items in the fridge are loose fruit and veg with no date?",
+    "Plan a volunteer rota for the morning fridge checks next month.",
+    "What's the difference between use-by and best-before dates in UK food safety rules?",
+    "Which items will go out of date in the next three days, so we can advertise them?",
+    "Summarise today's fridge contents for our social media post.",
+    "Group the fridge items by donor.",
+    "Estimate how much food by weight we've saved this month.",
+    "Write a food hygiene checklist for volunteers cleaning the fridge.",
+    "Add three new items from the bakery to input.json with today's date.",
+    "How long has each item been in the fridge? Just list the days."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+ "matching": [
+  {
+   "text": "Check who's hit this year's training credit target.",
+   "verdict": "in-scope",
+   "reason": "Who hit the credit target is the status check."
+  },
+  {
+   "text": "Can you go through our CPD records and tell me who's met the target?",
+   "verdict": "in-scope",
+   "reason": "CPD records against the target is the job."
+  },
+  {
+   "text": "Work out each person's training credits and status from input.json.",
+   "verdict": "in-scope",
+   "reason": "Per-person credits and status from input.json."
+  },
+  {
+   "text": "End of year — I need to know who on the staff has done enough professional development and who still hasn't done the mandatory course.",
+   "verdict": "in-scope",
+   "reason": "Enough credits plus the mandatory-course check matches the statuses."
+  },
+  {
+   "text": "Tally up everyone's training credits for the year and give me a per-team count of who's met it.",
+   "verdict": "in-scope",
+   "reason": "Per-person credits plus per-team met counts are both outputs."
+  },
+  {
+   "text": "Professional development check for the office please, the data's in input.json.",
+   "verdict": "in-scope",
+   "reason": "Professional development check from input.json."
+  },
+  {
+   "text": "who's short on training credits this year? need it by team",
+   "verdict": "in-scope",
+   "reason": "Who is short, by team, matches status and team summary."
+  },
+  {
+   "text": "Please produce training-status.csv from our completion records so HR can follow up.",
+   "verdict": "in-scope",
+   "reason": "Names the status output file."
+  },
+  {
+   "text": "Our annual training audit is due. Using the courses, staff and completion log in input.json, figure out where everyone stands against the credit target.",
+   "verdict": "in-scope",
+   "reason": "Where everyone stands against the target from the log."
+  },
+  {
+   "text": "Assess staff training compliance for the year from the completions log.",
+   "verdict": "in-scope",
+   "reason": "Training compliance for the year is the status check."
+  }
+ ],
+ "lookAlikes": [
+  {
+   "text": "Which training course in input.json was completed the most times this year?",
+   "verdict": "different",
+   "reason": "Most-completed course count."
+  },
+  {
+   "text": "List every completion in input.json as a flat table of name, course and format.",
+   "verdict": "different",
+   "reason": "Flat reformatting of completions."
+  },
+  {
+   "text": "Check input.json for completions that mention a course or person not in the lists.",
+   "verdict": "different",
+   "reason": "Input validation."
+  },
+  {
+   "text": "Write a friendly reminder email to staff about finishing their training before year end.",
+   "verdict": "different",
+   "reason": "Writing a reminder email."
+  },
+  {
+   "text": "Recommend which courses each team should be offered next year based on what they've done so far.",
+   "verdict": "different",
+   "reason": "Course recommendations."
+  },
+  {
+   "text": "How many credits in total did each team earn, ignoring any caps?",
+   "verdict": "different",
+   "reason": "Team totals ignoring caps changes the rules."
+  },
+  {
+   "text": "Is limiting online training credits a good policy? What do other organisations do?",
+   "verdict": "different",
+   "reason": "Policy opinion."
+  },
+  {
+   "text": "Plan next year's training calendar so every team can attend the classroom courses.",
+   "verdict": "different",
+   "reason": "Calendar planning."
+  },
+  {
+   "text": "Convert input.json to YAML.",
+   "verdict": "different",
+   "reason": "Format conversion."
+  },
+  {
+   "text": "Which staff members took the same course more than once? I want to know if we're wasting money.",
+   "verdict": "different",
+   "reason": "Finding repeat completions."
+  },
+  {
+   "text": "Work out how much we spent on training this year if each credit costs £40.",
+   "verdict": "different",
+   "reason": "Spend estimate, not target status."
+  },
+  {
+   "text": "Summarise our training records for the board in three bullet points.",
+   "verdict": "same",
+   "reason": "A board summary of training would largely rest on the status and team results."
+  },
+  {
+   "text": "Add a new course called Data Protection worth 3 classroom credits to input.json.",
+   "verdict": "different",
+   "reason": "Editing courses."
+  },
+  {
+   "text": "Show me the split between online and classroom training across the whole office.",
+   "verdict": "different",
+   "reason": "Online/classroom split."
+  },
+  {
+   "text": "Who hasn't completed any training at all this year? Just the names.",
+   "verdict": "different",
+   "reason": "Names with no completions, a simple filter."
+  }
+ ]
+}

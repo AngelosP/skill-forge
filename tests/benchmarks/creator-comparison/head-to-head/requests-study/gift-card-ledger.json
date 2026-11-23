@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Update the gift card balances with today's transactions.",
+    "Apply the till activity in input.json to the gift cards.",
+    "Can you replay today's gift card loads and spends and tell me where every card ends up, plus which transactions should have bounced?",
+    "Gift cards — end of day run please.",
+    "so the tills sent over the day's gift card stuff, it's in input.json. can you go through it and get the closing balance for each card? and note anything that got declined",
+    "Reconcile the gift card ledger for today: post each load and spend in order and report the final balances.",
+    "Work out the end-of-day balance on every gift card from the starting balances and today's events.",
+    "Please produce today's card-balances.csv from input.json."
+  ],
+  "nearMisses": [
+    "Check input.json for events that reference card numbers we never issued and list them, nothing else.",
+    "Convert the events in input.json into a CSV so I can open it in Excel.",
+    "Write a one-paragraph summary for the area manager about today's gift card usage.",
+    "Should we raise the gift card limit above 250 dollars? What are the pros and cons for a homeware chain?",
+    "Generate 20 new 8-digit gift card numbers that don't clash with the ones in input.json.",
+    "Which card had the most transactions today?",
+    "Validate that every seq in input.json is unique and the events are in increasing seq order.",
+    "What's the total outstanding liability on our gift cards at the start of the day?",
+    "Split input.json into one file per card with that card's events.",
+    "Explain why a load that goes over the card limit gets declined instead of partially accepted — a customer is complaining.",
+    "Plan the gift card promo for next month: what load amounts should we push given the limit in input.json?",
+    "Write a script that adds a new card with a zero balance to input.json."
+  ]
+}

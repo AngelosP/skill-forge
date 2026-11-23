@@ -27,11 +27,12 @@ const round6 = x => Math.round(x * 1e6) / 1e6;
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, ''));
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n'); };
 
-/** A blind request file: {positives: [8 strings], nearMisses: [4 strings]}. */
-export function loadRequests(doc, taskId) {
+/** A request file: {positives: [...], nearMisses: [...]} with exactly counts.positives and counts.nearMisses entries
+ *  (the prototype's 8 and 4 by default; the study passes its own 8 and 12). */
+export function loadRequests(doc, taskId, counts = TRIGGER) {
   need(doc && Array.isArray(doc.positives) && Array.isArray(doc.nearMisses), `${taskId}: requests need positives and nearMisses arrays`);
-  need(doc.positives.length === TRIGGER.positives && doc.nearMisses.length === TRIGGER.nearMisses,
-    `${taskId}: expected ${TRIGGER.positives} positives and ${TRIGGER.nearMisses} near misses, got ${doc.positives.length} and ${doc.nearMisses.length}`);
+  need(doc.positives.length === counts.positives && doc.nearMisses.length === counts.nearMisses,
+    `${taskId}: expected ${counts.positives} positives and ${counts.nearMisses} near misses, got ${doc.positives.length} and ${doc.nearMisses.length}`);
   const all = [...doc.positives, ...doc.nearMisses];
   need(all.every(p => typeof p === 'string' && p.trim().length > 0), `${taskId}: every request must be a non-empty string`);
   need(new Set(all.map(p => p.trim())).size === all.length, `${taskId}: duplicate requests`);
@@ -42,9 +43,8 @@ export function loadRequests(doc, taskId) {
 }
 
 /** Trigger suite in the trigger study's format; every request gets the task's sample input.json as its fixture. */
-export function writeSuite(taskId, requests, fixtureBytes, dir) {
-  const suite = { schemaVersion: 1, skillName: taskId, id: `${taskId}-trigger`,
-    description: 'Head-to-head skill-choice prototype: blind requests written from the brief only.', cases: [] };
+export function writeSuite(taskId, requests, fixtureBytes, dir, skillName = taskId, description = 'Head-to-head skill-choice prototype: blind requests written from the brief only.') {
+  const suite = { schemaVersion: 1, skillName, id: `${taskId}-trigger`, description, cases: [] };
   for (const q of requests) {
     const fixture = path.join(dir, 'fixtures', q.id);
     fs.mkdirSync(fixture, { recursive: true });

@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Allocate the elective places from this morning's requests.",
+    "Can you sort out who gets onto which elective? The requests are in input.json.",
+    "Run the elective enrolment for next term please.",
+    "Enrolment morning is over and I've dumped every request into input.json. Could you work out who gets a place, who goes on a waiting list and who's hit their course limit?",
+    "Process the elective course requests in input.json and give me the enrolment results plus how full each course is.",
+    "Fill the elective courses from the requests we got today.",
+    "hey, need the elective allocations done — seniors first, you know the drill. data's in input.json",
+    "I need the enrolment list for the electives, with waiting-list positions, written out as enrolments.csv.",
+    "Our registrar is off sick; could you do the elective course allocation from today's request log so I can send out confirmations this afternoon?",
+    "Work out the elective enrolments and waiting lists for the coming term from input.json, and give me a course-fill.json summary too."
+  ],
+  "lookAlikes": [
+    "Which elective in input.json got the most requests this morning?",
+    "Convert the requests in input.json into a spreadsheet I can open in Excel, one row per request.",
+    "Check input.json for students who asked for the same course twice and list them.",
+    "Write a short note for the heads of year summarising demand for electives this term.",
+    "Based on this morning's requests, how many places should we add to each course next year so nobody is waitlisted?",
+    "Plot the request times from input.json so I can see when the rush happened on enrolment morning.",
+    "Is it fair to give year 3 students priority for electives? Give me the arguments for and against.",
+    "Validate input.json: are all the course codes real and are the years only 1, 2 or 3?",
+    "Draft the email to students telling them how to request electives next term.",
+    "Count how many distinct students made requests, broken down by year group.",
+    "Plan the enrolment morning timetable for next term so year groups request at staggered times.",
+    "Turn input.json into a list of each student and the courses they asked for, nothing else.",
+    "We have a student who wants to drop LAW230 and swap into a waitlisted course — what's the usual process?",
+    "Generate some test data for an elective allocation system with 200 students and 8 courses.",
+    "Find any requests in input.json made outside the official 09:00–11:00 window."
+  ]
+}

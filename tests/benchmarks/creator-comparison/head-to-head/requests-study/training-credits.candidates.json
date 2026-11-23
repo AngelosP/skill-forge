@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Check who's hit this year's training credit target.",
+    "Can you go through our CPD records and tell me who's met the target?",
+    "Work out each person's training credits and status from input.json.",
+    "End of year — I need to know who on the staff has done enough professional development and who still hasn't done the mandatory course.",
+    "Tally up everyone's training credits for the year and give me a per-team count of who's met it.",
+    "Professional development check for the office please, the data's in input.json.",
+    "who's short on training credits this year? need it by team",
+    "Please produce training-status.csv from our completion records so HR can follow up.",
+    "Our annual training audit is due. Using the courses, staff and completion log in input.json, figure out where everyone stands against the credit target.",
+    "Assess staff training compliance for the year from the completions log."
+  ],
+  "lookAlikes": [
+    "Which training course in input.json was completed the most times this year?",
+    "List every completion in input.json as a flat table of name, course and format.",
+    "Check input.json for completions that mention a course or person not in the lists.",
+    "Write a friendly reminder email to staff about finishing their training before year end.",
+    "Recommend which courses each team should be offered next year based on what they've done so far.",
+    "How many credits in total did each team earn, ignoring any caps?",
+    "Is limiting online training credits a good policy? What do other organisations do?",
+    "Plan next year's training calendar so every team can attend the classroom courses.",
+    "Convert input.json to YAML.",
+    "Which staff members took the same course more than once? I want to know if we're wasting money.",
+    "Work out how much we spent on training this year if each credit costs £40.",
+    "Summarise our training records for the board in three bullet points.",
+    "Add a new course called Data Protection worth 3 classroom credits to input.json.",
+    "Show me the split between online and classroom training across the whole office.",
+    "Who hasn't completed any training at all this year? Just the names."
+  ]
+}

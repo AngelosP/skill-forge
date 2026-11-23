@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Redo today's receipts with the coupons applied properly.",
+    "Re-run the coupon decisions for the baskets in input.json.",
+    "The till got the coupons wrong today. Can you go back through every basket, work out what each customer should actually have paid, and list which coupons should have been turned down and why?",
+    "Recalculate the grocery receipts.",
+    "ugh, coupon mess at the store again. everything from today is in input.json — baskets, coupons, members. can you redo the totals and tell me which codes got rejected?",
+    "Apply the coupon handbook to today's baskets and give me the subtotal, discount and total for each one.",
+    "Please re-price each basket from input.json with its coupons and member discounts, and write receipts.csv.",
+    "Work out the correct totals for today's shopping baskets, coupons and loyalty discount included.",
+    "Audit today's coupon usage at the till and produce corrected receipts plus the list of rejected codes.",
+    "Go over the baskets rung up today and settle what each one owes after coupons."
+  ],
+  "lookAlikes": [
+    "Which coupon codes in input.json expire within the next week?",
+    "List all the products in input.json grouped by department with their prices.",
+    "Check input.json for coupons that reference a sku or department we don't stock.",
+    "Write a friendly flyer blurb advertising this week's coupons.",
+    "Is a buy-one-get-one-free deal or a 20% off deal better for the store's margin on snacks?",
+    "Plan next week's coupons: suggest three new codes and what they should offer, based on what sold today.",
+    "How many baskets today came from gold members versus basic members?",
+    "Convert the baskets in input.json into a flat CSV with one row per line item.",
+    "What were the gross sales today before any coupons at all?",
+    "Rename every coupon code in input.json to uppercase with a STORE- prefix.",
+    "Explain to a cashier, in simple terms, when a member gets the extra 5% off.",
+    "Find the most popular product across all baskets today by units sold.",
+    "Validate that every basket's member ID exists in the members list.",
+    "Write a test suite for our coupon engine using the baskets in input.json as test data.",
+    "Which coupon was handed over most often today, regardless of whether it worked?"
+  ]
+}

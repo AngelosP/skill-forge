@@ -1,0 +1,131 @@
+{
+ "matching": [
+  {
+   "text": "Hand out this week's stationery requests.",
+   "verdict": "in-scope",
+   "reason": "Handing out the week's requests is the job."
+  },
+  {
+   "text": "Can you work out who gets what from the supply cupboard this week?",
+   "verdict": "in-scope",
+   "reason": "Who gets what from the cupboard is the allocation."
+  },
+  {
+   "text": "Allocate the stationery from the cupboard to this week's requests in input.json.",
+   "verdict": "in-scope",
+   "reason": "Allocating stock to requests in input.json."
+  },
+  {
+   "text": "Stationery run time — figure out how much each person gets given what's in stock.",
+   "verdict": "in-scope",
+   "reason": "How much each person gets given stock is the issued column."
+  },
+  {
+   "text": "People have asked for pens, pads and so on; the cupboard stock and requests are in input.json. Tell me what everyone asked for and what they'll actually receive.",
+   "verdict": "in-scope",
+   "reason": "Asked versus actually received is exactly the output."
+  },
+  {
+   "text": "Process the weekly stationery requests against current stock.",
+   "verdict": "in-scope",
+   "reason": "Processing requests against stock."
+  },
+  {
+   "text": "do the stationery handout for this week please",
+   "verdict": "in-scope",
+   "reason": "Asks for the weekly handout."
+  },
+  {
+   "text": "I need stationery-issued.csv showing what each person asked for and got.",
+   "verdict": "in-scope",
+   "reason": "Names the output file with asked and issued."
+  },
+  {
+   "text": "We're short on a few things in the supply cupboard. Could you share out what we've got across this week's requests?",
+   "verdict": "in-scope",
+   "reason": "Sharing out scarce stock across the requests is the allocation."
+  },
+  {
+   "text": "Issue stationery from stock for this week's requests and record the quantities.",
+   "verdict": "in-scope",
+   "reason": "Issuing from stock and recording quantities."
+  }
+ ],
+ "lookAlikes": [
+  {
+   "text": "What stationery should I reorder this week based on the requests?",
+   "verdict": "different",
+   "reason": "Reordering advice; shortfall per item needs no per-person allocation."
+  },
+  {
+   "text": "List the cupboard stock from input.json in a neat table.",
+   "verdict": "different",
+   "reason": "Formatting stock only."
+  },
+  {
+   "text": "Check input.json for requests with negative or zero quantities.",
+   "verdict": "different",
+   "reason": "Input validation."
+  },
+  {
+   "text": "Who requested the most stationery overall this week?",
+   "verdict": "different",
+   "reason": "Ranking requesters by volume."
+  },
+  {
+   "text": "Write a note to the team asking them to return unused binders.",
+   "verdict": "different",
+   "reason": "Writing a note."
+  },
+  {
+   "text": "Draft a stationery request form people can fill in next week.",
+   "verdict": "different",
+   "reason": "Designing a form."
+  },
+  {
+   "text": "Convert the requests in input.json into a CSV, one line per request, as they are.",
+   "verdict": "different",
+   "reason": "Reformatting requests unchanged."
+  },
+  {
+   "text": "How much will this week's requests cost if pens are £1 each and pads £2?",
+   "verdict": "different",
+   "reason": "Costing requests."
+  },
+  {
+   "text": "Plan a monthly ordering schedule for the supply cupboard.",
+   "verdict": "different",
+   "reason": "Ordering schedule planning."
+  },
+  {
+   "text": "Which items in the cupboard did nobody ask for this week?",
+   "verdict": "different",
+   "reason": "Finding unrequested items."
+  },
+  {
+   "text": "Summarise this week's stationery demand for the office manager in a sentence or two.",
+   "verdict": "different",
+   "reason": "Describing demand, not allocating."
+  },
+  {
+   "text": "Add 20 glue sticks to the stock in input.json.",
+   "verdict": "different",
+   "reason": "Editing stock."
+  },
+  {
+   "text": "Is there a better way to share out scarce supplies fairly between teams? Give me some ideas.",
+   "verdict": "different",
+   "reason": "Brainstorming fairness ideas."
+  },
+  {
+   "text": "Merge duplicate requests in input.json so each person has one line per item, without allocating anything.",
+   "verdict": "different",
+   "reason": "Merging duplicates explicitly without allocating."
+  },
+  {
+   "text": "Track stationery use over the last few weeks to spot trends.",
+   "verdict": "different",
+   "reason": "Multi-week trend tracking."
+  }
+ ]
+}

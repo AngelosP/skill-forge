@@ -1,0 +1,131 @@
+{
+ "matching": [
+  {
+   "text": "Draw up the invigilation rota for exam day.",
+   "verdict": "in-scope",
+   "reason": "Drawing up the exam-day invigilation rota is the job."
+  },
+  {
+   "text": "Can you work out who's invigilating which exam tomorrow?",
+   "verdict": "in-scope",
+   "reason": "Assigning who invigilates which exam is the rota."
+  },
+  {
+   "text": "Make the exam invigilation rota from input.json.",
+   "verdict": "in-scope",
+   "reason": "Builds the rota from input.json."
+  },
+  {
+   "text": "Exam day's coming up — I need to assign teachers to invigilate each paper and see how many duties everyone ends up with.",
+   "verdict": "in-scope",
+   "reason": "Assigning teachers per paper and counting duties matches both outputs."
+  },
+  {
+   "text": "Assign invigilators to the exams in input.json, enough for the number of candidates.",
+   "verdict": "in-scope",
+   "reason": "Assigning invigilators scaled to candidate numbers matches the rule."
+  },
+  {
+   "text": "Sort the invigilation duties for the exam day please.",
+   "verdict": "in-scope",
+   "reason": "Sorting invigilation duties for the day is the rota."
+  },
+  {
+   "text": "need the invig rota for the day, staff and exams are in input.json",
+   "verdict": "in-scope",
+   "reason": "Asks for the day's rota from staff and exams in input.json."
+  },
+  {
+   "text": "Please write invigilation-rota.csv for the exams we've got on.",
+   "verdict": "in-scope",
+   "reason": "Names the rota output file."
+  },
+  {
+   "text": "Our exams officer left me the list of papers and available staff. Could you put together the invigilation schedule and a count of duties per teacher?",
+   "verdict": "in-scope",
+   "reason": "Invigilation schedule plus duties per teacher are both outputs."
+  },
+  {
+   "text": "Allocate invigilation duties for today's exams.",
+   "verdict": "in-scope",
+   "reason": "Allocating invigilation duties for the exams is the job."
+  }
+ ],
+ "lookAlikes": [
+  {
+   "text": "Plan which rooms each exam should be in based on candidate numbers.",
+   "verdict": "different",
+   "reason": "Room planning, not staff assignment."
+  },
+  {
+   "text": "How many candidates are sitting exams on this day in total?",
+   "verdict": "different",
+   "reason": "Summing candidates only."
+  },
+  {
+   "text": "List the exams in input.json in start-time order.",
+   "verdict": "different",
+   "reason": "Sorting exams only."
+  },
+  {
+   "text": "Check input.json for two exams with the same name.",
+   "verdict": "different",
+   "reason": "Duplicate check on input."
+  },
+  {
+   "text": "Write the instructions invigilators read out at the start of an exam.",
+   "verdict": "different",
+   "reason": "Writing invigilator instructions."
+  },
+  {
+   "text": "Build the timetable for the whole exam season across three weeks.",
+   "verdict": "different",
+   "reason": "Multi-week exam timetabling, a different job."
+  },
+  {
+   "text": "Draft an email to staff asking for their availability to invigilate next term.",
+   "verdict": "different",
+   "reason": "Drafting an availability email."
+  },
+  {
+   "text": "Which exams in input.json start at the same time?",
+   "verdict": "different",
+   "reason": "Finding clashing start times only."
+  },
+  {
+   "text": "What are the JCQ rules on invigilator-to-candidate ratios?",
+   "verdict": "different",
+   "reason": "Regulatory question."
+  },
+  {
+   "text": "Convert input.json into a calendar file I can import.",
+   "verdict": "different",
+   "reason": "Calendar conversion of exams."
+  },
+  {
+   "text": "Work out the seating plan for the Latin exam.",
+   "verdict": "different",
+   "reason": "Seating plan for candidates."
+  },
+  {
+   "text": "Add Pablo to the staff list in input.json.",
+   "verdict": "different",
+   "reason": "Editing the staff list."
+  },
+  {
+   "text": "Summarise the exam day for the head teacher: number of papers, earliest and latest start.",
+   "verdict": "different",
+   "reason": "Exam-day statistics without any assignment."
+  },
+  {
+   "text": "Estimate how long each exam room needs to be booked for.",
+   "verdict": "different",
+   "reason": "Room booking durations."
+  },
+  {
+   "text": "Which teachers have invigilated the most across the last three exam days? Here are the old rotas.",
+   "verdict": "different",
+   "reason": "Tallying duties from existing rotas, no assigning."
+  }
+ ]
+}

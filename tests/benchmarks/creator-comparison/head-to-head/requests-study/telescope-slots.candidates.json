@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Plan tonight's observing.",
+    "Schedule the telescope requests for tonight.",
+    "Can you take the requests in input.json and lay out tonight's observing schedule, with start and end times, and tell me who misses out?",
+    "Fit as many observing requests as we can into tonight's dark time.",
+    "Work out the night's telescope queue from the submitted requests.",
+    "Clear skies forecast tonight! Could you sort out who gets the telescope when, going by the requests in input.json?",
+    "Which targets get observed tonight and when?",
+    "Build tonight's observing timetable and list anything that won't fit.",
+    "Write observing-plan.csv for tonight.",
+    "Fill tonight's dark period with the queued observation requests."
+  ],
+  "lookAlikes": [
+    "How many minutes of observing time were requested in total?",
+    "Convert the requests in input.json into a CSV with target, priority and minutes.",
+    "Which of these targets are actually visible from our latitude in November?",
+    "Check input.json for duplicate targets or requests with zero minutes.",
+    "Write a friendly email to users explaining how priority levels work at the observatory.",
+    "What fraction of tonight's dark time would the priority 1 requests use on their own?",
+    "Find the coordinates (RA and Dec) for every target in input.json.",
+    "Plan a week of observing so every request gets time eventually.",
+    "Which user submitted the most requests?",
+    "Suggest exposure times for imaging each target with our 8-inch scope.",
+    "Sort the requests in input.json by priority and show them as a table.",
+    "Estimate the moon's interference for tonight's targets.",
+    "Summarise tonight's request queue for the observatory newsletter.",
+    "What would be the best order to observe these targets to minimise slewing?",
+    "List the requests that are longer than two hours."
+  ]
+}

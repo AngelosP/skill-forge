@@ -25,6 +25,9 @@ export const RULE_TASK_TOPIC_WORDS = ['throttl', 'rate limit', 'rate-limit', 'ga
 /** Topics of all seven main tasks: the pilot tasks must not reuse them either. */
 export const MAIN_TASK_TOPIC_WORDS = [...RULE_TASK_TOPIC_WORDS, 'warrant', 'refurb', 'deductible', 'parcel', 'locker', 'courier', 'org chart',
   'org outline', 'reports to', 'bird', 'species', 'tally'];
+/** Topics of the six pilot tasks: the study batches must not reuse them. */
+export const PILOT_TASK_TOPIC_WORDS = ['ballot', 'naming poll', 'car park', 'parking', 'watering', 'house plant', 'hashtag', 'meeting room',
+  'room booking', 'weather', 'thermometer'];
 
 /** Every prior task text and case we can rebuild offline. */
 export function priorCorpus() {
@@ -67,10 +70,12 @@ const shingles = text => {
 /** Share of the new text's 4-word phrases that also occur in the prior text. */
 const overlap = (a, b) => { let n = 0; for (const s of a) if (b.has(s)) n++; return n / a.size; };
 
+const labelled = (rows, label) => rows.map(r => ({ ...r, source: `${label}:${r.source}` }));
+
 /** Pilot tasks (tasks-pilot.mjs) pass { tasks, caseOf, pilot: true }: they are also checked against the seven main
- *  tasks, and must avoid the main tasks' topics. */
-export function freshnessReport({ seeds = 50, tasks = TASKS, caseOf = makeCase, pilot = false } = {}) {
-  const prior = [...priorCorpus(), ...(pilot ? newRows('freshness').map(r => ({ ...r, source: `main:${r.source}` })) : [])];
+ *  tasks, and must avoid the main tasks' topics. studyFreshnessReport passes extraPrior and bannedWords instead. */
+export function freshnessReport({ seeds = 50, tasks = TASKS, caseOf = makeCase, pilot = false, extraPrior = [], bannedWords = null } = {}) {
+  const prior = [...priorCorpus(), ...(pilot ? labelled(newRows('freshness'), 'main') : []), ...extraPrior];
   const fresh = newRows('freshness', tasks, caseOf);
   let duplicateCheck = 'passed';
   try { assertFresh(fresh, prior); } catch (e) { duplicateCheck = e.message; }
@@ -87,11 +92,32 @@ export function freshnessReport({ seeds = 50, tasks = TASKS, caseOf = makeCase, 
     const best = priorShingles.map(p => ({ source: p.source, share: overlap(mine, p.set) })).sort((a, b) => b.share - a.share)[0];
     return { source: r.source, closest: best.source, sharedPhrases: Math.round(best.share * 1000) / 1000 };
   });
-  const banned = t => pilot ? MAIN_TASK_TOPIC_WORDS : t.style === 'rules' ? [] : RULE_TASK_TOPIC_WORDS;
+  const banned = t => bannedWords ?? (pilot ? MAIN_TASK_TOPIC_WORDS : t.style === 'rules' ? [] : RULE_TASK_TOPIC_WORDS);
   const topicHits = fresh.filter(r => !r.source.endsWith(':case')).flatMap(r => EXCLUDED_TOPIC_WORDS
     .concat(banned(tasks.find(t => r.source.startsWith(`${t.id}:`))))
     .filter(w => new RegExp(`\\b${w}`, 'i').test(r.prompt)).map(w => ({ source: r.source, word: w })));
   return { priorRows: prior.length, newRows: fresh.length, duplicateCheck, casesChecked: tasks.length * seeds, fingerprintClashes, wording, topicHits };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.stdout.write(JSON.stringify(freshnessReport(), null, 2) + '\n');
+/** Freshness of one study batch (tasks-study-b<N>.mjs) against every earlier study, the seven main tasks, the six pilot
+ *  tasks and every other study batch that exists now. Its texts must avoid the topic words of all of those, and the
+ *  topic words it claims must not appear in any of their briefs, requests or near misses (ownTopicElsewhere). */
+export async function studyFreshnessReport({ batch, seeds = 50 } = {}) {
+  const { BATCHES } = await import('./tasks-study.mjs');
+  const pilot = await import('./tasks-pilot.mjs');
+  const mine = BATCHES.find(b => b.batch === batch);
+  if (!mine) throw new Error(`no tasks-study-b${batch}.mjs`);
+  const others = BATCHES.filter(b => b !== mine);
+  const siblings = [...labelled(newRows('freshness'), 'main'), ...labelled(newRows('freshness', pilot.TASKS, pilot.makeCase), 'pilot'),
+    ...others.flatMap(b => labelled(newRows('freshness', b.tasks, b.makeCase), `b${b.batch}`))];
+  const bannedWords = [...MAIN_TASK_TOPIC_WORDS, ...PILOT_TASK_TOPIC_WORDS, ...others.flatMap(b => b.topicWords)];
+  const report = freshnessReport({ seeds, tasks: mine.tasks, caseOf: mine.makeCase, extraPrior: siblings, bannedWords });
+  const ownTopicElsewhere = siblings.filter(r => !r.source.endsWith(':case')).flatMap(r => mine.topicWords
+    .filter(w => new RegExp(`\\b${w}`, 'i').test(r.prompt)).map(w => ({ source: r.source, word: w })));
+  return { batch, ...report, ownTopicElsewhere };
+}
+
+const cli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const batchArg = process.argv.indexOf('--batch');
+if (cli && batchArg > 0) process.stdout.write(JSON.stringify(await studyFreshnessReport({ batch: Number(process.argv[batchArg + 1]) }), null, 2) + '\n');
+else if (cli) process.stdout.write(JSON.stringify(freshnessReport(), null, 2) + '\n');

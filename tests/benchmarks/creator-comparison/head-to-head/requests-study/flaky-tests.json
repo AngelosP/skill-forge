@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Which tests are flaky?",
+    "Find the flaky tests in our CI results.",
+    "Can you look at the CI runs in input.json and work out which tests flip between pass and fail on the same commit?",
+    "Our pipeline keeps going red for no reason. Which tests are the unreliable ones?",
+    "List the tests that are flaky, with how many commits they flaked on and how many times they failed.",
+    "ugh, the build was green, then red, then green again on the same commit. can you pin down which tests are doing that? data's in input.json",
+    "Spot the nondeterministic tests from this week's runs.",
+    "Rank our flaky tests so we know which to quarantine first."
+  ],
+  "nearMisses": [
+    "What's the overall pass rate across all the runs in input.json?",
+    "Which tests failed on every run of a commit? Those look like real breakages.",
+    "Convert input.json into a CSV with commit, test and outcome columns.",
+    "How many times was each commit run?",
+    "Write a short guide for the team on how to avoid writing flaky tests.",
+    "Which commit had the most failures overall?",
+    "Set up a retry policy in our CI config so failed tests rerun twice.",
+    "Check input.json for any outcomes that aren't pass or fail.",
+    "Which tests never failed at all this week?",
+    "Explain what usually makes database migration tests unreliable.",
+    "Draw a grid of commits against tests showing pass and fail from input.json.",
+    "Which tests started failing after a particular commit and kept failing?"
+  ]
+}

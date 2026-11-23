@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Plan which booked vehicles go onto the next ferry sailing.",
+      "verdict": "in-scope",
+      "reason": "Canonical: which vehicles board the next sailing."
+    },
+    {
+      "text": "Which cars make it onto the next boat and which get left on the quay?",
+      "verdict": "in-scope",
+      "reason": "Who boards vs who is left on the quay is the loading plan."
+    },
+    {
+      "text": "Loading plan for the next crossing, please.",
+      "verdict": "in-scope",
+      "reason": "Terse but directly asks for the loading plan."
+    },
+    {
+      "text": "Work out the vehicle deck loading from the bookings in input.json - who boards, who waits, and how much lane space is left.",
+      "verdict": "in-scope",
+      "reason": "Names boarded, left-behind and spare lane space - all three outputs."
+    },
+    {
+      "text": "We've got more vehicles checked in than deck space - can you decide who gets on the next sailing?",
+      "verdict": "in-scope",
+      "reason": "Deciding who gets on when demand exceeds deck space."
+    },
+    {
+      "text": "Sort out the boarding for the car deck using the check-in list in input.json.",
+      "verdict": "in-scope",
+      "reason": "Boarding decision for the car deck from the check-in list."
+    },
+    {
+      "text": "Can you tell me which vehicles to wave on for the next ferry, taking priority passes into account?",
+      "verdict": "in-scope",
+      "reason": "Which vehicles board with priority passes considered."
+    },
+    {
+      "text": "Fill the car deck for the next departure and write it to loading-plan.json.",
+      "verdict": "in-scope",
+      "reason": "Fill the deck and write loading-plan.json."
+    },
+    {
+      "text": "The marshals need to know who's boarding the next sailing. Check-ins are in input.json.",
+      "verdict": "in-scope",
+      "reason": "Who is boarding the next sailing from check-ins."
+    },
+    {
+      "text": "Quick - who fits on the ferry this time round?",
+      "verdict": "in-scope",
+      "reason": "Brief, but \"who fits on the ferry\" is the loading decision."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "What's the total length of all the vehicles booked in input.json?",
+      "verdict": "different",
+      "reason": "Total length sum, no loading decision."
+    },
+    {
+      "text": "How many vehicles with a priority pass are booked on this sailing?",
+      "verdict": "different",
+      "reason": "Counts priority passes only."
+    },
+    {
+      "text": "Check input.json for duplicate registrations or vehicles with zero length.",
+      "verdict": "different",
+      "reason": "Data-validation check."
+    },
+    {
+      "text": "List the vehicles in input.json in the order they checked in at the port.",
+      "verdict": "different",
+      "reason": "Plain sort by check-in time, not a loading plan."
+    },
+    {
+      "text": "Draft a message to drivers explaining how priority passes work on our ferries.",
+      "verdict": "different",
+      "reason": "Explanatory message to drivers."
+    },
+    {
+      "text": "Would a bigger ferry with 45 metres of lane space take everyone in input.json? Just yes or no and why.",
+      "verdict": "different",
+      "reason": "Hypothetical capacity yes/no on total length, not a plan."
+    },
+    {
+      "text": "Convert the bookings in input.json into a CSV for the port office.",
+      "verdict": "different",
+      "reason": "Format conversion to CSV."
+    },
+    {
+      "text": "Which vehicles in input.json are longer than 10 metres? Those need a separate lane.",
+      "verdict": "different",
+      "reason": "Filters long vehicles for a separate lane."
+    },
+    {
+      "text": "Summarise this morning's check-ins for the harbour master: how many, average length, latest arrival.",
+      "verdict": "different",
+      "reason": "Check-in statistics summary."
+    },
+    {
+      "text": "Plan tomorrow's timetable so we need fewer extra sailings, based on today's bookings.",
+      "verdict": "different",
+      "reason": "Timetable planning."
+    },
+    {
+      "text": "What's the average vehicle length per hour of check-in from input.json?",
+      "verdict": "different",
+      "reason": "Average length per hour statistic."
+    },
+    {
+      "text": "How should a ferry crew arrange heavy vehicles for stability on the deck?",
+      "verdict": "different",
+      "reason": "General stability/stowage advice."
+    },
+    {
+      "text": "Find the vehicles that checked in after 08:30 so we can send them a late-arrival notice.",
+      "verdict": "different",
+      "reason": "Late-arrival filter for notices."
+    },
+    {
+      "text": "Group the vehicles in input.json by registration year.",
+      "verdict": "different",
+      "reason": "Grouping by registration year."
+    },
+    {
+      "text": "Make a chart of check-in times for today's bookings.",
+      "verdict": "different",
+      "reason": "Chart of check-in times."
+    }
+  ]
+}

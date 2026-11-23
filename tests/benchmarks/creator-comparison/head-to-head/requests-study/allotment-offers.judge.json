@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Can you work through the allotment waiting list and offer out the vacant plots?",
+      "verdict": "in-scope",
+      "reason": "Asks for the full allocation of vacant plots from the waiting list."
+    },
+    {
+      "text": "Who gets which allotment plot this season, and what do they owe?",
+      "verdict": "in-scope",
+      "reason": "Asks who is offered which plot and what each owes, the core outputs."
+    },
+    {
+      "text": "I'm the lettings secretary for our allotment society. The vacant plots and the waiting list are in input.json. Please match people to plots by priority and work out each new tenant's first payment.",
+      "verdict": "in-scope",
+      "reason": "Detailed request for priority matching plus first payments from input.json."
+    },
+    {
+      "text": "allotment offers for this season please",
+      "verdict": "in-scope",
+      "reason": "Terse but names exactly this season's allotment offers."
+    },
+    {
+      "text": "Go down the waiting list in input.json, hand out the free plots, and tell me who's still waiting.",
+      "verdict": "in-scope",
+      "reason": "Allocation from input.json plus the still-waiting list the summary gives."
+    },
+    {
+      "text": "Do this season's plot offers and save them as plot-offers.csv.",
+      "verdict": "in-scope",
+      "reason": "Asks for the plot offers file this job writes."
+    },
+    {
+      "text": "We've got some empty plots. Could you allocate them to the waiting list and calculate the part-year rent, concessions and water levies?",
+      "verdict": "in-scope",
+      "reason": "Allocation plus part-year rent, concessions and levy, all part of the job."
+    },
+    {
+      "text": "Offer the vacant plots to the waiting list following the usual resident-first rules, and total up what's owed.",
+      "verdict": "in-scope",
+      "reason": "Resident-first offers and total owed match the job's rules and summary."
+    },
+    {
+      "text": "Plots are free again! Can you sort out who's offered what from input.json and tell me which plots are left over?",
+      "verdict": "in-scope",
+      "reason": "Asks for offers and leftover vacant plots, both job outputs."
+    },
+    {
+      "text": "Allocate the vacant allotments and give me an offer-summary.json with who's still waiting.",
+      "verdict": "in-scope",
+      "reason": "Asks for allocation and the offer-summary.json with still-waiting names."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "How many people on the waiting list live in the parish? Just a count.",
+      "verdict": "different",
+      "reason": "A simple count of residents, no allocation or rent."
+    },
+    {
+      "text": "Draft offer letters to applicants explaining the plot rules. Don't allocate anything yet.",
+      "verdict": "different",
+      "reason": "Letter drafting, explicitly no allocation."
+    },
+    {
+      "text": "Check input.json for duplicate applicants or plots with an invalid size.",
+      "verdict": "different",
+      "reason": "Input data validation, not offering plots."
+    },
+    {
+      "text": "What would a full plot's yearly rent be if we put fullRent up by 10%?",
+      "verdict": "different",
+      "reason": "Hypothetical rent rise question, no allocation."
+    },
+    {
+      "text": "List the overgrown plots so the work party knows what to clear this weekend.",
+      "verdict": "different",
+      "reason": "Just filters overgrown plots for a work party."
+    },
+    {
+      "text": "Turn the waiting list into a CSV sorted by name for the noticeboard.",
+      "verdict": "different",
+      "reason": "Reformats the waiting list sorted by name."
+    },
+    {
+      "text": "Is it legal for a parish council to restrict allotments to residents?",
+      "verdict": "different",
+      "reason": "General legal question."
+    },
+    {
+      "text": "Work out next year's full-year rent invoices for all existing tenants.",
+      "verdict": "different",
+      "reason": "Full-year invoices for existing tenants, not new offers."
+    },
+    {
+      "text": "Which plots have their own water tap? Make a map list for the committee.",
+      "verdict": "different",
+      "reason": "Lists tap plots for a map, no offers or fees."
+    },
+    {
+      "text": "How long has each applicant been waiting, in days, if today is day 300?",
+      "verdict": "different",
+      "reason": "Waiting-time arithmetic only."
+    },
+    {
+      "text": "Write a summary for the AGM about how long the waiting list is and how it has grown.",
+      "verdict": "different",
+      "reason": "Narrative AGM report on list growth."
+    },
+    {
+      "text": "Plan the order for re-letting plots next spring if three current tenants give notice.",
+      "verdict": "same",
+      "reason": "Re-letting plots by waiting-list priority is essentially the same allocation run."
+    },
+    {
+      "text": "Calculate how much the water levy brings in if every plot with a tap is let.",
+      "verdict": "different",
+      "reason": "Sums levies across tap plots, no allocation."
+    },
+    {
+      "text": "Explain to a new member how the concession card discount works.",
+      "verdict": "different",
+      "reason": "Explains a rule to a member."
+    },
+    {
+      "text": "Merge this waiting list with last year's spreadsheet and remove anyone who already has a plot.",
+      "verdict": "different",
+      "reason": "Merging and de-duplicating lists."
+    }
+  ]
+}

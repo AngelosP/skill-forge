@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Which of our prices do we need to match this week?",
+    "Go through the rival price reports in input.json and tell me what to match.",
+    "Staff have been noting competitors' prices all week. Could you work out which of our items we should drop to match, which store we're matching, and at what price?",
+    "Price match run, please.",
+    "ok so the team logged a bunch of competitor prices in input.json. can you figure out where we're being undercut and what we should change our shelf prices to?",
+    "Work out our price matches from this week's competitor quotes.",
+    "Compare our shelf prices with the recent rival quotes and list the items we'll price-match.",
+    "Using input.json, produce the list of price matches with store and new price.",
+    "Find the products where a competitor is cheaper and give me the matched price for each.",
+    "Please write price-matches.csv from this week's rival price reports."
+  ],
+  "lookAlikes": [
+    "Which rival store shows up most often in our price reports?",
+    "Convert the quotes in input.json into a table with one column per store.",
+    "Check input.json for quotes that mention skus we don't sell.",
+    "Write a short memo to head office about how our prices compare to the competition this week.",
+    "Is price matching actually good for a small homeware shop? Give me the arguments both ways.",
+    "Plan which stores staff should visit next week to collect prices.",
+    "What's the average gap between our price and the rivals' prices across all quotes?",
+    "List every product where we are cheaper than all the competitors.",
+    "Sort the quotes in input.json by day, newest first.",
+    "Draft the shelf sign wording for our price-match promise.",
+    "Which of our products have no competitor quotes at all this week?",
+    "Raise all our prices by 3% and save the new list.",
+    "Explain to a new staff member how to record a rival's price properly.",
+    "How many quotes did each store contribute this week?",
+    "Build a quick chart of our price versus the lowest rival price per product."
+  ]
+}

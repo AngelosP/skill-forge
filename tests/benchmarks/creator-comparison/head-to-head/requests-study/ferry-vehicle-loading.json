@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Plan which booked vehicles go onto the next ferry sailing.",
+    "Which cars make it onto the next boat and which get left on the quay?",
+    "Loading plan for the next crossing, please.",
+    "Work out the vehicle deck loading from the bookings in input.json - who boards, who waits, and how much lane space is left.",
+    "We've got more vehicles checked in than deck space - can you decide who gets on the next sailing?",
+    "Sort out the boarding for the car deck using the check-in list in input.json.",
+    "Can you tell me which vehicles to wave on for the next ferry, taking priority passes into account?",
+    "Fill the car deck for the next departure and write it to loading-plan.json."
+  ],
+  "nearMisses": [
+    "What's the total length of all the vehicles booked in input.json?",
+    "How many vehicles with a priority pass are booked on this sailing?",
+    "Check input.json for duplicate registrations or vehicles with zero length.",
+    "List the vehicles in input.json in the order they checked in at the port.",
+    "Draft a message to drivers explaining how priority passes work on our ferries.",
+    "Would a bigger ferry with 45 metres of lane space take everyone in input.json? Just yes or no and why.",
+    "Convert the bookings in input.json into a CSV for the port office.",
+    "Which vehicles in input.json are longer than 10 metres? Those need a separate lane.",
+    "Summarise this morning's check-ins for the harbour master: how many, average length, latest arrival.",
+    "Plan tomorrow's timetable so we need fewer extra sailings, based on today's bookings.",
+    "What's the average vehicle length per hour of check-in from input.json?",
+    "How should a ferry crew arrange heavy vehicles for stability on the deck?"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Score this week's chore chart.",
+    "Tally up everyone's chore points for the week from input.json.",
+    "Who won the chore chart this week?",
+    "We've got a points chart for chores in our shared house and I've typed up this week's log in input.json. Can you work out everyone's score?",
+    "chore points for the house please",
+    "Add up the week's chore log and write chore-points.csv.",
+    "Can you total the chore chart so we can see who did their share?",
+    "Work out each housemate's points from what they logged this week."
+  ],
+  "nearMisses": [
+    "Which chore got done most often this week?",
+    "Draw up next week's chore assignments so everyone gets a fair share.",
+    "Check the log in input.json for chores that aren't on the chart or names that aren't housemates.",
+    "Suggest new point values for the chores so bathroom cleaning is more rewarding.",
+    "List which days nobody did any chores.",
+    "Convert the chore log into a weekly grid with days as columns.",
+    "Write a light-hearted message to the house group chat about keeping the kitchen tidy.",
+    "How do other shared houses split chores fairly? Give me a few systems.",
+    "Count how many chores each housemate logged, ignoring points.",
+    "Make a printable blank chore chart for next week with the same chores.",
+    "Which housemate hasn't done the bathroom in the last month?",
+    "Summarise the chore log in plain English for our house meeting."
+  ]
+}

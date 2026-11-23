@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Can you sort out the bin rota for the next few weeks?",
+      "verdict": "in-scope",
+      "reason": "Asks for the bin rota over the coming weeks."
+    },
+    {
+      "text": "Work out whose turn it is to take the bins out each week, input.json has who's away.",
+      "verdict": "in-scope",
+      "reason": "Whose turn each week, accounting for who's away."
+    },
+    {
+      "text": "We take turns wheeling all the bins on the close up to the main road. Could you plan the coming weeks? Some people are away and some weeks the garden bins go out too.",
+      "verdict": "in-scope",
+      "reason": "Describes the job fully, including away households and double weeks."
+    },
+    {
+      "text": "bin rota please",
+      "verdict": "in-scope",
+      "reason": "Terse but names exactly the bin rota."
+    },
+    {
+      "text": "Plan the street's bin duty for the weeks in input.json and tell me how many turns each household ends up doing.",
+      "verdict": "in-scope",
+      "reason": "Asks for the weekly duty plan plus per-household turn counts."
+    },
+    {
+      "text": "I keep losing track of whose turn it is with the bins. Using the household order and the away list in input.json, can you draw up the schedule?",
+      "verdict": "in-scope",
+      "reason": "Asks to draw up the schedule from household order and away list."
+    },
+    {
+      "text": "Make the bin-rota.csv for our cul-de-sac for the weeks listed.",
+      "verdict": "in-scope",
+      "reason": "Asks for the bin-rota.csv this job writes."
+    },
+    {
+      "text": "Who's on bins each week? We start with the household named in the file, and double weeks need two people.",
+      "verdict": "in-scope",
+      "reason": "Who's on bins each week, with startWith and double weeks."
+    },
+    {
+      "text": "Could you plan out bin duty for the next stretch of weeks and count everyone's turns?",
+      "verdict": "in-scope",
+      "reason": "Plans duty and counts turns, the two outputs."
+    },
+    {
+      "text": "Draw up the bin rota from input.json, skipping anyone who's away.",
+      "verdict": "in-scope",
+      "reason": "Draws up the rota skipping away households."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which households are away the most over these weeks, according to input.json?",
+      "verdict": "different",
+      "reason": "Counts absences, no rota."
+    },
+    {
+      "text": "Write a cheerful WhatsApp message reminding the street how the bin rota works.",
+      "verdict": "different",
+      "reason": "Writes a message about the rota, no planning."
+    },
+    {
+      "text": "Check input.json for problems, such as an away list naming someone who isn't on the street.",
+      "verdict": "different",
+      "reason": "Validation of the input file."
+    },
+    {
+      "text": "Which weeks are garden-bin weeks? Just list the week numbers.",
+      "verdict": "different",
+      "reason": "Lists double-week numbers only."
+    },
+    {
+      "text": "Turn the households list into an alphabetical contact sheet.",
+      "verdict": "different",
+      "reason": "Contact sheet from names."
+    },
+    {
+      "text": "Is it fairer to rotate bin duty or let each household do its own bins? Give me pros and cons.",
+      "verdict": "different",
+      "reason": "Opinion on rota fairness."
+    },
+    {
+      "text": "Our council is changing collection days. Help me write to them asking about garden waste collection dates.",
+      "verdict": "different",
+      "reason": "Letter to the council."
+    },
+    {
+      "text": "Add a new household, the Patels, to input.json between Quinn and Yilmaz.",
+      "verdict": "different",
+      "reason": "Edits the input file."
+    },
+    {
+      "text": "How many weeks in the file are double weeks versus single weeks?",
+      "verdict": "different",
+      "reason": "Counts week types only."
+    },
+    {
+      "text": "Make a printable calendar of the collection weeks, without assigning anyone.",
+      "verdict": "different",
+      "reason": "Calendar without assigning anyone."
+    },
+    {
+      "text": "Plan a rota for cleaning the shared hallway instead, one household per month.",
+      "verdict": "different",
+      "reason": "A different monthly hallway rota with other rules."
+    },
+    {
+      "text": "Someone complained they always get the double weeks. Could you look at past rotas and tell me whether that's true?",
+      "verdict": "different",
+      "reason": "Analyses past rotas, not planning this one."
+    },
+    {
+      "text": "Convert input.json into YAML.",
+      "verdict": "different",
+      "reason": "Format conversion."
+    },
+    {
+      "text": "What time should bins be out on the main road for our council's collections?",
+      "verdict": "different",
+      "reason": "Council collection-time question."
+    },
+    {
+      "text": "Summarise for the residents' meeting who was away when, in plain English.",
+      "verdict": "different",
+      "reason": "Summary of absences in prose."
+    }
+  ]
+}

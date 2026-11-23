@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Which disks need an alert?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Check the disk readings and raise alerts where needed.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Can you look at input.json and tell me which servers are currently warning or critical on disk space?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Give me the current disk space alerts across our servers.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "We're getting paged about storage — which hosts are actually running hot on disk right now?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Make the disk alert list from the latest monitoring data.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "hey, before the weekend can you check which boxes are close to full? readings are in input.json, I just want the alert list with levels",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Flag the servers whose data disks are too full right now.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Write disk-alerts.csv from the monitoring readings.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Turn the disk usage readings into warnings and criticals for the ops team.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which host had the highest disk usage at any point in input.json?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Plot each server's disk usage over time.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "What's the average disk usage per host across all readings?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Convert input.json into a CSV with host, minute and used percent.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Check input.json for readings above 100 percent or below zero.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Predict when each server's disk will be completely full at the current growth rate.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which hosts stopped reporting partway through monitoring?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Write a runbook entry on how to free up disk space on a Linux server.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Recommend sensible warning and critical thresholds for our disk monitoring.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Set up a Prometheus alert rule for disk usage above 85%.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Summarise the disk health of the fleet for the weekly ops report in plain English.",
+      "verdict": "same",
+      "reason": "Fleet disk health 'now' is largely the current warning/critical list"
+    },
+    {
+      "text": "Which servers had their disk usage drop sharply? Probably someone cleaned up.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "How many readings did each host send?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Plan which servers should get bigger disks next quarter.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "List every host in input.json with its first and last reading.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    }
+  ]
+}

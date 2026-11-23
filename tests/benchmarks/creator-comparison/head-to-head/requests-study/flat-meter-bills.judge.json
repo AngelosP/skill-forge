@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Can you do the flat electricity bills for this quarter?",
+      "verdict": "in-scope",
+      "reason": "Asks for this quarter's flat electricity bills."
+    },
+    {
+      "text": "Bill each flat for the electricity it used, readings are in input.json.",
+      "verdict": "in-scope",
+      "reason": "Bill each flat from readings in input.json."
+    },
+    {
+      "text": "Quarter's over, I've put everyone's meter readings in input.json. Can you work out what each flat owes us for electricity, including the standing charge?",
+      "verdict": "in-scope",
+      "reason": "Per-flat amounts including standing charge, exactly the bill."
+    },
+    {
+      "text": "electricity bills for the co-op flats please",
+      "verdict": "in-scope",
+      "reason": "Terse but names the co-op flat electricity bills."
+    },
+    {
+      "text": "I'm the treasurer for our little housing co-op and it's billing time again. The meter readings, tariff and days are all in input.json — could you turn that into a bill for each flat and an overall total?",
+      "verdict": "in-scope",
+      "reason": "Treasurer asks for per-flat bills and overall total, both outputs."
+    },
+    {
+      "text": "Work out each flat's electricity charge from the start and end meter readings and write it up as flat-bills.csv.",
+      "verdict": "in-scope",
+      "reason": "Asks for per-flat charges written as flat-bills.csv."
+    },
+    {
+      "text": "Need the per-flat power bills for this quarter plus a quick summary of the totals.",
+      "verdict": "in-scope",
+      "reason": "Per-flat bills plus a totals summary."
+    },
+    {
+      "text": "Using the readings in input.json, how much does each flat owe for electricity this quarter? Please save the bills next to it.",
+      "verdict": "in-scope",
+      "reason": "Per-flat owed amounts saved beside input.json."
+    },
+    {
+      "text": "Hey, could you sort out the quarterly electricity billing for the flats? One of the meters rolled over, so watch out for that.",
+      "verdict": "in-scope",
+      "reason": "Quarterly billing, flagging rollover the job handles."
+    },
+    {
+      "text": "Calculate this quarter's electricity bills for every flat in the building and give me a bill-summary.json with the totals.",
+      "verdict": "in-scope",
+      "reason": "Bills for every flat plus bill-summary.json."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which flat used the most electricity this quarter? Just tell me, I don't need bills.",
+      "verdict": "different",
+      "reason": "Wants only top usage, explicitly no bills."
+    },
+    {
+      "text": "Check input.json for meter readings that look wrong — for example, a reading that went backwards when it shouldn't have.",
+      "verdict": "different",
+      "reason": "Data sanity check on readings."
+    },
+    {
+      "text": "Convert input.json into a simple spreadsheet of flat, previous reading and current reading so I can print it.",
+      "verdict": "different",
+      "reason": "Reformats readings for printing."
+    },
+    {
+      "text": "Write a friendly note to residents explaining how our two-band electricity tariff works.",
+      "verdict": "different",
+      "reason": "Explanatory note on the tariff."
+    },
+    {
+      "text": "If we raised the high-band price by 2p per unit, how much extra would the co-op collect overall? Don't redo the bills.",
+      "verdict": "same",
+      "reason": "What-if needs the two-band per-flat calculation at the job's core."
+    },
+    {
+      "text": "Set up a template for next quarter's meter readings with this quarter's current readings as the new previous ones.",
+      "verdict": "different",
+      "reason": "Template for next quarter's readings."
+    },
+    {
+      "text": "What's the average daily electricity usage per flat this quarter?",
+      "verdict": "different",
+      "reason": "Average daily usage statistic, no billing."
+    },
+    {
+      "text": "Is our standing charge in line with typical UK electricity standing charges right now?",
+      "verdict": "different",
+      "reason": "Market comparison question."
+    },
+    {
+      "text": "Split the co-op's single supplier invoice equally between the flats, ignoring the meters.",
+      "verdict": "different",
+      "reason": "Equal split ignoring meters."
+    },
+    {
+      "text": "Plot each flat's units used as a bar chart.",
+      "verdict": "different",
+      "reason": "Chart of units."
+    },
+    {
+      "text": "Draft a reminder email to flats that haven't paid last quarter's electricity.",
+      "verdict": "different",
+      "reason": "Payment reminder email."
+    },
+    {
+      "text": "Validate that every flat in input.json has a 'days' value between 80 and 95 and flag any that don't.",
+      "verdict": "different",
+      "reason": "Validates the days field."
+    },
+    {
+      "text": "How do five-digit meters roll over and how should we record it in the logbook?",
+      "verdict": "different",
+      "reason": "Logbook guidance on rollover."
+    },
+    {
+      "text": "Compare this quarter's usage per flat with last quarter's and highlight the biggest increases.",
+      "verdict": "different",
+      "reason": "Quarter-over-quarter comparison needs other data."
+    },
+    {
+      "text": "Estimate the co-op's carbon footprint from the total electricity used by the flats.",
+      "verdict": "different",
+      "reason": "Carbon estimate, not billing."
+    }
+  ]
+}

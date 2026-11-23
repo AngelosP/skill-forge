@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Can you work through the allotment waiting list and offer out the vacant plots?",
+    "Who gets which allotment plot this season, and what do they owe?",
+    "I'm the lettings secretary for our allotment society. The vacant plots and the waiting list are in input.json. Please match people to plots by priority and work out each new tenant's first payment.",
+    "allotment offers for this season please",
+    "Go down the waiting list in input.json, hand out the free plots, and tell me who's still waiting.",
+    "Do this season's plot offers and save them as plot-offers.csv.",
+    "We've got some empty plots. Could you allocate them to the waiting list and calculate the part-year rent, concessions and water levies?",
+    "Offer the vacant plots to the waiting list following the usual resident-first rules, and total up what's owed.",
+    "Plots are free again! Can you sort out who's offered what from input.json and tell me which plots are left over?",
+    "Allocate the vacant allotments and give me an offer-summary.json with who's still waiting."
+  ],
+  "lookAlikes": [
+    "How many people on the waiting list live in the parish? Just a count.",
+    "Draft offer letters to applicants explaining the plot rules. Don't allocate anything yet.",
+    "Check input.json for duplicate applicants or plots with an invalid size.",
+    "What would a full plot's yearly rent be if we put fullRent up by 10%?",
+    "List the overgrown plots so the work party knows what to clear this weekend.",
+    "Turn the waiting list into a CSV sorted by name for the noticeboard.",
+    "Is it legal for a parish council to restrict allotments to residents?",
+    "Work out next year's full-year rent invoices for all existing tenants.",
+    "Which plots have their own water tap? Make a map list for the committee.",
+    "How long has each applicant been waiting, in days, if today is day 300?",
+    "Write a summary for the AGM about how long the waiting list is and how it has grown.",
+    "Plan the order for re-letting plots next spring if three current tenants give notice.",
+    "Calculate how much the water levy brings in if every plot with a tap is let.",
+    "Explain to a new member how the concession card discount works.",
+    "Merge this waiting list with last year's spreadsheet and remove anyone who already has a plot."
+  ]
+}

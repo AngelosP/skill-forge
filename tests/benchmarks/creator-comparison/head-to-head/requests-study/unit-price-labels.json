@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Make the comparison prices for the new shelf tickets.",
+    "Work out the unit prices for the items in input.json.",
+    "We're printing new shelf tickets and need the little 'price per amount' figure for each product. Can you do that?",
+    "Unit prices please.",
+    "the shoppers keep asking which pack size is better value, so we want comparison prices on the tickets. items are in input.json — can you work them out?",
+    "Calculate the price-per-quantity figure for every product so customers can compare pack sizes.",
+    "Give me each item's comparison price and what quantity it's quoted per.",
+    "Please create shelf-labels.csv with the comparison prices for these products."
+  ],
+  "nearMisses": [
+    "Convert all the sizes in input.json to kilograms and litres.",
+    "Check input.json for items with a unit other than g or ml.",
+    "Write the shelf ticket design: what fonts and layout should we use?",
+    "What are the legal rules for displaying unit prices on shelf labels?",
+    "Plan which products we should stock in bigger pack sizes next quarter.",
+    "Total up the shelf value of one of each item in input.json.",
+    "Sort the items in input.json by price, cheapest first.",
+    "Make a printable shelf ticket for each item showing just the name and the shelf price.",
+    "Raise every item's price by 5% and save the result.",
+    "Explain to a customer why the multipack works out cheaper per bottle.",
+    "Group the items by unit so I can see the liquids and the dry goods separately.",
+    "Generate barcodes for each sku in input.json."
+  ]
+}

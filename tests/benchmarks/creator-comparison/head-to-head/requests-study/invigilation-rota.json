@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Draw up the invigilation rota for exam day.",
+    "Can you work out who's invigilating which exam tomorrow?",
+    "Make the exam invigilation rota from input.json.",
+    "Exam day's coming up — I need to assign teachers to invigilate each paper and see how many duties everyone ends up with.",
+    "Assign invigilators to the exams in input.json, enough for the number of candidates.",
+    "Sort the invigilation duties for the exam day please.",
+    "need the invig rota for the day, staff and exams are in input.json",
+    "Please write invigilation-rota.csv for the exams we've got on."
+  ],
+  "nearMisses": [
+    "Plan which rooms each exam should be in based on candidate numbers.",
+    "How many candidates are sitting exams on this day in total?",
+    "List the exams in input.json in start-time order.",
+    "Check input.json for two exams with the same name.",
+    "Write the instructions invigilators read out at the start of an exam.",
+    "Build the timetable for the whole exam season across three weeks.",
+    "Draft an email to staff asking for their availability to invigilate next term.",
+    "Which exams in input.json start at the same time?",
+    "What are the JCQ rules on invigilator-to-candidate ratios?",
+    "Convert input.json into a calendar file I can import.",
+    "Work out the seating plan for the Latin exam.",
+    "Add Pablo to the staff list in input.json."
+  ]
+}

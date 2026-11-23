@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Bill the business accounts for their toll road trips this month.",
+    "Can you work out what each fleet account owes for its motorway journeys?",
+    "Toll statements please.",
+    "I've got this month's journey log in input.json - can you charge each trip and give me per-account totals?",
+    "Our accounts team needs the toll charges for every journey plus a total per business customer. The data's in input.json in this folder.",
+    "Run the monthly toll billing for the corporate customers, would you?",
+    "Price up every trip on the toll road from the journeys file and roll it up by account.",
+    "Hey, end of month again - need the per-journey charges and account totals for the motorway customers so I can send invoices out. Everything's in input.json."
+  ],
+  "nearMisses": [
+    "Which account drove the most kilometres on the toll road this month? Just tell me, using input.json.",
+    "Check input.json for any journeys where the entry and exit marker posts are the same.",
+    "Convert the journeys in input.json into a spreadsheet-friendly CSV, no pricing, just the raw fields.",
+    "How many of the journeys in input.json happened during the peak window? Give me a count per vehicle class.",
+    "Draft a friendly email to Cobalt Logistics explaining how our peak surcharge works.",
+    "Is a 35% peak surcharge typical for motorway tolls in Europe?",
+    "Plot the number of toll road entries by hour of the day from input.json.",
+    "Validate input.json: every journey should have a known vehicle class and HH:MM time.",
+    "Write a short summary for the board of how busy the toll road was this month, based on input.json.",
+    "What peak window should we set next month so fewer journeys fall in it? Suggest something from the data.",
+    "Find duplicate refs or accounts with two journeys at the same time in input.json.",
+    "Work out the average trip length per account from the journeys file."
+  ]
+}

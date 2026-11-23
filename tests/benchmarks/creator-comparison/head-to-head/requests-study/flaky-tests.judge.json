@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Which tests are flaky?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Find the flaky tests in our CI results.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Can you look at the CI runs in input.json and work out which tests flip between pass and fail on the same commit?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Our pipeline keeps going red for no reason. Which tests are the unreliable ones?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "List the tests that are flaky, with how many commits they flaked on and how many times they failed.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "ugh, the build was green, then red, then green again on the same commit. can you pin down which tests are doing that? data's in input.json",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Spot the nondeterministic tests from this week's runs.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Rank our flaky tests so we know which to quarantine first.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Produce flaky-tests.csv from the run history.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Go through the repeated test runs per commit and report the intermittent tests.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "What's the overall pass rate across all the runs in input.json?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which tests failed on every run of a commit? Those look like real breakages.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Convert input.json into a CSV with commit, test and outcome columns.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "How many times was each commit run?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Write a short guide for the team on how to avoid writing flaky tests.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which commit had the most failures overall?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Set up a retry policy in our CI config so failed tests rerun twice.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Check input.json for any outcomes that aren't pass or fail.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which tests never failed at all this week?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Explain what usually makes database migration tests unreliable.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Draw a grid of commits against tests showing pass and fail from input.json.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Summarise this week's CI health for the standup in three bullet points.",
+      "verdict": "same",
+      "reason": "CI health summary would largely rest on the flaky-test analysis; borderline"
+    },
+    {
+      "text": "Which tests started failing after a particular commit and kept failing?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Plan how we'll split the test suite across parallel CI workers next sprint.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "List every test name that appears in input.json, alphabetically.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    }
+  ]
+}

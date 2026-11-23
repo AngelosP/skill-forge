@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Work out this week's loyalty points.",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "How many points did each card holder earn this week? Purchases are in input.json.",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "Can you tally up the points card rewards for everyone who shopped with us this week and rank them?",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "Points for the week, please.",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "hi! it's the end of the week at the garden centre and I need to credit everyone's points card. the purchases are in input.json — could you sort it out?",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "Calculate the points each member has earned from this week's purchases.",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "Turn this week's purchases into a points table per card holder.",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "Please produce loyalty-points.csv from the purchases in input.json.",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "Our points scheme needs its weekly run — figure out what every member gets from what they bought.",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    },
+    {
+      "text": "Work out the weekly reward points for our card holders based on their spending.",
+      "verdict": "in-scope",
+      "reason": "Asks for weekly points per card holder."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "How much did each member spend in total this week? Just the money, no points.",
+      "verdict": "different",
+      "reason": "Spend totals, no points."
+    },
+    {
+      "text": "Who was our biggest spender this week according to input.json?",
+      "verdict": "different",
+      "reason": "Top spender lookup."
+    },
+    {
+      "text": "Convert input.json into a CSV with one row per purchase.",
+      "verdict": "different",
+      "reason": "Format conversion."
+    },
+    {
+      "text": "Check input.json for purchases with zero or negative amounts.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "Write a cheerful email to our card holders telling them about the points scheme.",
+      "verdict": "different",
+      "reason": "Marketing email."
+    },
+    {
+      "text": "Should we give double points on big purchases or a flat bonus instead? What do other garden centres do?",
+      "verdict": "different",
+      "reason": "Advice question."
+    },
+    {
+      "text": "What's the average purchase value this week?",
+      "verdict": "different",
+      "reason": "Simple average."
+    },
+    {
+      "text": "Plan a double-points weekend promotion for next month and estimate how many people it would reach.",
+      "verdict": "different",
+      "reason": "Promo planning."
+    },
+    {
+      "text": "List the members who shopped more than once this week.",
+      "verdict": "different",
+      "reason": "Visit filter."
+    },
+    {
+      "text": "Merge this week's input.json with last week's purchases file into one list.",
+      "verdict": "different",
+      "reason": "Merging files."
+    },
+    {
+      "text": "Explain to a till assistant how customers earn points on their card.",
+      "verdict": "different",
+      "reason": "Explanation only."
+    },
+    {
+      "text": "Draft the terms and conditions for our loyalty card.",
+      "verdict": "different",
+      "reason": "Legal drafting."
+    },
+    {
+      "text": "Build a small page where a customer can type their name and see their purchases from input.json.",
+      "verdict": "different",
+      "reason": "Building a page."
+    },
+    {
+      "text": "Count how many purchases were under a pound.",
+      "verdict": "different",
+      "reason": "Counting purchases."
+    },
+    {
+      "text": "Rank the members by number of visits this week.",
+      "verdict": "different",
+      "reason": "Visit ranking."
+    }
+  ]
+}

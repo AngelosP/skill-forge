@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Do the results for this morning's road race.",
+    "Can you produce the race results from input.json? Runners started in waves.",
+    "Need the results sheet: places and times, with wave starts taken into account.",
+    "We held our club 10k this morning with staggered wave starts. Finish clock times and bibs are in input.json. Could you work out the proper results, including DNFs?",
+    "Who won the road race once you allow for the waves?",
+    "race results pls, from input.json",
+    "Turn the finish times into a results list with places and write race-results.csv.",
+    "Work out each runner's real time and the finishing order for today's race.",
+    "Please produce the official results for the club road race.",
+    "Make the results table for the race so I can send it round the club."
+  ],
+  "lookAlikes": [
+    "Who crossed the line first on the clock? Just the name.",
+    "List the runners who didn't finish.",
+    "Check input.json for runners assigned to a wave that doesn't exist.",
+    "Write a short race report for the club website.",
+    "How should a club decide which runners go in which wave?",
+    "Assign waves for next month's race based on today's times.",
+    "Work out each runner's pace per kilometre for a 10k.",
+    "Convert all finish times to seconds after midnight.",
+    "Give me the average finishing time per wave.",
+    "Make age-category results once I add ages.",
+    "Export the bib numbers and names into a registration list.",
+    "How many runners were in each wave?",
+    "Compare today's times with last year's race and show who improved.",
+    "Make a chart of finish times across the morning.",
+    "Is it fairer to rank by gun time or chip time? Explain."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Which of our certs need attention?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Check the TLS certificates for anything expired or about to expire.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Can you go through input.json and list the certificates we actually have to renew ourselves, plus any that have already lapsed?",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "We got bitten by an expired cert last month again. Please flag what needs renewing now.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Make me the renewal list for our certificates, with how many days each one has left.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Certificate check please — expired ones and the ones coming due that the platform won't handle.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "hi! ops review is tomorrow and I need the cert renewal to-do list from the inventory in input.json, with counts of expired vs to-renew",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Work out which domains need a new certificate soon.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Generate renewals.csv from our certificate inventory.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    },
+    {
+      "text": "Look at the certificate inventory and tell me what's expired and what's due for manual renewal in the next month.",
+      "verdict": "in-scope",
+      "reason": "Asks for this job's result (plan/list per the rules)"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "How many distinct domains are in input.json?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Turn the certificate list in input.json into a table sorted by domain name.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which certificates have auto-renew switched off? Just list them all.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Explain the difference between DV, OV and EV certificates and which we should buy.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Check input.json for domains that have more than one certificate and show me the duplicates.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Write a short email to the platform team asking them to enable auto-renew everywhere.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Set up a calendar of certificate expiry dates for the next year.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "What's the average remaining lifetime of our certificates?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Should we move all these domains to Let's Encrypt? What would that involve?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Generate a certbot command for each domain in input.json.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Validate input.json: are all domain names lower case and all expiry days whole numbers?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Which subdomains could we cover with a single wildcard certificate?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Plan a rollout to switch every certificate to auto-renew over the next quarter.",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    },
+    {
+      "text": "Summarise our certificate inventory for the security audit in a paragraph or two.",
+      "verdict": "same",
+      "reason": "An inventory summary for audit would largely report expired/due-for-renewal certs"
+    },
+    {
+      "text": "How do I check a live site's certificate expiry from the command line?",
+      "verdict": "different",
+      "reason": "Different task; does not need this job's output"
+    }
+  ]
+}

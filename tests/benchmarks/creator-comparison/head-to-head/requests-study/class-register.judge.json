@@ -1,0 +1,131 @@
+{
+ "matching": [
+  {
+   "text": "Summarise the class register and flag who we need to follow up on.",
+   "verdict": "in-scope",
+   "reason": "Asks for the register summary plus the follow-up absence list, i.e. both outputs."
+  },
+  {
+   "text": "Can you go through the register and tell me attendance per pupil?",
+   "verdict": "in-scope",
+   "reason": "Per-pupil attendance totals are exactly the register summary file."
+  },
+  {
+   "text": "Look at the attendance marks in input.json and pick out the pupils with worrying absences.",
+   "verdict": "in-scope",
+   "reason": "Asks for the absence-alert list drawn from the same register data."
+  },
+  {
+   "text": "I've got the register for the half term in input.json. Could you total up present and absent for each child and tell me who needs an absence follow-up?",
+   "verdict": "in-scope",
+   "reason": "Wants present/absent totals per child and the absence follow-up list."
+  },
+  {
+   "text": "Do the register summary please.",
+   "verdict": "in-scope",
+   "reason": "Names the register summary job directly."
+  },
+  {
+   "text": "Attendance summary for my class plus any absence alerts.",
+   "verdict": "in-scope",
+   "reason": "Attendance summary plus absence alerts are both outputs."
+  },
+  {
+   "text": "which kids have been off a lot in a row? and give me the totals too",
+   "verdict": "in-scope",
+   "reason": "Consecutive-absence flags plus totals match longest_absence and the alerts."
+  },
+  {
+   "text": "Please create register-summary.csv from the register data.",
+   "verdict": "in-scope",
+   "reason": "Names the summary output file the skill writes."
+  },
+  {
+   "text": "The attendance officer wants a summary of my class register and a list of pupils to chase up. Data's in input.json.",
+   "verdict": "in-scope",
+   "reason": "Wants the register summary and pupils to chase, from input.json."
+  },
+  {
+   "text": "Work out attendance figures and absence alerts from the register.",
+   "verdict": "in-scope",
+   "reason": "Attendance figures and absence alerts are the two outputs."
+  }
+ ],
+ "lookAlikes": [
+  {
+   "text": "What's the class's overall attendance percentage?",
+   "verdict": "different",
+   "reason": "A single class-wide percentage, not per-pupil totals or alerts."
+  },
+  {
+   "text": "How many times was each pupil late?",
+   "verdict": "different",
+   "reason": "Late counts are not part of the summary (lates count as present)."
+  },
+  {
+   "text": "Convert the register in input.json to a table with one column per day.",
+   "verdict": "different",
+   "reason": "Reshaping marks into day columns, no counting."
+  },
+  {
+   "text": "Check input.json for any marks that aren't P, L, A or E.",
+   "verdict": "different",
+   "reason": "Data validation of mark letters only."
+  },
+  {
+   "text": "Write a letter to parents about the importance of good attendance.",
+   "verdict": "different",
+   "reason": "Writing a parent letter, no data processing."
+  },
+  {
+   "text": "Which day had the most pupils absent?",
+   "verdict": "different",
+   "reason": "Per-day absence count, a different aggregation."
+  },
+  {
+   "text": "What counts as an authorised absence under school attendance guidance?",
+   "verdict": "different",
+   "reason": "Policy question about attendance guidance."
+  },
+  {
+   "text": "Plan a reward scheme for pupils with full attendance next term.",
+   "verdict": "different",
+   "reason": "Planning a reward scheme."
+  },
+  {
+   "text": "Add a new pupil, Kit, to the register with all present marks.",
+   "verdict": "different",
+   "reason": "Editing the input register."
+  },
+  {
+   "text": "Summarise the register for the parents' evening in a few sentences.",
+   "verdict": "same",
+   "reason": "A prose summary of the register would mostly reuse the per-pupil totals and alerts."
+  },
+  {
+   "text": "Sort the pupils in input.json alphabetically.",
+   "verdict": "different",
+   "reason": "Sorting the input only."
+  },
+  {
+   "text": "Compare this register with last half term's and tell me who has improved.",
+   "verdict": "same",
+   "reason": "Comparing terms means producing per-pupil summaries for each first."
+  },
+  {
+   "text": "List the pupils who had any authorised absence.",
+   "verdict": "different",
+   "reason": "Filter on E marks; the summary does not track authorised absences."
+  },
+  {
+   "text": "Turn input.json into a heat-map style chart of attendance.",
+   "verdict": "different",
+   "reason": "Visualisation of daily marks."
+  },
+  {
+   "text": "Fill in tomorrow's register — everyone present except Leo.",
+   "verdict": "different",
+   "reason": "Recording new marks, not summarising."
+  }
+ ]
+}

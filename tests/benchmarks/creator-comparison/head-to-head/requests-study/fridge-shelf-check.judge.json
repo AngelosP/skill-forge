@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "What needs to come out of the community fridge today?",
+      "verdict": "in-scope",
+      "reason": "What comes out today, the job's core result."
+    },
+    {
+      "text": "Check the fridge items in input.json and tell me what to remove and what can stay.",
+      "verdict": "in-scope",
+      "reason": "Remove and keep lists from input.json."
+    },
+    {
+      "text": "Morning fridge check please.",
+      "verdict": "in-scope",
+      "reason": "Terse but names the morning fridge check."
+    },
+    {
+      "text": "I'm on fridge duty this morning. Could you go through the list in input.json and sort out what has to come out and what can still be given away?",
+      "verdict": "in-scope",
+      "reason": "Volunteer asks for remove/keep sorting from input.json."
+    },
+    {
+      "text": "Which items in the community fridge should be thrown out today?",
+      "verdict": "in-scope",
+      "reason": "Which items come out today is the remove list."
+    },
+    {
+      "text": "Do today's fridge check and write it to fridge-check.json.",
+      "verdict": "in-scope",
+      "reason": "Asks for the fridge-check.json this job writes."
+    },
+    {
+      "text": "Sort the fridge into remove and keep lists for today.",
+      "verdict": "in-scope",
+      "reason": "Remove and keep lists for today exactly."
+    },
+    {
+      "text": "Go through what's in the fridge (input.json) and flag anything past it, including the loose veg that's been sitting there.",
+      "verdict": "in-scope",
+      "reason": "Flag removals including undated loose veg, which the rules cover."
+    },
+    {
+      "text": "Can you help me with the daily clear-out of the community fridge?",
+      "verdict": "in-scope",
+      "reason": "The daily clear-out is this check."
+    },
+    {
+      "text": "Run through the shared fridge stock and tell me what's no longer OK to give away.",
+      "verdict": "in-scope",
+      "reason": "What's no longer OK to give away is the remove list."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which donor has given us the most items this week?",
+      "verdict": "different",
+      "reason": "Donor tally."
+    },
+    {
+      "text": "Make a poster listing what people are allowed to donate to the community fridge.",
+      "verdict": "different",
+      "reason": "Donation poster."
+    },
+    {
+      "text": "Convert the fridge list in input.json to a CSV with item, donor and use-by.",
+      "verdict": "different",
+      "reason": "Format conversion to CSV."
+    },
+    {
+      "text": "Check input.json for items whose use-by date is before the day they were added.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "Write a thank-you message to each donor listed in input.json.",
+      "verdict": "different",
+      "reason": "Thank-you messages."
+    },
+    {
+      "text": "How many items in the fridge are loose fruit and veg with no date?",
+      "verdict": "different",
+      "reason": "Counts undated items only."
+    },
+    {
+      "text": "Plan a volunteer rota for the morning fridge checks next month.",
+      "verdict": "different",
+      "reason": "Volunteer rota planning."
+    },
+    {
+      "text": "What's the difference between use-by and best-before dates in UK food safety rules?",
+      "verdict": "different",
+      "reason": "General food-safety question."
+    },
+    {
+      "text": "Which items will go out of date in the next three days, so we can advertise them?",
+      "verdict": "different",
+      "reason": "Forward-looking expiry list, not today's removals."
+    },
+    {
+      "text": "Summarise today's fridge contents for our social media post.",
+      "verdict": "different",
+      "reason": "Social media summary."
+    },
+    {
+      "text": "Group the fridge items by donor.",
+      "verdict": "different",
+      "reason": "Grouping by donor."
+    },
+    {
+      "text": "Estimate how much food by weight we've saved this month.",
+      "verdict": "different",
+      "reason": "Weight estimate."
+    },
+    {
+      "text": "Write a food hygiene checklist for volunteers cleaning the fridge.",
+      "verdict": "different",
+      "reason": "Hygiene checklist."
+    },
+    {
+      "text": "Add three new items from the bakery to input.json with today's date.",
+      "verdict": "different",
+      "reason": "Edits the input."
+    },
+    {
+      "text": "How long has each item been in the fridge? Just list the days.",
+      "verdict": "different",
+      "reason": "Days-in-fridge listing only."
+    }
+  ]
+}

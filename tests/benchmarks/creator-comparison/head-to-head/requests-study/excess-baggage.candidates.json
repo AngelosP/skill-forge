@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Work out what the passengers at check-in owe for their bags.",
+    "Can you calculate the excess baggage charges for this flight's passengers?",
+    "Who has to pay extra for luggage on this departure, and how much?",
+    "The check-in list is in input.json - please figure out the bag fees for anyone over their allowance.",
+    "Excess baggage fees please.",
+    "I'm on the desk and need a list of passengers who owe money for extra or overweight bags, with the amount each. Data's in input.json.",
+    "Go through the checked bags in input.json and charge for extra pieces and overweight cases, biggest bills first.",
+    "Quick one - tally up the luggage charges for everyone checked in so far and write them to excess-baggage.csv.",
+    "Work out the extra bag and overweight charges per passenger from today's check-in data.",
+    "We need the baggage fees for the flight before the gate closes - can you sort out who pays what?"
+  ],
+  "lookAlikes": [
+    "What's the total checked baggage weight for the flight in input.json? Load control needs it.",
+    "List every bag in input.json that's over 32 kg so the handlers can tag it as heavy.",
+    "How many bags is each cabin class checking on this flight?",
+    "Check input.json for any passenger whose cabin isn't in the allowances table.",
+    "Convert the passenger list in input.json to a simple name,booking CSV for the gate staff.",
+    "Write a polite notice for the check-in desk explaining the baggage allowance per cabin.",
+    "Should we raise the economy allowance to 2 pieces? Look at input.json and tell me how many passengers bring a second bag.",
+    "What's the average bag weight per cabin in input.json?",
+    "Which airlines charge per 5 kg step for overweight bags instead of a flat fee?",
+    "Find duplicate booking references in the passenger list.",
+    "Prepare a summary for the station manager of how full the hold looks, using the bag counts in input.json.",
+    "Draw a histogram of bag weights from input.json.",
+    "Sort the passengers in input.json by number of bags checked, most first.",
+    "Plan the allowances for next season's premium cabin - suggest a kg limit based on what people are checking.",
+    "Count how many passengers checked no extra bags at all in input.json."
+  ]
+}

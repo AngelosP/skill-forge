@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Price up the slow sellers for the clearance rail.",
+    "Work out clearance prices for the old stock in input.json.",
+    "Some things have been sitting on the shelves for ages. Can you tell me which ones go on the clearance rail this weekend and what to mark them down to?",
+    "Clearance prices, please.",
+    "we're doing the clearance rail saturday and the stock list is in input.json. could you sort out which bits go on it and the new prices?",
+    "Mark down the slow-moving items according to how long they've been in stock.",
+    "Give me the was/now prices for everything going on clearance.",
+    "Please produce clearance.csv from the stock in input.json."
+  ],
+  "nearMisses": [
+    "Which items in input.json have been in stock the longest?",
+    "What's the total value of our stock at ticket price?",
+    "Convert input.json into a CSV of sku, price and weeks.",
+    "Check input.json for items with a negative price or zero weeks.",
+    "Write a social media post advertising our clearance sale this weekend.",
+    "Is it better to discount slow stock or donate it? Give me the pros and cons for a small gift shop.",
+    "Plan how much new stock to order to replace what's going on clearance.",
+    "Print red 'SALE' tags for every sku in input.json.",
+    "Raise the price of everything that's been in stock less than a month by 10%.",
+    "Sort input.json's items by sku and save it back.",
+    "Explain to staff how to set up the clearance rail display.",
+    "What's the average number of weeks items have been in stock?"
+  ]
+}

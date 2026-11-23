@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Run the retention policy on these snapshots.",
+    "Which backups should we keep and which can go?",
+    "Can you go through input.json and tell me, snapshot by snapshot, what we keep and what we delete under our retention rules?",
+    "Prune the backup list according to policy and tell me how much space we get back.",
+    "hey, the backup disk on this box is filling up again — could you work out the keep/delete plan for the snapshots per our usual retention settings? everything's in input.json",
+    "Apply keepDays and keepWeeks from input.json to the snapshot list and give me the plan.",
+    "Produce the retention plan for this server's snapshots and a little summary of kept, deleted and freed space.",
+    "Time for the monthly backup cleanup. Decide which snapshots survive and which get removed.",
+    "I need retention-plan.csv for this server, same as we do every week.",
+    "Figure out the snapshot rotation for this host: daily ones we hold onto, weekly ones we keep, the rest marked for deletion, plus totals."
+  ],
+  "lookAlikes": [
+    "What's the total size of all the snapshots in input.json?",
+    "Convert the snapshot list in input.json to a CSV with id, day and size.",
+    "Check input.json for duplicate snapshot ids or days that go backwards.",
+    "Which day had the most snapshots taken, and how big were they combined?",
+    "Write a short note for the team explaining in plain English how our backup retention policy works.",
+    "If we changed keepWeeks to 12, roughly how much more storage would we need going forward?",
+    "Draw me a chart of snapshot size over time from input.json.",
+    "Are there gaps of more than three days between snapshots? List them.",
+    "What's the average snapshot size per week for this server?",
+    "Suggest a better retention policy for a database server that changes a lot every day.",
+    "Should we be using incremental or full snapshots for this server? Here's the list in input.json.",
+    "Schedule next month's snapshot times so they don't overlap with the nightly batch jobs.",
+    "Restore plan please: which snapshot would I use to get the server back to how it was on day 220?",
+    "Estimate when the backup volume will run out of space if snapshots keep growing at this rate.",
+    "Sort the snapshots in input.json by size, biggest first, and show me the top five."
+  ]
+}

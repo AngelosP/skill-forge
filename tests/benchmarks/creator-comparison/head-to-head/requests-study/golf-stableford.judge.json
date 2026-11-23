@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Score the Stableford comp please.",
+      "verdict": "in-scope",
+      "reason": "Scoring the Stableford comp is the job."
+    },
+    {
+      "text": "Can you do the points table for today's nine-hole Stableford? Everyone's cards are in input.json.",
+      "verdict": "in-scope",
+      "reason": "Nine-hole Stableford points table from input.json."
+    },
+    {
+      "text": "Need the Stableford results from this morning's round, ranked with places.",
+      "verdict": "in-scope",
+      "reason": "Ranked Stableford results with places."
+    },
+    {
+      "text": "Our club ran a 9-hole Stableford today and I've dumped all the scorecards into input.json, handicaps and all. Could you work out everyone's points and put them in order, winner at the top? Write it to stableford.csv.",
+      "verdict": "in-scope",
+      "reason": "Full context, points in order to stableford.csv."
+    },
+    {
+      "text": "Who won the Stableford? Work out the full leaderboard from the cards.",
+      "verdict": "in-scope",
+      "reason": "Full leaderboard from the cards."
+    },
+    {
+      "text": "Turn these golf scorecards into a Stableford leaderboard, countback for ties.",
+      "verdict": "in-scope",
+      "reason": "Stableford leaderboard with countback."
+    },
+    {
+      "text": "hey, can u tally up stableford points for the lads from input.json and rank them",
+      "verdict": "in-scope",
+      "reason": "Casual tally and rank of Stableford points."
+    },
+    {
+      "text": "I'm the comp secretary and need to post the Stableford results on the noticeboard. The holes and every player's strokes are in input.json. Please produce the final placings.",
+      "verdict": "in-scope",
+      "reason": "Final placings for the noticeboard."
+    },
+    {
+      "text": "Calculate net Stableford points for each player in input.json and list them highest first.",
+      "verdict": "in-scope",
+      "reason": "Net Stableford points highest first."
+    },
+    {
+      "text": "Results for the nine-hole Stableford, please, as a CSV with place, name and points.",
+      "verdict": "in-scope",
+      "reason": "CSV with place, name, points exactly."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Work out everyone's gross stroke total for the nine holes in input.json and rank them, lowest first.",
+      "verdict": "different",
+      "reason": "Gross stroke play ranking."
+    },
+    {
+      "text": "Convert this Stableford comp into a medal (stroke play) result using net scores instead of points.",
+      "verdict": "different",
+      "reason": "Net medal format, different scoring."
+    },
+    {
+      "text": "Which hole played hardest today? Average the strokes over par per hole from input.json.",
+      "verdict": "different",
+      "reason": "Hole difficulty analysis."
+    },
+    {
+      "text": "Can you check input.json for mistakes, like a stroke index used twice or a handicap out of range?",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "Write a short, friendly recap of this morning's competition for the club newsletter.",
+      "verdict": "same",
+      "reason": "Recap of the comp mostly needs the Stableford results."
+    },
+    {
+      "text": "How does stroke index work in golf, and why does hole 1 have index 1 here?",
+      "verdict": "different",
+      "reason": "Explanation of stroke index."
+    },
+    {
+      "text": "Suggest new handicaps for each player based on today's round.",
+      "verdict": "different",
+      "reason": "Handicap adjustment."
+    },
+    {
+      "text": "Turn input.json into a printable scorecard per player, one hole per column.",
+      "verdict": "different",
+      "reason": "Printable scorecard layout."
+    },
+    {
+      "text": "Make up tee times and pairings for next week's Stableford using these players.",
+      "verdict": "different",
+      "reason": "Tee times and pairings."
+    },
+    {
+      "text": "Count how many birdies, pars and pick-ups each player had.",
+      "verdict": "different",
+      "reason": "Counting score types per player."
+    },
+    {
+      "text": "Run a betterball pairs Stableford: pair the players up and score the best ball on each hole.",
+      "verdict": "different",
+      "reason": "Betterball pairs changes the format."
+    },
+    {
+      "text": "Who had the best score on the back three holes only? Just a quick answer.",
+      "verdict": "same",
+      "reason": "Back-three points is the countback sub-step of this scoring."
+    },
+    {
+      "text": "Export the players and handicaps from input.json into a simple list for the handicap secretary.",
+      "verdict": "different",
+      "reason": "Plain export of handicaps."
+    },
+    {
+      "text": "Explain the difference between Stableford and modified Stableford scoring.",
+      "verdict": "different",
+      "reason": "Explaining scoring variants."
+    },
+    {
+      "text": "Is Holly Shaw's handicap right? She seems to be getting too many shots.",
+      "verdict": "different",
+      "reason": "Checks one player's handicap allowance, not the competition result."
+    }
+  ]
+}

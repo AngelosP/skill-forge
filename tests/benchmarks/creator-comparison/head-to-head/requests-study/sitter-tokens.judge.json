@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Update the babysitting co-op token balances after this week.",
+      "verdict": "in-scope",
+      "reason": "Asks for updated token balances after the week."
+    },
+    {
+      "text": "Work out everyone's new token balance from this week's sits in input.json.",
+      "verdict": "in-scope",
+      "reason": "New balances from the week's sits in input.json."
+    },
+    {
+      "text": "Can you settle up the babysitting tokens for the week?",
+      "verdict": "in-scope",
+      "reason": "Settling up tokens for the week is the update."
+    },
+    {
+      "text": "I keep the books for our babysitting circle. This week's sits and everyone's starting tokens are in input.json. Could you work out where everyone stands now?",
+      "verdict": "in-scope",
+      "reason": "Book-keeper wants where everyone stands now."
+    },
+    {
+      "text": "token balances for the sitting co-op please",
+      "verdict": "in-scope",
+      "reason": "Terse but names the token balances."
+    },
+    {
+      "text": "Apply this week's babysitting evenings to the members' token balances and write token-balances.csv.",
+      "verdict": "in-scope",
+      "reason": "Applies sits and writes token-balances.csv."
+    },
+    {
+      "text": "Who's up and who's down on tokens after this week's babysitting?",
+      "verdict": "in-scope",
+      "reason": "Who's up and down comes from the updated balances."
+    },
+    {
+      "text": "Please tally up the sits from input.json and give me each family's balance afterwards.",
+      "verdict": "in-scope",
+      "reason": "Each family's balance after the sits."
+    },
+    {
+      "text": "We had a busy week of babysitting swaps. Can you update the token ledger?",
+      "verdict": "in-scope",
+      "reason": "Updates the token ledger after the week."
+    },
+    {
+      "text": "Recalculate the co-op balances now that this week's sits are in.",
+      "verdict": "in-scope",
+      "reason": "Recalculates balances with this week's sits."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which member did the most hours of sitting this week?",
+      "verdict": "different",
+      "reason": "Most sitting hours, not balances."
+    },
+    {
+      "text": "Check input.json for any sits where a family sat for itself or the end time is before the start.",
+      "verdict": "different",
+      "reason": "Validation of sits."
+    },
+    {
+      "text": "Draft the co-op's rules about how many tokens a new family gets when it joins.",
+      "verdict": "different",
+      "reason": "Writes joining rules."
+    },
+    {
+      "text": "Make a timeline of this week's sits for each evening.",
+      "verdict": "different",
+      "reason": "Timeline of sits."
+    },
+    {
+      "text": "Which families are low on tokens and might need to do some sitting soon? Just look at the starting balances.",
+      "verdict": "different",
+      "reason": "Starting balances only, explicitly."
+    },
+    {
+      "text": "Convert the sits list into a calendar file we can import.",
+      "verdict": "different",
+      "reason": "Calendar export."
+    },
+    {
+      "text": "Suggest pairings for next week's sitting so the tokens even out.",
+      "verdict": "different",
+      "reason": "Plans future pairings."
+    },
+    {
+      "text": "Write a short newsletter paragraph thanking this week's sitters.",
+      "verdict": "different",
+      "reason": "Newsletter text."
+    },
+    {
+      "text": "How do babysitting co-ops usually handle members who hoard tokens?",
+      "verdict": "different",
+      "reason": "General co-op advice."
+    },
+    {
+      "text": "Total the minutes each family's children were looked after this week.",
+      "verdict": "different",
+      "reason": "Minutes looked after, not tokens."
+    },
+    {
+      "text": "Turn the members list into a phone tree, ordered alphabetically.",
+      "verdict": "different",
+      "reason": "Phone tree."
+    },
+    {
+      "text": "Is there a time overlap where one sitter was booked for two families at once?",
+      "verdict": "different",
+      "reason": "Overlap check."
+    },
+    {
+      "text": "Export this week's sits as a CSV with sitter, family and duration.",
+      "verdict": "different",
+      "reason": "CSV export of sits with duration."
+    },
+    {
+      "text": "What would balances look like if we gave every member a 2-token bonus for the holidays?",
+      "verdict": "same",
+      "reason": "Bonus on top of this week's balances means running the update first."
+    },
+    {
+      "text": "Plan which members should cover the three evenings next week when the school has a concert.",
+      "verdict": "different",
+      "reason": "Plans next week's cover."
+    }
+  ]
+}

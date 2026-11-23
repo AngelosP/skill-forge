@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Build today's showtime listings.",
+    "Can you put together the cinema listings for today from input.json and flag any clashes?",
+    "Need today's screen schedule with end times worked out, and anything that doesn't fit the cleaning gap pulled.",
+    "I manage a multiplex and the day's shows are in input.json with film lengths, ad time and cleaning time. Please make the public listings with start and end times and tell me which shows have to be dropped because the screen isn't ready.",
+    "Make the listings for today and give me the clashing shows separately.",
+    "sort out todays showtimes pls, end times + clashes",
+    "Work out what can actually run today across our screens and write listings.csv.",
+    "Produce today's film times for the website, removing any show that overlaps the cleaners' turnaround."
+  ],
+  "nearMisses": [
+    "Work out how many minutes each screen is in use today, adverts included.",
+    "Which film has the most showings today? Count them from input.json.",
+    "Suggest a better schedule so that none of today's shows clash and every film gets at least two screenings.",
+    "Check input.json for problems, like a show whose title isn't in the film list.",
+    "Write a cheerful social media post announcing today's films.",
+    "How long should a cinema usually leave between shows for cleaning?",
+    "Plan tomorrow's showtimes with the same films but shorter adverts.",
+    "Reformat input.json into a table of films with their running times in hours and minutes.",
+    "Estimate ticket revenue for today assuming 80 seats per show at £9.",
+    "Give me the advert schedule: which trailer slot starts when on each screen.",
+    "Convert the show start times to 12-hour am/pm format.",
+    "Is a 20-minute advert reel too long? What do other multiplexes do?"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Process today's returns queue.",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "Can you work out the refunds for the returns in input.json?",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "Returns desk backlog is in input.json — figure out who gets money back and how much, and which ones we have to turn away.",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "Run the returns.",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "hey, end of shift and the returns pile is still sitting in input.json. could you go through it and settle what each customer is owed back? also flag the ones that don't qualify",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "Please handle the pending return requests: decide which are accepted, compute the refund amounts, and list the refused ones.",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "Work out the refund owed on each item people brought back today, and put the refusals in refused.json.",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "I need the refund figures for today's returns so finance can pay them out. Data's in the usual input file.",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "Go through input.json and do the return decisions and refunds for the store, the usual way.",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    },
+    {
+      "text": "Could you settle the returns queue for me? Write the refunds out as refunds.csv like last time.",
+      "verdict": "in-scope",
+      "reason": "Asks for return decisions and refunds."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which product category had the most returns in input.json? Just give me a count per category.",
+      "verdict": "different",
+      "reason": "Count per category."
+    },
+    {
+      "text": "Convert the returns list in input.json into a spreadsheet with one row per return and all the fields as columns.",
+      "verdict": "different",
+      "reason": "Format conversion."
+    },
+    {
+      "text": "Check input.json for data problems: duplicate refs, returnedDay before boughtDay, negative prices.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "Write a short note for the store manager summarising today's returns activity in plain English.",
+      "verdict": "different",
+      "reason": "Narrative summary."
+    },
+    {
+      "text": "What's a sensible restocking fee percentage for opened electronics? Our current one is in input.json.",
+      "verdict": "different",
+      "reason": "Advice question."
+    },
+    {
+      "text": "We're thinking of extending the clothing return window to 120 days next season. Draft the policy change wording for staff.",
+      "verdict": "different",
+      "reason": "Policy wording."
+    },
+    {
+      "text": "How much did we take in restocking fees on all the opened items in input.json, ignoring whether the return was allowed?",
+      "verdict": "same",
+      "reason": "Restocking fee calc is a core sub-step; borderline."
+    },
+    {
+      "text": "Pull out just the opened items from input.json into a separate file.",
+      "verdict": "different",
+      "reason": "Filtering to file."
+    },
+    {
+      "text": "What's the average number of days customers keep an item before bringing it back, by category?",
+      "verdict": "different",
+      "reason": "Average statistic."
+    },
+    {
+      "text": "Simulate what happens to today's queue if we changed the default window from 21 to 30 days — how many more returns would we take?",
+      "verdict": "same",
+      "reason": "Mostly means running the returns job with another window."
+    },
+    {
+      "text": "Write a unit test file for our refund function using the cases in input.json as fixtures.",
+      "verdict": "same",
+      "reason": "Fixtures need expected refunds, i.e. running the job."
+    },
+    {
+      "text": "Sort input.json's returns by price, most expensive first, and save it back.",
+      "verdict": "different",
+      "reason": "Sorting."
+    },
+    {
+      "text": "Explain to a new hire how the return window and restocking fee work at our store.",
+      "verdict": "different",
+      "reason": "Explanation only."
+    },
+    {
+      "text": "Build me a small web form so desk staff can type in a return and see it added to input.json.",
+      "verdict": "different",
+      "reason": "Building a form."
+    },
+    {
+      "text": "Add up the total value of all returned items in input.json at full price.",
+      "verdict": "different",
+      "reason": "Simple sum."
+    }
+  ]
+}

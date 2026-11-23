@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Plan today's analyser runs.",
+    "Work out which specimens go on which run today and which get rejected.",
+    "Can you process the reception log in input.json and tell me, tube by tube, whether it runs, waits for tomorrow or is rejected?",
+    "Batch the accepted specimens into chemistry and haematology runs per the handbook.",
+    "Morning! Reception has logged everything into input.json — could you sort out the run plan for both analysers and give me the totals?",
+    "Go through today's specimens, apply the reception checks and assign the runs.",
+    "I need the specimen log and run summary for today's lab work.",
+    "Which tubes make it onto the analysers today, and in which run?",
+    "Fill in specimen-log.csv for today's reception list.",
+    "Using the reception handbook rules, decide the chem and hema runs from the specimens in input.json, and count how many were held or rejected and why."
+  ],
+  "lookAlikes": [
+    "How many chemistry versus haematology specimens arrived today?",
+    "Convert input.json into a spreadsheet with one row per specimen.",
+    "What's the average time between collection and arrival for today's specimens?",
+    "Check input.json for specimens whose arrival minute is before their collection minute.",
+    "Write a short reminder for the wards about minimum sample volumes for each test.",
+    "Which hour of the day had the most specimens arriving at reception?",
+    "Estimate how many analyser runs we'll need tomorrow if volumes grow by 20%.",
+    "Draft a staff rota for reception so the hatch is always covered.",
+    "Explain why chilled chemistry samples stay stable longer.",
+    "List all the stat specimens in input.json with their arrival times.",
+    "Turn the arrival minutes in input.json into normal clock times.",
+    "Summarise today's reception activity for the lab manager in a few sentences.",
+    "Should we increase the analyser run size? Look at today's input.json and give me your opinion.",
+    "Find every specimen ID that was logged more than once and show me both entries side by side.",
+    "Make a chart of specimen volumes by test type."
+  ]
+}

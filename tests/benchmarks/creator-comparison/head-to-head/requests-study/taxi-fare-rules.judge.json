@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Price up the taxi co-op's journeys from last night.",
+      "verdict": "in-scope",
+      "reason": "Canonical: price the co-op's night journeys."
+    },
+    {
+      "text": "Can you work out the fares for each of last night's cab journeys and what each driver took?",
+      "verdict": "in-scope",
+      "reason": "Fare per journey plus driver takings - both outputs."
+    },
+    {
+      "text": "Fares and driver takings for the night shift, please - the journeys are in input.json.",
+      "verdict": "in-scope",
+      "reason": "Fares and driver takings for the night shift from input.json."
+    },
+    {
+      "text": "Work out what every passenger should have paid using our fare card, and total it up per driver.",
+      "verdict": "in-scope",
+      "reason": "Fare-card pricing per passenger with per-driver totals."
+    },
+    {
+      "text": "Need last night's fares calculated so I can reconcile with the drivers. Journey log is input.json.",
+      "verdict": "in-scope",
+      "reason": "Night fares for driver reconciliation from the journey log."
+    },
+    {
+      "text": "Run the fare card over yesterday's jobs.",
+      "verdict": "in-scope",
+      "reason": "Applying the fare card to the jobs is the pricing job."
+    },
+    {
+      "text": "I've exported the night's trips to input.json - meter, surcharges, concessions and booking fees all need applying. Give me a fare per trip and driver totals.",
+      "verdict": "in-scope",
+      "reason": "Lists every fare-card step and asks for per-trip fares and driver totals."
+    },
+    {
+      "text": "Calculate the takings per driver for the evening and the fare for each ride, in working-day order.",
+      "verdict": "in-scope",
+      "reason": "Per-driver takings and per-ride fares in working-day order."
+    },
+    {
+      "text": "Hey, can you price these taxi trips and write the results to fares.csv?",
+      "verdict": "in-scope",
+      "reason": "Pricing the trips into fares.csv; the skill serves this fully."
+    },
+    {
+      "text": "Our co-operative needs yesterday's fares worked out from the trip records - one line per journey and a summary for each driver.",
+      "verdict": "in-scope",
+      "reason": "One line per journey plus a driver summary matches both files."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "How many of last night's journeys in input.json were airport pick-ups?",
+      "verdict": "different",
+      "reason": "Count of airport pick-ups."
+    },
+    {
+      "text": "Which driver covered the most kilometres last night? Use input.json.",
+      "verdict": "different",
+      "reason": "Kilometres per driver, no pricing."
+    },
+    {
+      "text": "Check input.json for journeys with impossible values, like zero passengers or negative km.",
+      "verdict": "different",
+      "reason": "Data-validation check."
+    },
+    {
+      "text": "Write a new fare card for the cab doors that explains the night tariff in plain English.",
+      "verdict": "different",
+      "reason": "Writing cab-door copy."
+    },
+    {
+      "text": "Should we lower the night flag fall? Estimate how it would affect a typical trip using input.json.",
+      "verdict": "same",
+      "reason": "Estimating a flag-fall change on trips means running the fare calculation with altered inputs."
+    },
+    {
+      "text": "Convert the trips in input.json to a CSV with just ref, driver and start time.",
+      "verdict": "different",
+      "reason": "Raw field extraction."
+    },
+    {
+      "text": "How much did the dispatch line earn in booking fees last night? Only that number please.",
+      "verdict": "different",
+      "reason": "Booking-fee total is just booked count times a fee, not the fare job."
+    },
+    {
+      "text": "Make a chart of journeys per hour across the night from input.json.",
+      "verdict": "different",
+      "reason": "Journeys-per-hour chart."
+    },
+    {
+      "text": "Summarise last night's shift for the co-op newsletter - busiest hour, longest trip, that kind of thing.",
+      "verdict": "different",
+      "reason": "Newsletter summary."
+    },
+    {
+      "text": "Plan next week's driver rota so we have more cabs on around the busiest start times in input.json.",
+      "verdict": "different",
+      "reason": "Rota planning."
+    },
+    {
+      "text": "Is it legal for a taxi co-operative to charge a booking fee on top of the metered fare?",
+      "verdict": "different",
+      "reason": "Legal question."
+    },
+    {
+      "text": "List the concession card journeys from input.json so we can claim them back from the council.",
+      "verdict": "different",
+      "reason": "Lists concession journeys, no pricing."
+    },
+    {
+      "text": "Find any two journeys in input.json that start at the same time.",
+      "verdict": "different",
+      "reason": "Duplicate start-time check."
+    },
+    {
+      "text": "Work out the average waiting time per driver from the trip log.",
+      "verdict": "different",
+      "reason": "Average wait per driver."
+    },
+    {
+      "text": "Group last night's journeys by number of passengers and count them.",
+      "verdict": "different",
+      "reason": "Passenger-count grouping."
+    }
+  ]
+}

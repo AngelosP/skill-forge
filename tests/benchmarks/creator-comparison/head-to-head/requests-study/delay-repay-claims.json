@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Work out the delay compensation owed to our rail passengers for yesterday.",
+    "Which passengers get money back for late or cancelled trains, and how much?",
+    "Delay repay payouts for yesterday, please.",
+    "The journeys are in input.json - can you figure out the compensation for each late or cancelled service?",
+    "Calculate the refunds we owe under our delay compensation scheme for yesterday's tickets.",
+    "I need to process yesterday's delay claims - who qualifies and what do we pay them? Data's in input.json.",
+    "Can you go through the train journeys and work out the payouts for delays and cancellations?",
+    "Run the compensation numbers for the late trains so finance can pay people out, written to delay-payouts.csv."
+  ],
+  "nearMisses": [
+    "What was the average arrival delay across all journeys in input.json?",
+    "Which services in input.json left late but still arrived on time?",
+    "Count the cancelled services in input.json and list their scheduled departure times.",
+    "Check input.json for journeys where the arrival time is before the departure time.",
+    "Write an apology message to passengers about yesterday's disruption.",
+    "How does the UK Delay Repay scheme work for season ticket holders?",
+    "Convert input.json into a CSV of all journeys with scheduled and actual times.",
+    "Plot departure delay against arrival delay for the journeys in input.json.",
+    "Give me total ticket revenue for yesterday from the fares in input.json.",
+    "Summarise yesterday's punctuality for the operations meeting - percentage on time, worst service, etc.",
+    "Which hour of the day had the worst delays yesterday, based on input.json?",
+    "Draft the timetable changes we should make so the 15:xx services stop running late."
+  ]
+}

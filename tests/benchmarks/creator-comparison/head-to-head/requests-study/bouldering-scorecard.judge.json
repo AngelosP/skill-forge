@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Do the standings for tonight's bouldering comp.",
+      "verdict": "in-scope",
+      "reason": "Standings for the bouldering comp is exactly the job."
+    },
+    {
+      "text": "Can you turn the wall's attempt log in input.json into the competition standings?",
+      "verdict": "in-scope",
+      "reason": "Attempt log in input.json to standings."
+    },
+    {
+      "text": "Need the bouldering results: tops and attempts per climber, ranked.",
+      "verdict": "in-scope",
+      "reason": "Tops and attempts per climber, ranked, matches the output columns."
+    },
+    {
+      "text": "We ran a bouldering night and logged every attempt on the wall as it happened. It's all in input.json. Could you rank the climbers properly?",
+      "verdict": "in-scope",
+      "reason": "Logged attempts and asks to rank climbers."
+    },
+    {
+      "text": "Who won the boulder comp tonight? Work out the full ranking.",
+      "verdict": "in-scope",
+      "reason": "Asks for the full ranking, not just the winner."
+    },
+    {
+      "text": "score the bouldering comp from the attempt log pls",
+      "verdict": "in-scope",
+      "reason": "Casual request to score the comp from the attempt log."
+    },
+    {
+      "text": "Make the leaderboard for our bouldering competition from input.json.",
+      "verdict": "in-scope",
+      "reason": "Leaderboard from input.json is the standings."
+    },
+    {
+      "text": "Rank everyone from tonight's climbing comp using the attempt log, and write standings.csv.",
+      "verdict": "in-scope",
+      "reason": "Ranks climbers and names standings.csv."
+    },
+    {
+      "text": "Turn this list of tops and falls into final standings for the bouldering competition.",
+      "verdict": "in-scope",
+      "reason": "Tops/falls list into final standings."
+    },
+    {
+      "text": "Please work out the bouldering scorecard results so I can announce the winners.",
+      "verdict": "in-scope",
+      "reason": "Bouldering scorecard results to announce winners."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which problem was the hardest tonight? Rank the problems by how often they were topped.",
+      "verdict": "different",
+      "reason": "Ranks problems, not climbers."
+    },
+    {
+      "text": "Count the total number of attempts each climber made, falls included.",
+      "verdict": "different",
+      "reason": "Raw attempt count including falls differs from the scoring rule."
+    },
+    {
+      "text": "Check the attempt log for typos in climber or problem names.",
+      "verdict": "different",
+      "reason": "Name validation only."
+    },
+    {
+      "text": "Write a fun recap of tonight's comp for the gym's Instagram.",
+      "verdict": "same",
+      "reason": "A recap of the comp mostly rests on the standings."
+    },
+    {
+      "text": "How does IFSC bouldering scoring work with zones?",
+      "verdict": "different",
+      "reason": "Explaining IFSC rules, no scoring."
+    },
+    {
+      "text": "Set up the problem rotation for next week's comp using the same climbers.",
+      "verdict": "different",
+      "reason": "Planning a rotation."
+    },
+    {
+      "text": "Turn input.json into a grid of climbers by problems showing top or fall.",
+      "verdict": "different",
+      "reason": "Climber-by-problem grid is a log reshape, not standings."
+    },
+    {
+      "text": "Who flashed a problem tonight? Just list them.",
+      "verdict": "different",
+      "reason": "Flash list is a narrow different query."
+    },
+    {
+      "text": "Work out each climber's success rate (tops divided by attempts) for the whole night.",
+      "verdict": "different",
+      "reason": "Success ratio is a different metric."
+    },
+    {
+      "text": "Suggest grades for each problem based on how many climbers topped it.",
+      "verdict": "different",
+      "reason": "Grading problems, not climbers."
+    },
+    {
+      "text": "Export all the falls from the attempt log into a separate list for the route setters.",
+      "verdict": "different",
+      "reason": "Extracting falls for setters."
+    },
+    {
+      "text": "Split the climbers into beginner and advanced groups for next time based on tonight.",
+      "verdict": "same",
+      "reason": "Splitting by tonight's performance mostly means ranking climbers first."
+    },
+    {
+      "text": "How many attempts were logged on each problem?",
+      "verdict": "different",
+      "reason": "Per-problem attempt counts."
+    },
+    {
+      "text": "Was the comp fair? Did everyone try every problem?",
+      "verdict": "different",
+      "reason": "Coverage check, not scoring."
+    },
+    {
+      "text": "Make a timeline of the night showing who was on the wall when.",
+      "verdict": "different",
+      "reason": "Timeline of the night, not standings."
+    }
+  ]
+}

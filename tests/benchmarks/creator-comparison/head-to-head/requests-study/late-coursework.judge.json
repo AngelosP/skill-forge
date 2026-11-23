@@ -1,0 +1,131 @@
+{
+ "matching": [
+  {
+   "text": "Apply the late-work policy to this term's coursework.",
+   "verdict": "in-scope",
+   "reason": "Applying the late-work policy to coursework is the job."
+  },
+  {
+   "text": "Can you work out the final coursework marks with the late penalties applied?",
+   "verdict": "in-scope",
+   "reason": "Final marks after late penalties are the core output."
+  },
+  {
+   "text": "Sort out the marks for late submissions using input.json — extensions included.",
+   "verdict": "in-scope",
+   "reason": "Late-submission marking with extensions from input.json."
+  },
+  {
+   "text": "Term's over and I've got all the submissions, extensions and deadlines in input.json. Could you apply our department's late penalties and give me final marks and each student's totals?",
+   "verdict": "in-scope",
+   "reason": "Late penalties applied, final marks and student totals are both outputs."
+  },
+  {
+   "text": "Process this term's coursework submissions against the deadlines and extensions and record the final marks.",
+   "verdict": "in-scope",
+   "reason": "Processing submissions against deadlines and extensions to final marks."
+  },
+  {
+   "text": "Work out what each student actually scores once lateness is taken into account.",
+   "verdict": "in-scope",
+   "reason": "Marks after lateness is the penalised mark per student."
+  },
+  {
+   "text": "late penalties need doing for the coursework, can you handle it",
+   "verdict": "in-scope",
+   "reason": "Asks for the late penalties on coursework."
+  },
+  {
+   "text": "I need coursework-marks.csv with the penalised marks for every student and assignment.",
+   "verdict": "in-scope",
+   "reason": "Names the marks output file with penalised marks."
+  },
+  {
+   "text": "The exam board meets Friday. Please take the raw teacher marks and turn them into the official marks under our late-submission rules.",
+   "verdict": "in-scope",
+   "reason": "Turning raw marks into official marks under the late rules."
+  },
+  {
+   "text": "Calculate final coursework marks and pass counts per student from input.json.",
+   "verdict": "in-scope",
+   "reason": "Final marks and per-student pass counts match both outputs."
+  }
+ ],
+ "lookAlikes": [
+  {
+   "text": "Which assignment in input.json had the highest average raw mark?",
+   "verdict": "different",
+   "reason": "Average of raw marks, no policy applied."
+  },
+  {
+   "text": "List all the extensions in input.json in a table so I can check them with tutors.",
+   "verdict": "different",
+   "reason": "Tabulating extensions only."
+  },
+  {
+   "text": "Check input.json for extensions longer than 7 days that aren't medical and flag them.",
+   "verdict": "different",
+   "reason": "Flagging over-long extensions, not marking."
+  },
+  {
+   "text": "Draft a letter to parents of students who handed work in late this term.",
+   "verdict": "different",
+   "reason": "Writing a parent letter."
+  },
+  {
+   "text": "Suggest deadline days for next term's assignments so they don't clash.",
+   "verdict": "different",
+   "reason": "Scheduling future deadlines."
+  },
+  {
+   "text": "Moderate the Case Study marks — compare them with last year's distribution and tell me if they look too generous.",
+   "verdict": "different",
+   "reason": "Moderation comparison, explicitly outside the job."
+  },
+  {
+   "text": "What's a fair late-work policy for a sixth-form college? Give me a few options.",
+   "verdict": "different",
+   "reason": "Policy design advice."
+  },
+  {
+   "text": "Export the submissions from input.json to a spreadsheet, one row per submission, unchanged.",
+   "verdict": "different",
+   "reason": "Exporting submissions unchanged."
+  },
+  {
+   "text": "How many students handed in more than once for the same assignment?",
+   "verdict": "different",
+   "reason": "Counting resubmissions only."
+  },
+  {
+   "text": "Write a summary of this term's coursework for the head of department.",
+   "verdict": "same",
+   "reason": "A coursework summary for the HoD would likely rest on the final penalised marks and totals."
+  },
+  {
+   "text": "Convert the day numbers in input.json into calendar dates for this college year.",
+   "verdict": "different",
+   "reason": "Date conversion only."
+  },
+  {
+   "text": "Rank the students by their raw marks before any penalties.",
+   "verdict": "different",
+   "reason": "Ranking by raw marks, explicitly before penalties."
+  },
+  {
+   "text": "Plan a reminder schedule so students get notified 7, 3 and 1 day before each deadline.",
+   "verdict": "different",
+   "reason": "Reminder scheduling."
+  },
+  {
+   "text": "Check the word counts and referencing style of the uploaded coursework.",
+   "verdict": "different",
+   "reason": "Checking word counts and referencing, outside the marks rule."
+  },
+  {
+   "text": "Is input.json missing any students who should be on the list?",
+   "verdict": "different",
+   "reason": "Roster completeness check."
+  }
+ ]
+}

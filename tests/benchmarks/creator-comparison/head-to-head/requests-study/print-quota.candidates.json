@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Work out this month's printer usage and charges.",
+    "Can you figure out what everyone owes for printing this month?",
+    "Go through the print jobs in input.json and tell me how much each person used and what they need to pay.",
+    "Printing bills for the office please.",
+    "I need each person's printer usage against their allowance, with any extra charged — the job log is in input.json.",
+    "Month end again! Could you tally up the shared printer use per person and the charges over the allowance?",
+    "who went over their print allowance and by how much money?",
+    "Produce print-usage.csv from this month's print log.",
+    "Calculate per-user print usage and overage charges for the month.",
+    "Our finance team wants the monthly printing recharge figures; the export from the printers is input.json."
+  ],
+  "lookAlikes": [
+    "How many print jobs failed this month, and for whom?",
+    "Convert input.json into a CSV with one row per print job.",
+    "Check input.json for jobs with zero pages or zero copies.",
+    "Write a polite email reminding staff to print double-sided.",
+    "What allowance should we set next month so only the top two users pay anything?",
+    "Which printer settings would cut our colour printing costs?",
+    "What percentage of this month's printing was in colour?",
+    "Summarise this month's printing for the office newsletter.",
+    "Is charging staff for printing legal in the UK?",
+    "Estimate how much toner we used this month from the job log.",
+    "List everyone who sent a print job this month, alphabetically.",
+    "Forecast next month's print volume from this month's jobs.",
+    "Find the single biggest print job this month.",
+    "Merge this month's input.json with last month's job log.",
+    "Draft a printing policy for new starters explaining the allowance."
+  ]
+}

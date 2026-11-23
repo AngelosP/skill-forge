@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Apply the late-work policy to this term's coursework.",
+    "Can you work out the final coursework marks with the late penalties applied?",
+    "Sort out the marks for late submissions using input.json — extensions included.",
+    "Term's over and I've got all the submissions, extensions and deadlines in input.json. Could you apply our department's late penalties and give me final marks and each student's totals?",
+    "Process this term's coursework submissions against the deadlines and extensions and record the final marks.",
+    "Work out what each student actually scores once lateness is taken into account.",
+    "late penalties need doing for the coursework, can you handle it",
+    "I need coursework-marks.csv with the penalised marks for every student and assignment."
+  ],
+  "nearMisses": [
+    "Which assignment in input.json had the highest average raw mark?",
+    "List all the extensions in input.json in a table so I can check them with tutors.",
+    "Check input.json for extensions longer than 7 days that aren't medical and flag them.",
+    "Draft a letter to parents of students who handed work in late this term.",
+    "Suggest deadline days for next term's assignments so they don't clash.",
+    "Moderate the Case Study marks — compare them with last year's distribution and tell me if they look too generous.",
+    "What's a fair late-work policy for a sixth-form college? Give me a few options.",
+    "Export the submissions from input.json to a spreadsheet, one row per submission, unchanged.",
+    "How many students handed in more than once for the same assignment?",
+    "Convert the day numbers in input.json into calendar dates for this college year.",
+    "Rank the students by their raw marks before any penalties.",
+    "Plan a reminder schedule so students get notified 7, 3 and 1 day before each deadline."
+  ]
+}

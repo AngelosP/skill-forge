@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Work out the match result from the weigh-in.",
+    "Can you do the results for Sunday's angling match? The weigh-in sheet is in input.json.",
+    "Need the match placings from the weigh-in, legal fish only.",
+    "We had our club fishing match on Sunday and every fish was measured and weighed. It's all in input.json with the size limit. Could you work out the final results?",
+    "Who won the fishing match? Give me the full result.",
+    "do the match results from the weigh-in sheet pls",
+    "Turn the weigh-in sheet into the match result and write match-results.csv.",
+    "Rank the anglers from Sunday's match using the weigh-in in input.json.",
+    "Please produce the results table for the angling club's match.",
+    "Make up the match results so I can post them on the club Facebook page."
+  ],
+  "lookAlikes": [
+    "Who caught the single biggest fish on Sunday? That's the specimen prize.",
+    "List every fish under the size limit so we can remind people of the rules.",
+    "Total up every angler's catch weight from input.json, all fish included.",
+    "Check the weigh-in sheet for odd entries, like a tiny fish that weighs a lot.",
+    "Write a match report for the club newsletter.",
+    "What's a sensible minimum size limit for a club water?",
+    "Plan the peg draw for next Sunday's match with the same anglers.",
+    "Convert the weights in input.json to pounds and ounces.",
+    "Work out the average length of fish caught by each angler.",
+    "Make a chart of length against weight for all fish weighed.",
+    "Count how many fish each angler had weighed in, legal or not.",
+    "Turn the weigh-in into a running season league table, adding to last month's points.",
+    "Which angler had the most undersized fish?",
+    "Estimate the fish stock in the lake from Sunday's catch.",
+    "Export the weigh-in sheet as a tidy list sorted by angler."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Which of our prices do we need to match this week?",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "Go through the rival price reports in input.json and tell me what to match.",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "Staff have been noting competitors' prices all week. Could you work out which of our items we should drop to match, which store we're matching, and at what price?",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "Price match run, please.",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "ok so the team logged a bunch of competitor prices in input.json. can you figure out where we're being undercut and what we should change our shelf prices to?",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "Work out our price matches from this week's competitor quotes.",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "Compare our shelf prices with the recent rival quotes and list the items we'll price-match.",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "Using input.json, produce the list of price matches with store and new price.",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "Find the products where a competitor is cheaper and give me the matched price for each.",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    },
+    {
+      "text": "Please write price-matches.csv from this week's rival price reports.",
+      "verdict": "in-scope",
+      "reason": "Asks which items to match, store and price."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which rival store shows up most often in our price reports?",
+      "verdict": "different",
+      "reason": "Store frequency."
+    },
+    {
+      "text": "Convert the quotes in input.json into a table with one column per store.",
+      "verdict": "different",
+      "reason": "Pivot table."
+    },
+    {
+      "text": "Check input.json for quotes that mention skus we don't sell.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "Write a short memo to head office about how our prices compare to the competition this week.",
+      "verdict": "different",
+      "reason": "Narrative memo."
+    },
+    {
+      "text": "Is price matching actually good for a small homeware shop? Give me the arguments both ways.",
+      "verdict": "different",
+      "reason": "Advice question."
+    },
+    {
+      "text": "Plan which stores staff should visit next week to collect prices.",
+      "verdict": "different",
+      "reason": "Visit planning."
+    },
+    {
+      "text": "What's the average gap between our price and the rivals' prices across all quotes?",
+      "verdict": "different",
+      "reason": "Average gap statistic."
+    },
+    {
+      "text": "List every product where we are cheaper than all the competitors.",
+      "verdict": "same",
+      "reason": "Inverse of the core price comparison; borderline."
+    },
+    {
+      "text": "Sort the quotes in input.json by day, newest first.",
+      "verdict": "different",
+      "reason": "Sorting."
+    },
+    {
+      "text": "Draft the shelf sign wording for our price-match promise.",
+      "verdict": "different",
+      "reason": "Sign wording."
+    },
+    {
+      "text": "Which of our products have no competitor quotes at all this week?",
+      "verdict": "different",
+      "reason": "Missing-quote lookup."
+    },
+    {
+      "text": "Raise all our prices by 3% and save the new list.",
+      "verdict": "different",
+      "reason": "Different pricing change."
+    },
+    {
+      "text": "Explain to a new staff member how to record a rival's price properly.",
+      "verdict": "different",
+      "reason": "Training explanation."
+    },
+    {
+      "text": "How many quotes did each store contribute this week?",
+      "verdict": "different",
+      "reason": "Count per store."
+    },
+    {
+      "text": "Build a quick chart of our price versus the lowest rival price per product.",
+      "verdict": "same",
+      "reason": "Same lowest-rival comparison presented as a chart."
+    }
+  ]
+}

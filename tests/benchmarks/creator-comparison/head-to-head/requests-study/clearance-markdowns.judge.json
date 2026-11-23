@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Price up the slow sellers for the clearance rail.",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "Work out clearance prices for the old stock in input.json.",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "Some things have been sitting on the shelves for ages. Can you tell me which ones go on the clearance rail this weekend and what to mark them down to?",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "Clearance prices, please.",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "we're doing the clearance rail saturday and the stock list is in input.json. could you sort out which bits go on it and the new prices?",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "Mark down the slow-moving items according to how long they've been in stock.",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "Give me the was/now prices for everything going on clearance.",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "Please produce clearance.csv from the stock in input.json.",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "Figure out the reduced prices for this weekend's clearance items, old price alongside the new one.",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    },
+    {
+      "text": "Which items get marked down for clearance, and to what?",
+      "verdict": "in-scope",
+      "reason": "Asks for the clearance selection and was/now prices."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which items in input.json have been in stock the longest?",
+      "verdict": "different",
+      "reason": "Ranking by age only, no prices."
+    },
+    {
+      "text": "What's the total value of our stock at ticket price?",
+      "verdict": "different",
+      "reason": "Stock valuation."
+    },
+    {
+      "text": "Convert input.json into a CSV of sku, price and weeks.",
+      "verdict": "different",
+      "reason": "Plain format conversion."
+    },
+    {
+      "text": "Check input.json for items with a negative price or zero weeks.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "Write a social media post advertising our clearance sale this weekend.",
+      "verdict": "different",
+      "reason": "Marketing copy."
+    },
+    {
+      "text": "Is it better to discount slow stock or donate it? Give me the pros and cons for a small gift shop.",
+      "verdict": "different",
+      "reason": "Advice question."
+    },
+    {
+      "text": "Plan how much new stock to order to replace what's going on clearance.",
+      "verdict": "different",
+      "reason": "Reordering plan."
+    },
+    {
+      "text": "Print red 'SALE' tags for every sku in input.json.",
+      "verdict": "different",
+      "reason": "Printing tags, no markdown calc."
+    },
+    {
+      "text": "Raise the price of everything that's been in stock less than a month by 10%.",
+      "verdict": "different",
+      "reason": "Different pricing rule (raise)."
+    },
+    {
+      "text": "Sort input.json's items by sku and save it back.",
+      "verdict": "different",
+      "reason": "Sorting the file."
+    },
+    {
+      "text": "Explain to staff how to set up the clearance rail display.",
+      "verdict": "different",
+      "reason": "Display instructions."
+    },
+    {
+      "text": "What's the average number of weeks items have been in stock?",
+      "verdict": "different",
+      "reason": "Simple average."
+    },
+    {
+      "text": "Draft an email to our supplier asking to return the slowest sellers.",
+      "verdict": "different",
+      "reason": "Supplier email."
+    },
+    {
+      "text": "List the items that are NOT slow sellers so we can keep them at full price on the main shelves.",
+      "verdict": "same",
+      "reason": "Inverse of the core clearance selection; borderline."
+    },
+    {
+      "text": "Group the items by product type using the letters at the start of the sku.",
+      "verdict": "different",
+      "reason": "Grouping by prefix."
+    }
+  ]
+}

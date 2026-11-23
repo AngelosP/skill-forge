@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Fill in the departure board for the bus stop outside the library.",
+      "verdict": "in-scope",
+      "reason": "Canonical: fill in the stop departure board."
+    },
+    {
+      "text": "What should the screen at the bus stop be showing right now?",
+      "verdict": "in-scope",
+      "reason": "What the stop screen should show now is the board."
+    },
+    {
+      "text": "Can you work out the next buses for the stop display from input.json?",
+      "verdict": "in-scope",
+      "reason": "Next buses for the stop display from input.json."
+    },
+    {
+      "text": "Update the stop's live departures screen, please.",
+      "verdict": "in-scope",
+      "reason": "Updating the live departures screen is producing the board."
+    },
+    {
+      "text": "I need the list of upcoming buses with their expected times for the little screen at our stop. The feed is in input.json.",
+      "verdict": "in-scope",
+      "reason": "Upcoming buses with expected times for the screen."
+    },
+    {
+      "text": "Generate what the passenger information display at the stop should show at this moment, taking delays and cancellations into account.",
+      "verdict": "in-scope",
+      "reason": "Display contents accounting for delays and cancellations."
+    },
+    {
+      "text": "Departure board please.",
+      "verdict": "in-scope",
+      "reason": "Terse but directly asks for the departure board."
+    },
+    {
+      "text": "Hey, the bus stop screen data is in input.json - could you produce the rows it should display into board.csv?",
+      "verdict": "in-scope",
+      "reason": "Rows the screen should display written to board.csv."
+    },
+    {
+      "text": "Work out the upcoming departures to show passengers waiting at the stop.",
+      "verdict": "in-scope",
+      "reason": "Upcoming departures shown to waiting passengers."
+    },
+    {
+      "text": "Use the live running info and the current time to build the next-buses list for the stop sign.",
+      "verdict": "in-scope",
+      "reason": "Next-buses list from live running info and current time."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which route in input.json is running the latest on average?",
+      "verdict": "different",
+      "reason": "Average lateness per route."
+    },
+    {
+      "text": "How many buses in input.json have been cancelled today?",
+      "verdict": "different",
+      "reason": "Count of cancellations."
+    },
+    {
+      "text": "Check input.json for any route that lists two different destinations.",
+      "verdict": "different",
+      "reason": "Destination consistency check."
+    },
+    {
+      "text": "Convert the departures in input.json into a full timetable CSV, all buses, in due-time order.",
+      "verdict": "different",
+      "reason": "Full timetable of all buses, not the filtered board."
+    },
+    {
+      "text": "Write an announcement for the stop screen telling people route 52 is disrupted.",
+      "verdict": "different",
+      "reason": "Writing a disruption announcement."
+    },
+    {
+      "text": "Plan a better timetable for route 19 so the buses aren't bunched together.",
+      "verdict": "different",
+      "reason": "Timetable redesign."
+    },
+    {
+      "text": "How often does route 33 run, according to input.json?",
+      "verdict": "different",
+      "reason": "Route frequency question."
+    },
+    {
+      "text": "What does 'due' mean on a bus stop display in the UK?",
+      "verdict": "different",
+      "reason": "Definition question."
+    },
+    {
+      "text": "Summarise today's bus punctuality at this stop for the council transport committee.",
+      "verdict": "different",
+      "reason": "Punctuality summary for a committee."
+    },
+    {
+      "text": "Plot the lateness of each bus in input.json by scheduled time.",
+      "verdict": "different",
+      "reason": "Lateness chart."
+    },
+    {
+      "text": "List every bus that has already left the stop according to the current time in input.json.",
+      "verdict": "different",
+      "reason": "Lists buses already gone - the opposite of the board."
+    },
+    {
+      "text": "Group the departures in input.json by destination and count them.",
+      "verdict": "different",
+      "reason": "Grouping and counting by destination."
+    },
+    {
+      "text": "Validate that every time in input.json is a proper 24-hour HH:MM value.",
+      "verdict": "different",
+      "reason": "Time-format validation."
+    },
+    {
+      "text": "Work out the gap in minutes between consecutive timetabled buses on each route.",
+      "verdict": "different",
+      "reason": "Headway calculation on timetabled times."
+    },
+    {
+      "text": "Translate the destinations in input.json into Welsh for a bilingual sign.",
+      "verdict": "different",
+      "reason": "Translation of destinations."
+    }
+  ]
+}

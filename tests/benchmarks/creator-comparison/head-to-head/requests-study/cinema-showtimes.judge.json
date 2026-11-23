@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Build today's showtime listings.",
+      "verdict": "in-scope",
+      "reason": "Today's showtime listings is the job itself."
+    },
+    {
+      "text": "Can you put together the cinema listings for today from input.json and flag any clashes?",
+      "verdict": "in-scope",
+      "reason": "Listings from input.json plus clashes flagged."
+    },
+    {
+      "text": "Need today's screen schedule with end times worked out, and anything that doesn't fit the cleaning gap pulled.",
+      "verdict": "in-scope",
+      "reason": "End times and pulling shows that miss the cleaning gap match both outputs."
+    },
+    {
+      "text": "I manage a multiplex and the day's shows are in input.json with film lengths, ad time and cleaning time. Please make the public listings with start and end times and tell me which shows have to be dropped because the screen isn't ready.",
+      "verdict": "in-scope",
+      "reason": "Full context; listings with end times and dropped shows."
+    },
+    {
+      "text": "Make the listings for today and give me the clashing shows separately.",
+      "verdict": "in-scope",
+      "reason": "Listings plus clashing shows separately match both files."
+    },
+    {
+      "text": "sort out todays showtimes pls, end times + clashes",
+      "verdict": "in-scope",
+      "reason": "Casual but asks for showtimes, end times and clashes."
+    },
+    {
+      "text": "Turn input.json into a listings sheet ordered by start time, screen by screen.",
+      "verdict": "not-in-scope",
+      "reason": "\"Screen by screen\" suggests grouping by screen, conflicting with the start-then-screen order."
+    },
+    {
+      "text": "Work out what can actually run today across our screens and write listings.csv.",
+      "verdict": "in-scope",
+      "reason": "What can run today, written to listings.csv."
+    },
+    {
+      "text": "Produce today's film times for the website, removing any show that overlaps the cleaners' turnaround.",
+      "verdict": "in-scope",
+      "reason": "Film times with cleaning-turnaround clashes removed."
+    },
+    {
+      "text": "Our booking sheet has the shows in a jumble. Can you produce a proper day listing and a list of shows that clash?",
+      "verdict": "in-scope",
+      "reason": "Jumbled bookings into a day listing plus clash list."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Work out how many minutes each screen is in use today, adverts included.",
+      "verdict": "different",
+      "reason": "Screen utilisation minutes is a different measure."
+    },
+    {
+      "text": "Which film has the most showings today? Count them from input.json.",
+      "verdict": "different",
+      "reason": "Counting showings per film."
+    },
+    {
+      "text": "Suggest a better schedule so that none of today's shows clash and every film gets at least two screenings.",
+      "verdict": "different",
+      "reason": "Rescheduling to avoid clashes is a different job."
+    },
+    {
+      "text": "Check input.json for problems, like a show whose title isn't in the film list.",
+      "verdict": "different",
+      "reason": "Input validation."
+    },
+    {
+      "text": "Write a cheerful social media post announcing today's films.",
+      "verdict": "different",
+      "reason": "Promotional post about films, not the listing."
+    },
+    {
+      "text": "How long should a cinema usually leave between shows for cleaning?",
+      "verdict": "different",
+      "reason": "General advice."
+    },
+    {
+      "text": "Draft the cleaners' rota: when does each screen need cleaning today?",
+      "verdict": "same",
+      "reason": "Cleaning times need end times and which shows survive, i.e. this job."
+    },
+    {
+      "text": "Plan tomorrow's showtimes with the same films but shorter adverts.",
+      "verdict": "different",
+      "reason": "Planning new times for tomorrow."
+    },
+    {
+      "text": "Reformat input.json into a table of films with their running times in hours and minutes.",
+      "verdict": "different",
+      "reason": "Film table reformat."
+    },
+    {
+      "text": "Estimate ticket revenue for today assuming 80 seats per show at £9.",
+      "verdict": "different",
+      "reason": "Revenue estimate is a different job."
+    },
+    {
+      "text": "What's the latest show finishing today and on which screen?",
+      "verdict": "same",
+      "reason": "Latest finish needs end times and clash removal, the core of the job."
+    },
+    {
+      "text": "Give me the advert schedule: which trailer slot starts when on each screen.",
+      "verdict": "different",
+      "reason": "Advert slot schedule, not the listing."
+    },
+    {
+      "text": "Convert the show start times to 12-hour am/pm format.",
+      "verdict": "different",
+      "reason": "Time format conversion only."
+    },
+    {
+      "text": "Group today's shows by film so I can see every screening of each title together.",
+      "verdict": "same",
+      "reason": "Grouping shows by film is the listing presented differently."
+    },
+    {
+      "text": "Is a 20-minute advert reel too long? What do other multiplexes do?",
+      "verdict": "different",
+      "reason": "General advice on advert length."
+    }
+  ]
+}

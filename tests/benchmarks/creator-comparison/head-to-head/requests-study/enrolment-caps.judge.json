@@ -1,0 +1,131 @@
+{
+ "matching": [
+  {
+   "text": "Allocate the elective places from this morning's requests.",
+   "verdict": "in-scope",
+   "reason": "Allocating elective places from the requests is the job."
+  },
+  {
+   "text": "Can you sort out who gets onto which elective? The requests are in input.json.",
+   "verdict": "in-scope",
+   "reason": "Who gets onto which elective from input.json is the allocation."
+  },
+  {
+   "text": "Run the elective enrolment for next term please.",
+   "verdict": "in-scope",
+   "reason": "Running elective enrolment is the allocation job."
+  },
+  {
+   "text": "Enrolment morning is over and I've dumped every request into input.json. Could you work out who gets a place, who goes on a waiting list and who's hit their course limit?",
+   "verdict": "in-scope",
+   "reason": "Places, waiting lists and course limits are exactly the statuses produced."
+  },
+  {
+   "text": "Process the elective course requests in input.json and give me the enrolment results plus how full each course is.",
+   "verdict": "in-scope",
+   "reason": "Enrolment results plus course fullness match both outputs."
+  },
+  {
+   "text": "Fill the elective courses from the requests we got today.",
+   "verdict": "in-scope",
+   "reason": "Filling courses from today's requests is the allocation."
+  },
+  {
+   "text": "hey, need the elective allocations done — seniors first, you know the drill. data's in input.json",
+   "verdict": "in-scope",
+   "reason": "Seniors-first allocation from input.json matches the priority rule."
+  },
+  {
+   "text": "I need the enrolment list for the electives, with waiting-list positions, written out as enrolments.csv.",
+   "verdict": "in-scope",
+   "reason": "Enrolment list with waiting-list positions is enrolments.csv."
+  },
+  {
+   "text": "Our registrar is off sick; could you do the elective course allocation from today's request log so I can send out confirmations this afternoon?",
+   "verdict": "in-scope",
+   "reason": "Doing the allocation from the request log so confirmations can go out."
+  },
+  {
+   "text": "Work out the elective enrolments and waiting lists for the coming term from input.json, and give me a course-fill.json summary too.",
+   "verdict": "in-scope",
+   "reason": "Enrolments, waiting lists and course-fill summary are both outputs."
+  }
+ ],
+ "lookAlikes": [
+  {
+   "text": "Which elective in input.json got the most requests this morning?",
+   "verdict": "different",
+   "reason": "Counting requests per course, no allocation."
+  },
+  {
+   "text": "Convert the requests in input.json into a spreadsheet I can open in Excel, one row per request.",
+   "verdict": "different",
+   "reason": "Reformatting requests unchanged."
+  },
+  {
+   "text": "Check input.json for students who asked for the same course twice and list them.",
+   "verdict": "different",
+   "reason": "Duplicate detection only, a minor pre-step."
+  },
+  {
+   "text": "Write a short note for the heads of year summarising demand for electives this term.",
+   "verdict": "different",
+   "reason": "Writing a prose note on demand."
+  },
+  {
+   "text": "Based on this morning's requests, how many places should we add to each course next year so nobody is waitlisted?",
+   "verdict": "same",
+   "reason": "Extra places needed to avoid waitlists largely follows from the waitlisted counts the allocation produces."
+  },
+  {
+   "text": "Plot the request times from input.json so I can see when the rush happened on enrolment morning.",
+   "verdict": "different",
+   "reason": "Plotting request times."
+  },
+  {
+   "text": "Is it fair to give year 3 students priority for electives? Give me the arguments for and against.",
+   "verdict": "different",
+   "reason": "Opinion on the fairness of the policy."
+  },
+  {
+   "text": "Validate input.json: are all the course codes real and are the years only 1, 2 or 3?",
+   "verdict": "different",
+   "reason": "Validating the input values."
+  },
+  {
+   "text": "Draft the email to students telling them how to request electives next term.",
+   "verdict": "different",
+   "reason": "Drafting an instructional email."
+  },
+  {
+   "text": "Count how many distinct students made requests, broken down by year group.",
+   "verdict": "different",
+   "reason": "Counting distinct students by year."
+  },
+  {
+   "text": "Plan the enrolment morning timetable for next term so year groups request at staggered times.",
+   "verdict": "different",
+   "reason": "Planning a future timetable."
+  },
+  {
+   "text": "Turn input.json into a list of each student and the courses they asked for, nothing else.",
+   "verdict": "different",
+   "reason": "Regrouping requests per student without allocating."
+  },
+  {
+   "text": "We have a student who wants to drop LAW230 and swap into a waitlisted course — what's the usual process?",
+   "verdict": "different",
+   "reason": "Process advice about a course swap."
+  },
+  {
+   "text": "Generate some test data for an elective allocation system with 200 students and 8 courses.",
+   "verdict": "different",
+   "reason": "Generating synthetic test data."
+  },
+  {
+   "text": "Find any requests in input.json made outside the official 09:00–11:00 window.",
+   "verdict": "different",
+   "reason": "Filtering requests by time window."
+  }
+ ]
+}

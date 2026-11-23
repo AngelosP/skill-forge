@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Work out the delay compensation owed to our rail passengers for yesterday.",
+      "verdict": "in-scope",
+      "reason": "Canonical: yesterday's delay compensation owed per passenger."
+    },
+    {
+      "text": "Which passengers get money back for late or cancelled trains, and how much?",
+      "verdict": "in-scope",
+      "reason": "Asks who is owed for late/cancelled trains and amounts - exactly the payout list."
+    },
+    {
+      "text": "Delay repay payouts for yesterday, please.",
+      "verdict": "in-scope",
+      "reason": "Terse but names the delay-repay payouts this job produces."
+    },
+    {
+      "text": "The journeys are in input.json - can you figure out the compensation for each late or cancelled service?",
+      "verdict": "in-scope",
+      "reason": "Per-service compensation for late or cancelled journeys from input.json."
+    },
+    {
+      "text": "Calculate the refunds we owe under our delay compensation scheme for yesterday's tickets.",
+      "verdict": "in-scope",
+      "reason": "Refunds under the delay scheme are the payouts this job computes."
+    },
+    {
+      "text": "I need to process yesterday's delay claims - who qualifies and what do we pay them? Data's in input.json.",
+      "verdict": "in-scope",
+      "reason": "Who qualifies and what we pay matches the payout file rows."
+    },
+    {
+      "text": "Can you go through the train journeys and work out the payouts for delays and cancellations?",
+      "verdict": "in-scope",
+      "reason": "Payouts for delays and cancellations from the journeys - the core job."
+    },
+    {
+      "text": "Run the compensation numbers for the late trains so finance can pay people out, written to delay-payouts.csv.",
+      "verdict": "in-scope",
+      "reason": "Names delay-payouts.csv and the compensation figures directly."
+    },
+    {
+      "text": "Hi! Lots of late trains yesterday. Could you tell me how much each affected ticket holder is owed?",
+      "verdict": "in-scope",
+      "reason": "Amount owed per affected ticket holder is the payout output."
+    },
+    {
+      "text": "Figure out the passenger compensation for yesterday's disruption from the ticket records.",
+      "verdict": "in-scope",
+      "reason": "Passenger compensation from ticket records is this job."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "What was the average arrival delay across all journeys in input.json?",
+      "verdict": "different",
+      "reason": "Single average delay statistic, no payouts."
+    },
+    {
+      "text": "Which services in input.json left late but still arrived on time?",
+      "verdict": "different",
+      "reason": "Filters late departures with on-time arrival; no compensation."
+    },
+    {
+      "text": "Count the cancelled services in input.json and list their scheduled departure times.",
+      "verdict": "different",
+      "reason": "Counts cancellations and lists times only."
+    },
+    {
+      "text": "Check input.json for journeys where the arrival time is before the departure time.",
+      "verdict": "different",
+      "reason": "Data-validation check, not compensation."
+    },
+    {
+      "text": "Write an apology message to passengers about yesterday's disruption.",
+      "verdict": "different",
+      "reason": "Writing an apology message, not a calculation."
+    },
+    {
+      "text": "How does the UK Delay Repay scheme work for season ticket holders?",
+      "verdict": "different",
+      "reason": "General knowledge about the UK scheme."
+    },
+    {
+      "text": "Convert input.json into a CSV of all journeys with scheduled and actual times.",
+      "verdict": "different",
+      "reason": "Raw format conversion of all journeys, no payouts."
+    },
+    {
+      "text": "Plot departure delay against arrival delay for the journeys in input.json.",
+      "verdict": "different",
+      "reason": "A chart of delays, not payouts."
+    },
+    {
+      "text": "Give me total ticket revenue for yesterday from the fares in input.json.",
+      "verdict": "different",
+      "reason": "Total fare revenue, unrelated to compensation."
+    },
+    {
+      "text": "Summarise yesterday's punctuality for the operations meeting - percentage on time, worst service, etc.",
+      "verdict": "different",
+      "reason": "Punctuality report for operations, not payouts."
+    },
+    {
+      "text": "Which hour of the day had the worst delays yesterday, based on input.json?",
+      "verdict": "different",
+      "reason": "Delay-by-hour analysis, not compensation."
+    },
+    {
+      "text": "Draft the timetable changes we should make so the 15:xx services stop running late.",
+      "verdict": "different",
+      "reason": "Timetable planning advice."
+    },
+    {
+      "text": "Find duplicate ticket references in the journeys file.",
+      "verdict": "different",
+      "reason": "Duplicate ticket check."
+    },
+    {
+      "text": "Estimate what our compensation bill would be if we moved to paying from 10 minutes late instead - just a ballpark.",
+      "verdict": "same",
+      "reason": "A what-if compensation bill would mostly mean running the payout calculation with a tweaked threshold."
+    },
+    {
+      "text": "Sort the journeys in input.json by scheduled departure time and save the sorted list.",
+      "verdict": "different",
+      "reason": "Sorting the input, no compensation."
+    }
+  ]
+}

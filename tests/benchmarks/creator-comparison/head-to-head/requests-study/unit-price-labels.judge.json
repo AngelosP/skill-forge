@@ -1,0 +1,131 @@
+{
+  "matching": [
+    {
+      "text": "Make the comparison prices for the new shelf tickets.",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "Work out the unit prices for the items in input.json.",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "We're printing new shelf tickets and need the little 'price per amount' figure for each product. Can you do that?",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "Unit prices please.",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "the shoppers keep asking which pack size is better value, so we want comparison prices on the tickets. items are in input.json — can you work them out?",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "Calculate the price-per-quantity figure for every product so customers can compare pack sizes.",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "Give me each item's comparison price and what quantity it's quoted per.",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "Please create shelf-labels.csv with the comparison prices for these products.",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "For the shelf edge labels, figure out what each item costs per standard amount of weight or volume.",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    },
+    {
+      "text": "Can you get the per-unit pricing done for the grocery items in input.json?",
+      "verdict": "in-scope",
+      "reason": "Asks for comparison/unit prices per item."
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which item in input.json is the best value overall?",
+      "verdict": "same",
+      "reason": "Best value needs the unit price calculation; borderline."
+    },
+    {
+      "text": "Convert all the sizes in input.json to kilograms and litres.",
+      "verdict": "different",
+      "reason": "Unit conversion only."
+    },
+    {
+      "text": "Check input.json for items with a unit other than g or ml.",
+      "verdict": "different",
+      "reason": "Data validation."
+    },
+    {
+      "text": "Write the shelf ticket design: what fonts and layout should we use?",
+      "verdict": "different",
+      "reason": "Design question."
+    },
+    {
+      "text": "What are the legal rules for displaying unit prices on shelf labels?",
+      "verdict": "different",
+      "reason": "Legal question."
+    },
+    {
+      "text": "Plan which products we should stock in bigger pack sizes next quarter.",
+      "verdict": "different",
+      "reason": "Stock planning."
+    },
+    {
+      "text": "Total up the shelf value of one of each item in input.json.",
+      "verdict": "different",
+      "reason": "Price sum."
+    },
+    {
+      "text": "Sort the items in input.json by price, cheapest first.",
+      "verdict": "different",
+      "reason": "Sorting by price."
+    },
+    {
+      "text": "Make a printable shelf ticket for each item showing just the name and the shelf price.",
+      "verdict": "different",
+      "reason": "Shelf price only, no comparison price."
+    },
+    {
+      "text": "Raise every item's price by 5% and save the result.",
+      "verdict": "different",
+      "reason": "Price increase."
+    },
+    {
+      "text": "Explain to a customer why the multipack works out cheaper per bottle.",
+      "verdict": "different",
+      "reason": "Explanation only."
+    },
+    {
+      "text": "Group the items by unit so I can see the liquids and the dry goods separately.",
+      "verdict": "different",
+      "reason": "Grouping."
+    },
+    {
+      "text": "Generate barcodes for each sku in input.json.",
+      "verdict": "different",
+      "reason": "Barcodes."
+    },
+    {
+      "text": "What's the total weight of everything listed in input.json?",
+      "verdict": "different",
+      "reason": "Weight total."
+    },
+    {
+      "text": "Add a new 'brand' field to every item in input.json, left blank.",
+      "verdict": "different",
+      "reason": "Editing input."
+    }
+  ]
+}
