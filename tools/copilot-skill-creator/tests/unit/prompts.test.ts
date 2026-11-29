@@ -107,6 +107,21 @@ const EXAMPLE_PATH: Record<PromptName, string> = {
 };
 
 describe("the shipped prompt templates", () => {
+  it("guides skill descriptions toward the requested result and nearby same-data exclusions", async () => {
+    const text = await loadPromptTemplate("author");
+
+    expect(text).toMatch(/state the user's goal/i);
+    expect(text).toMatch(/natural paraphrases?.{0,100}distinguish/i);
+    expect(text).toMatch(/single computation or result/i);
+    expect(text).toMatch(/(?:when|if) one exists.{0,30}output file/i);
+    expect(text).toMatch(/do not require naming a file.{0,50}no output file/i);
+    expect(text).toMatch(/only a short exclusion.{0,100}nearby task/i);
+    expect(text).toMatch(/different job using the same data/i);
+    expect(text).toMatch(/summarizing, reformatting, checking, or planning/i);
+    expect(text).toMatch(/not an unrelated domain/i);
+    expect(text).toMatch(/one paragraph/i);
+  });
+
   it("are exactly the ones the tool knows about", async () => {
     const files = (await readdir(promptsDir())).toSorted();
 
