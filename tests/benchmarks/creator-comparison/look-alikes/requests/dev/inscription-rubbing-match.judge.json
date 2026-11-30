@@ -1,0 +1,106 @@
+{
+  "matching": [
+    {
+      "text": "Can you match the rubbing sheets in input.json to their panel catalogue records? Give me the record ID to put on each sheet.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "The paper copies have lost their inventory references. Use these two lists to work out which original each copy came from.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "I'm relabeling a stack of inscription rubbings. Could you give me a sheet-to-catalogue crosswalk from input.json, including the sheets we still can't place?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Which catalogue entry goes with each of these rubbings?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Use input.json to fill in the missing catalogue links before I file these paper impressions. I'd like a JSON list I can import.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Reconcile our stack of rubbings against the inscribed panel catalogue and tell me the record label to pencil on each one.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "I need filing labels for these unsorted copies. Compare them with the inventory and tell me the reference to write on each one.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Pair the sheets in input.json with the appropriate confirmed panel records, so I can file the rubbings with the right catalogue references.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Could you go sheet by sheet through this rubbing log and put the corresponding panel number beside it? Leave it unassigned if you can't place it.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "We're missing the panel references on our rubbing labels. Look through the two lists in input.json and give me the links to put back.",
+      "verdict": "in-scope"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Check the panel catalogue in input.json for repeated combinations of transcription mark and line count. I want to review the entries that look like duplicates.",
+      "verdict": "different"
+    },
+    {
+      "text": "Could you count the rubbing sheets under each transcription mark? Keep uppercase T and lowercase t separate in the summary.",
+      "verdict": "different"
+    },
+    {
+      "text": "Give me the record IDs that are still marked unverified in input.json. I'm putting together a list for the catalogue editor.",
+      "verdict": "different"
+    },
+    {
+      "text": "Which transcription codes occur in both lists? I only need the common codes for the index, not a cross-reference between individual records.",
+      "verdict": "different"
+    },
+    {
+      "text": "Make a printable register of the rubbings sorted by sheet label, with the mark and line count as entered.",
+      "verdict": "different"
+    },
+    {
+      "text": "When would you take a rubbing of an inscription instead of just photographing it? Trying to explain why our catalogue has a separate rubbing register.",
+      "verdict": "different"
+    },
+    {
+      "text": "Show me the range of panel line counts in input.json, and the record labels at either end of that range.",
+      "verdict": "different"
+    },
+    {
+      "text": "Pull out just the catalogue records marked lowercase t. I want to check that section of the transcription index.",
+      "verdict": "different"
+    },
+    {
+      "text": "Does input.json repeat any sheet labels or any record labels within their respective lists? I'm checking for import problems.",
+      "verdict": "different"
+    },
+    {
+      "text": "Can you count the verified and unverified panels by transcription mark for a progress update? Use the catalogue entries, not the paper sheets.",
+      "verdict": "different"
+    },
+    {
+      "text": "I'd like the sheets grouped by how many lines they show. Could you format those groups as a checklist for scanning the rubbings?",
+      "verdict": "different"
+    },
+    {
+      "text": "Convert the catalogue half of input.json to CSV with all its original fields; I'm importing it into a spreadsheet for cleanup.",
+      "verdict": "different"
+    },
+    {
+      "text": "What's a sensible way to describe the difference between a sheet ID and a panel record ID in the glossary for this data?",
+      "verdict": "different"
+    },
+    {
+      "text": "Which mark has the most catalogue entries, regardless of verification status? I want to start our catalogue review there.",
+      "verdict": "different"
+    },
+    {
+      "text": "Pull up the raw details for RS-20 from the rubbing log. I need to see exactly what was transcribed on that card.",
+      "verdict": "different"
+    }
+  ]
+}

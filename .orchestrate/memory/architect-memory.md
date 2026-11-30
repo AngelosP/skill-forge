@@ -15,3 +15,10 @@
 ## Baselines
 
 ## Open proposals
+
+## Head-to-head module boundaries
+
+- `head-to-head/operator.mjs` realLaunch and `delivery/operator.mjs` collectDraft both derive the product root from their own module URL. The collector reads that root's `prompts/author.md` to validate recorded prompt bytes. Changing only cwd or only the executable cannot switch guidance correctly.
+- `head-to-head/operator-study.mjs` exports single-skill triggerArgs, triggerPreviewProblems and collectTrigger; its own seal/hostFacts and phase loop require the historical Claude host. `run-trigger.mjs` is a different, two-arm prototype (8+4 by default); its loadRequests accepts explicit counts.
+- `head-to-head/operator.mjs` collectExecution returns manifest.snapshotMatchesFrozen as a diagnostic; its row-level check compares the offered digest to the run manifest, not directly to the archive receipt. A caller requiring archive custody must check the frozen/snapshot link.
+- `head-to-head/operator-study.mjs` importClosure follows literal relative imports. The six computed tasks-study batch imports are included separately by taskModuleFiles(). The old manifest seals inputs, not subsequently generated draft bytes.

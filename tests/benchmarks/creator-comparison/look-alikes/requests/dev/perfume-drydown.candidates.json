@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Make me a drydown follow-up shortlist from input.json. I need the blotter to revisit for each blend that makes the cut and its settled reading.",
+    "I'm setting up a second sniff test. Use these first and later intensity readings to pick a sample to revisit for each scent worth checking again.",
+    "Which fragrance strips should I pull for a drydown retest? The readings are in input.json.",
+    "Go through this round of blotter results and give me a compact list of which blend and strip to follow up, with the dry intensity alongside.",
+    "Which sample tags should go back on the tray once the fragrances have settled? Use input.json to narrow it to the picks worth rechecking by scent.",
+    "Can you make a CSV for my next drydown evaluation? I want to see the selected blotter for each blend we should retest, not the full set of readings.",
+    "Use the opening and settled scores from input.json to pick which strips warrant a follow-up. Just give me the blend and strip IDs.",
+    "I'm culling the stack for a second smell. Tell me which card to put aside for each mix worth revisiting based on how it wore down.",
+    "Read input.json and pull together the handful of blotters I should smell again for the drydown check, with their last intensity scores.",
+    "The first round of scent testing is done. From these readings, choose the samples for a follow-up after the scents settle, by blend."
+  ],
+  "lookAlikes": [
+    "From input.json, calculate the average change from opening to dry for each blend. Use every measured strip; I'm comparing the blend averages.",
+    "Which blotters are marked as controls? Give me their IDs and blend names so I can label the reference tray.",
+    "Rank all the strips in input.json by opening intensity, strongest first. I want to see what hit hardest on application.",
+    "For every sample, what percentage of its opening reading was still there at drydown? Keep the full set so I can skim the readings myself.",
+    "Can you plot opening intensity against dry intensity from input.json, with one point per strip and controls marked in a different color?",
+    "What's the difference between drydown and sillage? Our blotter log has an intensity score after drying, and I'm not sure which term to use in the caption.",
+    "How many test strips were used for each blend in input.json? Count the references separately so I know how much paper we went through.",
+    "Show me how spread out the Violet Ink opening readings are compared with its settled readings. Use all the Violet Ink cards here.",
+    "I just need a new set of tray labels. Can you export every strip ID and its blend name from input.json, without the readings?",
+    "Did any Cardamom Mist strip smell just as strong after drying as it did at the start? Tell me which one and what was recorded.",
+    "Could you check for duplicate strip tags in these blotter records before I import them?",
+    "Give me a side-by-side table of the opening and dry readings on every Saffron Smoke strip, including its reference.",
+    "How should I explain the purpose of the control checkbox to someone recording these blotter readings for the first time?",
+    "What's the median dry intensity across all the strips in input.json? I want a baseline for my evaluation notes.",
+    "Group the strip IDs by their exact opening score. I'm checking whether our opening scale is getting used beyond the middle values."
+  ]
+}
