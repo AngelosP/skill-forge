@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "repository": {
+    "name": "AngelosP/skill-forge",
+    "default_branch": "main"
+  },
+  "documentation": {
+    "architecture": [
+      "docs/ARCHITECTURE.md",
+      "tools/copilot-skill-creator/docs/architecture.md",
+      "docs/decisions/"
+    ],
+    "conventions": [
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "docs/CONVENTIONS.md"
+    ],
+    "testing": [
+      "docs/RUN.md",
+      "tools/copilot-skill-creator/docs/development.md",
+      "tools/copilot-skill-creator/docs/evaluation-methodology.md",
+      "docs/BENCHMARKS.md"
+    ],
+    "operations": [
+      "docs/DEPLOY.md",
+      "tools/copilot-skill-creator/docs/windows.md"
+    ],
+    "security": [
+      "tools/copilot-skill-creator/docs/security.md"
+    ]
+  },
+  "toolchain": {
+    "required": [
+      "node",
+      "git",
+      "gh",
+      "npm"
+    ],
+    "optional": []
+  },
+  "specialists": {
+    "architect": {
+      "required_tools": []
+    },
+    "quality": {
+      "required_tools": [
+        "npm"
+      ]
+    },
+    "test": {
+      "required_tools": [
+        "npm"
+      ]
+    },
+    "security": {
+      "required_tools": []
+    }
+  },
+  "forbidden_commands": [],
+  "install_policy": "propose; npm only, run from tools/copilot-skill-creator against its checked-in package-lock.json (npm ci, as CI does with --ignore-scripts); the repository root has no package.json"
+}
