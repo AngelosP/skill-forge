@@ -94,7 +94,7 @@ The instructions given to each kind of model session are Markdown files in [prom
 
 The install skips scripts because the only dependency with one that runs on Windows is `koffi`, which only the SDK's in-process transport loads; skillforge always uses stdio. The actions are pinned by commit, and the job can only read the repository.
 
-The workflow passes [actionlint](https://github.com/rhysd/actionlint) 1.7.12. The same steps were run on Node 26 in a clean copy of the folder that held only files git does not ignore, and passed. **The workflow itself has not yet run on GitHub.**
+The workflow passes [actionlint](https://github.com/rhysd/actionlint) 1.7.12. The same steps were run on Node 26 in a clean copy of the folder that held only files git does not ignore, and passed. The workflow has since run on GitHub, and passed there.
 
 ## Making a release
 
@@ -139,4 +139,4 @@ What to know:
 - **Release verification.** The actual release tarball was extracted and its shrinkwrap matched the source `package-lock.json` byte-for-byte. Its ordinary global install also matched all 13 installed production dependencies and ran `--version`, but this is not proof of lock enforcement: the controlled test above distinguishes that. [release.test.ts](../tests/integration/release.test.ts) checks generation and cleanup, pack failure propagation, refusal to overwrite an existing shrinkwrap, stale dependency metadata and omission from the package's `files` list.
 - **What was tried.** The tarball was installed with Node 26 and `npm install --global --prefix` into a scratch folder. From a project outside the repository, `--version` worked through both the PowerShell and `cmd` shims, `validate`, `package`, `install` and `install --apply` exited 0, all 12 prompts loaded from the installed package, and `doctor` passed every check. `npm link` was not tried.
 
-Before a release, bump `version` in `package.json`, run `npm run check`, and update the verified pair in [compat.ts](../src/runtime/compat.ts) and [sdk-compatibility.md](sdk-compatibility.md) if the SDK changed.
+Before a release, set the new version in both `package.json` and `package-lock.json` (`npm version <x.y.z> --no-git-tag-version`; the release script refuses a mismatch), run `npm run check`, and update the verified pair in [compat.ts](../src/runtime/compat.ts) and [sdk-compatibility.md](sdk-compatibility.md) if the SDK changed.

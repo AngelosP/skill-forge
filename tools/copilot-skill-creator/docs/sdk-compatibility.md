@@ -507,7 +507,7 @@ The offline checks were run on Node 22.23.5 and 24.22.3 from the official Window
 
 ### 15.5 What M4 has not verified
 
-- **CI.** The [workflow](../../../.github/workflows/copilot-skill-creator.yml) passes actionlint, and its steps passed in a clean copy on Node 26, but it has not run on GitHub ([development.md](development.md#ci)).
+- **CI.** The [workflow](../../../.github/workflows/copilot-skill-creator.yml) passes actionlint, and its steps passed in a clean copy on Node 26. It has since run on GitHub and passed ([development.md](development.md#ci)).
 - **A release's dependencies.** Releases now ship `npm-shrinkwrap.json`, verified byte-for-byte against the source lockfile. A normal tarball install on npm 11.20.0 ignored a controlled transitive pin; extracting the archive, renaming the shrinkwrap to `package-lock.json` and running `npm ci --omit=dev --ignore-scripts` honored it. Other npm versions were not tested. See the verified installation procedure in [development.md](development.md#making-a-release).
 - **A live review.** See §15.3.
 - **The Agents window and the other skill folders.** See §15.1.
