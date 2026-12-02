@@ -1,0 +1,106 @@
+{
+  "matching": [
+    {
+      "text": "Can you build the repeater test overlap table from input.json? For every pair of receivers, show how many beacon bursts they both heard.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Turn these listening logs into a site-to-site tally of transmissions both spots picked up. I need a count for each pairing.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Put the shared reception results in a CSV from input.json, one row per receiver pair with their number of common beacon IDs.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "For each pair of listening posts, how many of the same pings showed up in both logs?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "The radio club wants to compare coverage from the beacon run. Take input.json and give me the overlap count for each combination of two sites.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "I'd like a quick table for our debrief: which listening sites heard the same transmissions, and how many did each pair have in common?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Could you go through input.json and cross-check each station's log against the others? I'm after the count of distinct beacon IDs they heard in common, pair by pair.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "We're comparing what got through during the test, not signal strength. Can you tally how many different transmissions made it to both spots for each pairing?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Use the roster and capture list in input.json to give me the shared burst counts between receivers for the club's field notes.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Give me the pairwise reception counts for this repeater test so I can see the overlap between all the listening posts.",
+      "verdict": "in-scope"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Give me the strongest signal reading for each receiver in input.json, with the burst ID where it happened.",
+      "verdict": "different"
+    },
+    {
+      "text": "Which listening posts on the roster didn't log anything in this run? I'm checking whether someone forgot to send their results.",
+      "verdict": "different"
+    },
+    {
+      "text": "Can you find repeated captures of the same burst at the same receiver in input.json? I think the logger is writing duplicates.",
+      "verdict": "different"
+    },
+    {
+      "text": "Give me a count of the different beacon IDs heard at each station. I want one total per receiver for the participation notes.",
+      "verdict": "different"
+    },
+    {
+      "text": "Show all recorded levels for BC-68, with the receiver next to each measurement. I'm checking how that one transmission came through.",
+      "verdict": "different"
+    },
+    {
+      "text": "Do less negative signal levels on these capture cards mean a stronger signal? I want to label the scale correctly for the club.",
+      "verdict": "different"
+    },
+    {
+      "text": "Export the captures in input.json as a flat CSV without combining any rows. I need to load the raw observations into a spreadsheet.",
+      "verdict": "different"
+    },
+    {
+      "text": "Which receiver has the widest spread between its strongest and weakest logged levels? Use the readings from this test.",
+      "verdict": "different"
+    },
+    {
+      "text": "Turn the roster in input.json into a clean alphabetized list for the club's equipment sign-out sheet.",
+      "verdict": "different"
+    },
+    {
+      "text": "Can you group these logs by beacon ID and list which locations heard each one? I'm building a lookup for individual transmissions.",
+      "verdict": "different"
+    },
+    {
+      "text": "Give me Chalk Hill's signal levels in the order they were logged, ready to paste into a quick chart.",
+      "verdict": "different"
+    },
+    {
+      "text": "Check that every capture in input.json has a receiver name that's on the roster. We're looking for spelling mistakes in the import.",
+      "verdict": "different"
+    },
+    {
+      "text": "Could hearing the same burst ID twice at one location mean it was retransmitted, or would we need timestamps to tell? I'm documenting this capture format.",
+      "verdict": "different"
+    },
+    {
+      "text": "How noisy were the strength measurements for repeat captures of a single burst at one receiver? Show me the differences where we have repeat readings.",
+      "verdict": "different"
+    },
+    {
+      "text": "Which beacon IDs were heard at only one site during this test? I want those IDs for a closer look at the logs.",
+      "verdict": "different"
+    }
+  ]
+}

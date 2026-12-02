@@ -1,0 +1,18 @@
+{
+  "positives": [
+    "Can you turn the handbell inspection in input.json into a repair queue? Put the most urgent work first and include the priority scores.",
+    "I've got a set of bells back from inspection. Which ones should I take to the bench, and in what order?",
+    "Decide what the restorer should work on first using the condition notes in input.json. Give me the full queue, not just the first job.",
+    "Make me a CSV for the handbell repair bench with the bell IDs and their priority points in work order."
+  ],
+  "nearMisses": [
+    "Which bell in input.json has the most side-to-side clapper movement? Give me the bell label and the measurement.",
+    "Pull out the bells with loose handles and list their notes. I'm counting replacement handles before I open the cases.",
+    "Sort the bells in input.json from lowest to highest pitch for a seating chart at rehearsal.",
+    "How many rim nicks are recorded across the entire set? I just need the total count for my condition log.",
+    "Turn these inspection cards into a printable handbell inventory with the original measurements on it.",
+    "How is side-to-side play normally measured on a handbell clapper? I need to know what the millimetres on our inspection cards represent.",
+    "Could you give me a histogram of the clapper play measurements in input.json? I want a count for each recorded millimetre value.",
+    "List just the bells with both a loose handle and a nicked rim so I know which damage photos need two captions."
+  ]
+}

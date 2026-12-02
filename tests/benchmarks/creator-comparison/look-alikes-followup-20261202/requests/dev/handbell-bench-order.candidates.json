@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Can you turn the handbell inspection in input.json into a repair queue? Put the most urgent work first and include the priority scores.",
+    "I've got a set of bells back from inspection. Which ones should I take to the bench, and in what order?",
+    "Decide what the restorer should work on first using the condition notes in input.json. Give me the full queue, not just the first job.",
+    "Make me a CSV for the handbell repair bench with the bell IDs and their priority points in work order.",
+    "I'm slotting these instruments into the shop's work list. Use the inspection log to tell me what needs attention and what to tackle first.",
+    "Rank the handbells that need repair from input.json and show the score beside each one so I can copy it onto the work ticket.",
+    "What's the bench order for these bells after inspection?",
+    "Work through the intake checks in input.json and put the instruments that need fixing in order of how soon I should get to them.",
+    "The choir dropped off its bells for service. Use these condition reports to give me a scored list of the ones I should work on, highest priority at the top.",
+    "I need to hand the next shift a prioritized list of this batch's repairs. Can you work that out from the checks in input.json?"
+  ],
+  "lookAlikes": [
+    "Which bell in input.json has the most side-to-side clapper movement? Give me the bell label and the measurement.",
+    "Pull out the bells with loose handles and list their notes. I'm counting replacement handles before I open the cases.",
+    "Sort the bells in input.json from lowest to highest pitch for a seating chart at rehearsal.",
+    "How many rim nicks are recorded across the entire set? I just need the total count for my condition log.",
+    "Turn these inspection cards into a printable handbell inventory with the original measurements on it.",
+    "How is side-to-side play normally measured on a handbell clapper? I need to know what the millimetres on our inspection cards represent.",
+    "Could you give me a histogram of the clapper play measurements in input.json? I want a count for each recorded millimetre value.",
+    "List just the bells with both a loose handle and a nicked rim so I know which damage photos need two captions.",
+    "Does input.json list any pitch twice? I'm checking the set against the choir's music.",
+    "What's the average number of rim nicks per bell, including the ones with a smooth rim?",
+    "For HB-69, give me a short sentence describing the actual condition notes for the intake record.",
+    "How many bells in these cards have no rim nicks? I'm marking which close-up photos of rims can be skipped.",
+    "What might a choir member notice while playing a bell with a loose handle? I want a plain-language explanation for that inspection checkbox.",
+    "Make me a label sheet from input.json with just bell ID and note. We don't need any workshop information on the cases.",
+    "Compare clapper movement between the bells with firm and loose handles using the readings in this batch. I want to see the two groups side by side."
+  ]
+}

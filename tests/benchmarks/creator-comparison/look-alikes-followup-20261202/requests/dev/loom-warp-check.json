@@ -1,0 +1,18 @@
+{
+  "positives": [
+    "Can you make the warp beam hold sheet from input.json? I need the beam codes and why each one is being held.",
+    "I'm about to dress the looms. Which beams on these inspection cards should I leave off, and what's wrong with each one?",
+    "Go through the cards in input.json and tell me which units to set aside before loading. Just the IDs for now.",
+    "Turn this batch of warp inspections into a CSV of the beams not cleared for mounting, with the reason for each."
+  ],
+  "nearMisses": [
+    "Which warp beam has the biggest left-to-right tension difference in input.json? Only compare beams where we measured both edges.",
+    "Pull the codes for beams marked frayed so I can find their inspection photos. I don't need the tension readings for that.",
+    "Give me the mean of the two edge readings for each beam in input.json. Leave the mean empty if either measurement is missing.",
+    "Can you count how many readings the crew entered for each side across these warp beam cards? I'm checking whether one side tends to get skipped.",
+    "Export all the beam cards in input.json as a plain CSV for my studio log, keeping the original readings and frayed flags.",
+    "Why would a weaver measure the two edges of the warp instead of taking one reading in the middle? That's how these cards are set up.",
+    "I'm making labels to put on the storage rack. Give me the beam codes from this batch alphabetized, without the inspection notes.",
+    "Which beams in input.json have identical left and right readings? List their codes and the value they share."
+  ]
+}

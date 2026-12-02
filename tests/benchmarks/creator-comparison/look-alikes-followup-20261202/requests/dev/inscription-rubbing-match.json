@@ -1,0 +1,18 @@
+{
+  "positives": [
+    "Can you match the rubbing sheets in input.json to their panel catalogue records? Give me the record ID to put on each sheet.",
+    "The paper copies have lost their inventory references. Use these two lists to work out which original each copy came from.",
+    "I'm relabeling a stack of inscription rubbings. Could you give me a sheet-to-catalogue crosswalk from input.json, including the sheets we still can't place?",
+    "Which catalogue entry goes with each of these rubbings?"
+  ],
+  "nearMisses": [
+    "Check the panel catalogue in input.json for repeated combinations of transcription mark and line count. I want to review the entries that look like duplicates.",
+    "Could you count the rubbing sheets under each transcription mark? Keep uppercase T and lowercase t separate in the summary.",
+    "Give me the record IDs that are still marked unverified in input.json. I'm putting together a list for the catalogue editor.",
+    "Which transcription codes occur in both lists? I only need the common codes for the index, not a cross-reference between individual records.",
+    "Make a printable register of the rubbings sorted by sheet label, with the mark and line count as entered.",
+    "When would you take a rubbing of an inscription instead of just photographing it? Trying to explain why our catalogue has a separate rubbing register.",
+    "Show me the range of panel line counts in input.json, and the record labels at either end of that range.",
+    "Pull out just the catalogue records marked lowercase t. I want to check that section of the transcription index."
+  ]
+}
