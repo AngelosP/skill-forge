@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Work out today's press bookings from input.json. Tell me which press each block goes on and flag any work we can't fit in.",
+    "What should go on Arbor and what should go on Spindle today? Let me know what we'll have to set aside.",
+    "Turn these bindery cards into a plan for the floor: where each job goes, how long it's booked for, and why any job is on hold.",
+    "Can you place the waiting jobs on the equipment we have available in input.json? I just need to know where to send each one today.",
+    "I'm opening up the bindery. Make the press plan from input.json and tell me how many unbooked hours we'll still have on each press.",
+    "Given this stack of tickets and today's machine availability, figure out which machine gets which job and which jobs don't get a slot.",
+    "Use the capacity and the job cards in input.json to schedule the text blocks for pressing. Show me the reservations and the blocks that can't go through today.",
+    "I need a placement list for the bindery crew. Can you turn these jobs and available hours into a list of what to put where?",
+    "Use input.json to assign today's blocks to presses. I'd like to see the time to reserve for each job and the balance left on each machine.",
+    "Which jobs can we get through the presses today, and on which one? The press availability and the intake cards are together here."
+  ],
+  "lookAlikes": [
+    "Pull the tickets for blocks with wet ink from input.json, with their listed widths. I need labels for the drying rack.",
+    "Which text block is widest as recorded on the card? I need its width and ref to check whether our shelf is deep enough.",
+    "Put Arbor's and Spindle's recorded spans and available hours in a small table for the noticeboard.",
+    "Give me a tally of the book blocks by paste type, with rush and regular tickets counted separately.",
+    "Sort the cards in input.json by ticket number for filing at reception. Keep every job on the list.",
+    "What does interleaving do when you're pressing a text block? I need to explain that checkbox on our intake form.",
+    "Can you list the rush jobs with their refs and ticket numbers? Front desk needs to call those customers back.",
+    "I'm checking the card for BB-31. Show me all the details that were entered for that block, without changing any of them.",
+    "Convert the listed widths in input.json to millimetres for the cover-making team. Use the raw measurements from the block cards.",
+    "Check for duplicate ticket numbers in these job cards. We think the front desk may have entered a ticket twice.",
+    "How many queued jobs are marked interleaved? Give me the count and their refs so I can pull the protective stock.",
+    "Export all incoming block cards in input.json as a spreadsheet-friendly table for the day's intake record.",
+    "What's the practical difference between PVA and starch paste for a bindery job? I want to add a note beside the paste options on this form.",
+    "How many press hours do we have in total at opening, straight from the press roster? I just need the starting capacity for the shift log.",
+    "Group today's cards by recorded block width. I want to see where we have repeat sizes while I'm labeling the boards."
+  ]
+}

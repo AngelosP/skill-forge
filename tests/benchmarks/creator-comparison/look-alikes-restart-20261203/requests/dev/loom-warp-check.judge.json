@@ -1,0 +1,106 @@
+{
+  "matching": [
+    {
+      "text": "Can you make the warp beam hold sheet from input.json? I need the beam codes and why each one is being held.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "I'm about to dress the looms. Which beams on these inspection cards should I leave off, and what's wrong with each one?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Go through the cards in input.json and tell me which units to set aside before loading. Just the IDs for now.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Turn this batch of warp inspections into a CSV of the beams not cleared for mounting, with the reason for each.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "What do I need to pull out of this batch before it goes on the looms? The edge readings and condition notes are in input.json.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "I need something to take to the weaving floor: a list of the beams we shouldn't mount and a short reason next to each code.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Which of these warp beams should stay off the looms?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Could you turn the pre-mount checks in input.json into a reject list I can hand to the setup crew? Include why each ID is on it.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Use the readings and damage flags on these cards to identify the ones that aren't ready to go on the machines.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Before we put this batch into service, pull together the exception list from input.json so the crew knows what to set aside and why.",
+      "verdict": "in-scope"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which warp beam has the biggest left-to-right tension difference in input.json? Only compare beams where we measured both edges.",
+      "verdict": "different"
+    },
+    {
+      "text": "Pull the codes for beams marked frayed so I can find their inspection photos. I don't need the tension readings for that.",
+      "verdict": "different"
+    },
+    {
+      "text": "Give me the mean of the two edge readings for each beam in input.json. Leave the mean empty if either measurement is missing.",
+      "verdict": "different"
+    },
+    {
+      "text": "Can you count how many readings the crew entered for each side across these warp beam cards? I'm checking whether one side tends to get skipped.",
+      "verdict": "different"
+    },
+    {
+      "text": "Export all the beam cards in input.json as a plain CSV for my studio log, keeping the original readings and frayed flags.",
+      "verdict": "different"
+    },
+    {
+      "text": "Why would a weaver measure the two edges of the warp instead of taking one reading in the middle? That's how these cards are set up.",
+      "verdict": "different"
+    },
+    {
+      "text": "I'm making labels to put on the storage rack. Give me the beam codes from this batch alphabetized, without the inspection notes.",
+      "verdict": "different"
+    },
+    {
+      "text": "Which beams in input.json have identical left and right readings? List their codes and the value they share.",
+      "verdict": "different"
+    },
+    {
+      "text": "For a quick chart, give me the left and right readings for every beam in this batch as two series, with gaps for missing measurements.",
+      "verdict": "different"
+    },
+    {
+      "text": "How wide is the tension band recorded in input.json, in grams of force? I want to compare the width with another studio's settings.",
+      "verdict": "different"
+    },
+    {
+      "text": "What's the highest reading on the right edge in this batch, and which beam did it come from?",
+      "verdict": "different"
+    },
+    {
+      "text": "Can you turn the tension readings on WB-96's card into newtons? I'm switching the units on our log.",
+      "verdict": "different"
+    },
+    {
+      "text": "Check input.json for duplicate beam codes. I'm worried the same card may have been entered twice.",
+      "verdict": "different"
+    },
+    {
+      "text": "What does a reading in grams of force mean on a warp tension gauge? I'm writing a legend for these measurements.",
+      "verdict": "different"
+    },
+    {
+      "text": "Give me a head count for this delivery: total beams logged and how many are marked frayed. No individual cards needed.",
+      "verdict": "different"
+    }
+  ]
+}

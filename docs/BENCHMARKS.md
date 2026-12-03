@@ -19,7 +19,7 @@ Skillforge is judged by how its skills work in GitHub Copilot. Why: [decision 00
 | 2026-11-22 | [Description-rule trigger study](#description-rule-trigger-study) | Does a new description rule help Claude Code load skills? | No. The rule was not adopted. |
 | 2026-11-23 | [**Head-to-head in Copilot**](#head-to-head-in-copilot) | Skillforge vs Anthropic first drafts, both used in Copilot | **Not worse.** Passed the recall and correctness guards, with cheaper drafts. Fewer false triggers was not shown. |
 | 2026-11-29 | [Description guidance pilot](#description-guidance-pilot) | Does tighter description guidance cut false triggers? | Exploratory. Look-alike triggers fell from 1/18 to 0/18. |
-| 2026-12-02 | [Look-alike follow-up harness](#look-alike-follow-up-harness) | Is the fresh final-stage harness ready for a later sealed run? | Offline implementation only. No sessions or study results. |
+| 2026-12-02 | [Look-alike follow-up harness](#look-alike-follow-up-harness) | Is the fresh final-stage harness ready for a later sealed run? | Sealed, but its first paid development run stopped on a record-name mismatch. Halted and restarted as `look-alikes-restart-20261203`. No results yet. |
 
 **Takeaway:** in Copilot, Skillforge's first drafts hold their own against Anthropic's skill-creator. They load for the right requests just as often, give correct answers nearly as often (91/96 against 95/96), and cost less to write. They are not yet better. Skillforge's skills loaded slightly more often for look-alike requests (13.6% against 11.9%), though the difference is within noise; that is the gap to close.
 
@@ -189,7 +189,9 @@ This is directional evidence only. The result is recorded in the message of comm
 
 ### Look-alike follow-up harness
 
-The abandoned `look-alikes` attempt remains unchanged. The separate [`look-alikes-followup-20261202` harness](../tests/benchmarks/creator-comparison/look-alikes-followup-20261202/protocol.md) is complete, including packet selection, with a distinct study ID and private request/worktree paths. Final request and packet locations require private directory/file permissions or ACLs; insecure existing paths are refused, and failure/stop/result records redact private request paths. Work so far has been limited to offline preparation and testing: no fresh seal, AI or paid study sessions, or results exist.
+The abandoned `look-alikes` attempt remains unchanged. The separate [`look-alikes-followup-20261202` study](../tests/benchmarks/creator-comparison/look-alikes-followup-20261202/protocol.md) was sealed, but its first paid development run stopped for good after $0.979537 (about $0.98) of settled charges, when 3 of its 8 development tasks had finished. The pinned Skillforge tool shortens record-folder names to 24 characters, while the pinned draft collector expects the full task ID, so no draft of the 25-character task `inscription-rubbing-match` could be collected. The restart was decided without inspecting any outcome of that run. That study is halted and unchanged.
+
+The [`look-alikes-restart-20261203` study](../tests/benchmarks/creator-comparison/look-alikes-restart-20261203/protocol.md) replaces it. It renames that one task to `rubbing-catalogue-match`, its seals and sealed opens refuse any task ID the tool would shorten, and its holdout seal refuses final requests that differ from the earlier study's; arms, pins, seeds, requests and rules are otherwise unchanged. The renamed task keeps byte-identical fixtures and answer keys, but its seeded position, starting arm and request order now follow from its new ID. Final request and packet locations require private directory/file permissions or ACLs; insecure existing paths are refused, and failure/stop/result records redact private request paths. The stopped run's spend and partial results will be reported separately, never pooled. No study results exist yet.
 
 ## Earlier studies
 

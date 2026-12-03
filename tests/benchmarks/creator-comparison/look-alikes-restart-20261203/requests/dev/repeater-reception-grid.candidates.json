@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Can you build the repeater test overlap table from input.json? For every pair of receivers, show how many beacon bursts they both heard.",
+    "Turn these listening logs into a site-to-site tally of transmissions both spots picked up. I need a count for each pairing.",
+    "Put the shared reception results in a CSV from input.json, one row per receiver pair with their number of common beacon IDs.",
+    "For each pair of listening posts, how many of the same pings showed up in both logs?",
+    "The radio club wants to compare coverage from the beacon run. Take input.json and give me the overlap count for each combination of two sites.",
+    "I'd like a quick table for our debrief: which listening sites heard the same transmissions, and how many did each pair have in common?",
+    "Could you go through input.json and cross-check each station's log against the others? I'm after the count of distinct beacon IDs they heard in common, pair by pair.",
+    "We're comparing what got through during the test, not signal strength. Can you tally how many different transmissions made it to both spots for each pairing?",
+    "Use the roster and capture list in input.json to give me the shared burst counts between receivers for the club's field notes.",
+    "Give me the pairwise reception counts for this repeater test so I can see the overlap between all the listening posts."
+  ],
+  "lookAlikes": [
+    "Give me the strongest signal reading for each receiver in input.json, with the burst ID where it happened.",
+    "Which listening posts on the roster didn't log anything in this run? I'm checking whether someone forgot to send their results.",
+    "Can you find repeated captures of the same burst at the same receiver in input.json? I think the logger is writing duplicates.",
+    "Give me a count of the different beacon IDs heard at each station. I want one total per receiver for the participation notes.",
+    "Show all recorded levels for BC-68, with the receiver next to each measurement. I'm checking how that one transmission came through.",
+    "Do less negative signal levels on these capture cards mean a stronger signal? I want to label the scale correctly for the club.",
+    "Export the captures in input.json as a flat CSV without combining any rows. I need to load the raw observations into a spreadsheet.",
+    "Which receiver has the widest spread between its strongest and weakest logged levels? Use the readings from this test.",
+    "Turn the roster in input.json into a clean alphabetized list for the club's equipment sign-out sheet.",
+    "Can you group these logs by beacon ID and list which locations heard each one? I'm building a lookup for individual transmissions.",
+    "Give me Chalk Hill's signal levels in the order they were logged, ready to paste into a quick chart.",
+    "Check that every capture in input.json has a receiver name that's on the roster. We're looking for spelling mistakes in the import.",
+    "Could hearing the same burst ID twice at one location mean it was retransmitted, or would we need timestamps to tell? I'm documenting this capture format.",
+    "How noisy were the strength measurements for repeat captures of a single burst at one receiver? Show me the differences where we have repeat readings.",
+    "Which beacon IDs were heard at only one site during this test? I want those IDs for a closer look at the logs."
+  ]
+}
