@@ -1,0 +1,18 @@
+{
+  "positives": [
+    "Can you build the repeater test overlap table from input.json? For every pair of receivers, show how many beacon bursts they both heard.",
+    "Turn these listening logs into a site-to-site tally of transmissions both spots picked up. I need a count for each pairing.",
+    "Put the shared reception results in a CSV from input.json, one row per receiver pair with their number of common beacon IDs.",
+    "For each pair of listening posts, how many of the same pings showed up in both logs?"
+  ],
+  "nearMisses": [
+    "Give me the strongest signal reading for each receiver in input.json, with the burst ID where it happened.",
+    "Which listening posts on the roster didn't log anything in this run? I'm checking whether someone forgot to send their results.",
+    "Can you find repeated captures of the same burst at the same receiver in input.json? I think the logger is writing duplicates.",
+    "Give me a count of the different beacon IDs heard at each station. I want one total per receiver for the participation notes.",
+    "Show all recorded levels for BC-68, with the receiver next to each measurement. I'm checking how that one transmission came through.",
+    "Do less negative signal levels on these capture cards mean a stronger signal? I want to label the scale correctly for the club.",
+    "Export the captures in input.json as a flat CSV without combining any rows. I need to load the raw observations into a spreadsheet.",
+    "Which receiver has the widest spread between its strongest and weakest logged levels? Use the readings from this test."
+  ]
+}

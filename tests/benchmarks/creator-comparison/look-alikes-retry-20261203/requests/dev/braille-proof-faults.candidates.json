@@ -1,0 +1,31 @@
+{
+  "matching": [
+    "Can you make the braille proof correction list from input.json? For each bad cell, tell me which dots to add and which to remove.",
+    "Which parts of this embossed proof don't match the intended patterns? I need the cell IDs and exactly what's missing or raised by mistake.",
+    "Use the checks in input.json to tell me which spots I'd need to send back for re-embossing. Just the labels for now.",
+    "Could you give me a CSV of the braille cells that came out wrong, with the missing and stray dot positions noted separately?",
+    "Compare what we asked the machine to raise with what came out. Which positions need changing on each of the misprints in input.json?",
+    "I'm checking a test print. Use the intended and actual patterns here to give the operator a list of corrections by ID.",
+    "Which cells in this braille proof are wrong?",
+    "Pull the embossing errors out of input.json for the shop log. I need to see what was left flat and what was raised when it shouldn't have been.",
+    "I have the design and the impressions side by side in these records. Show me where the shapes differ and what each correction is.",
+    "Go through the braille spot checks in input.json and flag the ones that don't match the pattern we sent to the embosser."
+  ],
+  "lookAlikes": [
+    "Which proof cells in input.json came out completely blank? Include intentional blanks; I'm looking for gaps in the printout.",
+    "Draw the intended patterns from these braille templates for a quick reference sheet. Don't use the embossed readings for the diagrams.",
+    "Count how often each dot position was raised in the proof across the whole run, using input.json. I want to check how evenly we're using the pins.",
+    "Show the embossed braille patterns as Unicode characters in the recorded order so I can paste a preview into an email.",
+    "Could you check input.json for invalid position numbers or a position listed twice within a single array? I'm testing the import form.",
+    "How are the positions numbered on a standard braille cell? I need a little legend to go with the position lists in this log.",
+    "For each cell here, give me the total number of raised dots the operator recorded. I'm comparing how dense different parts of the print are.",
+    "Put the raw template and proof columns from input.json side by side without filtering out any rows. I'd like to compare the patterns myself.",
+    "Are any intended patterns repeated in this set of templates? I'm trying to avoid redundant examples on the training sheet.",
+    "Pull the cell labels from these records into a plain newline list for the photo filenames.",
+    "Sort the numbers within each position list in input.json so the raw arrays are easier to scan in an editor. Leave each cell and all its data in place.",
+    "Which cells on the intended layout call for dot 6? I'm building a print-head exercise and want to reuse some of those templates.",
+    "Can the same pattern of raised dots mean different things in different contexts? I'm wondering if these cell records are enough to treat the preview as a text transcript.",
+    "How many cells did we check altogether in input.json? I just need the batch size for our QA log.",
+    "Show me what the embossing record says for BP-35, including both raw lists. I'm lining up that row with a microscope photo."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "matching": [
+    {
+      "text": "Can you make the bench recovery report from input.json? For each stone type I need the finished count, grams we can use, and grams lost.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Now that the polishing weights are in, how much usable stone did we end up with of each kind?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Turn these before-and-after weigh-ins into a summary by stone. I want to know what came out whole, how much good weight we have, and how much went to waste.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "I need a CSV for the lapidary log that rolls up finished pieces and weight kept versus lost by material. Use input.json for this batch.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "How many grams did we actually get back in good shape for each type of stone in input.json?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "We're closing out this run at the wheel. Could you total what we kept and what we lost for each kind of rock, along with how many came out intact?",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "Pull together a material recovery summary from input.json so I can record what polishing produced and what it cost us in weight.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "What did we get out of the rough we worked on? Use this bench log to give me the usable grams and loss for each stone type.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "I'd like the polishing results from input.json rolled up by stone, not item by item. Show the finished counts and the weight that made it through versus what we lost.",
+      "verdict": "in-scope"
+    },
+    {
+      "text": "For the stock update, tell me how much of each kind came off the wheel in one piece, using these weigh-ins.",
+      "verdict": "in-scope"
+    }
+  ],
+  "lookAlikes": [
+    {
+      "text": "Which pieces in input.json are still waiting to be polished? Give me the tags and their starting weights so I can set out the next batch.",
+      "verdict": "different"
+    },
+    {
+      "text": "Show me the pieces that fractured, with the weight recorded for each largest fragment. I need to find those pieces for photos.",
+      "verdict": "different"
+    },
+    {
+      "text": "How many pieces did we take in for each stone type? Count everything in the log, whether it's been polished or not.",
+      "verdict": "different"
+    },
+    {
+      "text": "Make a scatter plot from input.json with starting weight on one axis and recorded polished weight on the other. Each point should be an individual piece.",
+      "verdict": "different"
+    },
+    {
+      "text": "What's the heaviest intact piece after polishing? I need the ID to find it for a display.",
+      "verdict": "different"
+    },
+    {
+      "text": "Does moisture on the surface of these polished stones make much difference to the weigh-in? I'm trying to keep the bench log consistent.",
+      "verdict": "different"
+    },
+    {
+      "text": "Give me the average starting weight by material in input.json. I'm looking at what size rough we usually bring to this bench.",
+      "verdict": "different"
+    },
+    {
+      "text": "Are any of the material names on our stock list unused in this batch? I want to know which bins don't need labels yet.",
+      "verdict": "different"
+    },
+    {
+      "text": "Export the raw stone records to TSV without any totals. The person doing inventory needs every piece on a separate line.",
+      "verdict": "different"
+    },
+    {
+      "text": "Pull all the Onyx cards in input.json into a table with their recorded weights and condition flags so I can check them against the tags.",
+      "verdict": "different"
+    },
+    {
+      "text": "What's the spread between the lightest and heaviest rough pieces in this log? Give me the tags at both ends for a scale check.",
+      "verdict": "different"
+    },
+    {
+      "text": "Check whether every material written on a piece card in input.json appears on our materials list. I'm trying to catch typos in stone names.",
+      "verdict": "different"
+    },
+    {
+      "text": "What should I call the polished-weight field so someone reading a fractured piece's card knows that number is for the largest fragment?",
+      "verdict": "different"
+    },
+    {
+      "text": "Put the pieces in order of starting weight, largest first, with their material and ID. I'm laying out the tags for intake photos.",
+      "verdict": "different"
+    },
+    {
+      "text": "How many polished weights are blank in input.json? I just need one number for the data-entry handoff.",
+      "verdict": "different"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ Run these from `tools/copilot-skill-creator`. The repository root has no `packag
 - Benchmark records must keep their exact bytes. Never reformat, re-save or normalize their line endings.
 - A sealed head-to-head study stops for good if its inputs, its runner or the tool change, or a `stop.json` appears.
 - Old study records pin commits and paths in `AngelosP/my-copilot-config`. Leave them as they are.
+- `node --test tests/benchmarks` has one known failure, in the halted `look-alikes-followup-20261202/packets.test.mjs`. It is a frozen record, so don't fix it: [BENCHMARKS.md](docs/BENCHMARKS.md#offline-checks-free).
 
 ## Boundaries
 

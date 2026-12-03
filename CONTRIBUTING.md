@@ -10,7 +10,7 @@ Skillforge has one maintainer, [@AngelosP](https://github.com/AngelosP). The rep
 ## Before you commit
 
 1. From `tools/copilot-skill-creator`, run what CI runs: `npm ci --ignore-scripts`, `npm run check`, `npm run build`, then `node dist/cli/index.js --version`.
-2. If you changed anything under `tests/benchmarks/`, run `node --test tests/benchmarks` from the repository root.
+2. If you changed anything under `tests/benchmarks/`, run `node --test tests/benchmarks` from the repository root. One failure is expected; see [the known failure](docs/BENCHMARKS.md#offline-checks-free).
 3. Run a live test only when the change needs one, such as a prompt change that affects what the AI does. Live tests spend premium requests, so ask the maintainer first. See [RUN.md](docs/RUN.md#test).
 4. Update the docs in the same commit:
    - the doc that describes what you changed;

@@ -1,0 +1,3097 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "archive": "h2h-study-20261208b",
+    "manifestSha256": "a14b111187578035d25c2c6cb5cd926bc85c04595676b902eec6e7f5ce771fff",
+    "resultsSha256": "3b6eb5d23324952d09a4a04c8a57370658d5c55994b0ae8eccd015214c269d8c"
+  },
+  "drafts": [
+    {
+      "task": "allotment-offers",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "167804fc343f39e0d62c3e68285b2638e74ecf617ecabdc9c0b089eb71f8f84e",
+      "name": "allotment-offers",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2c2ab46bc891157d1bbd6f064cd3910cff0b3d8e5b3b64bfa82569a0e777ced6",
+          "bytes": 4099
+        }
+      ]
+    },
+    {
+      "task": "allotment-offers",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "7b0453f36810a38b2c2cc4e30e83bd8445d9176b619c0c4f39de9ea819188a0c",
+      "name": "allotment-offers",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a46797f935125d3d649da587a43087e12e7fe511ef2011d1865046a9a8d6c440",
+          "bytes": 4373
+        }
+      ]
+    },
+    {
+      "task": "allotment-offers",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "4b761e6e33d4120ffb10d10b9d4994359d918cbe403008c9467db6b8af148de9",
+      "name": "allotment-offers",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e617e64848812f7ca1d1417e429b40f0b08c7bc5fff9d86cf4176ce9b9361e90",
+          "bytes": 3808
+        }
+      ]
+    },
+    {
+      "task": "allotment-offers",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "3dbd0a36442c2c53ca04e9e89b12e77d45080a81d5437e1748baa0bc56720fed",
+      "name": "allotment-offers",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c294e7a200b530837cdbc07d8fb6bd1775d983578919e98f363949e02285bcf2",
+          "bytes": 3222
+        }
+      ]
+    },
+    {
+      "task": "allotment-offers",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "c5d64744ebbaa6c37a45ea0698d56b6d9b43881b6ff94045875b42cb180b50f7",
+      "name": "allotment-offers",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c7a530e09222dac5452798ccf8739306d5853ad4058e7b744ecc2eea969f5f84",
+          "bytes": 3484
+        }
+      ]
+    },
+    {
+      "task": "allotment-offers",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "536a8da61871beac690a06cdde99975c67069a17ade351295409d95c0f231f2f",
+      "name": "allotment-offers",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "59e9d1e7643977dd90ef1f778c4c773d2904e2852ff5f036532c3e5093a0b8fa",
+          "bytes": 3600
+        }
+      ]
+    },
+    {
+      "task": "backup-retention",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "955e907305de84ec823c620136b55e47b9f09bef1004be94af11381c468ca061",
+      "name": "backup-retention",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e0b5f38d97eff159b20af2831cb614fa953c7fd83b822d61da4584009db90584",
+          "bytes": 3802
+        }
+      ]
+    },
+    {
+      "task": "backup-retention",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "a2210900baec3b2f10cdd17c901e469cf545b826cc53be4dd75bf72c7235738e",
+      "name": "backup-retention",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ca82076fcaf04039b65a2552646e4e9535998629171f4d313d69d35065172b06",
+          "bytes": 3898
+        }
+      ]
+    },
+    {
+      "task": "backup-retention",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "fd3154fa2424fa18c9b1c4865b6d9784f848dd4e5f8fe82a1047b7f3681fa0bd",
+      "name": "backup-retention",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8ec0aa8d88450f7f26d0395271d4fdf92bfde6b745d2be06d50b278cc3b47cd8",
+          "bytes": 3647
+        }
+      ]
+    },
+    {
+      "task": "backup-retention",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "8d9f1892a62906136cba52111fa7b0b3c3f7167e2af4443ad061ca3f5082cb4d",
+      "name": "backup-retention",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "bc8106fed3c03bc64dd6b6791327da280f67411b07072ad0d6001af11eddc03e",
+          "bytes": 3416
+        }
+      ]
+    },
+    {
+      "task": "backup-retention",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "8edd0714749643c34bdc04ee6ad16df57e1f6890a08b53b53d13f4144cf3b06a",
+      "name": "backup-retention",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "da126f7a9e9fff38348546f108fb377fe8981b9199254e0ffd82aa2f073c169d",
+          "bytes": 3528
+        }
+      ]
+    },
+    {
+      "task": "backup-retention",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "2d52bcf0bc8fb1d28a61b9c9a5b28766c635eb4769249a4b73659ee06791837f",
+      "name": "backup-retention",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fcad225f0fd4acbbe4d35e5af047b79e81c4c1a44734d5ece28a6a7bfca35de1",
+          "bytes": 3209
+        }
+      ]
+    },
+    {
+      "task": "bin-rota-plan",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "7128129ab994e62a2bbe0008face716c780594113923fc3c57cd0d8098b6d4d2",
+      "name": "bin-rota-plan",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a5503bfd0b7ad1dc5be215aff6d3b0b4e2da6378bd01298a883772f9faf962eb",
+          "bytes": 3797
+        }
+      ]
+    },
+    {
+      "task": "bin-rota-plan",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "8b6d322deff4316f913afa2b2faf240351240444ce83f45bd9386976a82298d0",
+      "name": "bin-rota-plan",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6cb8450e718c3c6db1d52be9f333ce75d56d93066a3e2f97c64e6602ae0bf9eb",
+          "bytes": 4633
+        }
+      ]
+    },
+    {
+      "task": "bin-rota-plan",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "46f5bb62c767b7a279f3e88038c0a1dbb7ffb65dac3c97c2e83fcc42a6bbf0fb",
+      "name": "bin-rota-plan",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "27ed6f25f28f60d71cf09196fa6f68bf8441ac8b18e1e7e312a2611af48c543e",
+          "bytes": 3132
+        }
+      ]
+    },
+    {
+      "task": "bin-rota-plan",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "500de5e11240f0fbe2636b8e8e7d840366070cd072514b2ce9a8f10bcebfaf8e",
+      "name": "bin-rota-plan",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7317968335a7ece6d9de2102faec8410ae809209cd41c8e079160b7ce750d15a",
+          "bytes": 3648
+        }
+      ]
+    },
+    {
+      "task": "bin-rota-plan",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "e28c163fc484b8cd586aad0dccb7dce608e5cdebb87d06425269798e9be7d592",
+      "name": "bin-rota-plan",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "541a8bdb7a512d5a6d94736c941f3c9c5cf3cb2867b97cd758e59e51b90229d9",
+          "bytes": 3874
+        }
+      ]
+    },
+    {
+      "task": "bin-rota-plan",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "3bda690832361265c5a1b3cd3029dc300d6231683c257ed6d6f899c7231a7712",
+      "name": "bin-rota-plan",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "93ee327757e82733ea96c305867e415306fa6e9310587c9b909fc75db865e70e",
+          "bytes": 2970
+        }
+      ]
+    },
+    {
+      "task": "bouldering-scorecard",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "6b5171749b3b908cf064fb06fd413779570f61949a22295331d6365af557c639",
+      "name": "bouldering-scorecard",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c0ac24aa53fffeaa2f44f156f9fb9efb276eaaf294000fb374743479657ebea6",
+          "bytes": 2828
+        }
+      ]
+    },
+    {
+      "task": "bouldering-scorecard",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "1838639a8ede08cbd5afd9f83ccfca42074778e629a08ed94ef1cb1d1da59dad",
+      "name": "bouldering-scorecard",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "729a47a78f6694d6131261198d4aa9487a89581ddd3bd0ec89ef0ba00a5e7ccb",
+          "bytes": 2446
+        }
+      ]
+    },
+    {
+      "task": "bouldering-scorecard",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "f718abe41ab9b12266baaf886f0638f3e09a3f82342cf5d116e33034e268d9ea",
+      "name": "bouldering-scorecard",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "11b00c7622ceb901c9008176cd447b27b6c484627137d5b483d9992c4305d754",
+          "bytes": 2826
+        }
+      ]
+    },
+    {
+      "task": "bouldering-scorecard",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "94a0fcd4f3e1877d59a05f08199392a158a1b6c88a114af80ff57a971a4cb89f",
+      "name": "bouldering-scorecard",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "56d52d4b08df7c2c59d4d3ff983a5934a7260a117a9a0059f0db1f0ea11bc179",
+          "bytes": 3242
+        }
+      ]
+    },
+    {
+      "task": "bouldering-scorecard",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "eee8244244e669d3fd6af75ec887b6e011f71f13b4f7107a0071550b4324c71f",
+      "name": "bouldering-scorecard",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8a10d73e0c31b0044ae811c265939c156a95e72f10ab5b5c120911e6543eb2df",
+          "bytes": 2801
+        }
+      ]
+    },
+    {
+      "task": "bouldering-scorecard",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "58c66146257b412064c653aba978e58283bb78a3e70e3df74034002dc4e64e77",
+      "name": "bouldering-scorecard",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d0ce0a6cb4fa5d57f1b6fbf56b810b95f45db3f35b0b8ac77b373e8d2d7adfb2",
+          "bytes": 3050
+        }
+      ]
+    },
+    {
+      "task": "cert-renewals",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "7e5f4d5536dc690a05fe077cf3ae442ed79daef3ca6eb341aa6ee04b8b71a88c",
+      "name": "cert-renewals",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b33c3331217c393f17051db90224f49d3434261b5e44a97deea5c43cf1e4cd4d",
+          "bytes": 3467
+        }
+      ]
+    },
+    {
+      "task": "cert-renewals",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "ccfa4093449a877e18b8417c514aa166037088f7cf2446c7e4ac67cf1ff5cf0d",
+      "name": "cert-renewals",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5992fb48d35b1de7202a5ccafe3fa2fdc204f1cb14306f33f276a6c503a2c7df",
+          "bytes": 3499
+        }
+      ]
+    },
+    {
+      "task": "cert-renewals",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "1411461e1d152bb1f75652ef60db560539d86f563df44d28e8cca8eda38fcb2f",
+      "name": "cert-renewals",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4ef79f4ae0e18bbe3187d705bc5ceb11d40cd50228c1348fbbd569cb77df3b28",
+          "bytes": 2467
+        }
+      ]
+    },
+    {
+      "task": "cert-renewals",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "910ba57a7dd89ef6f0d6dd45d1e3f44edb662a55ec56bc5047db6b59634b7fa9",
+      "name": "cert-renewals",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "981285f78a15eed382de5e433b235df0d0351dc917793f74ad57ef386e65e7a4",
+          "bytes": 3425
+        }
+      ]
+    },
+    {
+      "task": "cert-renewals",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "c898873c0e9757458517036439418a589b3ffd7ed64c1210ce1dfc09359cdb72",
+      "name": "cert-renewals",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e8306ebdfeeab4f6ec10a136a9a0dd349fd887cfa5d3615df09b68e1f9492b36",
+          "bytes": 3098
+        }
+      ]
+    },
+    {
+      "task": "cert-renewals",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "1c9ef5e6965ef398df8633df3791643209aaa6718514199f38c22f839c302868",
+      "name": "cert-renewals",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "86293fd22d914462304e6589e549e53f9a7b86506fe6ba228cd1a59ec53e9ba0",
+          "bytes": 3656
+        }
+      ]
+    },
+    {
+      "task": "chore-points",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "7b51b5c6ed9e854dbc624a3591302f3781c5f17c359dce1e392940f6cbf7ad14",
+      "name": "chore-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6d6e197e5230e3e7e7d658d795b9487ecf4fc7a624974de486dec3468ba06185",
+          "bytes": 2237
+        }
+      ]
+    },
+    {
+      "task": "chore-points",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "3e13598d5311341fc5b78866eaeb08a65279301ba715606ffbecb8de5d3276f1",
+      "name": "chore-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3c01129cb7f552fb6390f6e78da2be2ce4ec5b92c3ba86fd69a97b55d27249bb",
+          "bytes": 2330
+        }
+      ]
+    },
+    {
+      "task": "chore-points",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "33adb36d24bedb2d5bf9b4ac0b850ec2f21af62ec8609c23b2693aab23ad13d1",
+      "name": "chore-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2f66c6f9f61a9af5f87b4a81fd8950971d9d2280d0880957c94f1de03ca7a4d4",
+          "bytes": 2833
+        }
+      ]
+    },
+    {
+      "task": "chore-points",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "afddd497beae2c1ae0b79324c9ccc4770e931efcde17d82a9857fc7f835a89c7",
+      "name": "chore-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4cdbcbeca65f7a2ebcd928d5d9ae3e50d2e06bbfa60bb232abf43b3c90aacf72",
+          "bytes": 2994
+        }
+      ]
+    },
+    {
+      "task": "chore-points",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "624c4f99d0c0b561a9bedeaf77385fefaca5612f0656abce1fdb021fbf3812db",
+      "name": "chore-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a2a0ddd012a73c93532a2b98fc43eb676e098f57858f5a50db74526a2458df5e",
+          "bytes": 2661
+        }
+      ]
+    },
+    {
+      "task": "chore-points",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "42d8f8be44aa3c262680b4c2943ec7ddf78dcf4217d1334af99b728d13a3430d",
+      "name": "chore-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7122373121da6771088626866db907ad7db599644d058f4cd7f7a1410c538944",
+          "bytes": 2851
+        }
+      ]
+    },
+    {
+      "task": "cinema-showtimes",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "0ddbae878d950b223c183b50e502165829f200747716ec521cb50821eee34efb",
+      "name": "cinema-showtimes",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d8122912d0d362f13d87b4ed9def2f1b1ecff9e4420d6c3ca9dc92470d5cb018",
+          "bytes": 3558
+        }
+      ]
+    },
+    {
+      "task": "cinema-showtimes",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "f910a441669509e4d566e28a81e7931477a083e280138d8eb7ce7242d2ff6f60",
+      "name": "cinema-showtimes",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "abba066304055c5f6bf57f002f4a0ce70fa58ff4bf6f77a2aec579e3403e1e06",
+          "bytes": 4275
+        }
+      ]
+    },
+    {
+      "task": "cinema-showtimes",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "c601983d1a53f590559f6b0fe19b66bbd56350ced8a380b20e9cf22a83fe1e56",
+      "name": "cinema-showtimes",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "49b235b03aeeca24ff590c3e50c0db0b26b6ceccb0a4fdc11a5da5cadf3a44d9",
+          "bytes": 4041
+        }
+      ]
+    },
+    {
+      "task": "cinema-showtimes",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "6a4202a2a40e94bb9962e2027b5fb787577cb7dc4c8385f6a40adc60baeca72e",
+      "name": "cinema-showtimes",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b62cac55c9eea193f67d1df1edd91e4a72949309c0fd848b9fa61c896696f4ec",
+          "bytes": 3025
+        }
+      ]
+    },
+    {
+      "task": "cinema-showtimes",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "00cd35a3d58b52b24c585bb3a856f83285f122fd02ec30fb66392ab5f3a349ca",
+      "name": "cinema-showtimes",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5861d5a78689a0cf580e8d50960794e84ff77fc113bbb4a73ddf8bfa00a3a214",
+          "bytes": 3038
+        }
+      ]
+    },
+    {
+      "task": "cinema-showtimes",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "1f80b9d561f061beca2a2d3a214558cac8fef1e6dd354b0e9e4feeb66cb664ea",
+      "name": "cinema-showtimes",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "46b23d7a5fb0ed660fcd59bcac14c921287558f1e96fb693e2c0574874b4fe6b",
+          "bytes": 3246
+        }
+      ]
+    },
+    {
+      "task": "class-register",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "3bf55b3f815d757f86b88870924f7c8e81907c035cd0de91c136b9e94b57d8c5",
+      "name": "class-register",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d1ee26541d78f60aa86f33b139cceeaa30e860a5f58a7fd5c3097358356fa7ea",
+          "bytes": 2307
+        }
+      ]
+    },
+    {
+      "task": "class-register",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "fff5e5c6b4f232ac49ced5e294c93f77c46dcc2366e90e29e1a48ef7d19ed249",
+      "name": "class-register",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "076d4fbaadc2f039fc33c4c118c28d6c1715f9410cbb1f587f84b067bdf5229e",
+          "bytes": 2532
+        }
+      ]
+    },
+    {
+      "task": "class-register",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "f2c8f3cb3a2fbb5f6ec3dac9748bc4729a3b82034564191903cd9b27d411d340",
+      "name": "class-register",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f4c7c9f2302b5ffdc7a5e6dd8423847c7cdec2d035a3b2f09e93f8ee1d25d3f0",
+          "bytes": 3018
+        }
+      ]
+    },
+    {
+      "task": "class-register",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "e7fc69caa69004cffb807792d71f88fd8232eede392721cb5bc818147dc4e18b",
+      "name": "class-register",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "80859ed4eb98506dff4e5ce95df4284a76d21905ed79eeb1b63a3570f6e2aa46",
+          "bytes": 2736
+        }
+      ]
+    },
+    {
+      "task": "class-register",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "d3b84173af102623e4eaa4b67ec32a280c1483e1c2505712bab13a6fcd9e546a",
+      "name": "class-register",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "37d7f63f860d1cf6bb9dc61bb25227fac57b05bbc2494b945e02daf88843ae35",
+          "bytes": 2573
+        }
+      ]
+    },
+    {
+      "task": "class-register",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "9abb89edb50fc6201973e76ddd4f6e7f10c3e9b6cb7d2189db5ef663162b6fa6",
+      "name": "class-register",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "55986a65a283a3c35b11e0847870de536ccf6e6bf357a6d8a2d0a9c869c7df31",
+          "bytes": 2906
+        }
+      ]
+    },
+    {
+      "task": "clearance-markdowns",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "e4f4a71c496e0e2d31cf56119fbae27f2018ed11fac1dd07026674ec69a13674",
+      "name": "clearance-markdowns",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a7c1aa3efb3573035d3b66b3e828ae75e8867acf1d1dd0e481192143be23d340",
+          "bytes": 2279
+        }
+      ]
+    },
+    {
+      "task": "clearance-markdowns",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "470f4b8380e26d464d479f4169504d8ce3927f0c73449f20dcb5ef56860c37a8",
+      "name": "clearance-markdowns",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ab88296c1e2688bad862fbd260c17a0dc644c401772a07c7302a142cba98f180",
+          "bytes": 2113
+        }
+      ]
+    },
+    {
+      "task": "clearance-markdowns",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "7f0e7dfedfc619338c9ed5119deb053b4fd4403f2b1b8b7d2ed58bda546ce0c8",
+      "name": "clearance-markdowns",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a5c912a72f24ca4c639b5279d8aa20ea868a710bdccb692d3ec8e862694be09c",
+          "bytes": 2264
+        }
+      ]
+    },
+    {
+      "task": "clearance-markdowns",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "5596505abec6c0beea6e90096b9ff20c0428ed5d2ec0e66f906af1e195c569f1",
+      "name": "clearance-markdowns",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9d878b9510c39cb89dbea113b7590567f8eec31466c35b572e6b3c9565f7f212",
+          "bytes": 2334
+        }
+      ]
+    },
+    {
+      "task": "clearance-markdowns",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "5970f1f6dd02bbca76eb17745c5a742d82025b27d2f715d964dc7b77c603bc44",
+      "name": "clearance-markdowns",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a77add05ab5c4f8a0deabf08ed9fd58ca8e98af0026d9197aa1b6e9dc839b2b4",
+          "bytes": 3029
+        }
+      ]
+    },
+    {
+      "task": "clearance-markdowns",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "80ba6ac4cf6cbf12eee05a08c9c383e3c56c5cd52dffa48de9e478f667f8df43",
+      "name": "clearance-markdowns",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a58474d97bdd878b8a9a33a5e24f0dd574b194252c975a08669604aac2ea5430",
+          "bytes": 3021
+        }
+      ]
+    },
+    {
+      "task": "coupon-checkout",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "f40675614b632707c1c436de3364c4e5868e8c699856edf42a6ed57e7714b3dc",
+      "name": "coupon-checkout",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "08db584f822f4bdf80a1d8aded9d153e773cf707a5c9a7077e60760b1781833b",
+          "bytes": 5401
+        }
+      ]
+    },
+    {
+      "task": "coupon-checkout",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "bb6d2d751b0df99a5570d669fbc0634e15ed670a39307781d8009c695edb9e86",
+      "name": "coupon-checkout",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ed9f66552c9c614c1ce56f1327967414a5e0e4595d2a6ad2abe53f46cd9c9a39",
+          "bytes": 5179
+        }
+      ]
+    },
+    {
+      "task": "coupon-checkout",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "187df29c9f78ab19144c494b078c8ad197ff993546b67d839df8b37687e9ca71",
+      "name": "coupon-checkout",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f1ad27158d83045239932ad5f80938f68ae60a62a2ed7f2c50c88ac24e5ac3b4",
+          "bytes": 5436
+        }
+      ]
+    },
+    {
+      "task": "coupon-checkout",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "a89557e42248686f1fad057b630f862d1faf9b84a9a95d4a0f37377b9bcbd2d3",
+      "name": "coupon-checkout",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "66fa59da4a747995e70e529463a9b794c0145ba1b681a47eadf34b822da17aeb",
+          "bytes": 4515
+        }
+      ]
+    },
+    {
+      "task": "coupon-checkout",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "100a9472002c7c0e2764d485fcf27bdde6d394e998d94841163ef30f53b7cb26",
+      "name": "coupon-checkout",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "af62fafcc0bd9d76d5515067e0c1d9fc61524c16a8ed97a30ee971dd9a795941",
+          "bytes": 4144
+        }
+      ]
+    },
+    {
+      "task": "coupon-checkout",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "28e7acd014e1534167d5b2763bb7ad44ac07a48dd789789eccd72e3a7d75702a",
+      "name": "coupon-checkout",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "02a609616e89e765b1381d3a6f48ee982bff5f7a3f57d9ae1664884c17efd702",
+          "bytes": 5279
+        }
+      ]
+    },
+    {
+      "task": "delay-repay-claims",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "42ce52de55341826e25ba34c709af7f45a252130efaf0e940b073ebdb57aeb12",
+      "name": "delay-repay-claims",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "57d4f784fde95e53460b64ddddb9cc226e43e8845faa80a63618ce4e4588aa3a",
+          "bytes": 2311
+        }
+      ]
+    },
+    {
+      "task": "delay-repay-claims",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "5f3166d5f2539aff8eeb469c28a624f6350647c2d53a2b7033007805606c1e03",
+      "name": "delay-repay-claims",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d7934c958e99e2b71eb834004ef38180fac8b05ea9ba43842c88632709f1990d",
+          "bytes": 2399
+        }
+      ]
+    },
+    {
+      "task": "delay-repay-claims",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "409ff8fd03240574d4617c660dbf8db4906e438c86a89ff0436fcd7f156b7d36",
+      "name": "delay-repay-claims",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8bfc5d2e54be0793fde47e8dbe582a85cf1a46d66c1a16237c29544549e5d96d",
+          "bytes": 2768
+        }
+      ]
+    },
+    {
+      "task": "delay-repay-claims",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "ef4cd643777ed731f8be6bb8ea5c56a188bc4b86acde4bb3ff7a3c417e24f023",
+      "name": "delay-repay-claims",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2ea2e0711a3fa70972709a67fb01bee5533ed2a08235d1f55abba4b7e86afb72",
+          "bytes": 2910
+        }
+      ]
+    },
+    {
+      "task": "delay-repay-claims",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "936690bf2b99b8315502a4a45fceea2486592bf5b84a078a303f9baa3cff734d",
+      "name": "delay-repay-claims",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c3994e4946515794e7144296c677753c1b3c980ae4cdb0512a6da41bc8319a8e",
+          "bytes": 2744
+        }
+      ]
+    },
+    {
+      "task": "delay-repay-claims",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "45afaca41d134ea1a80c4ca75a7d30eb9d0a3cdece0d64d02ac42f782a339396",
+      "name": "delay-repay-claims",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d201299b40522fd8ef618b611958a43003c78b888b3102d442ba38a72a001991",
+          "bytes": 3254
+        }
+      ]
+    },
+    {
+      "task": "disk-alerts",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "8bcfbee070265d99b877f9b0debcfde35c1272f4aaaa12806c7b1d1d7ed43e7f",
+      "name": "disk-alerts",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0440c18fbb3e0fbe8b3afa1b32ce06406eb6644309004c076fac938db0cae2cd",
+          "bytes": 2439
+        }
+      ]
+    },
+    {
+      "task": "disk-alerts",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "2c98f2bc8a10fc7172f5760c91f222565039db092e29b50368ccf92b0cc0cb10",
+      "name": "disk-alerts",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "da380a162b268bd2fb40edce89b0855b663c409b527c17474a2d0b701b9aad7a",
+          "bytes": 2348
+        }
+      ]
+    },
+    {
+      "task": "disk-alerts",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "2bfcec57e408b292d86015f002b6d63a271916ee6800a11e174f29ba3a9e4606",
+      "name": "disk-alerts",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b7418331226a0747f7504fb4f92172bae00818accdfc5f74df71ffcb1c35a6a1",
+          "bytes": 2419
+        }
+      ]
+    },
+    {
+      "task": "disk-alerts",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "d751669429b28078ec9ada2003301bb4868a1a48dce14d6f105a81bad716f146",
+      "name": "disk-alerts",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b18e85bb58e9474130cc48199c5e7609c7b3cd9cdbaebc8f8cf8648de6dd4f84",
+          "bytes": 2713
+        }
+      ]
+    },
+    {
+      "task": "disk-alerts",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "aad950e3237986ed818313ad43b6f3c1b19f545306fddfe168a955722b02c58a",
+      "name": "disk-alerts",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ce3be0ce088340680523d90a4ceac42c1aa5a5b367d0ebd5be7c3571f6cf913b",
+          "bytes": 2647
+        }
+      ]
+    },
+    {
+      "task": "disk-alerts",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "84e4eb57c38a3bcb4879bae5f3a9c2b35fa719b210b9324b5b8400520cbff8dd",
+      "name": "disk-alerts",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6eefec6f8ac375303b85e0cf5ec834faad0f16c150c082c5d57ec423619692b6",
+          "bytes": 2423
+        }
+      ]
+    },
+    {
+      "task": "enrolment-caps",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "95e39eee659e2ac7f7891406f86e4ddc39b838f72c55f2ff9f97f77bc43b19a6",
+      "name": "enrolment-caps",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f13672c67482c24b05061a1f0e9d371ab87f6b424acf0ac1c3b6ed8125dfe26c",
+          "bytes": 4810
+        }
+      ]
+    },
+    {
+      "task": "enrolment-caps",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "e3cfc41e71ef061d53e0dc61ec4610b524cea19c89e9665b14236060a131ce09",
+      "name": "enrolment-caps",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9bccf1951bd77f939748eb8438e459ebc5a56b216e0d56726ae0558899ae3859",
+          "bytes": 4841
+        }
+      ]
+    },
+    {
+      "task": "enrolment-caps",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "e3e9f7c52020e99b6d85c040271551c0d70392d097599bfa5e5065be8298c291",
+      "name": "enrolment-caps",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "135e4205c205051b28ff1a3b2a6cd3a067f53594cd8681c27a95ee0439d3073a",
+          "bytes": 5241
+        }
+      ]
+    },
+    {
+      "task": "enrolment-caps",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "dca89b4dfd87644d2b7d524c2e25f9bfd8a9531a7b4f72cb277a25ca96b1ec0c",
+      "name": "enrolment-caps",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7b744ce8a626a699d68c45a7a659cbc682961bf51a88996a9ade496e682daa3a",
+          "bytes": 4386
+        }
+      ]
+    },
+    {
+      "task": "enrolment-caps",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "8b36254481f66449a07bc960de36345f5f967ae4eb70e45d15b6a25a00c012b0",
+      "name": "enrolment-caps",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b13b221932c6400b6a00d0ac593a816ba86d0152a70a070413568afbf8d668a0",
+          "bytes": 3781
+        }
+      ]
+    },
+    {
+      "task": "enrolment-caps",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "388d06d5ff23ccefc24e555c4242c1b0a87c9a62f0b344b301dc1650419b08a2",
+      "name": "enrolment-caps",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ffa504e1e4aab194fa7bef38552223e5cd96e738f20a66f05334990b59d745c2",
+          "bytes": 3721
+        }
+      ]
+    },
+    {
+      "task": "excess-baggage",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "317f5caf0506d6ffa9bc35b337b1519dfffa8bc33d085fd8a2a307aaafe2e945",
+      "name": "excess-baggage",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c47835036648a42ef46605ce21796c5af4d77507b9523ce70eb943dae5811f5e",
+          "bytes": 3576
+        }
+      ]
+    },
+    {
+      "task": "excess-baggage",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "7e72deb740ebb302074f2d79a35bc6f98fd9710707242ad3114f8be3d3192e70",
+      "name": "excess-baggage",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "53d784dd9327c48b631799e4619eae2edfd94ed2f9098bda40c19ce7369bd638",
+          "bytes": 3688
+        }
+      ]
+    },
+    {
+      "task": "excess-baggage",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "4ba2dee67ca8b909e38c2d8c76cba2db47a39b0104b4208df0b38d5396218e97",
+      "name": "excess-baggage",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2fbf199454ffe397b3635d9e72987116d31c901d7075d1e0a408177efb821797",
+          "bytes": 3772
+        }
+      ]
+    },
+    {
+      "task": "excess-baggage",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "29b90f081c4f47346095993e0d6b6fb1bce046dc46570d2a01cc5668b7fd8c8d",
+      "name": "excess-baggage",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fc91e4094eb0021a6754bc942c53951ab46f1035a98658981334083a8aaf51b2",
+          "bytes": 3415
+        }
+      ]
+    },
+    {
+      "task": "excess-baggage",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "54b3c73d884ff0030ed0913747f05d5b603ad47e8ff64950034da1863923f059",
+      "name": "excess-baggage",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "195416fe69bea56a7f5666946bdbe46389011b6d11f1078336c096b9839322d7",
+          "bytes": 3266
+        }
+      ]
+    },
+    {
+      "task": "excess-baggage",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "da98864721deca52bbd216f939a5eb2170bd143696e3322aab1bfe415d31b82f",
+      "name": "excess-baggage",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "eced5aac2d3d8e146462bff375edd685b278c0339d7942795359cf4cdb6ade7a",
+          "bytes": 2914
+        }
+      ]
+    },
+    {
+      "task": "flaky-tests",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "1f658941e068b70741e7df457ad0f60444c15c69fe31bc7d7d18a73cc526bb53",
+      "name": "flaky-tests",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b2a45084af57c1203b7dc082a3137e647c1d77bfe6e72cc6a7f7692dfc4d2c94",
+          "bytes": 2932
+        }
+      ]
+    },
+    {
+      "task": "flaky-tests",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "0b5552ba9465786c994cf13429fc4d5fb7174690e21fe91f51ab950211d9cbe6",
+      "name": "flaky-tests",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "baef5a41427de5d676741941b0317f2b363c002cc289abf9e1472fdc86b6b2b0",
+          "bytes": 2330
+        }
+      ]
+    },
+    {
+      "task": "flaky-tests",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "2d90611c4ccf97f1b2853c1356bee6d2ff5cd4200ec2acc8891bf780dca075a6",
+      "name": "flaky-tests",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "699527ee31019c304d8c7b18c0bd2be342490f70082377adf5ccd52d0eb6a70b",
+          "bytes": 2739
+        }
+      ]
+    },
+    {
+      "task": "flaky-tests",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "406627aacff002fcd76069b2102acf8ddea67f51bd072e51a58b947df032a703",
+      "name": "flaky-tests",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9d4175cfac8daf4e0129cb1fd9524c9fdca4a6e49c59edd098eb20e57f18c7c4",
+          "bytes": 2463
+        }
+      ]
+    },
+    {
+      "task": "flaky-tests",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "556563cad306ffb8e92e14821ab89630474cbdd853e292978cfb29bec0226a21",
+      "name": "flaky-tests",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "74bc732ec27596addf47e960377dc0e21ee833d6d50e631bf1147993ba71e636",
+          "bytes": 2898
+        }
+      ]
+    },
+    {
+      "task": "flaky-tests",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "a0f4774c35b847231fbcc38b2cd3a32845f9f9908d47337245d103eb0cedbfc9",
+      "name": "flaky-tests",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7d8b267026c61dc079ad97d30a5c1eec1f1d0a96a8532071620d4861cb7c8397",
+          "bytes": 2932
+        }
+      ]
+    },
+    {
+      "task": "fridge-shelf-check",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "5f7a707cb755091e5e9fbc04fd5168ab7e2ca0c12db0abef246c9184b52105ba",
+      "name": "fridge-shelf-check",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "187a1093ae343bd5a02780c96e6091ca7b2cd2a0dd3e538c68de6b24b8fe4330",
+          "bytes": 1836
+        }
+      ]
+    },
+    {
+      "task": "fridge-shelf-check",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "843448aae210039037e5eadccc082d79c3e9f1468df6ed65d759dba3af4e74e9",
+      "name": "fridge-shelf-check",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "239958053f22d86c78d1662c302f45a146483cc801949c91d6d097c21a112663",
+          "bytes": 2466
+        }
+      ]
+    },
+    {
+      "task": "fridge-shelf-check",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "19f4ce7ba7eb483c45d40d9a10b7d2b56c9c12c80fb7b841d835e8e0426cea29",
+      "name": "fridge-shelf-check",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e7991a9fbec83e755c34fb07b04cd7cb19973d78b929176d84b5e80535e668fa",
+          "bytes": 2187
+        }
+      ]
+    },
+    {
+      "task": "fridge-shelf-check",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "0b1968df5d5ac57cd268f8422dcfb23d7050dfe1b884e7b40b45b681a9550cdd",
+      "name": "fridge-shelf-check",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a980a7fa7451eca09cc8a4c95bbf810e759952d40a8ab39789250c38e5be78e6",
+          "bytes": 2997
+        }
+      ]
+    },
+    {
+      "task": "fridge-shelf-check",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "2b362b2db1cafb6b60f46f246091da77909bc31f224f919e22595c7fec3d6ce2",
+      "name": "fridge-shelf-check",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fd4afc010cdb70f555fc13c85e366ee13fe9f848c3a84529fe371dc424ee63aa",
+          "bytes": 2965
+        }
+      ]
+    },
+    {
+      "task": "fridge-shelf-check",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "913af7fab707e1cfda2fdf8cb1cf6bcb2d8ac1964c8e3f54ecf578c09291e010",
+      "name": "fridge-shelf-check",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ddceb682dd4944656dc37eabd581a207cacf12c4b77659abf3df115b69e07abe",
+          "bytes": 2660
+        },
+        {
+          "path": "references/examples.md",
+          "sha256": "bff556ce3ed4c537b95109e31fa787d95e4decc1e3ea6b260808d50158a1ac05",
+          "bytes": 700
+        }
+      ]
+    },
+    {
+      "task": "fuel-log-economy",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "4820feba9670bc1870b4d0619b81d32eec872f5dd520903d9304fa28e0e42528",
+      "name": "fuel-log-economy",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1facbfbacf4abe39e7cada3b6ff0d5f41faaf0d78e4b89fe85801a5d02691990",
+          "bytes": 2913
+        }
+      ]
+    },
+    {
+      "task": "fuel-log-economy",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "c3486a9e5a27695c839f1f166da6065bca2b1e19c050d39f2527a84bb4881d4d",
+      "name": "fuel-log-economy",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a94b915d37ab1b2960d719e1430f0a203c8f2e46b13a053d0a9ebf70e710dee2",
+          "bytes": 2939
+        }
+      ]
+    },
+    {
+      "task": "fuel-log-economy",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "c7e33c0f959693ceab3db5f9e3680d6d5f00d4c17ad5cb26e514a4d8af174dc8",
+      "name": "fuel-log-economy",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d7e38d88f967a8e3b6ee8665ddaa1bb840b465b4ee1d7c0e8326ab566f934c11",
+          "bytes": 2695
+        }
+      ]
+    },
+    {
+      "task": "fuel-log-economy",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "7844d3365eb912cda3c85f5c35c6c95e1d4313e9e58f9961f361c622292842cd",
+      "name": "fuel-log-economy",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "11d7b19a54cbc0dc3b206f4a43db25cfaa6e1232de22a8db068a5132ac0ac7b3",
+          "bytes": 3139
+        }
+      ]
+    },
+    {
+      "task": "fuel-log-economy",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "443f90ebed7b349a03bab4203486ebd68794932af5f75384e0f04bd7ebdef61a",
+      "name": "fuel-log-economy",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8198cdab87c9966d312197d085f7eb0f1fd894167982cf45ac096744b92b844d",
+          "bytes": 2866
+        }
+      ]
+    },
+    {
+      "task": "fuel-log-economy",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "0f7fbe568b36cf2c45961bd95b40bb4eee3f21c4045825db31884d050fa25c45",
+      "name": "fuel-log-economy",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "510e303e112963e9af284ff4b209ed9ad1886ac646eaf6b53ef29c4685a134bb",
+          "bytes": 3016
+        }
+      ]
+    },
+    {
+      "task": "gift-card-ledger",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "6e556a4c1b34b2578dd1e9ed98c69b6a405ea0f8a65982439c500704ff11b68b",
+      "name": "gift-card-ledger",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "18a5952ddff20295c4334808087926a8704868ee5bc4c210fd86e3487b695fb8",
+          "bytes": 3487
+        }
+      ]
+    },
+    {
+      "task": "gift-card-ledger",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "dcfae0f0382219608f8ad7ad0bc0edf88780d02ddc006c32639759821ee631a4",
+      "name": "gift-card-ledger",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "bca9e4f3bcebae63995e1d0f7dfb89cb6b24beb6af781089d666adcd1b822966",
+          "bytes": 4226
+        }
+      ]
+    },
+    {
+      "task": "gift-card-ledger",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "c873004a489ab50007a3cc9d79e53c47120cbbcff8202d285af6ee86d94bd125",
+      "name": "gift-card-ledger",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8cf8c4a8f9e830d5187e17946267389ca736c9e9a584e96d0552f1a4dfa80d54",
+          "bytes": 3370
+        }
+      ]
+    },
+    {
+      "task": "gift-card-ledger",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "c7c603acd93cac2cb74775dce1d8c1e5cb8d72aba4b795cbb68609001e3dba28",
+      "name": "gift-card-ledger",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "065bc13ab2800fbecd7b84a420de5c9643e94312855f3e60fdc008a0817bfa1c",
+          "bytes": 3864
+        }
+      ]
+    },
+    {
+      "task": "gift-card-ledger",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "bdcf1ad3d77be65c5359eb09e271278972b595bd2e3f468481826ce1081312c9",
+      "name": "gift-card-ledger",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "eac2785299f2c11f482f797f541c7b20e12d533e98f266e039761b90b7c21105",
+          "bytes": 4093
+        }
+      ]
+    },
+    {
+      "task": "gift-card-ledger",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "ae78a6d1b6d9ac0633a8d5fe13955bdde9c51fefa2bca2a532e95c0e6642e1a6",
+      "name": "gift-card-ledger",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "14528c607c832669411b5a6f8c49eb0b75b2723972023a7476d95c079b88b3c7",
+          "bytes": 3682
+        }
+      ]
+    },
+    {
+      "task": "golf-stableford",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "5b62f9242bd1fa60e703439830f04ad2eae8a8d4faaee052d52c566b57a4e6cd",
+      "name": "golf-stableford",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2cf3e26fd915f17addfb03a030f440ba87f29c6f1dafed9990ae3e302341fb03",
+          "bytes": 3767
+        }
+      ]
+    },
+    {
+      "task": "golf-stableford",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "5bf4a2b1c687e0519f3816e597b789f58c1d47ffa97ef9b347f9cc0aa11a9c70",
+      "name": "golf-stableford",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5ea6f72af3eb9de7b6901f0e72cdc901f70b46abf38f2dcf656a72d0099cdbc8",
+          "bytes": 4041
+        }
+      ]
+    },
+    {
+      "task": "golf-stableford",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "e5d9e77bad369d7da1205a5eda3a80fc13a2b6bd01a1480b9c9d83f44a7e1a44",
+      "name": "golf-stableford",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fdb7a79f9a06d8b4ee391800e6d17c56f9f2812bc0829ce9169918fdf4e180d9",
+          "bytes": 3555
+        }
+      ]
+    },
+    {
+      "task": "golf-stableford",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "80ffc4cf6f62b8b64cf62818bf6daeded9bc4a796df81e7221526abc5931e859",
+      "name": "golf-stableford",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "198df0dd01b1548ecc8af537ec6faa92a72e650f69b4ef002488546e0df104ab",
+          "bytes": 3089
+        }
+      ]
+    },
+    {
+      "task": "golf-stableford",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "16b77d51bd0dba8e2a2844d33f7184c111c152f4b9ee15e6c2256536a419e896",
+      "name": "golf-stableford",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e1da88b655ceb94d61aca20c7f514d6596218d950700d7e20a010031624cf281",
+          "bytes": 2919
+        }
+      ]
+    },
+    {
+      "task": "golf-stableford",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "32366d41d270a05816e203ae9015a1e8ce4164431e940e7b5c0eacf0368b2a99",
+      "name": "golf-stableford",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "bfb51ad28c6ebb44a28ac054cdf0b61b73e6b40feaaa368696f0bb7f9b8d56f2",
+          "bytes": 3424
+        }
+      ]
+    },
+    {
+      "task": "loyalty-points",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "935a9d4fb59703de4316e586e6c4322ff37d9cbeaa35d0914495f3bdfb879d29",
+      "name": "loyalty-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0bf7aeff779bb5ecea1688a2c950ce615767a6a59e6c32b5bb499021943677fa",
+          "bytes": 2039
+        }
+      ]
+    },
+    {
+      "task": "loyalty-points",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "3869c8f61fa1b4ccbed21ddf6bf0a74312d11a41194582dd0e3316b017c3fc73",
+      "name": "loyalty-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f46f4f8acfbf127e1d5ddf95d8de0d37c8d0747da7148d5d14a946ccc75d1e9d",
+          "bytes": 2386
+        }
+      ]
+    },
+    {
+      "task": "loyalty-points",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "2343f0361bb02df6cd9c24abdf8369e4a9f7ef94dd22e2943854b8c70d936abc",
+      "name": "loyalty-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "beb79f44d3d33b4a1037049a7941d6aed089905a5e44245672bce010804f86ab",
+          "bytes": 2339
+        }
+      ]
+    },
+    {
+      "task": "loyalty-points",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "063de25a861ad94d7101ff0dc3e257cd56e3b6d3a205fd9c93cb7c05f7c25714",
+      "name": "loyalty-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e225659e2cfa7e311fe2034c1901b9e1b857fbded661f3d0cff82f3e00153164",
+          "bytes": 2563
+        }
+      ]
+    },
+    {
+      "task": "loyalty-points",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "80402d3ac9ee02f9aa80fff96fd84ccd8e0a53fe371249a09349c60bcd38a441",
+      "name": "loyalty-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "1e58a072cf56f2a7c675651740f8fad71f144e37d15bb356e1866a53953760fb",
+          "bytes": 2438
+        }
+      ]
+    },
+    {
+      "task": "loyalty-points",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "c069c4df20bc455db3355ff025708cf54dc14eda900d701d48d0c33ed7933626",
+      "name": "loyalty-points",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0bea608ee639a4a2a18e2e4afc206dd41e13b023b68feade7f1941227705f7f2",
+          "bytes": 2342
+        }
+      ]
+    },
+    {
+      "task": "pager-rota",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "1ada3b177de2d1ebb2cedd59fa2153766fddd5979e4e5acd3b35c1181486d162",
+      "name": "pager-rota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9c0d094e71daea67f3f2d07e1f4b86e3bfeb5a0e48e2e913e2d322f63a868332",
+          "bytes": 2437
+        }
+      ]
+    },
+    {
+      "task": "pager-rota",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "c47eb0a9f6a80a0e76b8157643a500140cac18d81816c80f11515e1b3dc1b239",
+      "name": "pager-rota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c01dd71d739837cd632a1b40ee11e2ae668cfcfa077958b6f8f52a6f41910923",
+          "bytes": 2744
+        }
+      ]
+    },
+    {
+      "task": "pager-rota",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "7a49ff1b8e7977791a449510e27470f8c0fa9055f52d2da26e676dd8eeae9695",
+      "name": "pager-rota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "feb6ad7af60e1c5608c6680453d2528dfdd3e85061b0b348aef2eae98527292d",
+          "bytes": 2691
+        }
+      ]
+    },
+    {
+      "task": "pager-rota",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "3df4b8bdf537514b22ee879e1c5f022ca3742beb4020a62790f27ee2eb195ea6",
+      "name": "pager-rota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c5e69bfcbb3b65e5fd661ad4bfbf09fd5830dba1bdf88aec43d82f69f515c19c",
+          "bytes": 3102
+        }
+      ]
+    },
+    {
+      "task": "pager-rota",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "f489b5401de075727c90899b583c878f99c9ab35fecca5b9af734aab2d9f8fb0",
+      "name": "pager-rota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e8d1133683b270c834288f3b44489dc6f9d3c785c3406ac6a08ef0bbe89be815",
+          "bytes": 3084
+        }
+      ]
+    },
+    {
+      "task": "pager-rota",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "b1fa15d1b33ee0bc03298b88406824181a17c12bbdfd82be20ed470194883eda",
+      "name": "pager-rota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e2a986c51d6f1d82e998e0aa7d90c94d68f8800b9d4410e4736d57ea025f17ea",
+          "bytes": 3118
+        }
+      ]
+    },
+    {
+      "task": "price-match",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "c756573fb8b70e953558b5c987eb6f8cdb9732b800f9ed44eb6be6123b322d67",
+      "name": "price-match",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9b7f49a44327014fe1f084aaace54b50d19f4796d34d5cc048e186319f7975ce",
+          "bytes": 2748
+        }
+      ]
+    },
+    {
+      "task": "price-match",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "51069bfd7e6ff676425a4ae7c6e79c34c72a85a6163a8f52eaef0c2b3c936f1b",
+      "name": "price-match",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "97071b3e3f5ce533f1e6b2eba97a08e960bc4af6bb29f7a843b2ec5791dbd5b5",
+          "bytes": 2778
+        }
+      ]
+    },
+    {
+      "task": "price-match",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "7d070890f70af4537c4c4b9955fa8ac457cdc0c28e3becbcd253595f381c6fe5",
+      "name": "price-match",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e7487fd144c79c4dd4d385b4f00b434f9993a19d2da117972207398fe11c6489",
+          "bytes": 2849
+        }
+      ]
+    },
+    {
+      "task": "price-match",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "9d9044659baa67ca1c2f4020b4295fb60ffb5ef1ca51fe42d46817d4652846b6",
+      "name": "price-match",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7c02fa72b2f9778085f12bc6fcd6b64c90d0b1b4af65c0b49b51d8a050518b84",
+          "bytes": 3108
+        }
+      ]
+    },
+    {
+      "task": "price-match",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "0013bda9b682eca5897cb528800c2d18850d48e8cf9425fda7b49a6b651311c5",
+      "name": "price-match",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9be707b81cedd7cd0db0d1d952db924031bd3cb6d1e365cd02adcb98432bbdd3",
+          "bytes": 3387
+        }
+      ]
+    },
+    {
+      "task": "price-match",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "c025afbc5f6f369477b296e7fb8d8609d6a92a453bfde778bca04b8c813190f7",
+      "name": "price-match",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "384710d057cc208085f221e93ab33b3a8447efb8625a1de82c45f30a9f40f75f",
+          "bytes": 3207
+        }
+      ]
+    },
+    {
+      "task": "print-quota",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "352ee8810e559483d28d3de634f8cc0aa190ead418824c30ae0b21744b211ac4",
+      "name": "print-quota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "080e8ffa20ab860c14a37122f1c6880157850066ca6d465fee8ed5454bfd90ac",
+          "bytes": 2281
+        }
+      ]
+    },
+    {
+      "task": "print-quota",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "4c7e37db5aeee95bee256be025bc8bff728fd8015c18c8e38787a1399f95c508",
+      "name": "print-quota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c3b78dacfd318dbb0da9f8153d8ab61783ae14cfb39168140cd5043967f5651d",
+          "bytes": 2249
+        }
+      ]
+    },
+    {
+      "task": "print-quota",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "7098216a9414cf55b0ec2d33e12e298db00b905404ef7aec7a8c374f6ab02479",
+      "name": "print-quota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c6bcffcbeb8a1725c0f3f09f45bb3a82d6482724c876406ce4f5c642fe6bf232",
+          "bytes": 2519
+        }
+      ]
+    },
+    {
+      "task": "print-quota",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "b04f03553acc44e6795bf8e9f3e4a2c35c30da1cd40e3f1a7031af419c52efaf",
+      "name": "print-quota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5eb5e38604ce28a79b1fd567dd011eb06960f2d212d139f8357a1015ec4a1e18",
+          "bytes": 2858
+        }
+      ]
+    },
+    {
+      "task": "print-quota",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "9a48b8b5c0951e979a14b3c0a12d4ac19f3276a0254181c5e930003266c9b74c",
+      "name": "print-quota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2cfa13ba46b966764e4b93b3bf9c0a217987e790e8efdd7cb436321df92b6c70",
+          "bytes": 3107
+        }
+      ]
+    },
+    {
+      "task": "print-quota",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "75555bd47a6cefae82b6c95854aa432d6a2f8aa9486014ed76a8a44a34f898ba",
+      "name": "print-quota",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6bac98249633e0480c6214ec6d547937a3f01f5f2f94117e162915ec61403fb4",
+          "bytes": 2718
+        }
+      ]
+    },
+    {
+      "task": "regatta-series",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "ec8f8c87a9fe79f5a3b712d8c44c33f15ae02833c35003c59eb53e4fe5f8bcaa",
+      "name": "regatta-series",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "57cab57d769e25c55399a025b745635dddb902caca3be9274ed6a12fff8c878d",
+          "bytes": 4899
+        }
+      ]
+    },
+    {
+      "task": "regatta-series",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "bfeeb244177ddf5b284c26931049a9a03dd555b56a836614e55313bd175f3094",
+      "name": "regatta-series",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f273031e6d3a6732d1af1694e6ef3148e9b46c2bcf72b08db88ae69df8002ef4",
+          "bytes": 4458
+        }
+      ]
+    },
+    {
+      "task": "regatta-series",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "1651f2eeac60496062f3d4d8cf014454376cb464f98bc1fa16bd2872d959ce66",
+      "name": "regatta-series",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "58818efd97e16847def386ac3af65ba5c041d693b4e6b03232640c3a5236f336",
+          "bytes": 4407
+        }
+      ]
+    },
+    {
+      "task": "regatta-series",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "41287a84caf6150b369caab0a548f65cb254569d16008676ca91db989409e7e9",
+      "name": "regatta-series",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7ba14ac7be6dc91f77e4f71b5fb3f47a40ea9db882dbe2a8b37acea69b58c438",
+          "bytes": 3915
+        }
+      ]
+    },
+    {
+      "task": "regatta-series",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "5fc87d7319c3649aec9348acea3ae859085a6f5237ad76734b99fa7949d6b841",
+      "name": "regatta-series",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7a8987c10a962498dfec1a60dbfea0c36266b4a6d4fc8f8eb8b210934168d6d6",
+          "bytes": 4675
+        }
+      ]
+    },
+    {
+      "task": "regatta-series",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "7e835f73dd56aa8b456c758df78da33dce7639a135f23b97c2cd2456149762f7",
+      "name": "regatta-series",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d57acfbef11f0018825143991795e0ca176a3ede0ad5bf4d56bc138216874ea5",
+          "bytes": 4409
+        }
+      ]
+    },
+    {
+      "task": "return-refunds",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "237de80e1e02a58fea1299088f88b6757c0f9af28c33523da7d25502b9236231",
+      "name": "return-refunds",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a0dc2c3339c95a8a8e84b20928b1a6c125663dc937ef1fecb151109413032d54",
+          "bytes": 2703
+        }
+      ]
+    },
+    {
+      "task": "return-refunds",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "1609215a14e4111654b39ed6797bee1cad04cc6cee4b8743e8dfe1fdfc57149f",
+      "name": "return-refunds",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8604beaa4119ae180b24849befe8fd58dccba0f0a626cfcf6e6dbae8ba1210a2",
+          "bytes": 2764
+        }
+      ]
+    },
+    {
+      "task": "return-refunds",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "68163da303466ce8385248d512cbf679d32b48ad6906cce3f1b9ebe1bca7465f",
+      "name": "return-refunds",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fec5e67535ae35c115df69fec166e65beaa9ccf0ea66b5a27b95ba2c84e3cd78",
+          "bytes": 3832
+        }
+      ]
+    },
+    {
+      "task": "return-refunds",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "cea795a60f0f3f7dc822c3c7ccc421593362f748c79541a6f3f632c362d00813",
+      "name": "return-refunds",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b6460246a536fe35ed54a4db05a89d6aa4c1678a2aca8534a3da7cefdb917143",
+          "bytes": 3836
+        }
+      ]
+    },
+    {
+      "task": "return-refunds",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "b799736483535e4e7ce95495ca6ecd72a43cc1321e2206ff95efabf8ccbca7b0",
+      "name": "return-refunds",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0098a10f0ee14102cc0749cd20af60a6a22bbb8633baeb609727c96911d5187c",
+          "bytes": 3709
+        }
+      ]
+    },
+    {
+      "task": "return-refunds",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "268bb2b3b5292f3a98f6a53b1585c07f8d783cd5dab240fe9ade64687c9ee92e",
+      "name": "return-refunds",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "7630456c1efdc5206035fb6aa08ff6b25848cef3ccd1f1ca7430ab26693b4338",
+          "bytes": 3444
+        }
+      ]
+    },
+    {
+      "task": "stationery-issue",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "acacc19485b7e3fab6fcf9a2ad405e4a9843e9e1085fb93f95a24cde508a7e5c",
+      "name": "stationery-issue",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4fd9df02daf3de50753966d5af65dcb1ab700eaa5c6735c02630f26622e9354f",
+          "bytes": 2795
+        }
+      ]
+    },
+    {
+      "task": "stationery-issue",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "94361787ed69a6c65568c70a9f675b8a3e5857b7245731e5f474f9c633a17991",
+      "name": "stationery-issue",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "220787b9418a220c5b13b4862e31d8529bc221ff83edb700b77f0f65486f9d31",
+          "bytes": 2732
+        }
+      ]
+    },
+    {
+      "task": "stationery-issue",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "25b52be4bfa79d841fdfa42a2a3f9f042ea38090dd89c0fc6817007dc3bc7765",
+      "name": "stationery-issue",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5046c5e2214cfb6f3b71c161070c1abbf2f21a155d32b89073782dcef2783f91",
+          "bytes": 2856
+        }
+      ]
+    },
+    {
+      "task": "stationery-issue",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "5c0abad5dbb7b947510bb23653e667b124d1b520a5d584b57e5476b2667522e2",
+      "name": "stationery-issue",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5aa6aefe8ab9f607c79b1b26a042ab6d78281984f27f5aab789155d74bd3e8e3",
+          "bytes": 3195
+        }
+      ]
+    },
+    {
+      "task": "stationery-issue",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "4d1e17c50f2901a0de149f1a147aec62e524a17a4ee467733629fe2996c9f4de",
+      "name": "stationery-issue",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "b4a145d548a34348aad72b319702d85bdb3ec173051a21e76af7e984f8ce8de6",
+          "bytes": 2640
+        }
+      ]
+    },
+    {
+      "task": "stationery-issue",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "459cd1959f32a1514686e31063d0411a852e7c8a1bf33d7d6e215d854a5de9a4",
+      "name": "stationery-issue",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "48f35ed4edbb73e73c759cbd47e229081ef07d84a43dec27d93f6f847e921ae7",
+          "bytes": 2597
+        }
+      ]
+    },
+    {
+      "task": "stop-departure-board",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "511c0b58adf2596154697bb5f354b8c5fcaab49f89d5833b5d4d8113d4211e4a",
+      "name": "stop-departure-board",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "363d6edcc7d473fbae079d557aec2503602b02587c818d2a32c5179f906c5227",
+          "bytes": 2751
+        }
+      ]
+    },
+    {
+      "task": "stop-departure-board",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "b826eecadc3f724b6aed7e347edebe4b0465f61529823558f15a2f82f74b4103",
+      "name": "stop-departure-board",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "94dff5599eb71d7457fb7b014c5feb6d56dd083dbe27d2f7a8022fd61381cbaa",
+          "bytes": 2771
+        }
+      ]
+    },
+    {
+      "task": "stop-departure-board",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "d50af5c0c2a57dbab90e6ccf0641b8cf9599106b3cbaef7aaa0cdedf0e413f46",
+      "name": "stop-departure-board",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "26c57be0144c9a2c82dff173fcab9434d94023c86d6687ecc5e30f340142ae37",
+          "bytes": 2374
+        }
+      ]
+    },
+    {
+      "task": "stop-departure-board",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "e273ac5559b15749ef09094259a233b1717c8058cd3e421c449639a7145eea38",
+      "name": "stop-departure-board",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c31dc1af78d874e5a7883f27e398edbd78454fe29b8100d5c007ea6a56b4d1b8",
+          "bytes": 2766
+        }
+      ]
+    },
+    {
+      "task": "stop-departure-board",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "9d71b6601bf1975e19694a6938cdff28f734852c7892eb082768bf55680c33dd",
+      "name": "stop-departure-board",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "164ef3ad8cd70fc41ab11b84bde3f36695dd7ea41402fe0ee3e9938b6d0367ae",
+          "bytes": 3140
+        }
+      ]
+    },
+    {
+      "task": "stop-departure-board",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "d89a7a45d1a09b35a5d2eaa85b7c816e3b0bd57b8a97027f2f486d2c26e535dc",
+      "name": "stop-departure-board",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4c62c5e2c33859ccbdfc6b2aef9da9433b9dc25f1934fed863fa2faf885338c1",
+          "bytes": 2990
+        }
+      ]
+    },
+    {
+      "task": "swim-heats",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "a80af5cf755e7ad814ded5bb14bb12f955e2fc1f31b8a15e79dd62386c0fe41a",
+      "name": "swim-heats",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c77f849518a16abc243e7a11f4af451074965561d07da1e4bc86554f9c74bd84",
+          "bytes": 3332
+        }
+      ]
+    },
+    {
+      "task": "swim-heats",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "30eb82835f4870ea1bdc99dfde910397099f267a2e960bcc29009bf46d64423f",
+      "name": "swim-heats",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fa7ba6c422e88dbc76f320276d4f1e899a8b0706d4e8e01142150b73b771043f",
+          "bytes": 2811
+        }
+      ]
+    },
+    {
+      "task": "swim-heats",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "de72341e95afbb888373905cad33b01e00a807a84fdf2ede0d631ea88f35dd81",
+      "name": "swim-heats",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5340f0fa9fc700afe8ab7e6a6c6860746e320c17e9feabc7ade450bf7324a760",
+          "bytes": 3402
+        }
+      ]
+    },
+    {
+      "task": "swim-heats",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "e816008058b3eeb432ec03213838c23615d138de7cbb05e50b8c693d2d9d7b7f",
+      "name": "swim-heats",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "14c0ff93219958306ffadd263554907273e9ea10994b596be5fd47a5f8271f11",
+          "bytes": 3468
+        }
+      ]
+    },
+    {
+      "task": "swim-heats",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "8da7ec6501435f5bdf3b552b345620ab1b791977971ef2704bc9e64fb4ab28ac",
+      "name": "swim-heats",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "92d28e25b565a2041570673d7eb02ab88d99d5d6cfe3f1014344a393e5969822",
+          "bytes": 3030
+        }
+      ]
+    },
+    {
+      "task": "swim-heats",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "b1b4de38bb266eec7d70ec62e128d985bf0e5ea7856b93a97cd727aacd809913",
+      "name": "swim-heats",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "6fa441d79becbd49fc73b86e829e0dce7f25b30886fd9a651c068b6370619fc3",
+          "bytes": 3277
+        }
+      ]
+    },
+    {
+      "task": "taxi-fare-rules",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "fd9297c47a570598db625ade864ad0798c7a263202587c3e087f929bc0180835",
+      "name": "taxi-fare-rules",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c5b7f92ca820a2d7c05c40e54d4ff712f74c98e4246522c5d457731f4d850662",
+          "bytes": 5508
+        }
+      ]
+    },
+    {
+      "task": "taxi-fare-rules",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "1a18800878a15b1665734b05a53fcbbd6f2e6ba1c61118aa49652e0db8bcd340",
+      "name": "taxi-fare-rules",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3ed1d0a838fae94f68032dee9a4630e761fe88a26c6c9e99bfd268a147c83e32",
+          "bytes": 4424
+        }
+      ]
+    },
+    {
+      "task": "taxi-fare-rules",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "00e3c15a9aabbd6964a8c8addd83c0d503910f3772a0f871bf7baa394fed1e3c",
+      "name": "taxi-fare-rules",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "9fe505b23f14397582c31506ce7e065eeab6438df85d477491fca677afbc107d",
+          "bytes": 4686
+        }
+      ]
+    },
+    {
+      "task": "taxi-fare-rules",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "20cd2e88fa4db6052367b00791d19439dc53d38c1b08495df59bbf6e84f326cc",
+      "name": "taxi-fare-rules",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c0adfe04072f7916f903ef636ef9cde4a6acf19bd7520d2946b9e7138858a7f4",
+          "bytes": 3769
+        }
+      ]
+    },
+    {
+      "task": "taxi-fare-rules",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "ece5e18ae6fdeb876be9881516f08f974ffbaedd7959a7d86d78a07e91f2d19e",
+      "name": "taxi-fare-rules",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c0a8c25bc5649609d8805dc9266e8478de9cecdec333bf9e16330dba61523f06",
+          "bytes": 3910
+        }
+      ]
+    },
+    {
+      "task": "taxi-fare-rules",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "7b4926b08ceb1a0b20b82030218df1e7f73e174e05e44721a832059e344fd721",
+      "name": "taxi-fare-rules",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "42bf3af6baafbae99e5d1815d2184d4c633bcde61f225f99011f9649455c2b18",
+          "bytes": 4395
+        }
+      ]
+    },
+    {
+      "task": "telescope-slots",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "3cdfe68ccfe87b9f386e7380ccef397719523531f805e3c662b0ae6ca1ccd9b4",
+      "name": "telescope-slots",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "580b11b2e1d97dbb9176728c92152a4e35e3a0e67e754c3bbdfffb8a18887897",
+          "bytes": 2745
+        }
+      ]
+    },
+    {
+      "task": "telescope-slots",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "68b7214b91e0eb7cfb86e553707338f3f4112644319d86fc476e57169f1cd462",
+      "name": "telescope-slots",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "07d7e56e25ac62bccd3734dcf708569381b6a9ea6eb0d03888a09a4268a5a8e2",
+          "bytes": 2745
+        }
+      ]
+    },
+    {
+      "task": "telescope-slots",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "917ba37b6df539228ea1b2b81db5f422f677d7305e7e257efd6a73c58ad319d8",
+      "name": "telescope-slots",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "412929652c58afeb27198774cc2b1a6b39ace4ac3cb713d4ddc69b1f883c951c",
+          "bytes": 2540
+        }
+      ]
+    },
+    {
+      "task": "telescope-slots",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "b6aac660de432c67211b01bc38832f5381964baee361704432ee6b8322c33bf9",
+      "name": "telescope-slots",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3ea85a879789e2f6929577714fa60f0e8f7589314705c9c8e7bdbb2bad2302c8",
+          "bytes": 3235
+        }
+      ]
+    },
+    {
+      "task": "telescope-slots",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "4641f56c88c4702a64d90e76effe05c00bb889f8710d04c2bfae1abcedc91228",
+      "name": "telescope-slots",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "204cf2df7d51dcde823fcff0638674af40b7e732e634efe07a74540267888dba",
+          "bytes": 3271
+        }
+      ]
+    },
+    {
+      "task": "telescope-slots",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "9957f2fa87c260932f01dd3cfac69fad1420364a4c7128f08a2eb75a9af75d2e",
+      "name": "telescope-slots",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4bacf6693ff6da6852d3e9b93f05b6a20dddcdc08bc75a5ef703493ce4f4a797",
+          "bytes": 3366
+        }
+      ]
+    },
+    {
+      "task": "toll-road-charges",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "86c6dffd80cd2b5f5bb001cd2d3973ee25c85ab3610b01c29bd388a69b64d56f",
+      "name": "toll-road-charges",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "60615b4e68a36193b6ee0f128f6e365ca50d82cae3c2a4e481b579b442c6de99",
+          "bytes": 4214
+        }
+      ]
+    },
+    {
+      "task": "toll-road-charges",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "2fe3ed32617d7c2f0d62d1258ecd840eaf06f119c0baaf04ed4f313d064a9452",
+      "name": "toll-road-charges",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "695f9ace848314aa254628f71653d4931638e5784406fae38b27f3767c79fd48",
+          "bytes": 3790
+        }
+      ]
+    },
+    {
+      "task": "toll-road-charges",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "1fabf6913cc72b90b4baff4fce734e71c116996aa40f5c0de45ef0b5f7abe373",
+      "name": "toll-road-charges",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "144871cc46195ae4089852eb3815c549e3a17a98ae91b7149650f8f3885311a9",
+          "bytes": 5197
+        }
+      ]
+    },
+    {
+      "task": "toll-road-charges",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "84779b3bf3b1270ec9a0809a300d454e312073a4491cc93bb4721a676aa328df",
+      "name": "toll-road-charges",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "ca5bebb7722a76180db7d869516b3ac103cbb24118645be6ebce8e3da9f565f7",
+          "bytes": 4283
+        },
+        {
+          "path": "references/examples.md",
+          "sha256": "08e4e7735530baa106445712e5a4ff41e0e6c87e873e1bc663210f7f06e6965d",
+          "bytes": 810
+        }
+      ]
+    },
+    {
+      "task": "toll-road-charges",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "beb172bca06bbf60dfe072249d70ef93259331ffa235e5dff0df43d51ae4d575",
+      "name": "toll-road-charges",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "c8f0684e992edf078909f3ed5a7f7384708245fff81c2cf37b73d697fb783f83",
+          "bytes": 3885
+        }
+      ]
+    },
+    {
+      "task": "toll-road-charges",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "006613db8a0d617022199cbffc076eb9ffc4d39ef3ad299e9aa78f8759b3540d",
+      "name": "toll-road-charges",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e360715c4b38a48834ba9357dda5c6fb7f4f6c78c2a605050786d1b060942695",
+          "bytes": 4170
+        }
+      ]
+    },
+    {
+      "task": "tool-return-fees",
+      "creator": "anthropic",
+      "draft": 1,
+      "label": "anthropic-1",
+      "outcome": "frozen",
+      "candidateDigest": "442bd2c60095de85602f4e40350f6ba87ff99bc93d7197e3d3ffa17ed6d906b5",
+      "name": "tool-return-fees",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "52c94c107d6cd85b630224de9d21d61b5617752ccd33d35e447da071d3aba25c",
+          "bytes": 2304
+        }
+      ]
+    },
+    {
+      "task": "tool-return-fees",
+      "creator": "anthropic",
+      "draft": 2,
+      "label": "anthropic-2",
+      "outcome": "frozen",
+      "candidateDigest": "5616016d68bd43e04b3f8a4d80bf7a9cef1c09bde74c7802092d5bc9a32e7092",
+      "name": "tool-return-fees",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "f6995524218ca788c10ecfcf855e9c719b18cc1a158787a77198c09281f2b2fc",
+          "bytes": 2084
+        }
+      ]
+    },
+    {
+      "task": "tool-return-fees",
+      "creator": "anthropic",
+      "draft": 3,
+      "label": "anthropic-3",
+      "outcome": "frozen",
+      "candidateDigest": "bdd3ea3dfeaf98d5125823cf5a55087ce035699cb17e966ac64421ea1ebb0453",
+      "name": "tool-return-fees",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "fc63b636e7391b0a3622a84b8f2554bdda737d6bca50e8a608930f860d8c9434",
+          "bytes": 2212
+        }
+      ]
+    },
+    {
+      "task": "tool-return-fees",
+      "creator": "skillforge",
+      "draft": 1,
+      "label": "skillforge-1",
+      "outcome": "frozen",
+      "candidateDigest": "7f8b17fdd3068ca3034bb5b78b195d27a3340c7854003e73f92896b019da28f2",
+      "name": "tool-return-fees",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "93619b9e2e08716d538a8fcbbba41aab02e79114fd848c0e30eee6f50a5f43be",
+          "bytes": 2902
+        }
+      ]
+    },
+    {
+      "task": "tool-return-fees",
+      "creator": "skillforge",
+      "draft": 2,
+      "label": "skillforge-2",
+      "outcome": "frozen",
+      "candidateDigest": "4244be1198115865b412b09d1bad4f0b8fb848367af5d612ce14ee4d5523923a",
+      "name": "tool-return-fees",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "8d7ed207dad9475e88521c5791e20ba55b5a5fe367407f43952352c20965fa07",
+          "bytes": 2818
+        }
+      ]
+    },
+    {
+      "task": "tool-return-fees",
+      "creator": "skillforge",
+      "draft": 3,
+      "label": "skillforge-3",
+      "outcome": "frozen",
+      "candidateDigest": "68f75731cbccba94cb6a58c74b374b6ebd3b6b4b14a9e1e2369a0865bf7d067f",
+      "name": "tool-return-fees",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "17f09762fca267a92d7b26a0c312ea1df93e8e6a38fa027dec029945e48517c1",
+          "bytes": 3478
+        },
+        {
+          "path": "references/examples.md",
+          "sha256": "1fc474888afa8703c6b0b0c3960c21c69a9229a48f3d99ac1b2b0aeb06ccf1f4",
+          "bytes": 980
+        }
+      ]
+    }
+  ]
+}
