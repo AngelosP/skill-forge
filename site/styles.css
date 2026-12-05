@@ -232,6 +232,16 @@ nav a:hover {
   font-size: 1.1rem;
 }
 
+.hero-purpose {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.hero .section-intro {
+  margin-top: 0.55rem;
+}
+
 .table-wrap {
   margin-top: 1.8rem;
   overflow-x: auto;

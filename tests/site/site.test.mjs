@@ -128,3 +128,13 @@ test("local fragments resolve to unique anchors", () => {
     );
   }
 });
+
+test("the homepage explains the intended-use and mistaken-load results", () => {
+  const homepage = files.get("index.html");
+  assert.match(homepage, /Turn the way you work into a skill GitHub Copilot can use/);
+  assert.match(homepage, /chooses it for the right requests and gets the work right/);
+  assert.match(homepage, /Picked by mistake<span class="measure-note">Look-alike requests · fewer is better<\/span>/);
+  assert.match(homepage, /Picked on purpose<span class="measure-note">Matching requests · more is better<\/span>/);
+  assert.match(homepage, /<td><span class="rate">0\.3%<\/span><span class="count">3\/1,116<\/span><\/td>/);
+  assert.match(homepage, /<td><strong>96\.5%<\/strong><span class="count">717\/743<\/span><\/td>/);
+});
