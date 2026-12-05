@@ -1,29 +1,69 @@
 # Skillforge
 
-Skillforge writes GitHub Copilot skills from a plain-English description, then tests them with real Copilot sessions. One test asks whether Copilot picks the skill up for the right requests and leaves it alone for the wrong ones. The other asks whether the skill gets the work right. You can use it from Copilot chat, where the `copilot-skill-creator` skill drives it for you, or as a command-line tool, `skillforge`. It is inspired by Anthropic's skill-creator for Claude, but it is a separate tool built for Copilot.
+**Turn the way you work into a skill GitHub Copilot can use.**
 
-```mermaid
-flowchart LR
-    Idea[Your description] -->|create| Draft[Skill]
-    Draft -->|eval generate| Tests[Test cases]
-    Tests -->|trigger test, eval run| Report[Report and review page]
-    Report -->|improve, optimize description| Draft
-    Report -->|package, install| Shared[Shared or installed skill]
-```
+Describe a repeatable task in plain English. Skillforge writes a reusable skill, then helps you test whether Copilot chooses it for the right requests and gets the work right. A skill is a folder of instructions, starting with `SKILL.md`, that Copilot can load when it needs them. You can work in Copilot chat or use the `skillforge` command line.
+
+[Website](https://angelosp.github.io/skill-forge/) · [Get started](#quick-start) · [v1.0.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0) · [Full evidence](docs/BENCHMARKS.md)
+
+## Fewer mistaken skill loads in Copilot
+
+The latest sealed comparison met its preregistered **BETTER** rule: fewer loads for look-alike requests, with the matching-request and correctness guards intact. **This is a qualified result over 31 of 32 tasks, not a fully complete run.** An interrupted correctness trial left one task incomplete; the unchanged rule permits a verdict with at least 24 complete tasks. Recorded execution status remains **incomplete**.
+
+| Pooled over the 31 complete tasks | Skillforge | Archived Anthropic skill-creator drafts |
+| --- | --- | --- |
+| Picked by mistake, for look-alike requests | **3/1,116 (0.3%)** | 68/1,115 (6.1%) |
+| Picked for matching requests | **717/743 (96.5%)** | 709/744 (95.3%) |
+| Correct output | **90/93** | 90/93 |
+
+Both creators' skills were tested **in Copilot**. This is not Copilot versus Claude. The study wrote 96 new Skillforge drafts and reused 96 archived Anthropic drafts on earlier task briefs, with newly sealed requests. The author model was `claude-sonnet-5.5`; the model using the skills was `claude-haiku-5.5`. Loads above mean the skill was chosen on the first tool call. The pooled counts describe the result; the verdict uses equally weighted task differences.
+
+These were instructions-only first drafts, with one skill offered at a time. The result does not establish general superiority, competition between several skills, or the effectiveness of improvement loops. The CLI's cheaper default is still `claude-haiku-4.5`; the examples below explicitly choose the study's author model instead.
+
+Read the unchanged [original results, interruptions and limits](tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md), published 2026-12-05. The [earlier comparison](docs/BENCHMARKS.md#head-to-head-in-copilot) found NOT WORSE and remains a separate record. An earlier 12-task study also found 22/24 correct trials with a Skillforge skill versus 3/24 without one; [all studies and their limits](docs/BENCHMARKS.md) are available.
 
 ## Quick start
 
-You need Windows, Node.js 22 (from 22.18), 24, or 26 and later, and GitHub Copilot access (sign in with `gh auth login`). The full list is in [docs/RUN.md](docs/RUN.md#prerequisites). From the repository root:
+### 1. Get the source
+
+Use **Windows, PowerShell, Node.js 26 (recommended), the GitHub CLI, and VS Code with Copilot chat**. Sign in with `gh auth login` using an account with Copilot access. Windows is the only platform tested live. Supported Node versions and prerequisite links: [setup guide](docs/RUN.md#prerequisites).
+
+Download the [**v1.0.0 source ZIP**](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.0.0.zip), extract it, and open a PowerShell terminal in the extracted root: the folder containing `install.ps1` and `tools`. Prefer Git? The [setup guide](docs/RUN.md#set-up) has a clone alternative.
+
+### 2. Set up the tool and chat helper
+
+Run these first four commands one at a time, stopping if one fails. There is no `package.json` at the root, so enter the tool folder before using npm:
 
 ```powershell
 Set-Location .\tools\copilot-skill-creator
-npm ci
+npm ci --ignore-scripts
 npm run skillforge -- doctor
 [Environment]::SetEnvironmentVariable('SKILLFORGE_ROOT', (Get-Location).Path, 'User')
+```
+
+`doctor` checks your setup without sending a prompt or spending premium requests. Preview the chat-helper copy with `..\..\install.ps1 -WhatIf`. It overwrites matching files in your Copilot skills folder and deletes nothing. When you are happy with that destination and copy, run:
+
+```powershell
 ..\..\install.ps1
 ```
 
-Then restart VS Code and ask Copilot chat to create a skill. `doctor` checks your setup and costs nothing. Add `-WhatIf` to the last line to see what it would copy first.
+Keep the extracted source folder: the installed helper uses it through `SKILLFORGE_ROOT`. An extracted compiled `.tgz` is not a substitute for that source folder. If a script is blocked, follow your organization's PowerShell policy; do not bypass managed controls.
+
+### 3. Create your first skill in your own project
+
+Restart VS Code and your terminal so they see the new environment variable. **Open the project where you want to use the skill, not the Skillforge source folder.** Paste this into Copilot chat:
+
+```text
+Use copilot-skill-creator to create a skill named meeting-actions in .skillforge\drafts\meeting-actions in this project. Turn meeting notes into action-items.md: one checklist item per action, with its owner and due date. Include only actions supported by the notes. Mark missing owners or dates as Not specified; do not invent information.
+
+Use claude-sonnet-5.5 to author the skill. Preview every paid command, show its maximum session count, and wait for my approval of that command. Show me the draft and its assumptions, then help me review and test it. Ask again before installing it in this project.
+```
+
+Copilot should load the `copilot-skill-creator` helper, show a free preview, and wait. Creating and testing skills uses Copilot premium requests; each approval covers **one command**, not the whole workflow.
+
+**A draft is not an installed skill.** Review its instructions and assumptions, review the generated tests, and check both when it is chosen and whether its output is correct. Only then approve an install into your actual project with `--project <your-project-folder>`, or choose `--scope personal` for all projects. Without an explicit destination, installation uses the nearest `.git` folder or the current folder: from a clone that can be the Skillforge repository, and from a ZIP it can be the tool folder. Start a new chat after installing your skill.
+
+For a copyable **free CLI creation preview**, explicit install destinations, and troubleshooting, follow [Create your first skill](docs/RUN.md#create-your-first-skill). No Claude installation or Anthropic account is needed. Skillforge is inspired by Anthropic's skill-creator, but is a separate tool built for Copilot.
 
 ## Is it safe to use?
 
@@ -32,7 +72,7 @@ Skillforge is careful with your money, your files and your secrets, and it says 
 **What it does to protect you:**
 
 - **It asks before it spends.** In Copilot chat, the skill tells Copilot to preview every command that starts AI sessions and tell you the most sessions it can start. Copilot then runs the command only after you say yes, and each yes covers one command. On the command line, `--dry-run` shows the plan for free. For tests and improvement loops, `--max-runs` refuses a plan that would start more sessions than you allow; the default is 60.
-- **It never overwrites your skills behind your back.** New and edited skills are written to a new folder. Generating tests writes only into a new or empty folder, and importing Anthropic's tests moves their file aside before writing the new one. Only `apply --apply` and `install --apply --replace` replace an existing skill. They save the old version first and print the command that restores it. In chat, the skill tells Copilot to ask before either one.
+- **It never overwrites your skills behind your back.** New and edited skills are written to a new folder. Generating tests writes only into a new or empty folder, and importing Anthropic's tests moves their file aside before writing the new one. For authored skills, only `apply --apply` and `install --apply --replace` replace an existing skill. They save the old version first and print the command that restores it. In chat, the helper tells Copilot to ask before either one. The helper's separate `install.ps1` setup copy overwrites matching files without an archive, as described above; preview it with `-WhatIf` first.
 - **Tests run fenced in.** Each test session gets:
   - a fresh Copilot runtime that doesn't load your settings or installed skills;
   - a throwaway folder that is deleted afterwards;
@@ -55,35 +95,18 @@ Skillforge is careful with your money, your files and your secrets, and it says 
 
 The details, including what is only tested offline: [security.md](tools/copilot-skill-creator/docs/security.md) and [What a trial can touch](tools/copilot-skill-creator/docs/evaluation-methodology.md#what-a-trial-can-touch).
 
-## How good are its skills?
-
-The latest sealed follow-up, published on 2026-12-05, met its preregistered **"better"** rule: Skillforge's drafts loaded less often for look-alike requests, without failing the matching-request or correctness guards. The analysis includes **31 of 32 tasks**; one task was excluded because an interrupted correctness trial was never replayed.
-
-| Measure | Skillforge | Anthropic's skill-creator |
-| --- | --- | --- |
-| Picked for the requests it was meant for | 717/743 (96.5%) | 709/744 (95.3%) |
-| Correct output | 90/93 | 90/93 |
-| Picked by mistake, for look-alike requests | 3/1,116 (0.3%) | 68/1,115 (6.1%) |
-
-These are pooled counts over the complete tasks; the verdict uses equally weighted task differences. The original rule permits a verdict with at least 24 complete tasks, so **"better" does not mean the run was fully complete**: its recorded execution status remains `incomplete`.
-
-The follow-up wrote 96 new Skillforge drafts and reused 96 archived Anthropic drafts, all used in Copilot. It reused the earlier tasks with newly sealed requests. The [original study](docs/BENCHMARKS.md#head-to-head-in-copilot) had found "not worse"; this is a separate result, not a rewrite of that record. Neither comparison tests skill improvement loops or choosing between several skills. The follow-up's interruptions, unscored trials, separate calibration and costs are in the [results](tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md).
-
-Skills also make a real difference. In an earlier Copilot study on 12 fresh tasks, Copilot got 22 of 24 trials right with a Skillforge skill, against 3 of 24 with no skill.
-
-Every study, with its design, numbers and limits: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
-
 ## Docs
 
 | Doc | Covers | Read when |
 | --- | --- | --- |
 | [tools/copilot-skill-creator/README.md](tools/copilot-skill-creator/README.md) | The CLI: commands, examples, cost and safety, with links to its full docs | You want to use Skillforge |
-| [docs/RUN.md](docs/RUN.md) | Prerequisites, setup, settings, tests, troubleshooting | You set up a checkout or run the tests |
-| [docs/DEPLOY.md](docs/DEPLOY.md) | Installing the chat skill, rolling it back, releasing the CLI | You install, upgrade or release |
+| [docs/RUN.md](docs/RUN.md) | Download, setup, first skill, settings, tests, troubleshooting | You are getting started or running the tests |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | Installing the chat skill, rollback, CLI releases and GitHub Pages | You install, upgrade, release or publish the site |
 | [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | Every study comparing Skillforge with Anthropic's skill-creator | You want evidence that it works, or plan a new study |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The parts of the repository and how they connect | You need the big picture before changing something |
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | Code style, shared pieces, line endings, commits, pitfalls | You change code or docs |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, checks before committing, benchmark rules | You commit a change |
+| [SECURITY.md](SECURITY.md) | Private vulnerability reporting and security boundaries | You need to report a security problem |
 | [AGENTS.md](AGENTS.md) | Commands, gotchas and boundaries for coding agents | An AI agent works in this repository |
 | [CHANGELOG.md](CHANGELOG.md) | Notable user-visible changes | You upgrade, or want to see what changed |
 | [docs/decisions/0001-judge-skillforge-in-copilot.md](docs/decisions/0001-judge-skillforge-in-copilot.md) | Why Skillforge is judged by how its skills work in Copilot | You design a comparison or set goals |

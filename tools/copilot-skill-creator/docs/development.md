@@ -96,11 +96,15 @@ The install skips scripts because the only dependency with one that runs on Wind
 
 The workflow passes [actionlint](https://github.com/rhysd/actionlint) 1.7.12. The same steps were run on Node 26 in a clean copy of the folder that held only files git does not ignore, and passed. The workflow has since run on GitHub, and passed there.
 
+The repository also has a separate [Pages workflow](https://github.com/AngelosP/skill-forge/blob/main/.github/workflows/pages.yml). It checks `site/` links and assets with native Node 26 tests, without package dependencies or model sessions. Only public `main` can deploy, and only `site/` is uploaded. These site checks do not replace the package checks above.
+
 ## Making a release
 
-The package is `private`, so npm will not publish it. A release is a tarball that `npm install` accepts.
+The npm package remains `private: true`, so it is not published to the npm registry. Official releases are [GitHub Releases](https://github.com/AngelosP/skill-forge/releases), starting with **v1.0.0**. Each ships a CLI `.tgz` that npm accepts and its SHA-256 checksums.
 
-The tracked `0.1.0` tarball is a historical build. Build `0.2.0` from the integrated source to get paired trigger tests and both scoring rules without replacing that archive.
+For Copilot chat setup, the release's **Source code (zip)** is the primary download: it includes the skill, launcher and `install.ps1`. The `.tgz` is a CLI-only option and does not contain those files. Follow the [chat setup](https://github.com/AngelosP/skill-forge/blob/main/docs/DEPLOY.md#install-the-chat-skill) for the source ZIP.
+
+The tracked `0.1.0` tarball is a historical build. Keep its bytes unchanged; do not overwrite it or treat it as the official v1.0.0 release.
 
 ```powershell
 npm run release
@@ -113,7 +117,7 @@ The `files` list in `package.json` explicitly includes `npm-shrinkwrap.json`, al
 For a convenient global install (subject to the dependency-lock limitation below):
 
 ```powershell
-npm install --global release\copilot-skill-creator-0.2.0.tgz
+npm install --global release\copilot-skill-creator-1.0.0.tgz
 skillforge --version
 skillforge doctor
 ```
@@ -122,7 +126,7 @@ For an install that uses the exact locked dependency versions, extract into a ne
 
 ```powershell
 New-Item -ItemType Directory .\skillforge-release
-tar -xf .\release\copilot-skill-creator-0.2.0.tgz -C .\skillforge-release
+tar -xf .\release\copilot-skill-creator-1.0.0.tgz -C .\skillforge-release
 Set-Location .\skillforge-release\package
 Rename-Item .\npm-shrinkwrap.json package-lock.json
 npm ci --omit=dev --ignore-scripts
@@ -132,7 +136,15 @@ node .\dist\cli\index.js doctor
 
 Run the later commands only if the previous one succeeds. No TypeScript build is needed in the extracted package; it already contains `dist\`. Keep that folder to use the installed CLI, calling its `dist\cli\index.js` by its full path from your project's folder.
 
-What to know:
+### Official release gates
+
+Build and verify from the same clean source commit on `main` that the annotated version tag will name. Run the package checks and build, and the repository's `node --test tests\site` checks. Inspect the actual generated tarball, compare its shrinkwrap byte-for-byte with that commit's `package-lock.json`, and perform the extracted-package installation above in a fresh verification folder. Compare installed production dependency versions with the shipped lock, then check the installed CLI's version, help and an offline validation of a packaged example. Do not use a real skills folder.
+
+Generate `SHA256SUMS` from the tested tarball, publish that tarball and checksums on the GitHub release, and verify the downloaded bytes. The release notes must identify the source commit and observed checks. A changed source tree or artifact needs fresh verification; an earlier successful packaging check is not a guarantee about a new release. Preserve all frozen study records, fixtures and the historical `0.1.0` tarball. The full publication checklist is in [DEPLOY.md](https://github.com/AngelosP/skill-forge/blob/main/docs/DEPLOY.md#release-the-cli).
+
+### Earlier packaging evidence
+
+The observations below are historical checks, not verification of the v1.0.0 artifact. Repeat the release gates above for every official release.
 
 - **npm 11 warns** that `koffi`'s install script was not run because `allowScripts` does not cover it. skillforge does not need it (see [CI](#ci)).
 - **The tarball ships a lock, but a normal tarball install may ignore it.** On npm 11.20.0, a controlled copy of the release was repacked with `fast-uri` pinned to 3.0.6 in its shrinkwrap, within ajv's `^3.0.1` range. The repacked archive was extracted again and its shrinkwrap checked before installation. Nevertheless, `npm install --global --prefix <scratch> <tarball>` installed 3.1.9, consistent with [npm/cli#7977](https://github.com/npm/cli/issues/7977). Upstream has also removed shrinkwrap loading ([npm/cli#9262](https://github.com/npm/cli/pull/9262)). The extracted-package procedure above uses `package-lock.json` instead: it installed the pinned 3.0.6, all 13 installed production dependencies matched the lock, no development dependencies were installed, and the CLI reported version 0.1.0. This procedure was checked with Node 26.13.1 and npm 11.20.0; other npm versions were not tested.

@@ -15,12 +15,13 @@ Run these from `tools/copilot-skill-creator`. The repository root has no `packag
 | Build | `npm run build` |
 | Live tests (cost money, ask first) | `npm run test:live` |
 | Benchmark tooling tests (from the repo root) | `node --test tests/benchmarks` |
+| Static site checks (from the repo root, Node 26) | `node --test tests\site` |
 
 ## Gotchas
 
 - Commands that start AI sessions, and the live tests, spend Copilot premium requests. Preview with `--dry-run`; cap with `--max-runs`.
 - Windows PowerShell 5.1 mangles native-program arguments that contain double quotes, and misreads captured UTF-8. Use single quotes, and put long text in files.
-- CI covers only `tools/copilot-skill-creator/` and the workflow file. The chat skill, `install.ps1` and `tests/benchmarks/` get no CI.
+- CLI CI covers `tools/copilot-skill-creator/` and its workflow. Pages CI separately checks `site/`, `tests/site/` and `.github/workflows/pages.yml`; only public `main` deploys. The chat skill, `install.ps1` and `tests/benchmarks/` get no CI.
 - Benchmark records must keep their exact bytes. Never reformat, re-save or normalize their line endings.
 - A sealed head-to-head study stops for good if its inputs, its runner or the tool change, or a `stop.json` appears.
 - Old study records pin commits and paths in `AngelosP/my-copilot-config`. Leave them as they are.
@@ -34,6 +35,7 @@ Run these from `tools/copilot-skill-creator`. The repository root has no `packag
   - starting a study: [BENCHMARKS.md](docs/BENCHMARKS.md#reproducing);
   - writing to a real skills folder (`apply --apply`, `install --apply`, `install.ps1`): [DEPLOY.md](docs/DEPLOY.md).
 - Before finishing, run `npm run check`. Run `node --test tests/benchmarks` too if you touched `tests/benchmarks/`: [CONTRIBUTING.md](CONTRIBUTING.md#before-you-commit).
+- If you changed `site/`, `tests/site/` or `.github/workflows/pages.yml`, also run `node --test tests\site` from the repository root. These offline checks do not replace a browser or accessibility review.
 
 ## Docs
 

@@ -110,4 +110,6 @@ What `install` does not do is judge a skill's instructions. A skill tells Copilo
 
 ## Reporting a problem
 
-This tool lives in a personal repository. Report a security problem privately to the repository's owner rather than in a public issue.
+Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/AngelosP/skill-forge/security/advisories/new), not a public issue. Include the Skillforge version or source commit, your Windows and Node versions, the expected and observed behavior, and a minimal reproduction with its potential impact. Remove tokens, private paths and other sensitive data before sharing logs or fixtures.
+
+The repository's [security policy](https://github.com/AngelosP/skill-forge/blob/main/SECURITY.md) has the same reporting route. These absolute links work from an extracted CLI package too.

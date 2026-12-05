@@ -1,9 +1,18 @@
 {
   "name": "copilot-skill-creator",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Copilot-native skill authoring, activation testing and evaluation (the skillforge CLI).",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AngelosP/skill-forge.git",
+    "directory": "tools/copilot-skill-creator"
+  },
+  "homepage": "https://angelosp.github.io/skill-forge/",
+  "bugs": {
+    "url": "https://github.com/AngelosP/skill-forge/issues"
+  },
   "type": "module",
   "bin": {
     "skillforge": "dist/cli/index.js"

@@ -1,6 +1,6 @@
 # Architecture
 
-Last verified: 2026-11-29
+Last verified: 2026-12-05
 
 This page covers how the repository fits together. The CLI's internals are in the tool's own [architecture.md](../tools/copilot-skill-creator/docs/architecture.md).
 
@@ -14,7 +14,11 @@ This page covers how the repository fits together. The CLI's internals are in th
 | Launcher | [skills/copilot-skill-creator/scripts/skillforge.ps1](../skills/copilot-skill-creator/scripts/skillforge.ps1) | Finds the CLI, checks Node and dependencies, and passes arguments through unchanged. The exception is a fallback to a `skillforge.cmd` on `PATH`, which can still change them. |
 | Installer | [install.ps1](../install.ps1) | Copies the chat skill into your Copilot home. |
 | Benchmarks | [tests/benchmarks/](../tests/benchmarks/) | Studies comparing Skillforge with Anthropic's skill-creator: their runners, tasks and records. Results: [BENCHMARKS.md](BENCHMARKS.md). |
-| CI | [.github/workflows/copilot-skill-creator.yml](../.github/workflows/copilot-skill-creator.yml) | Offline checks on Windows with Node 22, 24 and 26. |
+| Landing page | [site/](../site/index.html) | Static HTML and CSS for onboarding, with links to GitHub source, releases and docs. No framework, build dependencies or application backend. |
+| CLI CI | [.github/workflows/copilot-skill-creator.yml](../.github/workflows/copilot-skill-creator.yml) | Offline package checks on Windows with Node 22, 24 and 26. |
+| Pages CI | [.github/workflows/pages.yml](../.github/workflows/pages.yml), [tests/site/](../tests/site/) | Dependency-free Node 26 link and asset checks. A separate privileged job uploads only `site/` and deploys only public `main`, never a pull request. |
+
+The landing page does not run the CLI or host repository documentation. It is served at `/skill-forge/` on GitHub Pages; source ZIPs for chat setup and optional CLI tarballs come from GitHub Releases. Publishing and rollback: [DEPLOY.md](DEPLOY.md).
 
 ## How they connect
 

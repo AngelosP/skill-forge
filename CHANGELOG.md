@@ -4,6 +4,14 @@ Notable user-visible changes to Skillforge. The format follows [Keep a Changelog
 
 ## Unreleased
 
+## 1.0.0 - 2026-12-05
+
+### Added
+
+- First official GitHub release, with a CLI tarball, checksum verification and an explicit strict-lock installation path. The npm package remains private and is not published to the npm registry.
+- A dependency-free GitHub Pages landing page and source-ZIP onboarding for Copilot chat, with the CLI tarball documented as an optional CLI-only setup.
+- Separate offline site checks and public-`main` Pages deployment, plus a private vulnerability reporting policy.
+
 ### Changed
 
 - Published the sealed Copilot look-alike follow-up: **BETTER over 31 complete tasks**, with 3/1,116 false loads for Skillforge against 68/1,115 for archived Anthropic drafts, and 90/93 correct outputs for each. Execution remains `incomplete` because one interrupted correctness trial excluded the 32nd task; the original decision rule permits a verdict from 24 complete tasks. The report preserves the interruptions, unscored trials, separate calibration and final charge of $13.884346. See the [results](tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md).

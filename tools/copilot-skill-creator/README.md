@@ -2,11 +2,23 @@
 
 Write a GitHub Copilot skill, then find out whether Copilot really picks it up and whether it helps.
 
+[Website](https://angelosp.github.io/skill-forge/) · [First-skill setup guide](https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md) · [v1.0.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0) · [Source](https://github.com/AngelosP/skill-forge)
+
 `skillforge` runs a skill in disposable Copilot sessions, reads whether the runtime **actually invoked it** from the runtime's own `skill.invoked` event, and grades the files each run produced with deterministic checks, plus optional rubric criteria that a separate model session judges. It is built on the official [`@github/copilot-sdk`](https://github.com/github/copilot-sdk) in TypeScript. It needs Copilot but no Claude or Anthropic service. It is inspired by Anthropic's [skill-creator](https://github.com/anthropics/claude-plugins-official/tree/a2e251d9b97b909bf728b3e84fc8d17e6aba0063/plugins/skill-creator) but is a separate implementation. One module adapts code from its benchmark aggregator, under the same Apache-2.0 license; [NOTICE.md](NOTICE.md) names it. No other code or assets from it are included.
 
 **Where this stands.** The [release-notes example](examples/release-notes/README.md) went from a description through `create` and `eval generate` to live benchmarks. `edit` revised a copy in a live session. The description optimizer and the improvement loop each ran live once; later, small [execution](docs/evaluation-methodology.md#a-version-comparison) and [trigger](docs/evaluation-methodology.md#a-live-trigger-comparison) benchmarks compared an edit with its previous version. Rubric grading, blind preference and a full forced-activation evaluation have offline coverage, not live model results.
 
-New runs have a review page that exports `feedback.json`. `compare` puts two benchmarks side by side; `package` and `install` share a skill and put it where Copilot finds it. These steps start no model sessions; `improve --feedback` does. The [roadmap](#roadmap) distinguishes implemented features from live checks. **Parity with Anthropic's skill-creator has not been demonstrated**: compatible file formats and successful smoke runs do not measure how well skills from the two tools perform on fresh tasks. See the [head-to-head protocol](docs/evaluation-methodology.md#comparing-skill-creators-on-fresh-tasks).
+New runs have a review page that exports `feedback.json`. `compare` puts two benchmarks side by side; `package` and `install` share a skill and put it where Copilot finds it. These steps start no model sessions; `improve --feedback` does. The [roadmap](#roadmap) distinguishes implemented features from live checks.
+
+**Latest comparison: qualified BETTER over 31 of 32 tasks; execution status remains incomplete.** The [2026-12-05 result](https://github.com/AngelosP/skill-forge/blob/main/tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md) met its unchanged decision rule, which requires at least 24 complete tasks. An interrupted correctness trial excluded one task. Pooled counts over the 31 complete tasks were:
+
+| Measure | Skillforge | Archived Anthropic skill-creator drafts |
+| --- | --- | --- |
+| Mistaken loads on look-alike requests | 3/1,116 (0.3%) | 68/1,115 (6.1%) |
+| Loads on matching requests | 717/743 (96.5%) | 709/744 (95.3%) |
+| Correct output | 90/93 | 90/93 |
+
+Both creators' skills were tested **in Copilot**, not Copilot versus Claude. The study wrote 96 new Skillforge drafts with `claude-sonnet-5.5` and reused 96 archived Anthropic drafts on earlier briefs, with newly sealed requests. Copilot `claude-haiku-5.5` used both sets. Loads above follow the first-tool rule; the verdict uses equally weighted task differences, not the pooled rates. This is evidence about instructions-only first drafts with one skill offered, not general superiority, multi-skill selection or improvement loops. The [earlier NOT WORSE result and all study limits](https://github.com/AngelosP/skill-forge/blob/main/docs/BENCHMARKS.md) remain separate records.
 
 ## Two questions, kept apart
 
@@ -22,27 +34,49 @@ Activation never comes from a model's opinion. The only verdicts a model gives t
 ## Prerequisites
 
 - **Windows with PowerShell.** Everything here was run on Windows with Windows PowerShell 5.1. Other platforms are untested.
-- **Node.js** `^22.18.0 || ^24.0.0 || >=26.0.0`, which runs the TypeScript source directly. The offline tests and the build pass on Node 22.23.5, 24.22.3 and 26.13.1; the live runs used Node 26 only. `skillforge doctor` checks the range.
-- **GitHub Copilot access.** Sign in with the GitHub CLI (`gh auth login`), or set a token in `SKILLFORGE_GITHUB_TOKEN`, `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN` ([details](docs/cli.md#environment-variables)).
-- With npm 11, `npm ci` ends with a warning that `koffi` has an install script that was not run. `koffi` is a native dependency of the SDK that only its in-process transport loads, and `skillforge` always uses the stdio transport. Everything here was run with the script skipped ([details](docs/sdk-compatibility.md#35-environment)).
+- **Node.js 26 is recommended.** The supported range is `^22.18.0 || ^24.0.0 || >=26.0.0`, which runs the TypeScript source directly. The offline tests and the build pass on Node 22.23.5, 24.22.3 and 26.13.1; the live runs used Node 26 only. `skillforge doctor` checks the range.
+- **GitHub Copilot access.** Install the GitHub CLI and sign in with `gh auth login` using an account with Copilot access, or set a token in `SKILLFORGE_GITHUB_TOKEN`, `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN` ([details](docs/cli.md#environment-variables)).
+- **VS Code with Copilot chat**, if you choose the chat workflow rather than the CLI.
+- Install dependencies with `npm ci --ignore-scripts`. npm may warn that `koffi` has an install script that was not run. `koffi` is a native dependency of the SDK that only its in-process transport loads, and `skillforge` always uses the stdio transport. Everything here was run with the script skipped ([details](docs/sdk-compatibility.md#35-environment)).
 
 No Docker, WSL, Python, Claude installation or Anthropic account is needed.
 
 ## Quick start
 
-From this folder:
+Download the [v1.0.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.0.0.zip), extract it, and open PowerShell in its `tools\copilot-skill-creator` folder. There is no `package.json` at the repository root. Run these one at a time, stopping if any fails:
 
 ```powershell
-npm ci
-npm run check
+npm ci --ignore-scripts
 npm run skillforge -- doctor
+npm run skillforge -- create 'Turn meeting notes into action-items.md: one checklist item per action, with its owner and due date. Include only actions supported by the notes. Mark missing owners or dates as Not specified; do not invent information.' --out .\.skillforge\drafts\meeting-actions --no-interview --model claude-sonnet-5.5 --dry-run
+```
+
+`doctor` checks Node, the SDK and runtime versions, sign-in, the default model, isolation and writable folders; it sends no prompt. The creation command **only previews** at most three model sessions (one draft and up to two repairs), sends no prompt and writes no draft. After approving the plan and spending, run that command without `--dry-run` to create the skill. A successful run prints the draft's location and assumptions. Creating the skill does not yet process meeting notes or install it for Copilot.
+
+The example explicitly chooses the latest study's author model, `claude-sonnet-5.5`; the cheaper CLI default remains `claude-haiku-4.5`. The study's evaluator was `claude-haiku-5.5`. This onboarding example is not a reproduction of the sealed study.
+
+**Review and test before installing.** Read `SKILL.md` and the assumptions, preview and approve test generation, review the model-written cases, then preview and approve the skill-choice and output tests separately. The [first-skill guide](https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md#create-your-first-skill) has a copyable chat prompt and explains the whole path. For a CLI-created draft, replace `C:\Projects\my-project` with your actual project's full path and preview its destination:
+
+```powershell
+npm run skillforge -- install .\.skillforge\drafts\meeting-actions --project 'C:\Projects\my-project'
+```
+
+Only add `--apply` after approving that copy. Or explicitly choose `--scope personal` instead of `--project` to make the skill available in all projects. Without a destination, `install` uses the nearest `.git` folder or the current folder, so a clone and a source ZIP can install into different, unintended places. Start a new chat after installing.
+
+These npm examples run from source. An extracted compiled `.tgz` has a different layout; use the [compiled-package instructions](docs/development.md#making-a-release), not `npm run skillforge`.
+
+### Try the included example
+
+The included `stock-level-report` skill already has a test suite. From the same source folder, these checks are free:
+
+```powershell
 npm run skillforge -- validate examples\stock-level-report\skills\stock-level-report
 npm run skillforge -- eval run examples\stock-level-report\skills\stock-level-report --repeats 1 --dry-run
 ```
 
-`npm run check` type-checks, lints and runs the offline tests; it needs no sign-in. `doctor` checks Node, the SDK and runtime versions, your sign-in, the model, session isolation and the folders skillforge writes to; it sends no prompt. `validate` checks the skill and its evaluation suite. `--dry-run` prints the plan (two sessions) and stops without starting one.
+`validate` checks the skill and its evaluation suite. `--dry-run` prints the plan (two sessions) and stops without starting one. For development, `npm run check` type-checks, lints and runs the offline tests without signing in.
 
-Then run it for real:
+Only if you approve that plan and its premium-request spend, run it for real:
 
 ```powershell
 npm run skillforge -- eval run examples\stock-level-report\skills\stock-level-report --repeats 1
@@ -56,7 +90,7 @@ One repeat is a smoke check: the reports advise three or more before comparing a
 npm run skillforge -- trigger test examples\stock-level-report\skills\stock-level-report --dry-run
 ```
 
-Drop `--dry-run` to start it. Add `--repeats 1` for a smoke check of 8 sessions.
+Approve this command separately before dropping `--dry-run` to start it. Add `--repeats 1` for a smoke check of 8 sessions.
 
 By default `trigger test` counts the skill if Copilot invokes it at **any time**. Use `--trigger-rule first-tool` to count it only if the first tool call loads the skill. `optimize description` always uses `first-tool`; use that same rule when comparing its numbers with a trigger test.
 
@@ -64,11 +98,15 @@ To check an edit, give `trigger test` the edited skill and point `--baseline` at
 
 ## Use it from Copilot chat
 
-The [copilot-skill-creator skill](../../skills/copilot-skill-creator/SKILL.md) in this repository lets Copilot drive skillforge for you: ask it to write, test, revise, package or install a skill. It runs every command through its [launcher](../../skills/copilot-skill-creator/scripts/skillforge.ps1), shows a free `--dry-run` plan, and asks before any command that starts model sessions, and before `apply --apply` or `install --apply` writes into a skills folder. The repository's [install.ps1](../../install.ps1) copies the skill into your Copilot home. That copy finds the tool only through `SKILLFORGE_ROOT` or a `skillforge` command on PATH, so after `npm ci`, set the variable to this folder once:
+The [copilot-skill-creator helper](https://github.com/AngelosP/skill-forge/blob/main/skills/copilot-skill-creator/SKILL.md) lets Copilot drive skillforge for you: ask it to write, test, revise, package or install a skill. It runs every command through its [launcher](https://github.com/AngelosP/skill-forge/blob/main/skills/copilot-skill-creator/scripts/skillforge.ps1), previews it for free, and asks before each command that starts model sessions or writes into a skills folder. This is an instruction to Copilot, not a code-enforced spending lock.
+
+Follow the [source setup and first-chat prompt](https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md#set-up). The repository's [install.ps1](https://github.com/AngelosP/skill-forge/blob/main/install.ps1) copies the helper into your Copilot home. After `npm ci --ignore-scripts`, set this variable from the **source** `tools\copilot-skill-creator` folder:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('SKILLFORGE_ROOT', (Get-Location).Path, 'User')
 ```
+
+Preview the helper copy with `..\..\install.ps1 -WhatIf`, then run `..\..\install.ps1` only when you approve it. Matching files are overwritten; nothing is deleted. Respect your organization's PowerShell script policy rather than bypassing managed controls. Keep the source folder: the installed helper uses it, and an extracted compiled `.tgz` is not valid for `SKILLFORGE_ROOT`. Restart VS Code and your terminal to pick up the variable, then open your actual target project before asking Copilot to create a skill.
 
 `validate` reports one `EXECUTABLE_BUNDLED` warning for that skill, because it bundles the launcher script; `--strict` turns it into exit 3.
 
@@ -114,6 +152,8 @@ Every report answers the same [six questions](docs/evaluation-methodology.md#the
 
 ## From a review to an installed skill
 
+The following are the real commands after review and approval. Preview each paid command with `--dry-run` first; approve each separately, and approve each real skills-folder write. Replace the example project path with your target project's full path.
+
 ```powershell
 # 1. Open review.html in the benchmark folder, judge each case, and click "Download feedback.json".
 #    Move the file into the benchmark folder, beside review.html.
@@ -125,10 +165,10 @@ npm run skillforge -- diff skills\my-skill ..\candidates\my-skill
 npm run skillforge -- apply ..\candidates\my-skill --to skills\my-skill --apply
 # 4. Package it, and install it where Copilot finds it. Without --apply, install only previews.
 npm run skillforge -- package skills\my-skill
-npm run skillforge -- install .skillforge\packages\my-skill-<hash>.zip --apply
+npm run skillforge -- install .skillforge\packages\my-skill-<hash>.zip --project 'C:\Projects\my-project' --apply
 ```
 
-The review is shown to every improvement session, but it never decides anything: a revision is kept only when it passes more checks. A request in the review that no check measures needs a new case in the suite first. `install` puts the skill in `<project>\.github\skills\` by default, or in `~\.copilot\skills\` with `--scope personal`. Start a new chat session to use it.
+The review is shown to every improvement session, but it never decides anything: a revision is kept only when it passes more checks. A request in the review that no check measures needs a new case in the suite first. With `--project`, `install` puts the skill in that project's `.github\skills\`; `--scope personal` chooses `~\.copilot\skills\` instead. Start a new chat session to use it.
 
 ## Cost and safety
 
@@ -142,7 +182,7 @@ The review is shown to every improvement session, but it never decides anything:
 - **A results folder holds your prompts, the model's answers and the files it wrote.** Secrets are redacted and local paths replaced on a best-effort basis, and the copies of output files are not touched. The previews in `review.html` show those files with recognizable secrets redacted but local paths left in, and images unchanged. Read a folder, or a page, before sharing it.
 - **An existing skill is never changed in place.** `import` and `edit` write a copy elsewhere, and only `apply --apply` replaces a skill folder, after archiving it as a snapshot that the printed undo command restores. `install --apply --replace` does the same for an installed skill. Snapshots record the absolute path they were taken from, so read one before sharing it.
 - **A package leaves out the skill's tests and files that commonly hold secrets**, such as `.env` and `*.pem`, by name only: it does not read the files. Read the list `package` prints before you share a package. See [security.md](docs/security.md).
-- **Verified on** Windows, Node 26.13.1, SDK 1.0.34 (runtime 1.0.112) and `claude-haiku-4.5` only; Node 22 and 24 were checked with the offline tests only. The SDK version is pinned exactly in [package.json](package.json). The [limitations](docs/evaluation-methodology.md#limitations) and [what has not been checked](docs/sdk-compatibility.md#10-known-limitations) are listed.
+- **The original live SDK checks used** Windows, Node 26.13.1, SDK 1.0.34 (runtime 1.0.112) and `claude-haiku-4.5`; the comparative study above used Sonnet 5.5 for authoring and Haiku 5.5 for evaluation. Node 22 and 24 were checked with the offline tests only, and other platforms remain untested. The SDK version is pinned exactly in [package.json](package.json). The [limitations](docs/evaluation-methodology.md#limitations) and [what has not been checked](docs/sdk-compatibility.md#10-known-limitations) are listed.
 
 ## Roadmap
 
@@ -152,7 +192,7 @@ The review is shown to every improvement session, but it never decides anything:
 | M1: Minimum viable evaluator | Done | `doctor`, `validate`, `trigger test`, `eval run` and `report`; paired with-skill and without-skill runs, deterministic checks, repeats, timeouts and error classification, and console, Markdown, JSON and HTML reports. |
 | M2: Authoring and importing | Done | Done: [`create`](docs/cli.md#skillforge-create-description) from a plain-English description, with an optional interview and validator-driven repairs; [`eval generate`](docs/cli.md#skillforge-eval-generate-skilldir) with positive, near-miss and unrelated trigger cases and execution cases whose checks are proven against a reference output (ambiguous prompts are not generated); [`import`](docs/cli.md#skillforge-import-source), [`snapshot create` and `list`](docs/cli.md#skillforge-snapshot-create-skilldir-and-skillforge-snapshot-list-name), [`diff`](docs/cli.md#skillforge-diff-before-after), [`apply`](docs/cli.md#skillforge-apply-candidate---to-skilldir) with an archive and an undo command, and [`edit`](docs/cli.md#skillforge-edit-skill-folder-what-to-change), which keeps `evals/` from the model and repairs only the problems the edit brought in; and [a Copilot skill that drives the tool](#use-it-from-copilot-chat). A [worked example](examples/release-notes/README.md) goes from a description to both benchmarks. |
 | M3: Full evaluation and optimizer | Implemented | [`trigger test` and `eval run` with `--baseline`](docs/cli.md#comparing-with-an-earlier-version) compare versions; both have live smoke evidence. [`optimize description` and `improve`](docs/evaluation-methodology.md#how-the-optimizer-and-the-improvement-loop-decide) each ran live once, and `analyze` reads failures offline. [Rubrics](docs/suite-format.md#rubric-criteria-graded-by-a-model) and [blind preferences](docs/cli.md#blind-comparison) have offline coverage only. [Forced injection](docs/cli.md#injecting-the-skill) was checked live without a model request, not in a full live evaluation. [Suite import/export](docs/suite-format.md#anthropics-eval-formats) and [benchmark export](docs/cli.md#exporting-for-anthropics-viewer) translate formats; Anthropic's aggregator and viewer read an exported benchmark. |
-| M4: Review, packaging and release | Done | Done: [the review page](docs/cli.md#the-review-page), with previews of each trial's output files and a per-case decision and comment saved as `feedback.json` (offline tests in jsdom, and checked in the VS Code integrated browser); [`improve --feedback`](docs/cli.md#using-a-review), which shows that review to every improvement session (offline tests, and a dry run on a real review; no live run yet); [`compare`](docs/cli.md#skillforge-compare-before-run-after-run) of two benchmarks, case by case, with the change in the skill beside it (offline tests, and run on the M3 records); version diff and rollback stay the command-line `diff` and `apply`, since a page opened from disk cannot change files ([why](docs/sdk-compatibility.md#11-deviations-from-the-brief)); [`package`](docs/cli.md#skillforge-package-skilldir) and [`install`](docs/cli.md#skillforge-install-source), with a preview, conflict refusal, an archive before a replacement, and the locations the runtime was shown to read ([§15.1](docs/sdk-compatibility.md#151-where-the-runtime-finds-an-installed-skill)); [Windows](docs/windows.md), [architecture](docs/architecture.md), [security](docs/security.md) and [development](docs/development.md) docs; a [CI workflow](../../.github/workflows/copilot-skill-creator.yml), which has since run on GitHub and passed, and release packaging; and a [manual smoke test](docs/vscode-smoke-test.md) for VS Code's Agents window, whose command-line steps were run but whose VS Code steps were not. |
+| M4: Review, packaging and release | Done | Done: [the review page](docs/cli.md#the-review-page), with previews of each trial's output files and a per-case decision and comment saved as `feedback.json` (offline tests in jsdom, and checked in the VS Code integrated browser); [`improve --feedback`](docs/cli.md#using-a-review), which shows that review to every improvement session (offline tests, and a dry run on a real review; no live run yet); [`compare`](docs/cli.md#skillforge-compare-before-run-after-run) of two benchmarks, case by case, with the change in the skill beside it (offline tests, and run on the M3 records); version diff and rollback stay the command-line `diff` and `apply`, since a page opened from disk cannot change files ([why](docs/sdk-compatibility.md#11-deviations-from-the-brief)); [`package`](docs/cli.md#skillforge-package-skilldir) and [`install`](docs/cli.md#skillforge-install-source), with a preview, conflict refusal, an archive before a replacement, and the locations the runtime was shown to read ([§15.1](docs/sdk-compatibility.md#151-where-the-runtime-finds-an-installed-skill)); [Windows](docs/windows.md), [architecture](docs/architecture.md), [security](docs/security.md) and [development](docs/development.md) docs; a [CI workflow](https://github.com/AngelosP/skill-forge/blob/main/.github/workflows/copilot-skill-creator.yml), which has since run on GitHub and passed, and release packaging; and a [manual smoke test](docs/vscode-smoke-test.md) for VS Code's Agents window, whose command-line steps were run but whose VS Code steps were not. |
 
 The brief lists later, optional work (remote workers, VM-backed sandboxes, a VS Code extension, multi-model matrices) that is out of scope for now.
 
@@ -169,7 +209,8 @@ The brief lists later, optional work (remote workers, VM-backed sandboxes, a VS 
 | [docs/development.md](docs/development.md) | Working on skillforge itself: the tests, the live tests, CI, adding a command, making a release. |
 | [docs/vscode-smoke-test.md](docs/vscode-smoke-test.md) | A manual check that VS Code's Agents window finds and uses a skill that skillforge installed. |
 | [docs/sdk-compatibility.md](docs/sdk-compatibility.md) | The tested SDK and runtime, what was observed live (the evaluation commands are in [section 12](docs/sdk-compatibility.md#12-m1-the-evaluation-layer-against-the-real-runtime), the authoring commands in [section 13](docs/sdk-compatibility.md#13-m2-authoring-against-the-real-runtime), the M4 commands in [section 15](docs/sdk-compatibility.md#15-m4-review-comparison-packaging-and-installing)), and where this differs from the brief. |
-| [COPILOT_SKILL_CREATOR_BUILD_BRIEF.md](COPILOT_SKILL_CREATOR_BUILD_BRIEF.md) | The specification this project is built to. |
+| [Original build brief](https://github.com/AngelosP/skill-forge/blob/main/tools/copilot-skill-creator/COPILOT_SKILL_CREATOR_BUILD_BRIEF.md) | The specification this project is built to; it is a source record, not part of the compiled package. |
+| [Security reporting](https://github.com/AngelosP/skill-forge/blob/main/SECURITY.md) | How to report vulnerabilities privately and where to read the security boundaries. |
 
 ## Development
 
@@ -204,7 +245,7 @@ docs\           the reference documents above
 
 ## License
 
-This tool is licensed under the [Apache License, Version 2.0](LICENSE). [NOTICE.md](NOTICE.md) names the code adapted from Anthropic's skill-creator, which uses the same license, and the licenses of the dependencies npm installs. The license covers this folder only; the rest of the repository has none.
+This tool is licensed under the [Apache License, Version 2.0](LICENSE), as is the rest of the repository under its [root license](https://github.com/AngelosP/skill-forge/blob/main/LICENSE). [NOTICE.md](NOTICE.md) names the code adapted from Anthropic's skill-creator, which uses the same license, and the licenses of the dependencies npm installs.
 
 ## References
 
