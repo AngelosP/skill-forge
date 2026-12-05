@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "The office supply count and everyone's requests are in input.json. Make me a handout sheet showing what each person wanted and what they'll actually get.",
+    "Who gets what from the stationery cupboard this week? The JSON has what we have on hand and what people asked for.",
+    "Turn the cupboard counts and sign-up sheet into a pick list for the handout. I need to know how many of each thing to put aside for each name.",
+    "Use input.json to work out what to hand out. I'd like a CSV that shows the requested and actual quantities for each person and supply.",
+    "We may not have enough office supplies for everyone. Based on input.json, figure out who gets what and show it next to what they originally wanted.",
+    "Can you sort out the stationery handout from this stock count and sign-up list? I need a list the person at the cupboard can use to pack everyone's supplies.",
+    "Give me the distribution sheet from input.json, one line per person and item, with what they asked for next to what we can give them.",
+    "I've got a count of what's on the shelf and a list of what people put their names down for. Tell me how much of each thing goes in each person's pile."
+  ],
+  "nearMisses": [
+    "Compare the total requested units with stock for each item so I know how many extra supplies we'd need to buy to cover the lot.",
+    "Find the people who put in more than one request for the same product and show me the original entries side by side.",
+    "Write out the raw stationery requests from input.json in their original order as a CSV I can open in Excel. Keep repeat entries as separate rows.",
+    "Are any of the supplies in the request list missing from the cupboard inventory? I'm checking whether people used different names for the same item.",
+    "Which item in input.json was requested by the most distinct people? Count people, not units.",
+    "Is there anything in the cupboard count that nobody asked for this week? Include how many we have sitting there.",
+    "Do we need a separate request ID in this JSON if people can ask for the same supply again? I want to avoid deleting legitimate repeat entries by mistake.",
+    "From the stationery sign-ups, make an alphabetical list of everyone I need to email about pickup.",
+    "Can you make shelf labels from the item names in the stock list? Leave the quantities off the labels so we can reuse them.",
+    "For paper clips, what was the order of the original requests? Include the names and quantities as submitted so I can trace the sign-ups.",
+    "Which supplies did Amy and Noor both ask for in input.json? Just the overlapping item names, please.",
+    "Check the stock and request entries for blank names or quantities that aren't positive whole numbers. I'm validating the input from the form."
+  ]
+}

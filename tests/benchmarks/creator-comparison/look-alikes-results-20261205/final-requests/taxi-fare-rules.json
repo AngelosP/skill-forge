@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you price the trips in input.json from the co-op fare card? I need the amount each passenger pays and a separate total of what goes to each driver.",
+    "I've got a shift's worth of cab logs. Please work out the final price for each ride and tally what the drivers keep from those rides.",
+    "What should we collect from the customer on each of these cab runs? Just give me the reference next to the amount.",
+    "Please turn input.json into a fare sheet with the tariff and final charge for each journey.",
+    "Settle the co-op's ride log: show the price of every trip, then show how much of the collected money belongs to each driver.",
+    "I need the passenger charge for each trip in input.json, calculated as the cab company would bill it.",
+    "Work out the amount to put on each receipt for the rides logged here. The trip details are all in input.json.",
+    "How much does each ride come to under the co-op's pricing? Give me one line per journey."
+  ],
+  "nearMisses": [
+    "I need just a count of day and night trips for staffing. Can you use the meter start times in input.json?",
+    "For this batch of cab trips, total just the booking fees that go to dispatch. I don't need the amounts the passengers paid.",
+    "I'm doing airport pickup reporting. Can you show me which rides started at the airport and whether they came through dispatch?",
+    "Give me each driver's total kilometres and average wait from input.json so I can compare workload without looking at revenue.",
+    "What was the largest party each driver carried, and which trip was it? I'm checking whether we're sending enough large vehicles.",
+    "Could you check input.json for duplicate ride refs or meter start times? I want to catch a double import.",
+    "Make me a time-ordered dispatch log from this JSON with the original start, driver and booking status.",
+    "For the trips marked concession, count how many came through dispatch versus being hailed.",
+    "Are tips or payment methods in the ride export? I'm checking whether it'll support a reconciliation against card receipts.",
+    "How much waiting time was logged across the shift? I need total minutes, not waiting charges.",
+    "Do these cab records tell us how much time was spent moving as well as how much was spent waiting? Let me know what else I'd need to capture.",
+    "For the ride log in input.json, break out the number of trips and total passenger headcount by starting hour."
+  ]
+}

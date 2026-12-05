@@ -57,17 +57,17 @@ The details, including what is only tested offline: [security.md](tools/copilot-
 
 ## How good are its skills?
 
-A preregistered, sealed study compared Skillforge with Anthropic's skill-creator on 32 fresh tasks. Each tool wrote 96 first drafts. Copilot then used every draft: 3,840 trials to see whether it picked the skill, and 192 to see whether the answer was right, plus 64 control trials with a hand-written ideal skill or no skill.
+The latest sealed follow-up, published on 2026-12-05, met its preregistered **"better"** rule: Skillforge's drafts loaded less often for look-alike requests, without failing the matching-request or correctness guards. The analysis includes **31 of 32 tasks**; one task was excluded because an interrupted correctness trial was never replayed.
 
 | Measure | Skillforge | Anthropic's skill-creator |
 | --- | --- | --- |
-| Picked for the requests it was meant for | 758/768 (98.7%) | 759/768 (98.8%) |
-| Correct output | 91/96 | 95/96 |
-| Picked by mistake, for look-alike requests | 157/1,152 (13.6%) | 137/1,152 (11.9%) |
-| Average cost to write a draft | $0.046 | $0.071 |
-| Average time to write a draft | 18 s | 21 s |
+| Picked for the requests it was meant for | 717/743 (96.5%) | 709/744 (95.3%) |
+| Correct output | 90/93 | 90/93 |
+| Picked by mistake, for look-alike requests | 3/1,116 (0.3%) | 68/1,115 (6.1%) |
 
-**The verdict was "not worse".** In Copilot, Skillforge's drafts were picked up as reliably as Anthropic's and were correct nearly as often. They also cost about a third less to write. They are not yet better: Skillforge's skills were picked by mistake slightly more often for look-alike requests. That difference is within noise, but closing it is the next goal. The study did not test Claude Code, improvement loops, or choosing between several skills.
+These are pooled counts over the complete tasks; the verdict uses equally weighted task differences. The original rule permits a verdict with at least 24 complete tasks, so **"better" does not mean the run was fully complete**: its recorded execution status remains `incomplete`.
+
+The follow-up wrote 96 new Skillforge drafts and reused 96 archived Anthropic drafts, all used in Copilot. It reused the earlier tasks with newly sealed requests. The [original study](docs/BENCHMARKS.md#head-to-head-in-copilot) had found "not worse"; this is a separate result, not a rewrite of that record. Neither comparison tests skill improvement loops or choosing between several skills. The follow-up's interruptions, unscored trials, separate calibration and costs are in the [results](tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md).
 
 Skills also make a real difference. In an earlier Copilot study on 12 fresh tasks, Copilot got 22 of 24 trials right with a Skillforge skill, against 3 of 24 with no skill.
 

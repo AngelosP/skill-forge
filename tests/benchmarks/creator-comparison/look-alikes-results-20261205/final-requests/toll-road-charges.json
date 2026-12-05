@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Could you bill the motorway trips in input.json? I need a line for each journey with its charge and a separate total for each business account.",
+    "How much does each trip along this toll road cost under the rates in the file? Give me the amounts by trip reference.",
+    "Use the gantry records and pricing in input.json to put together the invoice lines and the total due from each company.",
+    "Figure out what to collect on each motorway trip in this batch. The JSON includes the rates and the trip records.",
+    "I need a CSV for the toll run in input.json with the distance and final amount for each journey.",
+    "I've got entry and exit posts for a batch of fleet trips. Work out what to put on the bill for each trip using the pricing alongside them.",
+    "Price the journeys on this toll road and show what each account owes across all its trips.",
+    "The motorway operator's trip log is ready for billing. Can you turn input.json into a per-trip bill with subtotals by customer?"
+  ],
+  "nearMisses": [
+    "I need distance travelled by account from input.json, not money. Use the marker posts to give me each fleet's total kilometres.",
+    "Which of the gantry entries were during the peak window? Just list the refs so I can check the traffic flags.",
+    "How many car, van and lorry trips does each company have in the log? This is for a fleet mix report.",
+    "Group the motorway trips by direction based on the kilometre posts. I want a traffic count for each direction.",
+    "Can you pull the rate settings out of input.json and lay them out as a plain-English reference for support? No worked bills.",
+    "Show me the busiest hour by number of recorded entries in this motorway batch.",
+    "What's the longest stretch travelled by any lorry in the log, and which trip was it?",
+    "Which kilometre markers show up on more than one journey as an entry or exit? I'd like to see which ramps were used repeatedly.",
+    "Check the motorway export for a repeated trip reference or journeys with the same timestamp within one business account.",
+    "Can you pull the original time, entry post and exit post for the Holloway Produce trips? Their fleet manager asked for the log.",
+    "Is it possible to get drive times from the timestamps in these records? I'm checking whether this motorway export supports travel-time reporting.",
+    "Can you flag any journeys in input.json where the entry and exit markers are identical? I'm checking for bad reads."
+  ]
+}

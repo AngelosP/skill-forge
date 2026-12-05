@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you apply the retention settings in input.json and give me a keep-or-delete plan for all these snapshots? Include the space the cleanup would free.",
+    "What should we hang on to from these backups, and what can we purge under the current policy? Just tell me which copies fall into each group.",
+    "I need a dry-run report from this server's snapshot history: which ones are staying, why they're staying, and which ones are up for removal.",
+    "Read input.json and mark the recovery points we should retain or drop with the settings in there. Don't actually remove anything.",
+    "Which of these restore points can age out? I'd like a list of IDs to keep versus clear out.",
+    "Make me a cleanup plan for the stored copies here using our usual schedule. I also want a count of the copies that go and an estimate of the storage we get back.",
+    "Can you go through this snapshot export and decide what to keep? I'd like to distinguish the recent backups from the weekly ones we're saving.",
+    "We're tight on storage. Tell me what would stay and what would go if we applied our backup policy as of the day in input.json."
+  ],
+  "nearMisses": [
+    "Before we touch retention, how much storage are the snapshots in input.json using in total? I need the current footprint, not an estimate of savings.",
+    "Can you show me which days produced multiple snapshots, with the IDs and sizes for those days?",
+    "Break down backup storage by capture week for me. I want a count and total GB for every week in this export, with every copy included.",
+    "Which snapshots are the biggest? I'm looking for size outliers, not deciding what to remove.",
+    "Are there any gaps in the daily backup history between the first and last day in the export? List the days where nothing was taken.",
+    "Put the snapshot history in a spreadsheet-friendly table in the order the copies were taken. Keep each ID, capture day and size unchanged.",
+    "Can you make a simple chart showing how snapshot size changed over the run? Keep both readings on days where we took more than one.",
+    "I'm checking the export format. Are any snapshot IDs repeated or any capture days out of order?",
+    "How many backup copies did we take on the most recent day recorded, and how much space do just those copies use?",
+    "Use input.json to report the average size of one snapshot and the range from smallest to largest. I'm updating our capacity notes.",
+    "What's the oldest recovery point recorded here? I just need the day and snapshot ID.",
+    "Can you tell from this export whether the reported sizes are incremental or full copy sizes? If not, what metadata would settle it?"
+  ]
+}

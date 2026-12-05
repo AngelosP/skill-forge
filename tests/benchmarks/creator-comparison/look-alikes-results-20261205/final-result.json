@@ -1,0 +1,1842 @@
+{
+  "status": "incomplete",
+  "reason": "1 task(s) have incomplete trials",
+  "custody": {
+    "manifestSha256": "233d2b860ca910826584e5eeab5b509d19493c7cb19ee61ed63d9d1cec4aed90",
+    "runnerCommit": "0c11927d5ad950597bc32c932dadf7b8bb7f8384",
+    "candidateCommit": "9f08aed2e3bb95884c20a618fb2a78ad89c0082e",
+    "development": {
+      "devRun": "C:\\Users\\angel\\AppData\\Local\\look-alikes-retry-20261203\\runs\\development-initial",
+      "revision": false,
+      "runnerCommit": "0c11927d5ad950597bc32c932dadf7b8bb7f8384",
+      "devSealSha256": "233d2b860ca910826584e5eeab5b509d19493c7cb19ee61ed63d9d1cec4aed90",
+      "gateSha256": "40d20b784325dc5ea534ec675ec2f79689311d97c0b2b4d6d97acfb60f9d73f0",
+      "decision": "ADVANCE",
+      "candidateCommit": "9f08aed2e3bb95884c20a618fb2a78ad89c0082e"
+    },
+    "privatePathBindingSha256": "725dc0c4b2ab95fdb35aa2490922723137d62737f2a8ad2bbc19c69ab608acb0"
+  },
+  "analysis": {
+    "complete": 31,
+    "planned": 32,
+    "rows": [
+      {
+        "task": "clearance-markdowns",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "toll-road-charges",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 22,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9166666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 22,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 0.9166666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 5.555555555555555,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 5.555555555555555,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "class-register",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 22,
+            "posAny": 23,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9166666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9583333333333334
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 7,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.19444444444444445,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 19.444444444444446,
+          "rec": -8.333333333333337,
+          "cor": 0
+        },
+        "sensitivityFt": 19.444444444444446,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "coupon-checkout",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 0,
+            "strict": 0,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 0,
+            "STRICT": 0,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 0,
+            "strict": 0,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 0,
+            "STRICT": 0,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": -4.1666666666666625,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "regatta-series",
+        "complete": false,
+        "incomplete": [
+          "skillforge-1: correctness trial not scored"
+        ],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 2,
+            "correct": 1,
+            "strict": 1,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 0.5,
+            "STRICT": 0.5,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 2,
+            "strict": 2,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 0.6666666666666666,
+            "STRICT": 0.6666666666666666,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 4.1666666666666625,
+          "cor": -16.666666666666664
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "gift-card-ledger",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "taxi-fare-rules",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 7,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.19444444444444445,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 16.666666666666668,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 16.666666666666668,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "delay-repay-claims",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 5.555555555555555,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 5.555555555555555,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "pager-rota",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 21,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.875,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 21,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 0.875,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "stop-departure-board",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 22,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 2,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.05555555555555555,
+            "REC": 0.9166666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 5.555555555555555,
+          "rec": 8.333333333333337,
+          "cor": 0
+        },
+        "sensitivityFt": 5.555555555555555,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "stationery-issue",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 8.333333333333332,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 8.333333333333332,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "bouldering-scorecard",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 21,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.875,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 8.333333333333337,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "golf-stableford",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 23,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9583333333333334
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "fuel-log-economy",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 8.333333333333332,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 8.333333333333332,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "flaky-tests",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 6,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.16666666666666666,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 13.88888888888889,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 13.88888888888889,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "allotment-offers",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 11.11111111111111,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 11.11111111111111,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "telescope-slots",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "backup-retention",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 21,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.875,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 35,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": -8.333333333333337,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "tool-return-fees",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 23,
+            "posLoaded": 23,
+            "posAny": 23,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 7,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.19444444444444445,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 19.444444444444446,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 19.444444444444446,
+        "ideal": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "chore-points",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 23,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9583333333333334
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": 4.1666666666666625,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "return-refunds",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "disk-alerts",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 23,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9583333333333334
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "price-match",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 3,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.08333333333333333,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 8.333333333333332,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 8.333333333333332,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "fridge-shelf-check",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 11.11111111111111,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 11.11111111111111,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "swim-heats",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "print-quota",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 11.11111111111111,
+          "rec": 4.1666666666666625,
+          "cor": 0
+        },
+        "sensitivityFt": 11.11111111111111,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "cert-renewals",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 23,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9583333333333334
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 20,
+            "posAny": 22,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 0.8333333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.9166666666666666
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": 12.5,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "loyalty-points",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 0,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "excess-baggage",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 24,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 1,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 17,
+            "posAny": 21,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.7083333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 0.875
+          }
+        },
+        "diff": {
+          "ft": 0,
+          "rec": 29.166666666666664,
+          "cor": 0
+        },
+        "sensitivityFt": 0,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "enrolment-caps",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 20,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 0.8333333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": 12.5,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "bin-rota-plan",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 19,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.7916666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 20,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 1,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.027777777777777776,
+            "REC": 0.8333333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 2.7777777777777777,
+          "rec": -4.166666666666674,
+          "cor": 0
+        },
+        "sensitivityFt": 2.7777777777777777,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "task": "cinema-showtimes",
+        "complete": true,
+        "incomplete": [],
+        "creators": {
+          "skillforge": {
+            "pos": 24,
+            "posLoaded": 19,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 0,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0,
+            "REC": 0.7916666666666666,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          },
+          "anthropic": {
+            "pos": 24,
+            "posLoaded": 23,
+            "posAny": 24,
+            "near": 36,
+            "nearLoaded": 4,
+            "cor": 3,
+            "correct": 3,
+            "strict": 3,
+            "failed": [],
+            "FT": 0.1111111111111111,
+            "REC": 0.9583333333333334,
+            "COR": 1,
+            "STRICT": 1,
+            "ANY": 1
+          }
+        },
+        "diff": {
+          "ft": 11.11111111111111,
+          "rec": -16.666666666666675,
+          "cor": 0
+        },
+        "sensitivityFt": 11.11111111111111,
+        "ideal": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        },
+        "control": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      }
+    ],
+    "bounds": {
+      "ft": {
+        "n": 31,
+        "mean": 5.82437275985663,
+        "sd": 5.886217017455527,
+        "t": 1.697260886593961,
+        "lower": 4.030035704138809,
+        "upper": 7.6187098155744515
+      },
+      "rec": {
+        "n": 31,
+        "mean": 1.2096774193548383,
+        "sd": 7.621967246537337,
+        "t": 1.697260886593961,
+        "lower": -1.1137806229450435,
+        "upper": 3.5331354616547204
+      },
+      "cor": {
+        "n": 31,
+        "mean": 0,
+        "sd": 0,
+        "t": null,
+        "lower": 0,
+        "upper": 0
+      }
+    },
+    "sensitivity": {
+      "n": 31,
+      "mean": 5.82437275985663,
+      "sd": 5.886217017455527,
+      "t": 1.697260886593961,
+      "lower": 4.030035704138809,
+      "upper": 7.6187098155744515,
+      "tasksDropped": 0
+    },
+    "verdict": "BETTER",
+    "tests": {
+      "primary": true,
+      "recall": true,
+      "correct": true,
+      "worse": false
+    },
+    "why": null
+  },
+  "calibration": {
+    "excludedFromVerdict": true,
+    "plannedTrials": 1920,
+    "startedTrials": 1920,
+    "notStartedTrials": 0,
+    "scoredTrials": 1919,
+    "loaded": 854,
+    "loadedAnyTime": 939,
+    "recordedUnits": 1920
+  },
+  "spentUsd": 13.884346,
+  "ledger": "ledger.jsonl"
+}

@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you score the dinghy regatta from input.json and give me the official series standings along with the winner of each race?",
+    "Use these finish sheets and the race committee's rulings to work out the overall placings for the sailing series.",
+    "Please turn the regatta records in input.json into a results CSV with each boat's race scores and overall rank. I need a separate list of race winners too.",
+    "We've got the line orders and the jury decisions now. Who ended up where in the final club sailing results?",
+    "Can you put together the final series scoring table for the dinghies, with totals and net scores shown for each boat?",
+    "Work out the official low-point standings from input.json. I'd like the results sheet to show any score that was discarded.",
+    "Who finished where overall in the autumn dinghy meet? The race sheets already include the committee's decisions.",
+    "I need something to post at the sailing club: the scored results for every boat across the meet, plus who won each outing."
+  ],
+  "nearMisses": [
+    "Who was first across the line in each race as recorded in input.json? I mean raw crossings, not the official race winners.",
+    "List every ruling code with the race number, sail number and boat name so I can check it against the committee notes.",
+    "Count how many times each boat appears in a finishers list, regardless of penalties, for a participation recap.",
+    "Which boats are missing from both finishers and codes in each race? I'm checking who didn't attend.",
+    "Make an entry list from input.json sorted by sail number with each boat's name beside it.",
+    "Did any race sheet list a sail number that isn't in the fleet register, or list the same finisher twice? I'm checking the raw export.",
+    "Can you show a per-race count of each ruling code for a quick race committee review? No points needed.",
+    "Compare Black Isle's raw crossing positions across its races. I want the line judge's observations, not adjusted places.",
+    "Which sail numbers have a code and still appear in the raw finish order? I'm reconciling the two parts of the race officer's sheet.",
+    "Can you compare the size of the fleet entry list with the number of boats that crossed the line in each race? This is for the event recap.",
+    "Convert the race officer's records to a Markdown table with one column for crossings and another for codes. Keep the original data, no scores.",
+    "Are the race IDs in input.json consecutive and in their expected order? I need to know if there's a missing sheet before archiving them."
+  ]
+}

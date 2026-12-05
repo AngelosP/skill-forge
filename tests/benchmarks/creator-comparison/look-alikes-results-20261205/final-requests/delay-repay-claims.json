@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Please work out the rail compensation owed on the tickets in input.json and put the payable claims in a CSV.",
+    "Some of these trains got in late and some never ran. What do we owe each affected rider under our usual policy?",
+    "I have fares and actual versus scheduled times for these trips. Can you tell me which passengers are due money back and for how much?",
+    "Can you make a payment list from input.json for the rail journeys that qualify for money back?",
+    "Work out the amount to repay for each eligible ticket in this rail log, and note the arrival delay or cancellation on the report.",
+    "How much of their ticket price should each passenger get back for the disruptions in this export?",
+    "Could you prepare the delay and cancellation payout sheet for the rail operator using input.json?",
+    "I need a list for accounts of the train fares we need to reimburse, in full or in part, from this journey file."
+  ],
+  "nearMisses": [
+    "Can you find the trains in input.json that came in late and list their arrival delays? This is for the punctuality dashboard, not for refunds.",
+    "Compare scheduled and actual travel time for each train that ran. I'm looking for time lost or made up en route, not how late people got in.",
+    "How many train services in this log never ran, and what share of the total is that?",
+    "Pull the late departures from input.json and rank them by how many minutes they were held before leaving.",
+    "Is this journey export enough to measure how long passengers waited for a replacement train, or would we need a separate record?",
+    "Turn the planned departure and arrival times in input.json into a simple timetable sorted by departure. Leave the actual times out.",
+    "What's the average fare across this rail log and which ticket cost the most?",
+    "Flag any journey rows in input.json where only one of the actual times is missing.",
+    "Can you show the actual departure and arrival times in this train export as AM/PM for the service desk?",
+    "Which part of the day had the most scheduled trains in these records? Break it down by departure hour.",
+    "Pull the trains that arrived ahead of schedule from the journey data and show the actual and advertised arrival side by side.",
+    "From input.json, which journeys had the longest scheduled running times?"
+  ]
+}

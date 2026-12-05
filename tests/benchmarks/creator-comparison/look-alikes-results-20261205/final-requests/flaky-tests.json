@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you find the flaky tests in input.json and make a CSV showing how often each one was flaky and how many failures it logged?",
+    "Which checks can't make up their mind even when we haven't changed the code? Use these CI reruns to make the list.",
+    "I need a shortlist for CI triage of tests that give inconsistent results on the same revision. Can you pull it out of input.json?",
+    "Could you turn these run results into a flakiness report by test? I'd like to see how widespread each problem is and its failure count.",
+    "Which cases should I investigate for nondeterminism based on this CI export? I'm not looking for things that only broke after a code change.",
+    "Which test cases in input.json are unreliable when we run the same build again?",
+    "We're cleaning up the suite. Check these rerun records for tests whose outcome changes without a new commit.",
+    "List the flaky checks from input.json, with the number of revisions affected for each."
+  ],
+  "nearMisses": [
+    "Rank all tests in input.json by overall failure rate, including ones that fail every time.",
+    "What was the first failure recorded for each commit in this CI log? I just need the test name for the timeline.",
+    "Can you find tests that never passed anywhere in this run log? I'm checking for persistent breakage.",
+    "Count the number of runs we got for each commit in input.json. I'm checking whether the CI jobs are doing the same amount of work.",
+    "The CI export repeats test names under a commit. Is it safe to deduplicate on those two fields before importing, or would that lose information?",
+    "Show me which tests did not run at all on each commit, compared to the full set in these results.",
+    "Did log_rotate ever fail in this sample? Pull out its outcomes in run order.",
+    "Flag tests that failed on the most recent commit in this log, regardless of how they did on the earlier ones.",
+    "Can you check this CI export for rows with missing test names, malformed commit hashes or unsupported outcome values?",
+    "Turn the run records in input.json into a Markdown table in the order they occurred.",
+    "Which test names show up under only one revision in this log? I'm checking for selective CI jobs.",
+    "Compute the longest streak of failed runs for each test in this CI export."
+  ]
+}

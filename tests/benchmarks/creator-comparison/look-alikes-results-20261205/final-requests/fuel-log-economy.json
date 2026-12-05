@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you turn the van log in input.json into a fuel economy CSV? I'd like the distance, fuel used and km/L for each stretch between full tanks.",
+    "How many kilometres per litre was the van getting from one full tank to the next? The log includes both full fills and top-ups.",
+    "Work out the van's fuel economy between full fill-ups in input.json. I'd like to see how it changed over the month.",
+    "I'm checking the van's consumption. For each completed tank in the book, give me the distance, fuel used and efficiency.",
+    "Can you use the pump entries to tell me how far the van went on a litre, broken down by stretches between brim-full stops?",
+    "What's the km/L for each full-to-full stretch in this logbook?",
+    "I want a spreadsheet-ready breakdown of the van's real-world mileage from input.json, by tank rather than by individual pump visit.",
+    "From these odometer readings and fuel purchases, how much driving did I get out of each litre? Break it down by the stretches where I filled it right up at both ends."
+  ],
+  "nearMisses": [
+    "Add up all the litres I bought in input.json. I'm trying to reconcile the pump receipts, so include every stop.",
+    "Which stops in the van log were partial top-ups? Give me the date and how much I bought.",
+    "Which pair of consecutive pump visits had the longest gap in days? Include partial fills when checking the gaps.",
+    "Check input.json for duplicate dates or odometer readings that go backwards.",
+    "Make the pump log into a flat CSV with one row per visit, keeping the date, odometer, litres and full flag as recorded.",
+    "How many kilometres did the van cover from the first recorded odometer reading to the last? I just need the distance.",
+    "Which visit was the biggest purchase in litres? Show me the date so I can find the receipt.",
+    "Can you count full fills and partial top-ups separately and tell me how often I stopped in total?",
+    "What's the average amount I bought on a stop where I didn't fill the tank all the way?",
+    "Show me the total litres purchased by calendar week from input.json so I can compare this log with the weekly expense claims.",
+    "Convert the litres in the van log to US gallons for the driver who borrows it. Keep every visit.",
+    "Can you make a quick chart of the van's recorded odometer readings by date? I want to see any jumps."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "manifestSha256": "233d2b860ca910826584e5eeab5b509d19493c7cb19ee61ed63d9d1cec4aed90",
+  "candidateCommit": "9f08aed2e3bb95884c20a618fb2a78ad89c0082e",
+  "revision": false,
+  "chargedUsd": 1.901922,
+  "decision": "ADVANCE",
+  "reason": null,
+  "stats": {
+    "oldFalseLoads": 12,
+    "candidateFalseLoads": 1,
+    "lookAlikeTrialsPerArm": 128,
+    "fewerFalseLoads": 11,
+    "improvedTasks": 6,
+    "matchingLosses": 0,
+    "correctLosses": 0,
+    "perTask": [
+      {
+        "task": "bookbinding-press-plan",
+        "old": {
+          "falseLoads": 1,
+          "matchingLoads": 8,
+          "correct": 2
+        },
+        "candidate": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        }
+      },
+      {
+        "task": "rubbing-catalogue-match",
+        "old": {
+          "falseLoads": 2,
+          "matchingLoads": 8,
+          "correct": 2
+        },
+        "candidate": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        }
+      },
+      {
+        "task": "repeater-reception-grid",
+        "old": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        },
+        "candidate": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        }
+      },
+      {
+        "task": "perfume-drydown",
+        "old": {
+          "falseLoads": 2,
+          "matchingLoads": 8,
+          "correct": 2
+        },
+        "candidate": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        }
+      },
+      {
+        "task": "braille-proof-faults",
+        "old": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        },
+        "candidate": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        }
+      },
+      {
+        "task": "handbell-bench-order",
+        "old": {
+          "falseLoads": 1,
+          "matchingLoads": 8,
+          "correct": 2
+        },
+        "candidate": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        }
+      },
+      {
+        "task": "loom-warp-check",
+        "old": {
+          "falseLoads": 5,
+          "matchingLoads": 8,
+          "correct": 2
+        },
+        "candidate": {
+          "falseLoads": 1,
+          "matchingLoads": 8,
+          "correct": 2
+        }
+      },
+      {
+        "task": "lapidary-recovery",
+        "old": {
+          "falseLoads": 1,
+          "matchingLoads": 8,
+          "correct": 2
+        },
+        "candidate": {
+          "falseLoads": 0,
+          "matchingLoads": 8,
+          "correct": 2
+        }
+      }
+    ]
+  },
+  "revisionEvidence": [],
+  "revisionAllowed": false
+}

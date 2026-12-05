@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you schedule tonight's telescope time from input.json? Give me the run order with start and end times, plus anything we can't fit.",
+    "What should the observatory point at tonight, and when should it switch to the next object? Use the submitted list and the available darkness.",
+    "Put together an observing plan for the requests in input.json and a separate list of the targets that won't get time tonight.",
+    "I've got more targets than we can probably cover. Can you lay out the night's observing timetable from these requests?",
+    "Use the dark window and everyone's wish list to tell the person on duty where to point the instrument at each stage of the night.",
+    "Give me a workable running order for the telescope from the durations and priorities in input.json. I only need the timetable itself.",
+    "Line up the telescope sessions from the submitted list so I can hand the observer a timetable, not just a stack of requests.",
+    "Show me which objects make the cut for tonight's run and the time block each gets, based on what's in input.json."
+  ],
+  "nearMisses": [
+    "Add up the minutes people requested in input.json and tell me how far the total is over or under tonight's dark window. Don't pick a schedule yet.",
+    "Sort all the observing requests by priority so I can review them, including the long ones. I don't want any time blocks assigned.",
+    "Which individual request in the observatory queue is the longest, and how much of the dark period would that one take by itself?",
+    "Are any targets duplicated in input.json? I'm cleaning up the request queue before we assign time.",
+    "Make a plain table of the observing submissions in the order they arrived, with the durations and priorities unchanged, for the committee to review.",
+    "Which submissions have the same priority as Sirius in this file? I want to cross-check what got marked urgent.",
+    "How many observing requests fall into each priority group? Give me the counts for a summary of the queue.",
+    "Which names in tonight's request list are stars and which are deep-sky objects? I want to label the submissions.",
+    "Is the night length in this file enough to tell when Vega is above the horizon, or what else would an observer need to know?",
+    "Can you convert the requested durations in input.json to hours and minutes for the review sheet? Keep all the submissions.",
+    "Does this observing file include anything about setup time between targets? I'm checking what the request form actually captures.",
+    "Suggest labels for the priority choices in this observatory's request form so people know what to pick without having to interpret the numbers."
+  ]
+}

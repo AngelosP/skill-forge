@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you make today's publishable showtime list from input.json? Work out when each show finishes and flag any screenings we have to drop because they don't fit.",
+    "Build the cinema programme from the draft bookings and running times. I want to know what can actually go on sale and what clashes.",
+    "Which screenings can we put on the board today, and when will they let out? Use the film and room data here.",
+    "Take the proposed slots in input.json and give me the final schedule we can run, plus a separate note of the bookings that didn't fit.",
+    "Can you turn these pencilled-in times into a workable day plan across the auditoriums, with start and finish times?",
+    "I need a clean list of the day's screenings to publish. Use the actual run times and the timing allowances we're using here.",
+    "Fill in the finish times for the shows in input.json and give me one schedule with only the slots that can go ahead.",
+    "Which of these film slots survive the timing check? Make me the public-facing timetable for the ones we can keep."
+  ],
+  "nearMisses": [
+    "How many times is each title booked in input.json? Count every proposed show, even ones we might not run.",
+    "Please give me the booked start times arranged by screen, with none of the proposed slots removed. I want to compare against the booking sheet.",
+    "What's the total number of minutes of trailers and ads we budgeted across all the show entries? Don't revise the schedule.",
+    "Which films in our catalogue have no screenings entered for the day? I'm checking what got left out of the draft.",
+    "What's the latest scheduled start on each screen, as the bookings stand today?",
+    "What's the running time of each film in hours and minutes? I need it for the film descriptions on the website, not the listings.",
+    "Can you check that every scheduled title in input.json is spelled the same way as its entry in the film list?",
+    "Find all the proposed showings of Paper Moons and group the existing start times by screen.",
+    "Do any of the proposed starts line up across different screens? I want to know when we might get a rush at concessions.",
+    "How many booked shows use each auditorium? I'm making a rough staffing estimate from the unfiltered data.",
+    "For the first Ember Road slot on screen 4, what time should the film itself start after the trailers? Don't change any bookings.",
+    "Can you check for any start times in input.json that aren't valid 24-hour times? This is for validating our booking export."
+  ]
+}

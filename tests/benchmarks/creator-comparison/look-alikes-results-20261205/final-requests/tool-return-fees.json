@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Work out what each member owes for late gear in input.json. I need the bill by member, with the number of late items alongside it.",
+    "I've got the tool library's check-in log. Can you tell me which borrowers need to pay and how much to collect from each?",
+    "Use the loan and check-in dates in input.json to prepare the overdue charges report for the tool library, grouped by borrower.",
+    "Looking at this equipment loan log, how much do we need to collect from each person who brought something back past its deadline?",
+    "Make me a CSV from input.json with each member's late-return bill.",
+    "We're closing out this batch of equipment loans. Can you calculate what to put on each person's account for missing their due dates?",
+    "Which members owe a late fee on this batch and what's each person's total? The records are in input.json.",
+    "Pull together the tool library's overdue bills from the return log. Give me the amount and the number of late check-ins for each person we need to charge."
+  ],
+  "nearMisses": [
+    "Could you show the due day and actual check-in day side by side for each loan in input.json? No billing, just dates.",
+    "Find the tools that came back after their deadline and show how many days late each loan was. I'm looking at turnaround, not charges.",
+    "I want the overall split of early, on-the-day and late check-ins from the tool library file. Can you give me the counts?",
+    "Find the check-ins that happened exactly on their due day. I'm looking for examples to test our reminder logic against.",
+    "Give me a list of everything Jules checked out and how long each tool was away.",
+    "Check input.json for items that somehow came back before they went out. Those would be typos for us to fix.",
+    "Group the tool check-ins by the day they came back. I need to see which days were busiest for the volunteers.",
+    "What different loan lengths were offered in this batch, and which tools were on each one?",
+    "Did anyone have multiple tools signed out at the same time? I'd like a list of the overlapping loans by borrower.",
+    "Could we tell which tools are still out from this file, or is it just a record of things that have already come back?",
+    "Draft a short due-date reminder for a borrower using the wheelbarrow row in input.json as the example. Just a friendly reminder to bring it back.",
+    "What's the typical time a tool is out for in this batch? Give me the median actual loan duration."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Could you turn the gift shop's inventory in input.json into a clearance price list? I need the old and new ticket prices for anything we're moving to the sale rail.",
+    "What should the new shelf tags say for the products that have been sitting around? Use the shop's usual reductions on this inventory.",
+    "We're retagging the sale rail. Make me a CSV from input.json with the SKUs and their before-and-after prices under our usual markdown policy.",
+    "Can you work out which items in this gift shop inventory go on clearance and how much to charge for each?",
+    "Price up the products that are due for a markdown in this shop inventory. I only need the new selling price per item.",
+    "Use the age and ticket price of each product in input.json to work out its clearance price where applicable.",
+    "I need a file for the till with the discounted prices on the items we're putting on sale. Can you make it from this stock export?",
+    "Which items on this inventory list need a lower sticker price under our shop policy, and what should each new sticker say?"
+  ],
+  "nearMisses": [
+    "Can you flag the products in input.json that have been sitting here longest? I'm making a stockroom checklist and only need the SKUs and weeks on hand.",
+    "Make a sheet of the current full-price tags from input.json, with the SKU and the ticket price in dollars.",
+    "How many different products have we been carrying for each number of weeks? A little stock age histogram from this inventory would help.",
+    "Which two items in this stock list have the highest original ticket prices?",
+    "What extra data would we need to tell whether long shelf time in this gift shop export actually means low sales?",
+    "Sort the gift shop inventory in input.json by how long we've had each item, oldest first.",
+    "Do any SKUs repeat in this inventory export, or have a missing price or stock age?",
+    "What's the median ticket price across these gift shop items at their listed prices?",
+    "Give me a count of inventory lines by the prefix in their SKU. I'm checking whether all the product ranges made it into input.json.",
+    "Can you list the newest three products in this gift shop inventory for the front display?",
+    "Convert the stock records in input.json to a plain CSV without changing the values.",
+    "How much would it cost to buy one of every product in this gift shop list at the current ticket prices?"
+  ]
+}

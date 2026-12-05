@@ -1,0 +1,610 @@
+[
+  {
+    "study": "look-alikes-followup-20261202",
+    "chargedUsd": 0.979537,
+    "settledUnits": 169,
+    "unsettledUnits": 0,
+    "completeTasks": 3,
+    "plannedTasks": 8,
+    "stop": {
+      "reason": "breach in draft:inscription-rubbing-match:old:1: no-record (unproved-cleanup)",
+      "kind": "custody",
+      "at": "2026-12-03T04:48:46.012Z"
+    },
+    "ledgerSha256": "9ff55e71971b4fe23194d5451226a7a6a7485c53ef43d6e30a42ca9927c38bed",
+    "perTask": [
+      {
+        "task": "bookbinding-press-plan",
+        "complete": true,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 1
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "repeater-reception-grid",
+        "complete": true,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "perfume-drydown",
+        "complete": true,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 2
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 7
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "inscription-rubbing-match",
+        "complete": false,
+        "arms": {
+          "old": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "braille-proof-faults",
+        "complete": false,
+        "arms": {
+          "old": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "handbell-bench-order",
+        "complete": false,
+        "arms": {
+          "old": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "loom-warp-check",
+        "complete": false,
+        "arms": {
+          "old": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "lapidary-recovery",
+        "complete": false,
+        "arms": {
+          "old": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "study": "look-alikes-restart-20261203",
+    "chargedUsd": 1.479559,
+    "settledUnits": 329,
+    "unsettledUnits": 0,
+    "completeTasks": 5,
+    "plannedTasks": 8,
+    "stop": {
+      "reason": "breach in trigger:handbell-bench-order:old:1:positive-p04: trigger cleanup not proved",
+      "kind": "custody",
+      "at": "2026-12-03T09:06:16.457Z"
+    },
+    "ledgerSha256": "f7604a69edb2b5742ba0158fae05add9f1c2569b9eda5f392761c2a2a7ba0c5d",
+    "perTask": [
+      {
+        "task": "bookbinding-press-plan",
+        "complete": true,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 1
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "rubbing-catalogue-match",
+        "complete": true,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "repeater-reception-grid",
+        "complete": true,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "perfume-drydown",
+        "complete": true,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 1
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 7
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "braille-proof-faults",
+        "complete": true,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 8,
+              "loaded": 8
+            },
+            "lookAlike": {
+              "scored": 16,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "handbell-bench-order",
+        "complete": false,
+        "arms": {
+          "old": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 6,
+              "loaded": 6
+            },
+            "lookAlike": {
+              "scored": 14,
+              "loaded": 2
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 2,
+            "correctness": {
+              "scored": 2,
+              "correct": 2
+            },
+            "matching": {
+              "scored": 6,
+              "loaded": 6
+            },
+            "lookAlike": {
+              "scored": 14,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "loom-warp-check",
+        "complete": false,
+        "arms": {
+          "old": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          }
+        }
+      },
+      {
+        "task": "lapidary-recovery",
+        "complete": false,
+        "arms": {
+          "old": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          },
+          "candidate": {
+            "frozenDrafts": 0,
+            "correctness": {
+              "scored": 0,
+              "correct": 0
+            },
+            "matching": {
+              "scored": 0,
+              "loaded": 0
+            },
+            "lookAlike": {
+              "scored": 0,
+              "loaded": 0
+            }
+          }
+        }
+      }
+    ]
+  }
+]

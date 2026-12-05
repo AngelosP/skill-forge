@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Make a CSV of the active disk space alerts from input.json. I need to see which machines need attention now and how urgent each one is.",
+    "Which servers in these readings are running low on storage right now, and which should we treat as urgent?",
+    "I'm handing over to the next on-call. Use this monitoring export to give me the current disk warnings and criticals by machine.",
+    "Please turn the disk readings in input.json into our usual alert report. I don't need a history of alerts that cleared.",
+    "Give me the list of systems that need a storage alert based on these readings, with the latest usage and severity.",
+    "Which boxes should be showing a storage warning or worse right now, based on this monitoring data?",
+    "Can you pull out the live disk space issues in input.json for the ops queue? Put the usage and alert level next to each host.",
+    "I only want the machines that are short on storage now, not ones that were briefly full earlier. What's the list from these samples?"
+  ],
+  "nearMisses": [
+    "Which host saw the highest disk usage at any point in input.json, and when did that reading arrive?",
+    "Give me the latest disk fill percentage for every host, even if it's healthy. I need a whole-fleet snapshot with no alert labels.",
+    "Can you rank the hosts by average disk usage over all the samples in this export?",
+    "Plot the disk usage over time for web-02 and nfs-02. I'm trying to see what happened before and after the drop.",
+    "Can you estimate total free gigabytes from these disk fill percentages, or what else would I need per host?",
+    "Find the longest gap between reported readings for each server in input.json. I'm checking the collection intervals.",
+    "Which machines freed up the most disk space, in percentage points, between their first and last readings?",
+    "Check these monitoring records for duplicate host-and-minute pairs and disk usage measurements outside the expected range.",
+    "What's the spread between each host's lowest and highest disk usage in this file?",
+    "How many readings did each server contribute to input.json? I'm checking whether all the collectors are reporting equally often.",
+    "Can you reshape the monitoring export into a grid with minutes across the top and hosts down the side? Leave blanks where there's no reading.",
+    "Find servers whose disk usage rises at every observed sample. Exclude machines with only one reading."
+  ]
+}

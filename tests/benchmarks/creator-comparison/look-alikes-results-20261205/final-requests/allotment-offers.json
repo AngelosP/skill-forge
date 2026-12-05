@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "We're ready to make this season's plot offers. Can you use input.json to work out who gets which plot and what they'll owe when they take it on?",
+    "Can you match the vacant allotments to the waiting list and calculate the first bills? I'd like to see who's still waiting and what's left over too.",
+    "Before I ring anyone, can you tell me which garden space I should offer to each person on the list?",
+    "Figure out the offers from input.json and give me the amount to ask each new tenant for through the end of the rental year.",
+    "I've got open pitches and a queue of people looking for one. Who should get each space, and what should I put on their first bill?",
+    "Make up the lettings list from the vacancies and applications here. I need the plot and name for each offer, plus their first payment.",
+    "Using the society's usual process, fill the available plots from input.json. Just show me who's being offered what for now.",
+    "Can you prep the offers for the committee? I need the proposed pairings and charges, and a note of who or what we couldn't match."
+  ],
+  "nearMisses": [
+    "Before we make any offers, does the size of the waiting list roughly match what we have? Give me counts by requested size alongside the counts of half and full plots.",
+    "Make me a caretaker's checklist from input.json of the plots marked overgrown, with their sizes and whether they have a tap.",
+    "I need the waiting list for a mail merge. Make a plain table of applicant names and requested sizes, one row per person, regardless of availability.",
+    "How many of the vacant plots have their own water supply? Break it down by plot size.",
+    "What's the monthly equivalent of the listed annual full-plot rent in input.json, before any discounts or water charges?",
+    "Which people asked for a full plot, and which of them live outside the parish? I only need the list for our records.",
+    "Can you find any applicants who joined on the same day and put them together so I can double-check the dates?",
+    "How many concession card holders are on the list? Split it by whether they live in the parish.",
+    "Write me a short ad for the vacant plots with taps. I just want to highlight the amenities, not quote the rent.",
+    "I'm updating the site map. Give me the plot numbers and sizes in numerical order, including ones that need clearing.",
+    "Can you flag any blank fields, repeated names or repeated plot numbers in input.json? I'm checking a data export.",
+    "Can you explain the difference between a full plot and a half plot for someone who's new to allotments and looking at these vacancies? One sentence is fine."
+  ]
+}

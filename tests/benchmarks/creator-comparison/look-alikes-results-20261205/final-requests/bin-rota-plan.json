@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you turn input.json into the bin rota for our street? I need to know who's on for each of the listed weeks.",
+    "Work out who takes the wheelie bins to the road each week from the neighbours' rota and holiday dates. Could you also total the turns each house ends up doing?",
+    "I've got the running order and who's away. Can you fill in the actual collection duties for the upcoming weeks?",
+    "Make me a week-by-week duty sheet for bin day that I can post to the neighbours' chat, based on the list in input.json.",
+    "Who should wheel the bins out in each of these collection weeks? Use the rotation and availability we've got here.",
+    "Use our existing turn order to put names against the bin collection weeks in this data. I'd like totals for each household too.",
+    "Can you finish the street's collection schedule from input.json? I want the actual names for each week rather than the list of people who could help.",
+    "I need a shareable list of who's on bin duty when, using the next-up house and the weeks we've already entered."
+  ],
+  "nearMisses": [
+    "Before we do the rota, can you tell me how many households are available in each week in input.json? I don't need names assigned to jobs yet.",
+    "Which weeks have garden waste collection as well? I want to send a separate reminder about those dates.",
+    "Pull together a list of each house's weeks away, so I can get everyone to confirm their holiday dates before we schedule anything.",
+    "Can you show a grid with households down the left and weeks along the top, just marking who's away?",
+    "How many bin-duty slots in total do the listed weeks need, without picking the households?",
+    "Check whether any household listed as away in input.json is missing from the street's master list.",
+    "Which households are home for every week in this data? I'm picking people to ask about spare bin keys.",
+    "Which collection week has the fewest neighbours home? I just want to know when our cover is thinnest.",
+    "Can you convert the weeks in input.json to a simple import table with the week number, a garden-bin flag and the names of people away?",
+    "Write a quick note explaining what double means on these collection weeks. This is for someone who just moved in.",
+    "Which week numbers are in the file, and are any weeks missing between the first and last?",
+    "Make an availability checklist for the garden-bin weeks only, with all the houses that are home each of those weeks."
+  ]
+}

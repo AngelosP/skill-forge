@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you work out what each garden centre customer earned in reward points this week from the purchases in input.json?",
+    "Tally this week's points from the till receipts for each cardholder and give me a CSV I can use to update their rewards accounts.",
+    "How many loyalty points does each member get for the transactions in input.json?",
+    "We need to credit the garden centre's rewards accounts. From this week's till export, how many points should we add to each account?",
+    "Pull together the weekly rewards tally from these receipts, one total per shopper.",
+    "Can you convert the purchase amounts in input.json into reward credits using our usual scheme? I need the total earned by each member.",
+    "I just need the number of points each customer picked up from this batch of garden centre sales.",
+    "The till export only shows what each customer paid. Can you work out what they each earned on their rewards card this week?"
+  ],
+  "nearMisses": [
+    "How much did each shopper spend in dollars this week? Use the purchase amounts in input.json, not the rewards scheme.",
+    "Which garden centre members bought more than once this week? Give me the number of purchases for each repeat buyer.",
+    "List the three largest individual receipts in input.json with the shopper's name and the amount paid.",
+    "Can you reformat the purchase dump into a CSV with one row per receipt and prices in dollars?",
+    "What's the garden centre's total revenue from this batch of purchases?",
+    "Flag any exact duplicate member-and-amount rows in input.json so I can see what might need checking against the receipts.",
+    "What's the average purchase size for each member in the export? Keep it in dollars and cents.",
+    "Can you list just the purchases under a dollar? I'm checking for oddities in the till export.",
+    "Give me a deduplicated alphabetical list of the names in this week's purchase file for the staff at the till.",
+    "How many receipts fall in each $10 spending band? I'm looking at basket sizes for a promotion.",
+    "Check that every purchase has a nonblank member name and an integer amount in cents before I import the file.",
+    "Split these transactions into groups by member, keeping the individual receipts. I want to be able to pull up what each shopper actually bought by amount."
+  ]
+}

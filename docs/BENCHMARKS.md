@@ -1,6 +1,6 @@
 # Benchmarks
 
-Last verified: 2026-12-02
+Last verified: 2026-12-05
 
 How well do Skillforge's skills work, and how do they compare with skills from Anthropic's skill-creator? This page collects every study recorded in this repository: what each asked, how it was run, what it found and what it does not show. The study folders hold the full protocols, inputs and tooling; this page links to them.
 
@@ -19,9 +19,10 @@ Skillforge is judged by how its skills work in GitHub Copilot. Why: [decision 00
 | 2026-11-22 | [Description-rule trigger study](#description-rule-trigger-study) | Does a new description rule help Claude Code load skills? | No. The rule was not adopted. |
 | 2026-11-23 | [**Head-to-head in Copilot**](#head-to-head-in-copilot) | Skillforge vs Anthropic first drafts, both used in Copilot | **Not worse.** Passed the recall and correctness guards, with cheaper drafts. Fewer false triggers was not shown. |
 | 2026-11-29 | [Description guidance pilot](#description-guidance-pilot) | Does tighter description guidance cut false triggers? | Exploratory. Look-alike triggers fell from 1/18 to 0/18. |
-| 2026-12-02 | [Look-alike follow-up harness](#look-alike-follow-up-harness) | Is the fresh final-stage harness ready for a later sealed run? | Sealed twice. The first paid development run stopped on a record-name mismatch, the restart's on a network blip at the tool's pre-flight check. Both halted; retried as `look-alikes-retry-20261203`. No results yet. |
+| 2026-12-02 | [Look-alike follow-up harness](#look-alike-follow-up-harness) | Is the fresh final-stage harness ready for a later sealed run? | Two development runs halted, on a record-name mismatch and a pre-flight network failure. Both remain unchanged and are reported separately from the retry. |
+| 2026-12-05 | [**Look-alike follow-up results**](#look-alike-follow-up-results) | Does the tighter guidance reduce false loads against archived Anthropic drafts in Copilot? | **BETTER over 31 complete tasks.** False loads 0.3% against 6.1%; both guards passed. Execution status remains incomplete because one of 32 tasks lacks a correctness score. |
 
-**Takeaway:** in Copilot, Skillforge's first drafts hold their own against Anthropic's skill-creator. They load for the right requests just as often, give correct answers nearly as often (91/96 against 95/96), and cost less to write. They are not yet better. Skillforge's skills loaded slightly more often for look-alike requests (13.6% against 11.9%), though the difference is within noise; that is the gap to close.
+**Takeaway:** the latest Copilot follow-up met the registered BETTER rule: fewer mistaken loads, with the matching-request and correctness guards intact. It is a qualified result over 31 complete tasks, not a fully complete 32-task run or a claim about all skills. The earlier NOT WORSE study stays unchanged below; results from the two studies are not pooled.
 
 ## Terms
 
@@ -193,7 +194,58 @@ The abandoned `look-alikes` attempt remains unchanged. The separate [`look-alike
 
 The [`look-alikes-restart-20261203` study](../tests/benchmarks/creator-comparison/look-alikes-restart-20261203/protocol.md) replaced it. It renames that one task to `rubbing-catalogue-match`, its seals and sealed opens refuse any task ID the tool would shorten, and its holdout seal refuses final requests that differ from the follow-up's; arms, pins, seeds, requests and rules are otherwise unchanged. The renamed task keeps byte-identical fixtures and answer keys, but its seeded position, starting arm and request order now follow from its new ID. Final request and packet locations require private directory/file permissions or ACLs; insecure existing paths are refused, and failure/stop/result records redact private request paths. Its first paid development run stopped for good after $1.479559 (about $1.48) of settled charges, with 329 of 448 units settled and 5 of 8 development tasks complete. One skill-choice launch never got past Skillforge's own pre-flight check: the model list could not be read because a network request timed out. The tool stopped its Copilot CLI and exited before any prompt was sent or any output was written, so with nothing on stdout the runner could not prove cleanup and stopped. The retry was decided without inspecting any outcome of that run. That study is halted and unchanged.
 
-The [`look-alikes-retry-20261203` study](../tests/benchmarks/creator-comparison/look-alikes-retry-20261203/protocol.md) replaces it, with one narrow change. A launch that provably stopped at the tool's network pre-flight check (exit code 1, nothing on stdout, exactly the pinned model or sign-in failure message on stderr, no prompt sent and nothing left in the unit's folders) is launched again in the same unit after 30 s and then 120 s, at most 3 times in all. If all 3 stop there, the unit is unscored and counts towards the unscored-trial stops; it is not a custody breach. Any other failure is handled as before, and everything else is unchanged. Both stopped runs' spend and partial results will be reported separately, never pooled. No study results exist yet.
+The [`look-alikes-retry-20261203` study](../tests/benchmarks/creator-comparison/look-alikes-retry-20261203/protocol.md) replaced it, with one narrow change. A launch that provably stopped at the tool's network pre-flight check (exit code 1, nothing on stdout, exactly the pinned model or sign-in failure message on stderr, no prompt sent and nothing left in the unit's folders) is launched again in the same unit after 30 s and then 120 s, at most 3 times in all. If all 3 stop there, the unit is unscored and counts towards the unscored-trial stops; it is not a custody breach. Any other failure is handled as before, and everything else is unchanged. The retry's results and both stopped runs' separate partial results are now [published](../tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md).
+
+## Look-alike follow-up results
+
+**Verdict: BETTER over 31 complete tasks. Execution status: incomplete.** The final run finished on 2026-12-05 with every planned unit settled. One interrupted correctness trial made `regatta-series` incomplete; it was excluded under the original rule, which allows a favorable verdict with at least 24 complete tasks. The statistical verdict does not change the recorded execution status.
+
+Records: [full results](../tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md), [per-task and per-draft tables](../tests/benchmarks/creator-comparison/look-alikes-results-20261205/TABLES.md), [original final result](../tests/benchmarks/creator-comparison/look-alikes-results-20261205/final-result.json), [protocol](../tests/benchmarks/creator-comparison/look-alikes-retry-20261203/protocol.md).
+
+### Development gate
+
+The eight-task old-versus-current comparison advanced without a further revision. Old guidance loaded for look-alikes 12/128 times; current guidance did so 1/128 times. Six tasks improved. Both versions loaded for 64/64 matching requests and were correct in 16/16 trials. The final candidate stayed at `9f08aed2e3bb95884c20a618fb2a78ad89c0082e`.
+
+### Final comparison
+
+The study wrote 96 new Skillforge drafts and reused the 96 archived Anthropic drafts unchanged. All execution was in Copilot with `claude-haiku-5.5`; no Anthropic draft was newly written or used in Claude Code. The same 32 tasks had new requests, sealed before development and now [released with matching hashes](../tests/benchmarks/creator-comparison/look-alikes-results-20261205/final-requests/).
+
+Pooled counts over the 31 complete tasks, descriptive rather than the statistical test:
+
+| Measure | Skillforge | Anthropic |
+| --- | --- | --- |
+| False loads | 3/1,116 (0.3%) | 68/1,115 (6.1%) |
+| Matching loads | 717/743 (96.5%) | 709/744 (95.3%) |
+| Correct and strict outputs | 90/93 | 90/93 |
+| Matching loads at any time | 740/743 | 737/744 |
+| Look-alike loads at any time | 25/1,116 | 95/1,115 |
+
+The equally weighted per-task analysis used the unchanged one-sided 95% bounds:
+
+| Test | Mean difference | Lower bound | Upper bound | Outcome |
+| --- | --- | --- | --- | --- |
+| False loads, Anthropic minus Skillforge | +5.8 points | +4.0 | +7.6 | Passed |
+| Matching guard, Skillforge minus Anthropic | +1.2 points | -1.1 | +3.5 | Passed: lower above -5 |
+| Correctness guard, Skillforge minus Anthropic | 0.0 points | 0.0 | 0.0 | Passed: lower above -10 |
+
+There were no failed drafts; the failed-draft sensitivity is unchanged. Complete-task controls were 30/31 correct with the ideal skill and 0/31 without a skill.
+
+### Interruptions, calibration and cost
+
+Two process interruptions left one correctness trial and one calibration trial unscored. Both were charged at their reservations and never replayed. Two other started skill-choice trials failed; the affected drafts still met the registered minimum scored-trial counts. Three units needed five never-started pre-flight launches in total, then scored successfully. The ten diagnostic files were not ten retries.
+
+Calibration used the 96 archived old-guidance Skillforge drafts and is excluded from the verdict: 1,919/1,920 trials scored, matching loads 743/768 (96.7%), and false loads 111/1,151 (9.6%). One calibration reservation was interrupted; no unit exhausted all three pre-flight attempts. The [full report](../tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md#calibration-reported-separately) distinguishes recorded started trials from proof that a prompt was sent.
+
+| Separate run | Recorded charges |
+| --- | --- |
+| Halted follow-up development | $0.979537 |
+| Halted restart development | $1.479559 |
+| Retry development, ADVANCE | $1.901922 |
+| Retry final, BETTER over 31 complete tasks | $13.884346 |
+
+The final charge includes $0.09 in reservations where actual cost was unavailable and stayed below its original cumulative $30 cap. Its 6,080 ledger units represent 6,112 planned sessions, since each of 32 control units contains two sessions.
+
+The tasks and comparator drafts were reused, and the new requests differ from the earlier study's. Do not compare absolute percentages across studies as though guidance were the only thing that changed. The result applies to these instructions-only first drafts used individually in Copilot, not other hosts, competing skills, repairs or overall skill quality.
 
 ## Earlier studies
 
@@ -270,7 +322,7 @@ From the repository root:
 node --test tests/benchmarks
 ```
 
-This makes no model calls. On 2026-11-29 it ran 1,458 tests: 1,455 passed and 3 were skipped, in about 3½ minutes. On 2026-12-03 it ran 2,721 tests: 2,714 passed, 6 were skipped and 1 failed as expected.
+This makes no model calls. On 2026-11-29 it ran 1,458 tests: 1,455 passed and 3 were skipped, in about 3½ minutes. On 2026-12-05 it ran 2,721 tests: 2,714 passed, 6 were skipped and 1 failed as expected.
 
 **One known failure.** In `look-alikes-followup-20261202/packets.test.mjs`, the test "final packet refusal output never reveals an explicit request path" fails. It was written to expect an unsealed study, but that study's `holdout.json` is now committed. The study is a halted, frozen record, so the test stays as it is. Treat any other failure as a real problem.
 

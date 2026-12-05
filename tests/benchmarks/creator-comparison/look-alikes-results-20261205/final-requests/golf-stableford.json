@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you score the club's Stableford round from input.json and give me a leaderboard I can post?",
+    "Please work out everyone's Stableford points from these scorecards and put the players in finishing order.",
+    "How did everyone place in our Stableford comp? The hole details and the players' cards are in input.json.",
+    "I have all the cards in, but no results sheet yet. Turn the hole-by-hole scores and handicaps into the final points standings for the clubhouse.",
+    "Generate a CSV of the Stableford results from input.json, with each player's place, name and points.",
+    "Can you work out who won the golf comp and where the rest of the field finished on handicap-adjusted points?",
+    "What's the final Stableford leaderboard for these cards? A simple list is fine.",
+    "Can you do the Stableford results from this export? I need the placings to be right even where players finish on the same points."
+  ],
+  "nearMisses": [
+    "Which golfers picked up without finishing a hole in input.json, and on which holes?",
+    "Who took the fewest actual strokes among players who completed every hole? No handicap adjustments or points.",
+    "Rank the holes by average raw strokes over par, using only players who holed out on each one.",
+    "Turn the scorecards in input.json into a printable grid, with holes across the top and each player's strokes as recorded.",
+    "Can you check that every card has a slot for every hole and that stroke indexes aren't duplicated? Blanks can be legitimate pickups.",
+    "For each hole, show who took the fewest actual strokes, including ties. I'm doing a clubhouse recap.",
+    "Give me the total par for the course and a count of the holes at each par from this file.",
+    "Can you put together a gross birdie list from these scorecards, with the player and hole number? Don't use handicaps.",
+    "Which players in input.json play off the same handicap? I want to see how the signups are distributed.",
+    "Put the holes in stroke-index order and show the par beside each one. I want a course reference sheet, not player scores.",
+    "Are any of the golfers' names listed more than once? I'm about to import the scorecards.",
+    "Do any of the raw strokes look like possible data-entry mistakes? Point me to the player and hole so I can check the paper card."
+  ]
+}

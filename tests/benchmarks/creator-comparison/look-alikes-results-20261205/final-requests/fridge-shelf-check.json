@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you make today's community fridge checklist from input.json? I need to know what to take out and what's staying.",
+    "I'm opening up this morning. Looking at the fridge donation log, what should I pull before people start taking food?",
+    "Go through the community fridge inventory in input.json and split it into what we can leave available for pickup and what needs to come off the shelf.",
+    "Which donations should we stop offering today? Use the dates in the fridge log and our usual shelf policy.",
+    "Use input.json to write a JSON checklist for the morning volunteer, showing what comes out of the fridge and what stays.",
+    "The next volunteer needs a list of what to take off the shelves before we open the community fridge. Can you make one from this inventory?",
+    "Could you check this community fridge log and tell me which things shouldn't be on offer anymore?",
+    "Read the donation records in input.json and tell me what should still be available after the morning clear-out."
+  ],
+  "nearMisses": [
+    "List the items in input.json with no printed date. I'm doing a label audit for the community fridge.",
+    "Write me a quick thank-you tally from this fridge log showing what each donor brought in.",
+    "Which items in this community fridge log were added today? I need a short list of new donations for the noticeboard.",
+    "Show me what has a use-by date of today or tomorrow in input.json. I want to make the short-dated items easier to find.",
+    "The donation log has one field for the date on the package. Should we record best-before and use-by separately? Explain why that distinction matters for this inventory.",
+    "How many days has each donation been in the fridge? Make me a table from the inventory with the oldest donations first.",
+    "Flag any entries in input.json where the date it was added is later than the date on the label. I'm checking for typos.",
+    "Turn the fridge inventory in input.json into a CSV for our volunteer spreadsheet, one row per donation with the dates as entered.",
+    "Which donor brought in the most items in this fridge log? Include a count for each donor so I can check the monthly record.",
+    "How much time was left on the use-by label when each dated donation arrived? I'm comparing lead time, not checking what should come out today.",
+    "Make a timeline of donations by the day they were added to the fridge, including days that had no drop-offs since the first entry.",
+    "Find the donated items in input.json that share a printed use-by date and group them together for the label check."
+  ]
+}

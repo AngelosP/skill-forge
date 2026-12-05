@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you work out scores for each housemate from the chore chart and this week's log in input.json?",
+    "We need the week's house leaderboard. Tally what everyone earned from the jobs they logged and put the scores in order.",
+    "Who's ahead in the flat this week? Use the chore values and the check-ins here to give me the full ranking.",
+    "Turn the entries in input.json into this week's scoreboard for the house.",
+    "Can you tally the credit everyone earned for cleaning this week and show how their totals stack up?",
+    "I'd like a ranked table of everyone's point total for the week, using the list of jobs and completions in input.json.",
+    "Use the shared-house log to tell me what each person ended up with on this week's chart.",
+    "Can you settle the house scoreboard from our list of completed jobs? I need everyone's totals for the group chat."
+  ],
+  "nearMisses": [
+    "Who logged each chore this week, and on which days? I need a timeline by task, not a scoreboard.",
+    "Which chores on the chart never appear in the log in input.json?",
+    "Can you tell me how many jobs were written down each day? I'm checking which days the house was busiest.",
+    "How many times did each person make an entry? Just count log rows, regardless of how much a chore is worth.",
+    "Check input.json for duplicate entries with the same person, chore and day. Leave everything in place, just tell me if any repeat.",
+    "Make a checklist of the jobs people did on Thursday, showing who did what. I want to check it against the note on the fridge.",
+    "Compare weekdays and the weekend for me by number of chores logged, without using the point values.",
+    "Which housemates did the windows at any point in this log? List each person once.",
+    "Can you make a blank chart for next week using the housemates and chore names in this file? I want something printable.",
+    "Which people tried the widest variety of chores? Count the distinct chores each one did rather than scoring the work.",
+    "Are there any chore names in the log that aren't on the chart, or any people who aren't on the house list?",
+    "Put the chores in order by their advertised point value, without looking up who did them. I'm considering changing the values."
+  ]
+}

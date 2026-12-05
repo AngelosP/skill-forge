@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you calculate the extra checked-bag fees for the passengers in input.json? I need a CSV for the check-in desk showing who owes what.",
+    "Which travellers have to pay more to check their suitcases, and how much? Use the weights and what's included with each ticket in this file.",
+    "I'm checking the desk's figures. Use input.json to price the additional and heavy bags and give me the total due by passenger.",
+    "Work out the baggage surcharges for these bookings under the airline's policy.",
+    "Make a charge sheet for the passengers whose luggage isn't covered by their ticket, using the check-in data and the rates on file.",
+    "What should we collect from each passenger for their luggage? The check-in weights and allowances are in input.json.",
+    "Could you turn this bag drop log into a list of the travellers we need to charge, with the amount for each?",
+    "Apply the carrier's checked-luggage rules to the passenger records in input.json and show me the final fees."
+  ],
+  "nearMisses": [
+    "Give me the number of checked bags and total weight by cabin from input.json. Load planning just needs the counts and kilograms.",
+    "What's the heaviest single bag in this check-in sample and which booking did it belong to?",
+    "This check-in file uses per-bag weight limits. Why might an airline prefer that to a single weight cap per traveller?",
+    "Make a one-row-per-bag manifest from input.json with the booking ref, belt order and weight.",
+    "Which travellers have unused included bag slots in this file? I'm checking unused capacity, not charges.",
+    "Can you compare the checked-luggage allowances across the cabins in input.json in a quick table for the desk?",
+    "Check the bag drop export for missing cabin allowances or weights that aren't positive whole kilograms.",
+    "How much checked weight did each passenger hand over in total? Give me the totals in descending order for a load check.",
+    "What proportion of bookings in this check-in file show passengers checking a single bag?",
+    "Pull the weights of just the first bag to hit the belt for each passenger in input.json. I'm looking at how travellers pack their main case.",
+    "Convert the checked bag weights in this log to pounds for a team that doesn't work in kilos.",
+    "Do these records tell us enough to know whether a traveller could move things between their suitcases to get both under the weight limit?"
+  ]
+}

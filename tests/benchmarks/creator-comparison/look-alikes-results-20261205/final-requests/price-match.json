@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you go through input.json and make a list of what we should mark down to match competitors? I need the SKU, store and new shelf price.",
+    "Which of our shelf prices should change based on the competitor quotes here? Tell me whose price to use and what to charge.",
+    "Use input.json to work out which rival offers we can honor today and give me a CSV of the prices we should adopt.",
+    "I've got the shop's price book and the prices staff saw elsewhere. Can you tell me what to change on the shelf labels today?",
+    "Pull together today's matching offers from the shelf prices and the dated quotes in input.json. Just the products that need a change, please.",
+    "For each item we can bring into line with a rival's offer, show the recommended sticker price and where it came from.",
+    "What should we charge so we're not asking more than the best offers we can actually honor from these reports? I'm after a list of the items affected and their new prices.",
+    "Ready to update prices. Please turn the current price list and competitor reports in input.json into the changes we can make under our matching policy."
+  ],
+  "nearMisses": [
+    "How many quotes came from each rival store in input.json? I'm checking which shops are best represented.",
+    "Which reports are the oldest in the quote log? Show the SKU, store and age in days, but don't decide whether to match them.",
+    "Make a side-by-side price audit from input.json with the difference for every quote, even if the shop's price is already lower. No recommendations.",
+    "Which catalogue items have no competitor quote at all? I need a list for the next price-check trip.",
+    "List every price report collected on the latest recorded day, including quotes above our own price.",
+    "Extract the current shelf price list from input.json and show it in dollars instead of cents. Don't use the competitor quotes.",
+    "Which items have quotes from more than one rival? Just give me the SKU and the names of the stores that reported a price.",
+    "Check the quote log for unknown SKUs or prices dated later than today. I'm validating the file before importing it.",
+    "Did any rival report exactly the same price as ours? Show me those quotes; I'm just checking for price parity.",
+    "I need the full history from this export for FAN-239, with the date and store on every price report.",
+    "How much do rival prices vary within each SKU? Give me the difference between the highest and lowest reported offers regardless of date.",
+    "Can you turn the quotes into a CSV with a row for every report and the original amounts in cents? I need to send it to the buyer as-is."
+  ]
+}

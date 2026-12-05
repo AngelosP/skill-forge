@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you replay the grocery checkouts in input.json using our coupon handbook? I need the corrected receipt totals and a list of the codes the till would turn down, with reasons.",
+    "What should each shopper actually have paid for the baskets in this export after the store offers and their loyalty savings?",
+    "I'm reconciling the tills. Reprice the transactions in input.json under our usual promotion rules and tell me which offers didn't go through.",
+    "Could you make up the receipts for this batch of grocery baskets with the discounts applied as they should have been at the register?",
+    "Check the day's baskets against the store handbook and work up the receipt CSV plus a JSON log explaining the refused coupons.",
+    "How much did each grocery order come to once all eligible deals were taken off? The orders and membership info are in input.json.",
+    "I want to know what the register should have charged for every sale in this export, and why any of the vouchers people handed over didn't count.",
+    "Calculate the final basket totals from input.json using our checkout policy, including any loyalty discounts."
+  ],
+  "nearMisses": [
+    "Tally how often shoppers handed over each coupon code, including ones the store doesn't recognise. No need to see if they were accepted.",
+    "Turn this grocery data into a product sales report: units sold and gross sales by department at sticker price.",
+    "Which official offers expire in the next seven days according to the day in input.json? I'm updating the promo calendar.",
+    "From these till records, can you tell which offers came from the flyer versus a printed receipt, or would we need a channel field?",
+    "Show me which baskets had a gold member, a basic member or no member attached. I'm checking loyalty uptake.",
+    "Using the basket lines here, which grocery products were most commonly bought together?",
+    "Check that every item scanned in input.json has a corresponding SKU in the catalog.",
+    "Make an alphabetical list of the grocery departments in this export and count the different SKUs in each.",
+    "Pull the largest basket by item count from input.json, counting quantities rather than just lines.",
+    "Find the household items sold to shoppers without memberships in this export and total the quantities by SKU.",
+    "Flatten these grocery baskets into one CSV row per line item for a stock movement import. I don't need prices or codes.",
+    "Can you list the advertised deal and what it applies to for each offer in input.json so the flyer team can proofread them?"
+  ]
+}

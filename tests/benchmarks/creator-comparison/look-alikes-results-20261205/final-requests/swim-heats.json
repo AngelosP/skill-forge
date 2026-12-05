@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Put the swimmers in input.json into heats for this event and give me the lane draw for each race.",
+    "Can you make the gala's heat sheet from these entries? I need to know where everyone is swimming, including the names without a recorded time.",
+    "I need something to hand the marshals: use input.json to show which race each entrant goes in and where they start in the pool.",
+    "Please seed this event from the entry list and the pool setup, then give me the lineups.",
+    "Can you work out who races together and which starting position each person should report to? Use the times and pool capacity in this list.",
+    "I'd like a CSV lane draw for the swimmers in input.json, with the heat they're assigned to on each row.",
+    "The entries for this pool event are in input.json. How should we split up the field, and where does each person start?",
+    "Who's in each heat and what lane do they get? Use the entry data for the meet."
+  ],
+  "nearMisses": [
+    "Rank the gala entrants with recorded times from fastest to slowest. I'm checking the entry list before doing the lane draw.",
+    "Before we start seeding, what's the minimum number of races we'd need for everybody to swim, given the lane count in input.json? No draw yet.",
+    "Show me the swimmers with no entry time in input.json so I can follow up with their coaches.",
+    "Which recorded times appear more than once, and which swimmers share each one?",
+    "Could you make an alphabetical check-in list for the gala from these names, with a blank spot to mark who's arrived?",
+    "Give me the median and range of the recorded entry times in this file. Ignore the missing times.",
+    "How many entrants already have a time under 35 seconds? I'm checking against a qualifying mark, not setting up the races.",
+    "Can I tell whether this is a short-course pool from the lane count in input.json? What other pool detail should I capture?",
+    "Do any of these entries repeat a swimmer's name? Check for differences that are just casing or extra spaces, too.",
+    "Format the recorded seconds as minutes and seconds for the coach's roster. Keep the original order and leave missing times blank.",
+    "What's the headcount for the event in input.json? I need the total and the share that submitted a time for the meet director.",
+    "What does an entry time represent in this registration file? Is it reasonable to treat it as the result from this meet?"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Please replay the day's gift card transactions in input.json and give me each issued card's closing balance, plus the events the tills would have declined.",
+    "Where did every gift card balance land after today's activity? I'd like the closing balances for our end-of-day reconciliation.",
+    "Can you close out this batch of gift card loads and spends under our card policy? I need the final balances and the IDs of any declined events.",
+    "Take the opening balances and till feed in input.json and work out what's left on each card at closing time.",
+    "I have the morning register and a day's worth of additions and deductions. Can you tell me what each voucher is worth at the end?",
+    "Reconcile this gift card batch and give me a CSV of end-of-day balances. Include a separate list of the transaction sequence numbers that didn't go through.",
+    "What's left on each shop card after applying the transactions in input.json?",
+    "The shops sent over their reloads and redemptions. Work out what we should carry forward to tomorrow for each card, and flag anything that was turned down."
+  ],
+  "nearMisses": [
+    "Count the attempted loads and spends in input.json and total the requested amounts for each type. Don't apply the transactions.",
+    "List the starting balances in dollars, highest first. This is just the opening register, before any till activity.",
+    "Which issued gift cards had no activity at all in this till export?",
+    "Check input.json for repeated or out-of-order sequence IDs. I'm looking for export problems, not balance changes.",
+    "Which card numbers show up in the till feed but not in the issue list? Just the card numbers, no transaction replay.",
+    "Put the raw till events in a readable table with the card numbers masked apart from the last four digits.",
+    "For each card, how many times did the tills reference it? Count all requests as recorded.",
+    "I've got to find the biggest attempted redemption in this file. Which event was it, and how much was requested?",
+    "How much room does each issued gift card have for a top-up at the start of the day? Don't use the event list.",
+    "Give me the total dollar value outstanding across all cards at opening from input.json.",
+    "Do all the card IDs in this export look like valid card-number strings? Let me know if any would lose leading zeroes if imported as numbers.",
+    "For each card with a purchase attempt, list the first spend request logged, including its amount. Don't look at the balance."
+  ]
+}

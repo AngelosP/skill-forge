@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you run elective allocation on input.json? I need the decisions by student and course, queue positions, and a count of how many places were taken on each elective.",
+    "Who got a spot in each class, and who's on the waiting list? Use the registration policy on these applications.",
+    "The sign-up window is closed. Please turn this batch of elective requests into final rosters and waiting lists.",
+    "Use input.json to work out the outcome of every valid application under our usual enrolment rules. A CSV for the office and a per-course headcount would be great.",
+    "I need the actual seat assignments from this registration export, not just how many students asked for each subject.",
+    "Can you see where everyone landed for this term's optional classes? The requests and number of seats are in input.json.",
+    "Process these course sign-ups and show who got in, who is waiting and who couldn't add another class.",
+    "Using this elective sign-up file, make the offer list and tell me where each waitlisted person sits in the queue."
+  ],
+  "nearMisses": [
+    "What was the raw demand for each elective compared with the number of seats? Count distinct applicants per course; don't assign places.",
+    "Find repeat applications from the same student for the same course in input.json and show when each copy came in.",
+    "Give me the full elective sign-up timeline, ordered by when requests arrived. I want to see when the form was busiest.",
+    "Break down the elective requests by course and year of study so I can check what each cohort is interested in.",
+    "Could I use this course request export to spot timetable clashes, or does it only tell me when the application was submitted?",
+    "Which students requested more distinct electives in input.json than they could ultimately take? Just a demand check.",
+    "Can you pivot this registration export into one row per student with a yes/no column for each course they asked for?",
+    "Show me how many students put in requests for both LAW230 and PHI205. I'm wondering how much those two electives overlap.",
+    "Check input.json for requests with an unknown course code or a student whose year changes across records.",
+    "What share of the available elective places is in each subject? Use the published capacity in this export, regardless of demand.",
+    "List the earliest and latest submission time for each elective, with no seat decisions.",
+    "Export a list of student IDs by year from these elective requests, with each ID appearing once. I need it for a reminder email."
+  ]
+}

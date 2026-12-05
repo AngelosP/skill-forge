@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Turn input.json into the live next-bus display for this stop. I need the routes, destinations and times riders should see.",
+    "What should be on the bus stop screen right now, based on the timetable and delay updates in this JSON?",
+    "What can someone waiting here catch next? Use the timetable and latest running updates to make the passenger-facing lineup.",
+    "I need the display feed for the stop from input.json, with the expected time for each of the buses we should show.",
+    "Give me the upcoming departures passengers should see from the current schedule and running data. A CSV is fine.",
+    "Can you take the bus runs and current clock from input.json and tell me what the board should say?",
+    "Use the latest delay info in input.json to rebuild the stop's upcoming-service display.",
+    "Could you make the rider-facing coming-up list from these service updates? I want the destinations and actual ETAs, not just the printed timetable."
+  ],
+  "nearMisses": [
+    "Put the printed timetable from input.json into chronological order using the original due times. I don't need the live estimates.",
+    "Can you list the cancelled departures for the dispatcher, with their routes and the times they were originally due?",
+    "I want a delay report by route from these records. For the buses that ran, show the average delay and how many were late.",
+    "How many minutes apart are the scheduled Airport buses in input.json? I'm looking at the printed service frequency.",
+    "Could you make a route-to-destination lookup from input.json? Just one row per route for a filter menu.",
+    "Check that the time fields in this stop's feed are all valid 24-hour times before I load it.",
+    "What does a null delay mean in this export? I want to know whether it's safe to treat it the same as zero.",
+    "I'm building an import fixture. Flatten the departure feed into CSV with the raw fields and keep the cancelled rows.",
+    "Which trip has the biggest reported delay in this batch? I need its route and scheduled time for an incident note.",
+    "How many buses in this feed were originally due before the current time? I'm interested in the schedule as written, not the revised times.",
+    "Group all the scheduled trips by hour and count them so I can chart the stop's service frequency.",
+    "For the rows in input.json, how many are on time, late, or cancelled? Just give me a tally of the statuses."
+  ]
+}

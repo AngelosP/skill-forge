@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you turn input.json into an attendance summary for each pupil, including their longest stretch away, and flag anyone who needs an absence follow-up?",
+    "I need to report back to the school office. Can you summarise the days in and out for each child and flag any long spells that need following up?",
+    "Take these strings of daily marks and give me a per-student attendance report, with the longest run away for each.",
+    "Could you use input.json to work out who's been in, how often each child has missed school, and where we need to follow up?",
+    "Make the attendance table for this group from the daily entries. I want a clear picture of time missed and the longest single spell for each name, plus a short alert list.",
+    "Can you make a school-office summary for this period from the raw register? Give me the pupil-by-pupil breakdown and an absence watchlist.",
+    "The daily codes in input.json are a bit hard to scan. Turn them into totals for each pupil and show me who needs an absence alert.",
+    "Can you condense the sign-in history into one row per student? I need days attended, days missed, and their longest stretch of missed school."
+  ],
+  "nearMisses": [
+    "From input.json, who arrived late at least once, and how many late marks did each of those pupils get?",
+    "Give me a count for each school day of how many children had a straight present mark. I want to see how the class numbers change across the period.",
+    "Can you pull out all the authorised absence entries, with the pupil name and the day position for each one?",
+    "I want a readable day-by-day grid from these marks. Write the attendance status out in words in each cell instead of giving me totals.",
+    "Which day had the highest count of A marks across the whole class? This is for checking whether there was a school-wide event that day.",
+    "Check input.json for any marks strings with invalid codes or a different length from the others. I'm validating the export before using it.",
+    "Can you make a count of each letter code across the entire file? I just want to reconcile the raw figures with our admin system.",
+    "Which school days had at least one late mark and no A marks? I'm checking whether lateness and unapproved absence showed up together.",
+    "Build me a roster from this export with just the pupil names, alphabetised, for a blank register next term.",
+    "On which school days did Rafi have a late or authorised absence mark? I need the original day positions, not a total.",
+    "Can you check which pairs of pupils have exactly the same sequence of marks? I want to catch any accidental copy and paste.",
+    "Which pupil has the longest run of straight P marks? I'm looking at uninterrupted on-time attendance, not absences."
+  ]
+}

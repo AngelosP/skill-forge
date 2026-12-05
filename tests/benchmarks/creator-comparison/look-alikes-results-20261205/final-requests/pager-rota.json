@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you run the alerts in input.json through our on-call rotation and tell me who gets each one? I'd also like the actual page count by engineer.",
+    "Who would each alert have gone to during this watch? Use the on-call list that came with the log.",
+    "Replay this shift's alert routing from input.json. Give me the alert-to-responder list and a separate count of pages for each person.",
+    "I'm doing a handover and need to know who got which monitoring alert. Can you work it out from this watch log and the team order?",
+    "Use the alert history and rota to make a CSV I can use to look up the assigned engineer by alert ID.",
+    "I need to see who ended up handling each of these service notifications, and how many times each person actually got called out.",
+    "Can you reconstruct the on-call assignments for the alerts in input.json? Include the number of new callouts for everyone on the list.",
+    "What would the pager dispatch look like for this alert feed and duty roster? Just show where each alert lands."
+  ],
+  "nearMisses": [
+    "Count how many alerts each service generated in input.json, irrespective of who was on call.",
+    "Show me a timeline of what came in during the watch, with the minute, alert ID and service. Leave people out of it.",
+    "What was the longest quiet stretch between successive alerts? I need the two alert IDs on either side.",
+    "Pull just the web alerts out of this watch log, with their arrival minutes, for the web team to review.",
+    "Check input.json for duplicate alert IDs or two entries with the same minute.",
+    "Can you give me the time gaps between successive alerts for each service? I'm looking for bursts, not deciding who handled them.",
+    "How many different services appeared in the alert feed, and which one showed up first?",
+    "I need a plain list of the people on the rota in input.json, in the order they appear, for a handover note.",
+    "Check the duty list for duplicate names or blanks before we load it into the paging tool.",
+    "Make a bar chart of alert volume in five-minute buckets during this watch. Count each alert row once.",
+    "How long after the watch began did each service first raise an alert? Use the recorded minute.",
+    "Can you check whether the watch log is already in arrival order? If it isn't, tell me where it jumps backwards."
+  ]
+}

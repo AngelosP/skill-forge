@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you go through input.json and tell me which TLS certs need our attention? I'd like a list that separates the expired ones from the ones we need to renew.",
+    "What should go on our certificate renewal queue from this inventory? Include the ones that have already lapsed so we can deal with those too.",
+    "Use the certificate export to make a short action list for the team. Show the hostname, time left, and what kind of attention it needs.",
+    "Which sites in input.json need someone to step in on their HTTPS setup? I'm after the certificate work that's due or overdue.",
+    "Prep the cert expiry handoff for me. I want the list we need to act on, plus how many are overdue versus coming up.",
+    "Can you look over this list of sites and tell me which ones won't be able to keep HTTPS running without us stepping in? Include anything overdue.",
+    "Triage the TLS inventory in input.json for renewal work. Just show me what needs to go in the queue.",
+    "I've got the hosting export here. Can you give me the domains we should deal with for certificate expiry, with the most urgent work easy to spot?"
+  ],
+  "nearMisses": [
+    "Which domain names occur more than once in input.json? Put their expiry dates and renewal flags side by side so I can check the inventory.",
+    "Can you split all the certificate records by automatic vs manual renewal and count the rows in each group? This is a count of the raw inventory.",
+    "I'm checking how we track certificate lifetimes. Add a days-remaining column to a table of every record here, without dropping any rows.",
+    "Are there any hostnames with auto-renew turned on in one record and off in another?",
+    "Show me the earliest and latest expiry day in the inventory. No triage, I'm just checking the range covered by this export.",
+    "I need to audit our automation coverage. Which domains have no auto-renew-enabled record at all, regardless of when they expire?",
+    "Can you validate the format of the domain names and check that every autoRenew value in input.json is a boolean?",
+    "Give me a quick histogram of the recorded expiry days so I can see whether the dates bunch together. Include all the records.",
+    "Flatten this inventory into CSV so I can open it in a spreadsheet. Keep the expiry day and auto-renew flag exactly as recorded.",
+    "How many different hostnames are represented in this TLS inventory versus how many total cert records are there?",
+    "Is there enough in this export to tell which certificate a server is actually presenting if two records share a hostname?",
+    "What does the autoRenew flag in this data tell us, and what would we need on file to confirm that renewal actually succeeded?"
+  ]
+}

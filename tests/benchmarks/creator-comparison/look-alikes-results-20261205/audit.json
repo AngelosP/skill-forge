@@ -1,0 +1,233 @@
+{
+  "study": "look-alikes-retry-20261203",
+  "executionStatus": "incomplete",
+  "analysisVerdict": "BETTER",
+  "completeTasks": 31,
+  "plannedTasks": 32,
+  "plannedUnits": 6080,
+  "settledUnits": 6080,
+  "unsettledUnits": 0,
+  "plannedSessions": 6112,
+  "startedTrialsIncludeInterruptedReservations": true,
+  "firstReservationAt": "2026-12-04T00:31:16.403Z",
+  "lastSettlementAt": "2026-12-05T08:21:04.886Z",
+  "maxUsd": 30,
+  "chargedUsd": 13.884346,
+  "costsBySource": {
+    "reported": {
+      "units": 6076,
+      "usd": 13.794346
+    },
+    "interrupted": {
+      "units": 2,
+      "usd": 0.05
+    },
+    "reserved": {
+      "units": 2,
+      "usd": 0.04
+    }
+  },
+  "completeTaskCounts": {
+    "skillforge": {
+      "pos": 743,
+      "posLoaded": 717,
+      "posAny": 740,
+      "near": 1116,
+      "nearLoaded": 3,
+      "cor": 93,
+      "correct": 90,
+      "strict": 90
+    },
+    "anthropic": {
+      "pos": 744,
+      "posLoaded": 709,
+      "posAny": 737,
+      "near": 1115,
+      "nearLoaded": 68,
+      "cor": 93,
+      "correct": 90,
+      "strict": 90
+    }
+  },
+  "allTaskCounts": {
+    "skillforge": {
+      "pos": 767,
+      "posLoaded": 741,
+      "posAny": 764,
+      "near": 1152,
+      "nearLoaded": 3,
+      "cor": 95,
+      "correct": 91,
+      "strict": 91
+    },
+    "anthropic": {
+      "pos": 768,
+      "posLoaded": 732,
+      "posAny": 761,
+      "near": 1151,
+      "nearLoaded": 68,
+      "cor": 96,
+      "correct": 92,
+      "strict": 92
+    }
+  },
+  "primaryAnyTimeCompleteTasks": {
+    "skillforge": {
+      "positive": {
+        "scored": 743,
+        "loaded": 740
+      },
+      "near-miss": {
+        "scored": 1116,
+        "loaded": 25
+      }
+    },
+    "anthropic": {
+      "positive": {
+        "scored": 744,
+        "loaded": 737
+      },
+      "near-miss": {
+        "scored": 1115,
+        "loaded": 95
+      }
+    }
+  },
+  "completeTaskControls": {
+    "ideal": {
+      "scored": 31,
+      "correct": 30,
+      "strict": 30
+    },
+    "control": {
+      "scored": 31,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  "authoring": {
+    "skillforge": {
+      "drafts": 96,
+      "frozen": 96,
+      "failed": 0,
+      "costUsd": 4.220789,
+      "meanCostUsd": 0.043966552083333325,
+      "meanMs": 17549.229166666668
+    }
+  },
+  "calibration": {
+    "excludedFromVerdict": true,
+    "plannedTrials": 1920,
+    "startedTrials": 1920,
+    "notStartedTrials": 0,
+    "scoredTrials": 1919,
+    "loaded": 854,
+    "loadedAnyTime": 939,
+    "recordedUnits": 1920,
+    "byRequestKind": {
+      "positive": {
+        "recorded": 768,
+        "scored": 768,
+        "loaded": 743,
+        "loadedAnyTime": 765
+      },
+      "near-miss": {
+        "recorded": 1152,
+        "scored": 1151,
+        "loaded": 111,
+        "loadedAnyTime": 174
+      }
+    }
+  },
+  "retriedUnits": [
+    {
+      "unit": "trigger:backup-retention:skillforge:2:near-miss-n07",
+      "attempts": 2,
+      "notStartedAttempts": 1,
+      "scored": true
+    },
+    {
+      "unit": "trigger:tool-return-fees:anthropic:3:positive-p07",
+      "attempts": 3,
+      "notStartedAttempts": 2,
+      "scored": true
+    },
+    {
+      "unit": "trigger:excess-baggage:skillforge:3:positive-p05",
+      "attempts": 3,
+      "notStartedAttempts": 2,
+      "scored": true
+    }
+  ],
+  "notStartedLaunches": 5,
+  "unscoredUnits": [
+    {
+      "unit": "correct:regatta-series:skillforge:1",
+      "source": "interrupted",
+      "chargedUsd": 0.03,
+      "reason": "previous reservation not settled; not replayed"
+    },
+    {
+      "unit": "trigger:backup-retention:anthropic:1:near-miss-n07",
+      "source": "reserved",
+      "chargedUsd": 0.02,
+      "reason": "the run failed"
+    },
+    {
+      "unit": "trigger:tool-return-fees:skillforge:2:positive-p07",
+      "source": "reserved",
+      "chargedUsd": 0.02,
+      "reason": "the run failed"
+    },
+    {
+      "unit": "calibration:fuel-log-economy:skillforge:2:near-miss-n11",
+      "source": "interrupted",
+      "chargedUsd": 0.02,
+      "reason": "previous reservation not settled; not replayed"
+    }
+  ],
+  "sourceSha256": {
+    "finalResult": "bb35727060cf827b6300e2dfa5e9bf472f95551464f63827f7b1b52ed4d9fb91",
+    "finalLedger": "4a52f102ce3bac76288634f15cdbb1059c7046c4e6ed0d558dbf7bf50cc5230b",
+    "finalPlan": "84845826f265b64170b08a5e99632f841bf753acd7e8c4889c97556e25226562",
+    "finalRunBinding": "86737b37ae9f5546d709e6d40989b4f8cb4bc2a30710af769c045d27292e2907",
+    "developmentGate": "40d20b784325dc5ea534ec675ec2f79689311d97c0b2b4d6d97acfb60f9d73f0",
+    "developmentLedger": "a960e2ba939fdc493f66f4db5429e89bce2a71b0d94500953f28eba62cb25d3f",
+    "holdout": "a9c614e317c698f59a73404e67e833e49bd8d7a95c5863a06749fe069ec95999",
+    "developmentSeal": "233d2b860ca910826584e5eeab5b509d19493c7cb19ee61ed63d9d1cec4aed90"
+  },
+  "publishedRequestSha256": {
+    "delay-repay-claims": "37c6c190129e773cb504e4b5ef539f9a4510a68593db302f73fcb11565976cb1",
+    "disk-alerts": "1c2a252975bfab5c211613c5ea7cf0b0a64818529e769253ff2b477a2da81071",
+    "tool-return-fees": "cd5fa16088780b6e5671d79a19e6f54c90569fc3b4b453d39bcfe9d8aa1b4628",
+    "clearance-markdowns": "5dd515846b8b1d6f0161cfeeb36544fcf28a4d037080ca7038c5d45688c8123f",
+    "chore-points": "b239793df78fd465e2fc6e1242eb4972e6fd60abc3a9a18a693093547d4f54ff",
+    "regatta-series": "9210eeac6310da7bb8b8a123282a879f3abf896b4cfa296c0dcdc901f6c2a1b5",
+    "allotment-offers": "b1c99343a31da432a558bc2ebe26a8b4d4578900e3ca9eb3ba5f6a390583aba8",
+    "print-quota": "c76d737782cef908e47f2e1863afcf7ed8a1173c43630fbbf1dd2474287fccdd",
+    "return-refunds": "ed17501c1627507a22f391c4133ddb6cab33f0d639134a81cf9cbda4c852fbd2",
+    "stationery-issue": "3d47b90d28b7ab496b8307e8a298453f96c13ec9f7d70ba913333c964896dab5",
+    "class-register": "9dff1bb05d5e7d91b75727e9601c4cbecdc85a34ffd3a817a135b9c9809d2e19",
+    "excess-baggage": "6a09f79f3a06299bbac468cca183b1684690f64b5e4a632f175ab54f85d1a99d",
+    "taxi-fare-rules": "4564458a6d8a0868911e834c9fb180129caad2e9ddbe3ef24193ac07f2b09786",
+    "fuel-log-economy": "d1b068a348a00e0fec159b81a1de2514b2c107ad0f0f70961808fd6322b215eb",
+    "backup-retention": "9a6db9866daac18357c4fcdd3d686bbee8e29367763bbb3ef098f65a3b411b28",
+    "enrolment-caps": "194c7e78b1007fc456112bd9f9fc091c7e23938de42c0ef9d7d5beb54b8063a3",
+    "stop-departure-board": "12d41a41614292b21e7e91f2d4fcde1b1e6d29f527d793f6bf8112d864d6a637",
+    "golf-stableford": "05722b1f84c29292e4781542777069c897910f3dfc481809be3cb3379423777c",
+    "loyalty-points": "524653b87bf9ead0238953a57174a45018a5bdda1c2f098886f91260e3d66cb1",
+    "cert-renewals": "43266db0178f95a6201fa9e4d4d0ac9873ff6278c18415e489321542f4a45b61",
+    "flaky-tests": "f6a561f0d9b43b88e23d288a460e93583e418982fea41989318dce691b272690",
+    "toll-road-charges": "fe64241e98a76c924f885454dab2863ca50612a6020c29ed78f791093dba83a8",
+    "fridge-shelf-check": "809dac3dafa1be7619b10709df26c2b0ac9531baec7142634999a9c4c42a6f37",
+    "bin-rota-plan": "886ee4c6db4b3cb4534b8b84908dd08c5c9d39d6275272a3181c780a36031445",
+    "coupon-checkout": "fe0a4a08aebd9650a739b116dd331462bc65e214d55df8a9a0e2eca6009cb6c4",
+    "telescope-slots": "72beac6646c95abe21bae7b5710bab0dddbffb58a0f1dc5d87cc022d82cf2e9f",
+    "pager-rota": "e6a73a7bc984978a41c7ba994ea0c618a91f01b48e28e327bed8c5273ef3658f",
+    "gift-card-ledger": "c72af0aeeeb9f27cb041be6eb209afdef36365ab1cec60cd92073357e7cf676b",
+    "cinema-showtimes": "51e4c5d8145e6a9f9f79256d29ec3cb4b88355d50eec90ee2c25f77340b694e9",
+    "price-match": "841011d34246a1175a2060f3a39932071a74e7d4b1ba388b224ceedb683573d7",
+    "swim-heats": "6ffe947103f15ac31d57befef4ec8c02ced995d7bd9f91962e4c0681e5300572",
+    "bouldering-scorecard": "3224094e3d3663f947d0f22aecda781544a4fcb904d2b8fb374f31269ba88dbc"
+  }
+}

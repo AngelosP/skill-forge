@@ -1,0 +1,4898 @@
+[
+  {
+    "task": "clearance-markdowns",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "toll-road-charges",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "class-register",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 3,
+            "anyTime": 3
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 3,
+            "anyTime": 3
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "coupon-checkout",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "regatta-series",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 0,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 0,
+          "strict": 0
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "gift-card-ledger",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "taxi-fare-rules",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 3
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 3,
+            "anyTime": 3
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "delay-repay-claims",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 4
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "pager-rota",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "stop-departure-board",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "stationery-issue",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 3,
+            "anyTime": 3
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "bouldering-scorecard",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "golf-stableford",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "fuel-log-economy",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 3,
+            "anyTime": 3
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "flaky-tests",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 3,
+            "anyTime": 4
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "allotment-offers",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 4,
+            "anyTime": 5
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "telescope-slots",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "backup-retention",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 11,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "tool-return-fees",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 7,
+            "loaded": 7,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 4,
+            "anyTime": 5
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "chore-points",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "return-refunds",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "disk-alerts",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "price-match",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 3,
+            "anyTime": 3
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "fridge-shelf-check",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "swim-heats",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "print-quota",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "cert-renewals",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 6
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "loyalty-points",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "excess-baggage",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 5,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 7
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "enrolment-caps",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 5,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "bin-rota-plan",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  },
+  {
+    "task": "cinema-showtimes",
+    "drafts": [
+      {
+        "creator": "skillforge",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "skillforge",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 6,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 0,
+            "anyTime": 0
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 1,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 2,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 2,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 8,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 2
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      },
+      {
+        "creator": "anthropic",
+        "draft": 3,
+        "outcome": "frozen",
+        "reason": null,
+        "trigger": {
+          "positives": {
+            "scored": 8,
+            "loaded": 7,
+            "anyTime": 8
+          },
+          "nearMisses": {
+            "scored": 12,
+            "loaded": 1,
+            "anyTime": 1
+          }
+        },
+        "correctness": {
+          "scored": 1,
+          "correct": 1,
+          "strict": 1
+        }
+      }
+    ],
+    "ideal": {
+      "scored": 1,
+      "correct": 1,
+      "strict": 1
+    },
+    "control": {
+      "scored": 1,
+      "correct": 0,
+      "strict": 0
+    }
+  }
+]

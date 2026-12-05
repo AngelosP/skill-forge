@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you use input.json to work out each person's printer usage this month and how much they owe for going over their allowance?",
+    "I need the office printer bill broken down by user. Give me quota usage and any charge from the job log.",
+    "Turn the print jobs in input.json into a CSV showing what counted against each person's quota and their overage in cents.",
+    "Who's over the free printing limit and what should we bill them? Use the job export and include the per-person totals so I can check the bill.",
+    "We're closing the month for the shared copiers. Can you turn these submitted jobs into the monthly usage and amount due for each account?",
+    "How much extra should each person pay for printing this month? The activity and the rates are in input.json.",
+    "I want the monthly printer reconciliation from this log: the usage we should count for each person and what they owe.",
+    "Use the settings and job records in input.json to give me each user's quota page tally and final charge."
+  ],
+  "nearMisses": [
+    "Which print jobs failed in input.json? Give me who submitted each one and how many pages and copies they requested.",
+    "How many printed pages came out in total, treating a colour page the same as a black-and-white one? This is for ordering paper, not billing.",
+    "Count successful and failed submissions for each user in the job log. I'm looking for reliability issues, not usage charges.",
+    "Make a spreadsheet-friendly table from input.json with one row per job, in submission order, and keep the raw page and copy counts.",
+    "What's the biggest successful job by actual pages times copies? I want to know what tied up the printer.",
+    "Which users submitted at least one colour job? Include attempts that failed; I'm checking who uses the colour option.",
+    "Compare the failure rate for colour and black-and-white submissions in this log. Use job counts, not pages.",
+    "Can you check for invalid page counts, missing copy counts or unexpected statuses before I import this printer export?",
+    "How many copies were requested in the failed jobs altogether? I want to estimate the size of the reprint queue.",
+    "Give me the list of unique usernames in input.json for the print admin. No need to process their jobs.",
+    "Pull out just Vik's print jobs from this month so I can check them against the tickets. Keep failed attempts in the list.",
+    "Can you compare the volume of single-copy jobs with jobs requesting multiple copies? A count of jobs in each category is plenty."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "I need to close out the returns queue in input.json. Give me a CSV of what to pay back on each accepted return and a separate list of the refs we have to decline.",
+    "What should we pay back on each of these store returns under the policy in the file? Can you also tell me which ones we can't take back?",
+    "I've got a backlog at the service counter. For each item we can take back, tell me how much to credit and which transaction it goes with.",
+    "Can you go through input.json and work out the refunds we'd actually issue? Just the reference and amount are enough.",
+    "Use the purchase and drop-off details to figure out how much money goes back to each customer. Leave out the items the shop can't take back.",
+    "Please process the store returns in input.json and give me a payout table. Put the rejected refs on their own so I can hand them to the desk team.",
+    "How much should we give back on each item that qualifies in this batch of merchandise returns?",
+    "Could you make a refund sheet for the items we're taking back? I've put the transaction details and policy in input.json."
+  ],
+  "nearMisses": [
+    "Could you add a column to the returns in input.json showing how many days each item was with the customer? I'm checking the raw dates, not the policy.",
+    "Give me the original purchase spend by product category across the whole returns queue, before any refund decisions.",
+    "Pull out just the opened items from input.json and show their references and original prices.",
+    "I'm updating the policy page. Can you make a small table of the category-specific return windows and the fallback from this JSON?",
+    "Do any of these return records show an item coming back before it was bought, or reuse the same reference?",
+    "How many items came back on each day? I need a count for staffing the returns counter.",
+    "Compare how long customers kept opened versus sealed merchandise on average in this batch.",
+    "Which item in this returns queue cost the most when it was originally bought?",
+    "Make a CSV from the raw return rows in input.json. Keep the original fields and include the entire queue.",
+    "How many electronics and sporting goods items are in the queue, split by opened and unopened?",
+    "In this export, what is the opened flag meant to tell the returns team? Can we tell whether the item was damaged from that field?",
+    "Can you check whether anything in the return log came back on the day it was bought? I want to see if any same-day exchanges might be mixed in."
+  ]
+}

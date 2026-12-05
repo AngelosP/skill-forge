@@ -1,0 +1,26 @@
+{
+  "positives": [
+    "Can you score the bouldering comp from input.json and give me the final standings?",
+    "Here's the wall log from the meet. I need the leaderboard with each climber's score and the attempt tally used for it.",
+    "Who finished where at the gym comp based on these goes? Put everyone in finishing order.",
+    "Use the attempt history in input.json to work out the competition results. I need the ranked score sheet to share with the gym.",
+    "Can you turn the sends and falls here into the final placings for the event?",
+    "Please tally the tops and scoring attempts from the recorded climbs and rank the competitors.",
+    "I've got the judge's raw notes in input.json. Could you give me the competition table we'd put on the wall after scoring?",
+    "These are the judge's notes from a climbing round. What's the overall finish order?"
+  ],
+  "nearMisses": [
+    "Which boulders got the most falls in input.json? Give me the raw fall count for each problem so we can talk about the setting.",
+    "Show me every climber's attempts on the Mantel in the order they happened. I'm replaying what went on at that station.",
+    "I'm checking the judging log. Can you find cases where somebody logged another go on a problem after having topped it?",
+    "How many attempts were logged in total for each climber, counting every entry whether they sent anything or not?",
+    "What share of all recorded goes on each problem ended in a top? Leave repeat entries in because I'm looking at wall usage.",
+    "Make a grid of who tried which boulders, just a checkmark for every pairing that appears in the log.",
+    "Which climber and problem pairs started with a top? I'm after the flashes, not the overall results.",
+    "Can you pull the Corner records out of input.json into a little table with one row per go and leave the sequence alone?",
+    "Where in the log does each climber first appear? I want to see the order that people got onto the wall.",
+    "Which problems were tried by the fewest distinct people? This is for deciding what we should keep up next week.",
+    "Can you check input.json for anything other than a fall or a top in the result column? I'm testing the export from our judging form.",
+    "Which problems have attempts but no tops anywhere in the log? I'm checking whether we set any that nobody solved."
+  ]
+}
