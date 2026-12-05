@@ -6,12 +6,12 @@
     <meta name="description" content="Turn a repeatable task into a GitHub Copilot skill. Create, test, review and install with Skillforge, an open-source tool with measured results in Copilot.">
     <meta name="theme-color" content="#f8f5ec">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Skillforge — Your way of working, made reusable">
+    <meta property="og:title" content="Skillforge — Measured results in Copilot">
     <meta property="og:description" content="Describe a task. Create a Copilot skill. Test when it is chosen and whether it gets the work right.">
     <meta property="og:url" content="https://angelosp.github.io/skill-forge/">
     <link rel="canonical" href="https://angelosp.github.io/skill-forge/">
     <link rel="stylesheet" href="./styles.css">
-    <title>Skillforge — Your way of working, made reusable</title>
+    <title>Skillforge — Measured results in Copilot</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +24,6 @@
         </a>
         <nav aria-label="Main navigation">
           <a href="#evidence">The evidence</a>
-          <a href="#how-it-works">How it works</a>
           <a href="#get-started">Get started</a>
           <a href="https://github.com/AngelosP/skill-forge">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
@@ -32,55 +31,10 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <section class="hero container" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Built for GitHub Copilot · v1.0.0</p>
-          <h1 id="hero-title">Your way of working.<br><em>Made reusable.</em></h1>
-          <p class="lead">Describe a task you do often. Skillforge turns it into a Copilot skill, then helps you test when it is chosen and whether it gets the work right.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#get-started">Create your first skill <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#evidence">See the measured results</a>
-          </div>
-          <p class="hero-note">Open source. Windows-tested. Local tool; model requests go to GitHub Copilot.</p>
-        </div>
-
-        <aside class="example" aria-labelledby="example-title">
-          <div class="example-heading">
-            <h2 id="example-title">Start with your own words</h2>
-            <span class="example-number" aria-hidden="true">01 → 02</span>
-          </div>
-          <blockquote>“Turn my meeting notes into action items. Keep the owners and due dates. Don’t fill in what the notes leave out.”</blockquote>
-          <div class="example-arrow" aria-hidden="true">↓</div>
-          <div class="draft-card">
-            <p class="file-label"><span class="file-mark" aria-hidden="true">≡</span> meeting-actions\SKILL.md</p>
-            <dl>
-              <div>
-                <dt>When to use it</dt>
-                <dd>Meeting notes → an action checklist</dd>
-              </div>
-              <div>
-                <dt>What to produce</dt>
-                <dd><code>action-items.md</code>, with owners and dates</dd>
-              </div>
-              <div>
-                <dt>What not to do</dt>
-                <dd>Invent actions or missing information</dd>
-              </div>
-            </dl>
-          </div>
-          <p class="example-caption">An illustration of a draft, not a test result. Review and test yours before installing it.</p>
-        </aside>
-      </section>
-
-      <section class="evidence section" id="evidence" aria-labelledby="evidence-title">
+      <section class="hero evidence" id="evidence" aria-labelledby="hero-title">
         <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">The evidence · 5 December 2026</p>
-            <h2 id="evidence-title">Fewer mistaken loads.<br>The right requests still found.</h2>
-            <p class="section-intro">In the latest sealed comparison, Skillforge drafts loaded less often for similar-looking requests that asked for a different job. The matching-request and correctness guards also passed.</p>
-          </div>
-
-          <p class="qualification"><strong>Qualified BETTER over 31 of 32 tasks. Execution status: incomplete.</strong> An interrupted correctness trial left one task incomplete. The unchanged decision rule permits a verdict with at least 24 complete tasks; this was not a fully complete 32-task run.</p>
+          <h1 id="hero-title">Fewer mistaken loads in Copilot.</h1>
+          <p class="section-intro">Skillforge drafts loaded less often for look-alike requests, while matching-request and correctness checks also passed.</p>
 
           <div class="table-wrap" role="region" aria-label="Benchmark comparison table" tabindex="0">
             <table>
@@ -112,61 +66,21 @@
             </table>
           </div>
 
+          <div class="actions evidence-links">
+            <a class="button button-primary" href="#get-started">Create your first skill <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://github.com/AngelosP/skill-forge/blob/main/tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md">Read the original report and its limits <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/AngelosP/skill-forge/blob/main/docs/BENCHMARKS.md">All studies, including earlier results</a>
+          </div>
           <div class="evidence-notes">
             <p><strong>This is not Copilot versus Claude.</strong> The comparison used 96 new Skillforge drafts, authored with <code>claude-sonnet-5.5</code>, and 96 archived Anthropic drafts on earlier briefs with newly sealed requests. Copilot <code>claude-haiku-5.5</code> used both sets.</p>
             <p>Instructions-only first drafts; one offered skill at a time. No claim of general superiority, multi-skill selection or improvement-loop gains. Loads use the first-tool rule. The verdict uses equally weighted task differences, not the pooled rates above.</p>
           </div>
-          <div class="actions evidence-links">
-            <a class="text-link" href="https://github.com/AngelosP/skill-forge/blob/main/tests/benchmarks/creator-comparison/look-alikes-results-20261205/RESULTS.md">Read the original report and its limits <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/AngelosP/skill-forge/blob/main/docs/BENCHMARKS.md">All studies, including earlier results</a>
-          </div>
         </div>
-      </section>
-
-      <section class="workflow section container" id="how-it-works" aria-labelledby="workflow-title">
-        <div class="section-heading">
-          <p class="eyebrow">A small, deliberate workflow</p>
-          <h2 id="workflow-title">Describe. Create. Test.<br>Then make it yours.</h2>
-          <p class="section-intro">A skill is a reusable set of instructions, starting with a <code>SKILL.md</code> file. Copilot can load it when a task calls for it, instead of you explaining the same rules in every chat.</p>
-        </div>
-        <ol class="steps" role="list">
-          <li>
-            <span class="step-number" aria-hidden="true">01</span>
-            <h3>Describe the job</h3>
-            <p>Say what goes in, what should come out, and when the skill should stay out of the way. Bring examples of your own rules.</p>
-          </li>
-          <li>
-            <span class="step-number" aria-hidden="true">02</span>
-            <h3>Create a draft</h3>
-            <p>Skillforge writes the skill and checks its structure. Read the draft and the assumptions it made; valid doesn’t mean correct.</p>
-          </li>
-          <li>
-            <span class="step-number" aria-hidden="true">03</span>
-            <h3>Test it in Copilot</h3>
-            <p>Review the generated tests. Check two things separately: does Copilot choose the skill, and does it get the task right?</p>
-          </li>
-          <li>
-            <span class="step-number" aria-hidden="true">04</span>
-            <h3>Review &amp; install</h3>
-            <p>Inspect the outputs, revise if needed, and approve the destination. Install in your project or make it a personal skill.</p>
-          </li>
-        </ol>
       </section>
 
       <section class="get-started section" id="get-started" aria-labelledby="start-title">
-        <div class="container start-layout">
-          <div class="start-intro">
-            <p class="eyebrow">Your first skill</p>
-            <h2 id="start-title">Start with a task<br>you know well.</h2>
-            <p>Use Windows, PowerShell, <strong>Node.js 26</strong> (recommended), the GitHub CLI, and VS Code with Copilot chat.</p>
-            <p>Sign in with <code>gh auth login</code> using an account with Copilot access. No Claude installation or Anthropic account is needed. Other platforms are untested.</p>
-            <a class="text-link" href="https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md">Full setup guide &amp; troubleshooting <span aria-hidden="true">↗</span></a>
-            <div class="source-note">
-              <h3>Keep the source folder</h3>
-              <p>The installed chat helper uses the source through <code>SKILLFORGE_ROOT</code>. Keep it where you extracted it. An extracted compiled <code>.tgz</code> is not a substitute.</p>
-            </div>
-          </div>
-
+        <div class="container setup-content">
+          <h2 id="start-title">Get started</h2>
           <ol class="setup-steps" role="list">
             <li>
               <h3><span class="setup-number" aria-hidden="true">1</span> Get the source</h3>

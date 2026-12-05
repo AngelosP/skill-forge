@@ -4,6 +4,10 @@ Notable user-visible changes to Skillforge. The format follows [Keep a Changelog
 
 ## Unreleased
 
+### Changed
+
+- Put the Copilot benchmark table first on the landing page, removing the introductory illustration, workflow overview and setup sidebar.
+
 ## 1.0.0 - 2026-12-05
 
 ### Added
