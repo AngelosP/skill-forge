@@ -2,6 +2,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import {
   type Answer,
+  assertContextBudget,
   type ContextFile,
   MAX_CONTEXT_FILE_BYTES,
   MAX_CONTEXT_FILES,
@@ -10,7 +11,13 @@ import {
   readContextFiles,
   renderContext,
 } from "../../authoring/context.ts";
+import { scanCopiedPassages } from "../../authoring/copy-guard.ts";
 import { draftSkill, type SkillDraft } from "../../authoring/draft.ts";
+import {
+  type AuthoringExamples,
+  readAuthoringExamples,
+  stageExamplesCandidate,
+} from "../../authoring/examples.ts";
 import { askQuestions, MAX_QUESTIONS, planInterview } from "../../authoring/interview.ts";
 import { assertFree, placeTree } from "../../authoring/place.ts";
 import { type AuthoringDeps, AuthoringRun } from "../../authoring/session.ts";
@@ -25,7 +32,13 @@ import { ExitCode, SkillforgeError } from "../../utils/errors.ts";
 import { canonicalize, isInside } from "../../utils/paths.ts";
 import { oneLine, plural } from "../../utils/text.ts";
 import { usageErrors } from "../args.ts";
-import { attemptNotes, noUsableAttempt, recordedLines, spentText } from "../authoring-output.ts";
+import {
+  attemptNotes,
+  copyGuardWarnings,
+  noUsableAttempt,
+  recordedLines,
+  spentText,
+} from "../authoring-output.ts";
 import type { CliContext, Command } from "../context.ts";
 import { parseTimeoutMs, parseWhole, shellPath } from "../options.ts";
 import { countsText, diagnosticLines, labelled, OK_MARKER, tally, warningLine } from "../output.ts";
@@ -50,6 +63,10 @@ ${labelled([
   [
     "--context <file>",
     `Background for the model: a style guide, sample data, notes. UTF-8 text, at most ${MAX_CONTEXT_FILE_BYTES / 1024} KiB each and ${MAX_CONTEXT_TOTAL_BYTES / 1024} KiB in all. Repeat it for several, at most ${MAX_CONTEXT_FILES}.`,
+  ],
+  [
+    "--examples <file>",
+    "Labelled examples JSON for this skill: learn the style, don't copy it. At most 100 KiB; guidance and rendered context together at most 200 KiB. Saved in evals/examples.json after authoring.",
   ],
   [
     "--interview",
@@ -87,6 +104,7 @@ or could not be used, 6 refused by a safety policy (for example --out already ha
 const OPTIONS = {
   out: { type: "string" },
   context: { type: "string", multiple: true },
+  examples: { type: "string" },
   interview: { type: "boolean" },
   "no-interview": { type: "boolean" },
   model: { type: "string" },
@@ -140,6 +158,7 @@ interface Plan {
   maxRepairs: number;
   interview: boolean;
   contextFiles: readonly ContextFile[];
+  examples: AuthoringExamples | null;
 }
 
 function maxSessions(plan: Pick<Plan, "interview" | "maxRepairs">): number {
@@ -164,6 +183,14 @@ function printDryRun(plan: Plan, json: boolean, ctx: CliContext): void {
           record: plan.places.recordBase,
           sandboxRoot: plan.places.sandboxRoot,
           contextFiles: plan.contextFiles.map(({ label, bytes }) => ({ label, bytes })),
+          ...(plan.examples
+            ? {
+                examples: {
+                  count: plan.examples.loaded.store.examples.length,
+                  sha256: plan.examples.loaded.sha256,
+                },
+              }
+            : {}),
         },
         null,
         2,
@@ -192,6 +219,14 @@ function printDryRun(plan: Plan, json: boolean, ctx: CliContext): void {
           `at most ${sessions}: ${plan.interview ? "1 interview, " : ""}1 draft, up to ${plural(plan.maxRepairs, "repair")}`,
         ],
         ["Context", context],
+        ...(plan.examples
+          ? [
+              [
+                "Examples",
+                `${plan.examples.loaded.store.examples.length} labelled examples; saved after authoring`,
+              ] as const,
+            ]
+          : []),
         ["Record", plan.places.recordBase],
         ["Sandboxes", plan.places.sandboxRoot],
       ]),
@@ -264,6 +299,11 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     );
   }
   const contextFiles = await readContextFiles(values.context ?? [], ctx.cwd);
+  const examples =
+    values.examples === undefined
+      ? null
+      : await readAuthoringExamples(path.resolve(ctx.cwd, values.examples), name);
+  if (examples !== null) assertContextBudget(contextFiles, examples.guidance);
   const places = await checkPlaces(
     {
       skillDir,
@@ -279,6 +319,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     maxRepairs,
     interview: wantsInterview(values, ctx),
     contextFiles,
+    examples,
   };
   if (values["dry-run"]) {
     printDryRun(plan, values.json === true, ctx);
@@ -349,12 +390,22 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
       name,
       request,
       context: renderContext(contextFiles, answers),
+      ...(examples ? { examplesGuidance: examples.guidance } : {}),
       maxRepairs,
     });
     const chosen = draft.loop.chosen;
     if (draft.skillDir === null || chosen === null) throw failureFor(draft, authoring);
 
-    const placed = await placeTree(draft.skillDir, skillDir);
+    const copyGuard = examples
+      ? await scanCopiedPassages(draft.skillDir, examples.loaded.store.examples)
+      : null;
+    if (copyGuard) warnings.push(...copyGuardWarnings(copyGuard));
+    let candidate = draft.skillDir;
+    if (examples) {
+      candidate = path.join(authoring.dir, "candidate", name);
+      await stageExamplesCandidate(draft.skillDir, candidate, examples.loaded.store);
+    }
+    const placed = await placeTree(candidate, skillDir);
     const final = await validateSkillDir(placed.dir);
     const counts = tally(final.diagnostics);
     const usageNow = authoring.usage();
@@ -386,6 +437,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
             assumptions: draft.assumptions,
             interview: plan.interview ? { answers } : null,
             notes,
+            ...(copyGuard ? { copyGuard } : {}),
             warnings: allWarnings(),
             usage: usageNow,
             record: authoring.dir,
@@ -417,7 +469,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
       `Authoring used ${spent}. Record: ${authoring.dir}`,
       "",
       "Next steps",
-      `  skillforge eval generate ${shellPath(placed.dir)}`,
+      `  skillforge eval generate ${shellPath(placed.dir)}${examples ? ` --out ${shellPath(path.join(path.dirname(placed.dir), `${name}-evals`))}` : ""}`,
       `  skillforge trigger test ${shellPath(placed.dir)} --dry-run`,
     );
     ctx.io.stdout(`${lines.join("\n")}\n`);

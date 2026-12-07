@@ -1,8 +1,11 @@
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { MAX_CONTEXT_FILE_BYTES } from "../../src/authoring/context.ts";
+import { renderPrompt } from "../../src/authoring/prompts.ts";
 import { EDIT_HELP } from "../../src/cli/commands/edit.ts";
 import { main } from "../../src/cli/main.ts";
+import type { ExamplesStore } from "../../src/schemas/examples.ts";
 import { ExitCode } from "../../src/utils/errors.ts";
 import { hashTree } from "../../src/utils/fs-safe.ts";
 import { canonicalize } from "../../src/utils/paths.ts";
@@ -22,6 +25,21 @@ const FRONTMATTER = `---\nname: ${NAME}\ndescription: ${DESCRIPTION}\n---\n`;
 const BODY = "# Demo\n\nRead data.csv and write report.json with the number of rows as total.\n";
 const EDITED = `${FRONTMATTER}${BODY}\nCheck the header is \`sku,qty\` first; stop if it is not.\n`;
 const CHANGES = "- Added a header check before counting, as asked.\n";
+const PRIVATE_OUTPUT = "Quiet rivers carry small boats past the old stone bridge every morning";
+const EXAMPLES: ExamplesStore = {
+  schemaVersion: 1,
+  skillName: NAME,
+  styleNote: "Plain and calm.",
+  examples: [
+    {
+      id: "stored",
+      task: "Describe a river.",
+      output: PRIVATE_OUTPUT,
+      verdict: "liked",
+      note: "Natural.",
+    },
+  ],
+};
 
 /** Edits SKILL.md the way the change asks and says so in changes.md. */
 const editSkill: FakeScript = async (ctx) => {
@@ -69,6 +87,194 @@ function sessionPrompts(h: ReturnType<typeof cliHarness>): string[] {
 }
 
 describe("skillforge edit", () => {
+  it("preserves the raw 200 KiB context boundary without examples, but budgets guidance when present", async () => {
+    const project = await makeProject(temp);
+    for (const file of ["one.txt", "two.txt"]) {
+      await writeFile(path.join(project.root, file), "x".repeat(MAX_CONTEXT_FILE_BYTES));
+    }
+    const extra = ["--dry-run", "--context", "one.txt", "--context", "two.txt"];
+    const without = cliHarness(project);
+    expect(await main(editArgs(project, extra), without.ctx), without.stderr()).toBe(ExitCode.Ok);
+    expect(without.loads()).toBe(0);
+
+    await writeFile(
+      path.join(project.skillDir, "evals", "examples.json"),
+      JSON.stringify(EXAMPLES),
+    );
+    const withExamples = cliHarness(project);
+    expect(await main(editArgs(project, extra), withExamples.ctx), withExamples.stderr()).toBe(
+      ExitCode.Usage,
+    );
+    expect(withExamples.loads()).toBe(0);
+    expect(withExamples.stderr()).toContain("including headers and escaping");
+  });
+
+  it("keeps the exact old prompt and JSON shape when no examples exist", async () => {
+    const project = await makeProject(temp);
+    const h = cliHarness(project, { runtime: { script: editSkill } });
+    expect(await main(editArgs(project, ["--json"]), h.ctx), h.stderr()).toBe(ExitCode.Ok);
+    expect(sessionPrompts(h)).toEqual([
+      await renderPrompt("improve", { name: NAME, change: CHANGE, context: "none" }),
+    ]);
+    expect(JSON.parse(h.stdout())).not.toHaveProperty("copyGuard");
+  });
+
+  it("automatically uses stored examples for edit and repair while carrying their exact bytes unchanged", async () => {
+    const project = await makeProject(temp);
+    const file = path.join(project.skillDir, "evals", "examples.json");
+    const original = `\ufeff${JSON.stringify(EXAMPLES, null, 2)}\r\n`;
+    await writeFile(file, original);
+    const before = await hashTree(project.skillDir);
+    let calls = 0;
+    const script: FakeScript = async (ctx) => {
+      calls += 1;
+      expect(await exists(path.join(ctx.workspaceDir, NAME, "evals"))).toBe(false);
+      expect(ctx.prompt).toContain(PRIVATE_OUTPUT);
+      expect(ctx.prompt).toContain("Plain and calm.");
+      await ctx.writeWorkspaceFile(
+        `${NAME}/SKILL.md`,
+        calls === 1 ? `---\nname: ${NAME}\n---\n${BODY}` : EDITED,
+      );
+      await ctx.writeWorkspaceFile(`${NAME}/assets/sample.txt`, PRIVATE_OUTPUT);
+      ctx.usage();
+    };
+    const h = cliHarness(project, { runtime: { script } });
+    expect(await main(editArgs(project, ["--json"]), h.ctx), h.stderr()).toBe(ExitCode.Ok);
+    expect(calls).toBe(2);
+    expect(sessionPrompts(h)).toHaveLength(2);
+    expect(await readFile(file, "utf8")).toBe(original);
+    expect(await readFile(path.join(outDir(project), "evals", "examples.json"), "utf8")).toBe(
+      original,
+    );
+    expect((await hashTree(project.skillDir)).sha256).toBe(before.sha256);
+    expect(JSON.parse(h.stdout()).copyGuard.hits[0]).toMatchObject({
+      file: "assets/sample.txt",
+      exampleId: "stored",
+    });
+    expect(h.stderr()).toContain("Possible example copying");
+    expect(h.stderr()).not.toContain(PRIVATE_OUTPUT);
+  });
+
+  it.each([false, true])(
+    "replaces guidance, never the stored file, with an override (empty: %s)",
+    async (empty) => {
+      const project = await makeProject(temp);
+      const original = JSON.stringify(EXAMPLES);
+      await writeFile(path.join(project.skillDir, "evals", "examples.json"), original);
+      const override = {
+        schemaVersion: 1,
+        skillName: NAME,
+        ...(empty ? {} : { styleNote: "Override note only." }),
+        examples: empty
+          ? []
+          : [
+              {
+                id: "override",
+                task: "Another task.",
+                output: "Only this replacement is shown.",
+                verdict: "not-me",
+              },
+            ],
+      };
+      await writeFile(path.join(project.root, "override.json"), JSON.stringify(override));
+      const h = cliHarness(project, { runtime: { script: editSkill } });
+      expect(
+        await main(editArgs(project, ["--examples", "override.json", "--json"]), h.ctx),
+        h.stderr(),
+      ).toBe(ExitCode.Ok);
+      const prompt = sessionPrompts(h)[0];
+      expect(prompt).not.toContain(PRIVATE_OUTPUT);
+      expect(prompt).not.toContain(EXAMPLES.styleNote);
+      if (!empty) expect(prompt).toContain("Override note only.");
+      expect(prompt).toContain(empty ? '"examples": []' : "Only this replacement is shown.");
+      for (const root of [project.skillDir, outDir(project)]) {
+        expect(await readFile(path.join(root, "evals", "examples.json"), "utf8")).toBe(original);
+      }
+    },
+  );
+
+  it("fails closed on invalid stored examples even with a valid override and dry-run", async () => {
+    const project = await makeProject(temp);
+    await writeFile(path.join(project.skillDir, "evals", "examples.json"), "{}");
+    await writeFile(path.join(project.root, "override.json"), JSON.stringify(EXAMPLES));
+    const h = cliHarness(project);
+    expect(await main(editArgs(project, ["--examples", "override.json", "--dry-run"]), h.ctx)).toBe(
+      ExitCode.Invalid,
+    );
+    expect(h.loads()).toBe(0);
+    expect(h.stderr()).toContain("Stored examples are invalid");
+  });
+
+  it("uses an override without creating a stored file when the source has none", async () => {
+    const project = await makeProject(temp);
+    await writeFile(path.join(project.root, "override.json"), JSON.stringify(EXAMPLES));
+    const h = cliHarness(project, { runtime: { script: editSkill } });
+    expect(await main(editArgs(project, ["--examples", "override.json"]), h.ctx), h.stderr()).toBe(
+      ExitCode.Ok,
+    );
+    expect(sessionPrompts(h)[0]).toContain(PRIVATE_OUTPUT);
+    for (const root of [project.skillDir, outDir(project)]) {
+      expect(await exists(path.join(root, "evals", "examples.json"))).toBe(false);
+    }
+  });
+
+  it.each(["large", "combined"])("rejects %s stored guidance during dry-run", async (problem) => {
+    const project = await makeProject(temp);
+    let text = JSON.stringify(EXAMPLES);
+    const extra = ["--dry-run"];
+    if (problem === "large") text = text.padEnd(MAX_CONTEXT_FILE_BYTES + 1, " ");
+    else {
+      text = JSON.stringify({
+        ...EXAMPLES,
+        examples: [{ ...EXAMPLES.examples[0], output: "\u0001".repeat(10_000) }],
+      });
+      await writeFile(path.join(project.root, "one.txt"), "x".repeat(90_000));
+      await writeFile(path.join(project.root, "two.txt"), "x".repeat(90_000));
+      extra.push("--context", "one.txt", "--context", "two.txt");
+    }
+    await writeFile(path.join(project.skillDir, "evals", "examples.json"), text);
+    const h = cliHarness(project);
+    expect(await main(editArgs(project, extra), h.ctx), h.stderr()).toBe(ExitCode.Usage);
+    expect(h.loads()).toBe(0);
+    expect(await exists(outDir(project))).toBe(false);
+  });
+
+  it("refuses a stored-file change between preflight and snapshot before authoring", async () => {
+    const project = await makeProject(temp);
+    const file = path.join(project.skillDir, "evals", "examples.json");
+    await writeFile(file, JSON.stringify(EXAMPLES));
+    const h = cliHarness(project, { runtime: { script: editSkill } });
+    const loadRuntime = h.ctx.loadRuntime;
+    h.ctx.loadRuntime = async () => {
+      await writeFile(
+        file,
+        JSON.stringify({ ...EXAMPLES, styleNote: "Changed during preflight." }),
+      );
+      return loadRuntime();
+    };
+    expect(await main(editArgs(project), h.ctx), h.stderr()).toBe(ExitCode.Invalid);
+    expect(sessionPrompts(h)).toEqual([]);
+    expect(h.stderr()).toContain("between preflight and the source snapshot");
+    expect(await exists(outDir(project))).toBe(false);
+  });
+
+  it("keeps guidance and carried examples pinned when the live source changes during authoring", async () => {
+    const project = await makeProject(temp);
+    const file = path.join(project.skillDir, "evals", "examples.json");
+    const original = JSON.stringify(EXAMPLES);
+    await writeFile(file, original);
+    const script: FakeScript = async (ctx) => {
+      await writeFile(file, JSON.stringify({ ...EXAMPLES, styleNote: "New source note." }));
+      await editSkill(ctx);
+    };
+    const h = cliHarness(project, { runtime: { script } });
+    expect(await main(editArgs(project), h.ctx), h.stderr()).toBe(ExitCode.Ok);
+    expect(sessionPrompts(h)[0]).toContain(EXAMPLES.styleNote);
+    expect(await readFile(path.join(outDir(project), "evals", "examples.json"), "utf8")).toBe(
+      original,
+    );
+    expect(h.stdout()).toContain("source changed while the model was working");
+  });
   it("writes an edited copy, keeps evals/ from the model, and leaves the source alone", async () => {
     const project = await makeProject(temp);
     await writeFile(path.join(project.root, "notes.md"), "The header is always sku,qty.\n");

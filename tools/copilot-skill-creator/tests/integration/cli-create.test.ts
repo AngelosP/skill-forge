@@ -1,8 +1,11 @@
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { MAX_CONTEXT_FILE_BYTES } from "../../src/authoring/context.ts";
+import { renderPrompt } from "../../src/authoring/prompts.ts";
 import { CREATE_HELP } from "../../src/cli/commands/create.ts";
 import { main } from "../../src/cli/main.ts";
+import type { ExamplesStore } from "../../src/schemas/examples.ts";
 import { ExitCode } from "../../src/utils/errors.ts";
 import { hashTree } from "../../src/utils/fs-safe.ts";
 import { canonicalize } from "../../src/utils/paths.ts";
@@ -23,6 +26,28 @@ const DESCRIPTION =
 const SKILL = `---\nname: ${NAME}\ndescription: "${DESCRIPTION}"\n---\n# Review\n\nRead the diff and write review.md.\n`;
 const SKILL_WITHOUT_DESCRIPTION = `---\nname: ${NAME}\n---\n# Review\n\nRead the diff and write review.md.\n`;
 const ASSUMPTIONS = "- Only public API surfaces are reviewed.\n- The review goes to review.md.\n";
+const PRIVATE_OUTPUT = "Quiet rivers carry small boats past the old stone bridge every morning";
+const EXAMPLES: ExamplesStore = {
+  schemaVersion: 1,
+  skillName: NAME,
+  styleNote: "Write plainly and warmly.",
+  examples: [
+    {
+      id: "liked",
+      task: "Describe the river.",
+      output: PRIVATE_OUTPUT,
+      verdict: "liked",
+      note: "Calm.",
+    },
+    {
+      id: "stiff",
+      task: "Describe the river.",
+      output: "The fluvial entity transports vessels.",
+      verdict: "not-me",
+      note: "Too formal.",
+    },
+  ],
+};
 
 const writeSkill: FakeScript = async (ctx) => {
   await ctx.writeWorkspaceFile(`${NAME}/SKILL.md`, SKILL);
@@ -70,6 +95,73 @@ async function recordDir(project: Project): Promise<string> {
 }
 
 describe("skillforge create", () => {
+  it("keeps compact examples at the authoring limit usable by a subsequent edit", async () => {
+    const project = await makeProject(temp);
+    const boundary: ExamplesStore = {
+      schemaVersion: 1,
+      skillName: NAME,
+      styleNote: "Brief.",
+      examples: Array.from({ length: 10 }, (_, index) => ({
+        id: `example-${index}`,
+        task: `Task ${index}`,
+        output: "x".repeat(10_000),
+        verdict: index % 2 === 0 ? "liked" : "not-me",
+      })),
+    };
+    boundary.styleNote += "x".repeat(
+      MAX_CONTEXT_FILE_BYTES - Buffer.byteLength(JSON.stringify(boundary)),
+    );
+    await writeFile(path.join(project.root, "examples.json"), JSON.stringify(boundary));
+    const h = cliHarness(project, { runtime: { script: writeSkill } });
+    expect(
+      await main(createArgs(project, ["--examples", "examples.json", "--json"]), h.ctx),
+      h.stderr(),
+    ).toBe(ExitCode.Ok);
+    expect(h.fake()?.ports.map((port) => port.prompts.length)).toEqual([0, 1]);
+    const skill = path.join(project.root, "skills", NAME);
+    const saved = await readFile(path.join(skill, "evals", "examples.json"));
+    expect(JSON.parse(saved.toString("utf8"))).toEqual(boundary);
+    const edit = cliHarness(project);
+    expect(
+      await main(
+        [
+          "edit",
+          skill,
+          "Clarify the instructions.",
+          "--out",
+          path.join("candidates", NAME),
+          "--sandbox-root",
+          project.sandboxRoot,
+          "--dry-run",
+        ],
+        edit.ctx,
+      ),
+      edit.stderr(),
+    ).toBe(ExitCode.Ok);
+    expect(edit.loads()).toBe(0);
+    expect(saved.length).toBeLessThanOrEqual(MAX_CONTEXT_FILE_BYTES);
+  });
+
+  it("preserves the raw 200 KiB context boundary without examples, but budgets guidance when present", async () => {
+    const project = await makeProject(temp);
+    for (const file of ["one.txt", "two.txt"]) {
+      await writeFile(path.join(project.root, file), "x".repeat(MAX_CONTEXT_FILE_BYTES));
+    }
+    const extra = ["--dry-run", "--context", "one.txt", "--context", "two.txt"];
+    const without = cliHarness(project);
+    expect(await main(createArgs(project, extra), without.ctx), without.stderr()).toBe(ExitCode.Ok);
+    expect(without.loads()).toBe(0);
+
+    await writeFile(path.join(project.root, "examples.json"), JSON.stringify(EXAMPLES));
+    const withExamples = cliHarness(project);
+    expect(
+      await main(createArgs(project, [...extra, "--examples", "examples.json"]), withExamples.ctx),
+      withExamples.stderr(),
+    ).toBe(ExitCode.Usage);
+    expect(withExamples.loads()).toBe(0);
+    expect(withExamples.stderr()).toContain("including headers and escaping");
+  });
+
   it("writes the skill, proves the copy, and says what to review and what to run next", async () => {
     const project = await makeProject(temp);
     const h = cliHarness(project, { runtime: { script: writeSkill } });
@@ -105,6 +197,9 @@ describe("skillforge create", () => {
     expect(prompt).toContain(REQUEST);
     expect(prompt).toContain(`Folder name and skill name: \`${NAME}\``);
     expect(prompt).toMatch(/Context the user supplied \(may be "none"\):\s+none/);
+    expect(prompt).toBe(
+      await renderPrompt("author", { name: NAME, request: REQUEST, context: "none" }),
+    );
 
     const record = await recordDir(project);
     expect(h.stderr()).toContain(`Record: ${record}`);
@@ -113,6 +208,100 @@ describe("skillforge create", () => {
     expect(files).toContain(`attempts/1/${NAME}/SKILL.md`);
     expect(files).toContain("attempts/1/assumptions.md");
   });
+
+  it("uses full examples for draft and repair, saves only user data after authoring, and warns without extra sessions", async () => {
+    const project = await makeProject(temp);
+    await writeFile(path.join(project.root, "examples.json"), JSON.stringify(EXAMPLES));
+    let calls = 0;
+    const script: FakeScript = async (ctx) => {
+      calls += 1;
+      expect(await exists(path.join(ctx.workspaceDir, NAME, "evals", "examples.json"))).toBe(false);
+      expect(ctx.prompt).toContain("Learn the style, don't copy it");
+      expect(ctx.prompt).toContain(EXAMPLES.styleNote);
+      for (const example of EXAMPLES.examples) {
+        expect(ctx.prompt).toContain(example.task);
+        expect(ctx.prompt).toContain(example.output);
+        expect(ctx.prompt).toContain(example.note);
+      }
+      await ctx.writeWorkspaceFile(
+        `${NAME}/SKILL.md`,
+        calls === 1 ? SKILL_WITHOUT_DESCRIPTION : SKILL,
+      );
+      await ctx.writeWorkspaceFile(`${NAME}/assets/data.txt`, PRIVATE_OUTPUT);
+      await ctx.writeWorkspaceFile(`${NAME}/evals/examples.json`, '{"invented":true}', {
+        makeFolders: true,
+      });
+      ctx.usage();
+    };
+    const h = cliHarness(project, { runtime: { script } });
+    const code = await main(createArgs(project, ["--examples", "examples.json", "--json"]), h.ctx);
+    expect(code, h.stderr()).toBe(ExitCode.Ok);
+    expect(calls).toBe(2);
+    expect(h.fake()?.ports.map((port) => port.prompts.length)).toEqual([0, 1, 1]);
+    const out = path.join(project.root, "skills", NAME);
+    expect(JSON.parse(await readFile(path.join(out, "evals", "examples.json"), "utf8"))).toEqual(
+      EXAMPLES,
+    );
+    const result = JSON.parse(h.stdout());
+    expect(result.copyGuard.hits[0]).toMatchObject({
+      file: "assets/data.txt",
+      exampleId: "liked",
+      verdict: "liked",
+      matchedWords: 12,
+    });
+    expect(result.attempts[1].problems).toEqual([]);
+    expect(h.stderr()).toContain("Possible example copying");
+    expect(h.stdout() + h.stderr()).not.toContain(PRIVATE_OUTPUT);
+    const record = await recordDir(project);
+    expect(
+      (await walk(record)).filter(
+        (file) => file.startsWith("attempts/") && file.includes("/evals/"),
+      ),
+    ).toEqual([]);
+    expect(await listDir(path.join(project.root, "skills"))).toEqual([NAME, "demo-skill"]);
+    expect(await listDir(project.sandboxRoot)).toEqual([]);
+  });
+
+  it("suggests a separate eval destination for a new skill that stores examples", async () => {
+    const project = await makeProject(temp);
+    await writeFile(path.join(project.root, "examples.json"), JSON.stringify(EXAMPLES));
+    const h = cliHarness(project, { runtime: { script: writeSkill } });
+    expect(
+      await main(createArgs(project, ["--examples", "examples.json"]), h.ctx),
+      h.stderr(),
+    ).toBe(ExitCode.Ok);
+    expect(h.stdout()).toMatch(/skillforge eval generate .+ --out /);
+  });
+
+  it.each(["invalid", "wrong-name", "large", "combined"])(
+    "refuses %s examples in dry-run before loading a runtime",
+    async (problem) => {
+      const project = await makeProject(temp);
+      let text = JSON.stringify(EXAMPLES);
+      const extra: string[] = ["--examples", "examples.json", "--dry-run"];
+      if (problem === "invalid") text = "{}";
+      if (problem === "wrong-name") text = JSON.stringify({ ...EXAMPLES, skillName: "another" });
+      if (problem === "large") text = text.padEnd(MAX_CONTEXT_FILE_BYTES + 1, " ");
+      if (problem === "combined") {
+        text = JSON.stringify({
+          ...EXAMPLES,
+          examples: [{ ...EXAMPLES.examples[0], output: "\u0001".repeat(10_000) }],
+        });
+        await writeFile(path.join(project.root, "one.txt"), "x".repeat(90_000));
+        await writeFile(path.join(project.root, "two.txt"), "x".repeat(90_000));
+        extra.push("--context", "one.txt", "--context", "two.txt");
+      }
+      await writeFile(path.join(project.root, "examples.json"), text);
+      const h = cliHarness(project);
+      const code = await main(createArgs(project, extra), h.ctx);
+      expect(code, h.stderr()).toBe(
+        problem === "invalid" || problem === "wrong-name" ? ExitCode.Invalid : ExitCode.Usage,
+      );
+      expect(h.loads()).toBe(0);
+      expect(await exists(path.join(project.root, "skills", NAME))).toBe(false);
+      if (problem === "combined") expect(h.stderr()).toContain("including headers and escaping");
+    },
+  );
 
   it("keeps the sandbox path, the home folder and a token out of everything it records", async () => {
     const project = await makeProject(temp);

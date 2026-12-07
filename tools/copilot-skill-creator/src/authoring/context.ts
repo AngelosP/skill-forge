@@ -121,3 +121,15 @@ export function renderContext(
   for (const file of files) parts.push(`File \`${file.label}\`:\n\n${fenced(file.text)}`);
   return parts.length === 0 ? "none" : parts.join("\n\n");
 }
+
+/** Count the text actually sent, including fences, labels, JSON escapes and guidance headers. */
+export function assertContextBudget(files: readonly ContextFile[], guidance = ""): void {
+  const bytes =
+    Buffer.byteLength(files.length === 0 ? "" : renderContext(files), "utf8") +
+    Buffer.byteLength(guidance, "utf8");
+  if (bytes > MAX_CONTEXT_TOTAL_BYTES) {
+    throw usage(
+      `Rendered --context files and examples guidance use ${kib(bytes)}; the combined limit is ${kib(MAX_CONTEXT_TOTAL_BYTES)}, including headers and escaping. Give fewer or smaller files or examples. Nothing was started.`,
+    );
+  }
+}

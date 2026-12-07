@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { appendFile, mkdir, writeFile } from "node:fs/promises";
+import { appendFileSync } from "node:fs";
+import { appendFile, type FileHandle, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import {
@@ -8,11 +9,14 @@ import {
   exampleSha256,
   examplesFileSha256,
   loadExamples,
+  loadExamplesFile,
   styleNoteSha256,
   validateExamplesFile,
 } from "../../src/evals/examples.ts";
+import { MAX_EXAMPLES_BYTES } from "../../src/evals/judge-limits.ts";
 import type { Example, ExamplesStore } from "../../src/schemas/examples.ts";
 import { ExitCode, SkillforgeError } from "../../src/utils/errors.ts";
+import { stubFsPromises } from "../support/fs-stub.ts";
 import { TempDirs, tryLinkDir, tryLinkFile } from "../support/tmp.ts";
 
 const temp = new TempDirs();
@@ -44,6 +48,133 @@ const STORE: ExamplesStore = {
   styleNote: "Short sentences. Everyday words.",
   examples: [LIKED, NOT_ME],
 };
+
+describe("explicit examples file loader", () => {
+  it("returns the hash, raw byte length and validated store from one read of any filename", async () => {
+    const root = await temp.make("explicit examples");
+    const file = path.join(root, "my-input.json");
+    const raw = Buffer.from(`\ufeff${JSON.stringify(STORE, null, 2)}\r\n`);
+    await writeFile(file, raw);
+    let opens = 0;
+    const restore = stubFsPromises("open", (original) => async (...args) => {
+      opens += 1;
+      return original(...args);
+    });
+    try {
+      await expect(loadExamplesFile(file, STORE.skillName)).resolves.toEqual({
+        file,
+        sha256: createHash("sha256").update(raw).digest("hex"),
+        store: STORE,
+        bytes: raw.length,
+      });
+      expect(opens).toBe(1);
+    } finally {
+      restore();
+    }
+  });
+
+  it("shares name and duplicate-id validation, including existing diagnostic wording", async () => {
+    const file = path.join(await temp.make(), "input.json");
+    await writeFile(file, JSON.stringify({ ...STORE, examples: [LIKED, LIKED] }));
+    await expect(loadExamplesFile(file, "other")).rejects.toMatchObject({
+      code: "INVALID_EXAMPLES",
+      details: {
+        diagnostics: expect.arrayContaining([
+          expect.objectContaining({
+            code: "EXAMPLES_SKILL_MISMATCH",
+            message:
+              'the examples are for skill "plain-english" but the skill folder is named "other"',
+          }),
+          expect.objectContaining({ code: "EXAMPLES_DUPLICATE_ID" }),
+        ]),
+      },
+    });
+  });
+
+  it("rejects non-UTF-8 JSON without quoting private input", async () => {
+    const file = path.join(await temp.make(), "input.json");
+    await writeFile(file, Buffer.from([0xff, 0xfe]));
+    await expect(loadExamplesFile(file, STORE.skillName)).rejects.toMatchObject({
+      code: "INVALID_EXAMPLES",
+      details: { diagnostics: [expect.objectContaining({ code: "EXAMPLES_INVALID_JSON" })] },
+    });
+  });
+
+  it("accepts exactly 5 MiB but refuses one more byte before opening", async () => {
+    const file = path.join(await temp.make(), "input.json");
+    await writeFile(file, JSON.stringify(STORE).padEnd(MAX_EXAMPLES_BYTES, " "));
+    expect((await loadExamplesFile(file, STORE.skillName)).bytes).toBe(MAX_EXAMPLES_BYTES);
+    await appendFile(file, " ");
+    let opens = 0;
+    const restore = stubFsPromises("open", (original) => async (...args) => {
+      opens += 1;
+      return original(...args);
+    });
+    try {
+      await expect(loadExamplesFile(file, STORE.skillName)).rejects.toMatchObject({
+        code: "INVALID_EXAMPLES",
+        details: { diagnostics: [expect.objectContaining({ code: "EXAMPLES_TOO_LARGE" })] },
+      });
+      expect(opens).toBe(0);
+    } finally {
+      restore();
+    }
+  });
+
+  it("refuses growth beyond the limit during streaming and closes the handle", async () => {
+    const file = path.join(await temp.make(), "input.json");
+    await writeFile(file, JSON.stringify(STORE).padEnd(256 * 1024, " "));
+    let closed = false;
+    const restore = stubFsPromises("open", (original) => async (...args) => {
+      const handle = (await original(...args)) as FileHandle;
+      const stream = handle.createReadStream.bind(handle);
+      handle.createReadStream = (options) => {
+        const result = stream(options);
+        result.once("data", () => appendFileSync(file, " ".repeat(MAX_EXAMPLES_BYTES)));
+        return result;
+      };
+      const close = handle.close.bind(handle);
+      handle.close = async () => {
+        closed = true;
+        await close();
+      };
+      return handle;
+    });
+    try {
+      await expect(loadExamplesFile(file, STORE.skillName)).rejects.toMatchObject({
+        code: "INVALID_EXAMPLES",
+        details: { diagnostics: [expect.objectContaining({ code: "EXAMPLES_TOO_LARGE" })] },
+      });
+      expect(closed).toBe(true);
+    } finally {
+      restore();
+    }
+  });
+
+  it("refuses missing files, directories and a linked ancestor", async ({ skip }) => {
+    const root = await temp.make();
+    for (const file of [root, path.join(root, "missing.json")]) {
+      await expect(loadExamplesFile(file, STORE.skillName)).rejects.toMatchObject({
+        code: "INVALID_EXAMPLES",
+        details: { diagnostics: [expect.objectContaining({ code: "EXAMPLES_NOT_FILE" })] },
+      });
+    }
+    const target = path.join(root, "target");
+    await mkdir(path.join(target, "nested"), { recursive: true });
+    await writeFile(path.join(target, "nested", "input.json"), JSON.stringify(STORE));
+    const link = path.join(root, "link");
+    if (!(await tryLinkDir(target, link))) {
+      skip("cannot create a directory link here");
+      return;
+    }
+    await expect(
+      loadExamplesFile(path.join(link, "nested", "input.json"), STORE.skillName),
+    ).rejects.toMatchObject({
+      code: "INVALID_EXAMPLES",
+      details: { diagnostics: [expect.objectContaining({ code: "EXAMPLES_LINKED" })] },
+    });
+  });
+});
 
 const fileOf = (skill: string) => path.join(skill, "evals", "examples.json");
 

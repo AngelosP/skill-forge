@@ -16,6 +16,7 @@ export const PROMPT_NAMES = [
   "propose-description",
   "improve-from-failures",
   "repair-improvement",
+  "authoring-examples",
 ] as const;
 export type PromptName = (typeof PROMPT_NAMES)[number];
 

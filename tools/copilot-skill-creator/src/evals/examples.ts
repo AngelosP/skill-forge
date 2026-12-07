@@ -228,17 +228,29 @@ export async function validateExamplesFile(skillDir: string): Promise<ExamplesVa
   } catch (error) {
     return fail("EXAMPLES_INVALID_JSON", `not valid JSON: ${errorMessage(error)}`);
   }
+  const checked = checkExamplesStore(raw, path.basename(path.dirname(path.dirname(file))));
+  diagnostics.push(...checked.diagnostics);
+  return result(
+    checked.store === null ? null : { file, sha256: location.sha256, store: checked.store },
+  );
+}
+
+/** Pure validation shared by store reads and offline example imports. */
+export function checkExamplesStore(
+  raw: unknown,
+  name: string,
+): { store: ExamplesStore | null; diagnostics: Diagnostic[] } {
+  const diagnostics: Diagnostic[] = [];
   const parsed = examplesSchema.safeParse(raw);
   if (!parsed.success) {
     for (const issue of parsed.error.issues) {
       const message = issue.message.replace(/^Invalid input: /, "");
       add(diagnostics, "error", "EXAMPLES_SCHEMA", `${locate(issue.path)}: ${message}`);
     }
-    return result(null);
+    return { store: null, diagnostics };
   }
 
   const store = parsed.data;
-  const name = path.basename(path.dirname(path.dirname(file)));
   if (store.skillName !== name) {
     add(
       diagnostics,
@@ -248,11 +260,7 @@ export async function validateExamplesFile(skillDir: string): Promise<ExamplesVa
     );
   }
   lintExamples(store, diagnostics);
-  return result(
-    diagnostics.some((d) => d.severity === "error")
-      ? null
-      : { file, sha256: location.sha256, store },
-  );
+  return { store: diagnostics.some((d) => d.severity === "error") ? null : store, diagnostics };
 }
 
 /** Requires a store that passes validation, listing all errors if it does not. */
@@ -276,4 +284,87 @@ export async function loadExamples(skillDir: string): Promise<LoadedExamples> {
     );
   }
   return result.loaded;
+}
+
+function invalidExamplesInput(file: string, diagnostics: Diagnostic[]): SkillforgeError {
+  const errors = diagnostics
+    .filter((diagnostic) => diagnostic.severity === "error")
+    .map((diagnostic) => `  - [${diagnostic.code}] ${diagnostic.message}`)
+    .join("\n");
+  return new SkillforgeError("INVALID_EXAMPLES", `Examples store ${file} is invalid:\n${errors}`, {
+    details: { diagnostics },
+  });
+}
+
+/** Reads an explicit file once, with the same schema and store limits, but an explicit skill name. */
+export async function loadExamplesFile(
+  input: string,
+  expectedSkillName: string,
+): Promise<LoadedExamples & { bytes: number }> {
+  let file = path.resolve(input);
+  const refuse = (code: string, message: string): never => {
+    const diagnostics: Diagnostic[] = [];
+    add(diagnostics, "error", code, message);
+    throw invalidExamplesInput(file, diagnostics);
+  };
+  try {
+    const info = await lstat(file, { bigint: true });
+    const dir = path.dirname(file);
+    if (
+      info.isSymbolicLink() ||
+      !samePath(await realpath(dir), dir) ||
+      !samePath(await realpath(file), file)
+    ) {
+      refuse("EXAMPLES_LINKED", "the examples input and its parent path must not be links");
+    }
+    if (!info.isFile()) refuse("EXAMPLES_NOT_FILE", NOT_FILE);
+    if (info.size > MAX_EXAMPLES_BYTES) refuse("EXAMPLES_TOO_LARGE", TOO_LARGE);
+    const flags =
+      constants.O_RDONLY |
+      (process.platform === "win32" ? 0 : constants.O_NOFOLLOW | constants.O_NONBLOCK);
+    const handle = await open(file, flags);
+    try {
+      const opened = await handle.stat({ bigint: true });
+      if (!opened.isFile() || opened.dev !== info.dev || opened.ino !== info.ino) {
+        refuse("EXAMPLES_NOT_FILE", NOT_FILE);
+      }
+      if (opened.size > MAX_EXAMPLES_BYTES) refuse("EXAMPLES_TOO_LARGE", TOO_LARGE);
+      const canonical = await realpath(file);
+      if (!samePath(canonical, file) || !samePath(await realpath(dir), dir)) {
+        refuse("EXAMPLES_LINKED", "the examples input and its parent path must not be links");
+      }
+      file = canonical;
+      const contents: Buffer[] = [];
+      const hash = createHash("sha256");
+      let bytes = 0;
+      for await (const chunk of handle.createReadStream({ autoClose: false })) {
+        const part = chunk as Buffer;
+        bytes += part.length;
+        if (bytes > MAX_EXAMPLES_BYTES) refuse("EXAMPLES_TOO_LARGE", TOO_LARGE);
+        hash.update(part);
+        contents.push(part);
+      }
+      let raw: unknown;
+      try {
+        raw = JSON.parse(
+          new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(contents, bytes)),
+        );
+      } catch {
+        refuse("EXAMPLES_INVALID_JSON", "not valid UTF-8 JSON");
+      }
+      const checked = checkExamplesStore(raw, expectedSkillName);
+      if (checked.store === null) throw invalidExamplesInput(file, checked.diagnostics);
+      return { file, sha256: hash.digest("hex"), store: checked.store, bytes };
+    } finally {
+      await handle.close();
+    }
+  } catch (error) {
+    if (error instanceof SkillforgeError) throw error;
+    const code = errorCode(error);
+    if (code === undefined) throw error;
+    return refuse(
+      code === "ELOOP" ? "EXAMPLES_LINKED" : "EXAMPLES_NOT_FILE",
+      code === "ELOOP" ? "the examples input and its parent path must not be links" : NOT_FILE,
+    );
+  }
 }

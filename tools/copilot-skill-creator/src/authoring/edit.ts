@@ -52,6 +52,8 @@ export interface SkillEditInput {
   name: string;
   change: string;
   context: string;
+  /** Rendered, preflight-budgeted untrusted examples fragment; absent preserves the old prompt. */
+  examplesGuidance?: string;
   /** A folder that holds `<name>/`: the skill as the model first sees it, without tool-side files. */
   seedDir: string;
   /** What the validator said about the skill before the edit. Its warnings are not repaired. */
@@ -94,7 +96,9 @@ export async function editSkill(run: AuthoringRun, input: SkillEditInput): Promi
       run.say("Editing the skill.");
       return {
         label: "edit",
-        prompt: await renderPrompt("improve", { name, change, context }),
+        prompt:
+          (await renderPrompt("improve", { name, change, context })) +
+          (input.examplesGuidance ?? ""),
         seedDir: input.seedDir,
         folders: skillFolders(name),
       };
@@ -103,11 +107,12 @@ export async function editSkill(run: AuthoringRun, input: SkillEditInput): Promi
       run.say(`Repairing the edit (attempt ${previous.n + 1} of at most ${attempts}).`);
       return {
         label: "repair",
-        prompt: await renderPrompt("repair-edit", {
-          name,
-          change,
-          problems: bulletList(previous.problems),
-        }),
+        prompt:
+          (await renderPrompt("repair-edit", {
+            name,
+            change,
+            problems: bulletList(previous.problems),
+          })) + (input.examplesGuidance ?? ""),
         seedDir: previous.dir,
         folders: skillFolders(name),
       };

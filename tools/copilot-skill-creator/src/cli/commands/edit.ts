@@ -1,6 +1,7 @@
 import path from "node:path";
 import { parseArgs } from "node:util";
 import {
+  assertContextBudget,
   type ContextFile,
   MAX_CONTEXT_FILE_BYTES,
   MAX_CONTEXT_FILES,
@@ -9,7 +10,14 @@ import {
   readContextFiles,
   renderContext,
 } from "../../authoring/context.ts";
+import { scanCopiedPassages } from "../../authoring/copy-guard.ts";
 import { editSkill } from "../../authoring/edit.ts";
+import {
+  type AuthoringExamples,
+  assertExamplesSnapshot,
+  readAuthoringExamples,
+  readStoredExamples,
+} from "../../authoring/examples.ts";
 import { placeTree } from "../../authoring/place.ts";
 import {
   composeCandidate,
@@ -33,7 +41,13 @@ import { treeDigest } from "../../utils/hash.ts";
 import { isInside } from "../../utils/paths.ts";
 import { oneLine, plural } from "../../utils/text.ts";
 import { usageErrors } from "../args.ts";
-import { attemptNotes, noUsableAttempt, recordedLines, spentText } from "../authoring-output.ts";
+import {
+  attemptNotes,
+  copyGuardWarnings,
+  noUsableAttempt,
+  recordedLines,
+  spentText,
+} from "../authoring-output.ts";
 import type { CliContext, Command } from "../context.ts";
 import { DEFAULT_PATCH_LINES, diffJson, diffTextLines } from "../diff-output.ts";
 import { parseTimeoutMs, parseWhole, shellPath } from "../options.ts";
@@ -58,7 +72,9 @@ with "skillforge apply". The last part of --out must be the skill's name.
 
 The model works on a copy of the skill in a temporary folder with file tools only: it cannot run
 commands, use the network or touch your files. It does not see evals/: the skill's tests are
-copied into the result unchanged, so that they can still judge it. Its tools cannot delete or
+copied into the result unchanged, so that they can still judge it. Stored evals/examples.json
+automatically guides authoring through the prompt, even though the file is hidden from the model.
+Its tools cannot delete or
 rename a file, so it lists such changes in changes.md for you to make. Every error in the result
 is repaired, but only the warnings the edit brought in; warnings the skill already had are left.
 Without evals/, the skill may have at most ${MAX_SEED_FILES} files and ${MAX_SEED_BYTES / MIB} MiB, each file at most ${MAX_OUTPUT_FILE_BYTES / MIB} MiB.
@@ -68,6 +84,10 @@ ${labelled([
   [
     "--out <folder>",
     "Where the edited copy goes. It must not exist yet, or be empty, and not be inside the skill. Required.",
+  ],
+  [
+    "--examples <file>",
+    "Replace stored examples as prompt guidance for this edit only (an empty list clears them). Never changes the stored file. At most 100 KiB; rendered guidance and context together at most 200 KiB.",
   ],
   [
     "--context <file>",
@@ -108,6 +128,7 @@ example --out already has files, a link in the skill, or a skill too large for t
 const OPTIONS = {
   out: { type: "string" },
   context: { type: "string", multiple: true },
+  examples: { type: "string" },
   model: { type: "string" },
   timeout: { type: "string" },
   "max-repairs": { type: "string" },
@@ -129,6 +150,8 @@ interface Plan {
   model: string;
   maxRepairs: number;
   contextFiles: readonly ContextFile[];
+  examples: AuthoringExamples | null;
+  examplesSource: "file" | "stored";
   validation: { ok: boolean; counts: ReturnType<typeof tally> };
 }
 
@@ -154,6 +177,15 @@ function printDryRun(plan: Plan, json: boolean, ctx: CliContext): void {
           record: plan.places.recordBase,
           sandboxRoot: plan.places.sandboxRoot,
           contextFiles: plan.contextFiles.map(({ label, bytes }) => ({ label, bytes })),
+          ...(plan.examples
+            ? {
+                examples: {
+                  source: plan.examplesSource,
+                  count: plan.examples.loaded.store.examples.length,
+                  sha256: plan.examples.loaded.sha256,
+                },
+              }
+            : {}),
           seed: { files: plan.size.files, bytes: plan.size.bytes },
           carried: plan.size.carried,
           validation: plan.validation,
@@ -193,6 +225,14 @@ function printDryRun(plan: Plan, json: boolean, ctx: CliContext): void {
         ["Model", plan.model],
         ["Sessions", `at most ${sessions}: 1 edit, up to ${plural(plan.maxRepairs, "repair")}`],
         ["Context", context],
+        ...(plan.examples
+          ? [
+              [
+                "Examples",
+                `${plan.examples.loaded.store.examples.length} labelled examples (${plan.examplesSource}); stored file unchanged`,
+              ] as const,
+            ]
+          : []),
         ["Record", plan.places.recordBase],
         ["Sandboxes", plan.places.sandboxRoot],
       ]),
@@ -238,6 +278,20 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
   const source = await skillSource(sourceArg, ctx.cwd, "Edit takes a skill folder.");
   const out = await copyDestination(values.out, ctx.cwd, source);
   const contextFiles = await readContextFiles(values.context ?? [], ctx.cwd);
+  const storedExamples = await readStoredExamples(source.dir);
+  const examples =
+    values.examples !== undefined
+      ? await readAuthoringExamples(path.resolve(ctx.cwd, values.examples), source.name)
+      : storedExamples === null
+        ? null
+        : await readAuthoringExamples(storedExamples.file, source.name);
+  if (values.examples === undefined && examples?.loaded.sha256 !== storedExamples?.sha256) {
+    throw new SkillforgeError(
+      "INVALID_EXAMPLES",
+      "Stored examples changed during preflight. Nothing was started; retry the edit.",
+    );
+  }
+  if (examples !== null) assertContextBudget(contextFiles, examples.guidance);
   const places = await checkPlaces(
     {
       skillDir: out,
@@ -267,6 +321,8 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     model,
     maxRepairs,
     contextFiles,
+    examples,
+    examplesSource: values.examples === undefined ? "stored" : "file",
     validation: { ok: before.ok, counts: tally(before.diagnostics) },
   };
   if (values["dry-run"]) {
@@ -315,6 +371,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     // Everything below works from this copy, so the result does not depend on when the source is read.
     const sourceCopy = path.join(authoring.dir, "source", source.name);
     const sourceSha256 = treeDigest(await copyTreeSafe(source.dir, sourceCopy));
+    await assertExamplesSnapshot(sourceCopy, storedExamples);
     const seedDir = path.join(authoring.dir, "seed");
     const seedSkill = path.join(seedDir, source.name);
     await copyTreeSafe(sourceCopy, seedSkill, { exclude: isToolSidePath });
@@ -324,6 +381,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
       name: source.name,
       change,
       context: renderContext(contextFiles),
+      ...(examples ? { examplesGuidance: examples.guidance } : {}),
       seedDir,
       baseline: { diagnostics: baseline.diagnostics, root: baseline.path },
       maxRepairs,
@@ -332,6 +390,10 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     if (edit.skillDir === null || chosen === null) {
       throw noUsableAttempt("edit", "INVALID_SKILL", edit.loop, authoring);
     }
+    const copyGuard = examples
+      ? await scanCopiedPassages(edit.skillDir, examples.loaded.store.examples)
+      : null;
+    if (copyGuard) warnings.push(...copyGuardWarnings(copyGuard));
 
     const candidate = path.join(authoring.dir, "candidate", source.name);
     const carried = await composeCandidate(edit.skillDir, sourceCopy, candidate);
@@ -352,7 +414,9 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     const notes = attemptNotes(edit.loop);
     if (carried.length > 0) {
       notes.push(
-        `${carriedText(carried.length)} was copied from the source unchanged. The model never saw it, so check that its cases still fit the edited skill.`,
+        examples
+          ? `${carriedText(carried.length)} was copied from the source unchanged. The model saw examples only as prompt guidance, never the stored file or the suite; check that the cases still fit the edited skill.`
+          : `${carriedText(carried.length)} was copied from the source unchanged. The model never saw it, so check that its cases still fit the edited skill.`,
       );
     }
     if (diff.identical) {
@@ -395,6 +459,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
             diff: diffShown,
             carried,
             notes,
+            ...(copyGuard ? { copyGuard } : {}),
             warnings: allWarnings(),
             usage: usageNow,
             record: authoring.dir,

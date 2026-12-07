@@ -51,6 +51,8 @@ export interface SkillDraftInput {
   name: string;
   request: string;
   context: string;
+  /** Rendered, preflight-budgeted untrusted examples fragment; absent preserves the old prompt. */
+  examplesGuidance?: string;
   maxRepairs: number;
 }
 
@@ -167,7 +169,9 @@ export async function draftSkill(run: AuthoringRun, input: SkillDraftInput): Pro
       run.say("Drafting the skill.");
       return {
         label: "draft",
-        prompt: await renderPrompt("author", { name, request, context }),
+        prompt:
+          (await renderPrompt("author", { name, request, context })) +
+          (input.examplesGuidance ?? ""),
         folders: skillFolders(name),
       };
     },
@@ -175,11 +179,12 @@ export async function draftSkill(run: AuthoringRun, input: SkillDraftInput): Pro
       run.say(`Repairing the draft (attempt ${previous.n + 1} of at most ${attempts}).`);
       return {
         label: "repair",
-        prompt: await renderPrompt("repair-skill", {
-          name,
-          request,
-          problems: bulletList(previous.problems),
-        }),
+        prompt:
+          (await renderPrompt("repair-skill", {
+            name,
+            request,
+            problems: bulletList(previous.problems),
+          })) + (input.examplesGuidance ?? ""),
         seedDir: previous.dir,
         folders: skillFolders(name),
       };

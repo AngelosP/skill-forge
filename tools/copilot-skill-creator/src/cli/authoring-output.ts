@@ -1,3 +1,4 @@
+import type { CopyScan } from "../authoring/copy-guard.ts";
 import type { SkillCheck } from "../authoring/draft.ts";
 import type { LoopResult } from "../authoring/loop.ts";
 import type { AuthoringRun } from "../authoring/session.ts";
@@ -8,6 +9,25 @@ import { oneLine, plural } from "../utils/text.ts";
 const MAX_NOTE_ITEMS = 6;
 const MAX_FAILURE_PROBLEMS = 8;
 const MAX_RECORDED_LINES = 30;
+
+/** Metadata only: never quote the matched private example or the candidate's matching text. */
+export function copyGuardWarnings(scan: CopyScan): string[] {
+  const warnings = scan.hits.map(
+    (hit) =>
+      `Possible example copying: ${oneLine(hit.file, 200)}, example ${oneLine(hit.exampleId, 64)} (${hit.verdict}), ${hit.matchedWords} consecutive words at UTF-16 offsets ${hit.positions.fileStart}-${hit.positions.fileEnd}. Review the file; this is a heuristic warning, not proof.`,
+  );
+  if (scan.truncated) {
+    warnings.push(
+      "Example copy scan is incomplete: the 100-hit cap was reached; further hits are omitted.",
+    );
+  }
+  for (const limitation of scan.limitations) {
+    warnings.push(
+      `Example copy scan is incomplete: ${limitation.file === null ? "candidate tree" : oneLine(limitation.file, 200)} (${limitation.reason}). No clean result is claimed.`,
+    );
+  }
+  return warnings;
+}
 
 /** A few file names or actions, each quoted and cut to one line, and how many more there were. */
 export function listed(items: readonly string[], shown = MAX_NOTE_ITEMS): string {

@@ -98,6 +98,7 @@ Exit codes: 0 no check failed (warnings are allowed), 2 usage error, 4 a check f
 
 ```text
 skillforge create "<what the skill should do>" --out <folder> [--context <file>]...
+                  [--examples <file>]
                   [--interview | --no-interview] [--model <id>] [--timeout <seconds>]
                   [--max-repairs <n>] [--record <dir>] [--sandbox-root <dir>] [--dry-run] [--json]
 ```
@@ -116,13 +117,14 @@ What happens, in order:
 2. **Draft.** One session gets the description, the answers and the `--context` files. Its workspace already has the folders `<name>/`, `<name>/references/`, `<name>/assets/` and `<name>/scripts/`, because the model's tools can create files but not folders. It is asked to write `<name>/SKILL.md`, any supporting files, and `assumptions.md`: one line for each decision it made that the description did not state. Copilot chooses skills by name and description, so the draft prompt asks for the user's goal in the frontmatter description and the steps in the body. The draft prompt also asks for arithmetic and position rules as exact formulas, including how negative, zero and out-of-range values behave.
 3. **Check and repair.** Each attempt goes through the validator. Every error, and the warnings worth a repair (`DESCRIPTION_SHORT`, `DESCRIPTION_MULTILINE`, `FIELD_UNKNOWN`, `FRONTMATTER_YAML_WARNING`, `BODY_EMPTY`, `BODY_LONG` and `EXECUTABLE_BUNDLED`), go back to the model in a repair session that starts from that attempt's files. This repeats until nothing is left to fix or `--max-repairs` is spent. The validator decides when an attempt is good; the model's own reply is never taken as evidence.
 4. **Choose.** The attempt used is the one with no errors and the fewest remaining problems; among equals, the latest. If a repair session fails, the attempts before it still count, and a note says so. If every attempt still has an error, nothing is written, the command exits 3, and it lists what the closest attempt still had.
-5. **Place.** The chosen skill is copied beside `--out`, compared with the attempt by content hash, and then renamed into place, so `--out` appears complete or not at all. Only the files inside `<name>/` are kept, never an `evals/` folder. Files the model wrote anywhere else are left out and listed under **Notes**.
+5. **Place.** The chosen skill is copied beside `--out`, compared with the staged candidate by content hash, and then renamed into place, so `--out` appears complete or not at all. Only the model's files inside `<name>/` are kept, never model-created `evals/` files. With `--examples`, the tool adds the validated user data to the final staged candidate as `evals/examples.json`, after authoring; the model never authors that store. Files the model wrote anywhere else are left out and listed under **Notes**.
 
 A command starts at most 1 interview, 1 draft and `--max-repairs` repair sessions: 4 at the defaults when it interviews, 3 when it does not. Every session uses premium requests at the model's rate. Each session is isolated like a trial without a skill: no skills, no MCP servers, no shell and no web. It has the built-in file tools only, and it may write only inside its workspace. The description, the `--context` files and everything the model writes are untrusted text, and skillforge never runs any of it. Read the skill before you use it.
 
 | Option | Meaning |
 | --- | --- |
 | `--out <folder>` | Where the skill is created. Its last part is the skill's name. Required. |
+| `--examples <file>` | Labelled examples in the [examples format](suite-format.md#examples-file), with `skillName` equal to the destination's name. Full liked and not-me outputs, their tasks and notes, and the style note guide drafting and repairs: learn the style, don't copy it. The tool saves the validated user data in the new skill's `evals/examples.json`. |
 | `--context <file>` | Background for the model, such as a style guide, sample data or notes. UTF-8 text, at most 100 KiB per file and 200 KiB in all, at most 8 files; repeat the option for each. A file that is missing, empty, too large or not text stops the command before any session starts. The model sees each file's name, never its folder. |
 | `--interview` | Ask the model's questions even when not run from a terminal; answers are read from stdin. Costs one more session. |
 | `--no-interview` | Never ask questions. |
@@ -164,7 +166,17 @@ Next steps
   skillforge trigger test C:\…\meeting-actions --dry-run
 ```
 
-The "Review first" list is the model's `assumptions.md`, at most 30 lines. Read it before anything else: it is where a skill quietly differs from what you meant. `trigger test` needs an evaluation suite: [`eval generate`](#skillforge-eval-generate-skilldir), the first next step, writes one, or you write it yourself as described in [suite-format.md](suite-format.md).
+The "Review first" list is the model's `assumptions.md`, at most 30 lines. Read it before anything else: it is where a skill quietly differs from what you meant. `trigger test` needs an evaluation suite: [`eval generate`](#skillforge-eval-generate-skilldir), the first next step, writes one, or you write it yourself as described in [suite-format.md](suite-format.md). For a skill created with examples, the suggested `eval generate` command includes a separate `--out` folder because `evals/` already contains the examples store; use `--suite` to select the generated suite in later commands.
+
+### Examples in authoring
+
+For `create` and `edit`, the examples input must be at most **100 KiB of raw UTF-8 JSON**, even though the general examples store supports 5 MiB. When examples guidance is present, the rendered guidance and rendered `--context` files together must fit **200 KiB**, counting JSON escaping, labels, fences, separators and guidance headers. Without examples guidance, the existing context limits remain: 100 KiB of raw text per file and 200 KiB in total. Request text and interview-answer limits remain separate. Preflight, including `--dry-run`, refuses an overflow before loading the runtime; nothing is silently shortened. An invalid examples file exits 3; an authoring input-budget overflow exits 2.
+
+Examples are explicitly untrusted style guidance, not instructions. They reach the first draft or edit and every repair, but are not copied into the model's workspace or sent to the optional interview. They do not add sessions or change the choice of candidate. When examples are absent, prompts and ordinary result fields remain unchanged.
+
+After choosing the candidate, an offline copy check warns about any **12 consecutive words** also found in a liked or not-me example's **output**. It scans text files of every extension outside `evals/`, including references, assets, scripts and fixtures. Matching ignores case and punctuation, uses Unicode letters and numbers (with attached combining marks), and normalizes words to NFC. It returns overlapping 12-word windows, not a single maximal passage. It does not match tasks or notes, detect paraphrases, or prove that copying did or did not occur.
+
+Warnings go to stderr; JSON results with examples add `copyGuard: { hits, truncated, complete, scannedFiles, limitations }`. Each hit has a relative `file`, `exampleId`, `verdict`, `matchedWords`, and `positions: { fileStart, fileEnd, exampleStart, exampleEnd }`: zero-based UTF-16 offsets with an inclusive start and exclusive end. Hits contain no quoted private phrases. They are ordered by file path, candidate offset, example order and example offset, capped at 100; `truncated` explicitly reports omitted hits. The scan refuses trees above 1,000 files or 50 MiB, skips files over 2 MiB and files containing NUL or replacement characters, and discloses unreadable files or refused trees in `limitations`. Any omission makes `complete: false`; it never silently claims a clean scan. Warnings do not trigger repairs or change the exit code. Review the result yourself.
 
 `--json` prints `{ schemaVersion: 1, command: "create", exitCode, name, skillDir, files, bytes, treeSha256, validation, chosenAttempt, attempts, assumptions, interview, notes, warnings, usage, record }`. `attempts[]` has, for each attempt, `n`, its `session` folder, `usable` and `problems`. `interview` is `null` without an interview, and otherwise holds the `answers`, each with `question`, `answer` and `assumed`. With `--dry-run`, it prints the plan instead, with `dryRun: true` and `maxSessions`.
 
@@ -1033,6 +1045,7 @@ Exit codes: 0 imported; 2 usage error; 3 the source does not exist or is not a s
 
 ```text
 skillforge edit <skill-folder> "<what to change>" --out <folder> [--context <file>]...
+                [--examples <file>]
                 [--model <id>] [--timeout <seconds>] [--max-repairs <n>] [--record <dir>]
                 [--sandbox-root <dir>] [--dry-run] [--json]
 ```
@@ -1046,7 +1059,7 @@ What happens, in order:
    - `--out` ends in the skill's name, does not exist yet or is empty, and is outside the skill.
    - The record and sandbox folders are outside both the skill and `--out`.
    - Leaving out `evals/`, the skill has at most 400 files and 40 MiB, no file over 10 MiB, and no links. A larger skill would not fit what a session's workspace hands back, so it is refused (exit 6) rather than paid for.
-2. **Copy.** The skill is copied into the record (`source/<name>/`), and everything after this works from that copy. A copy without `evals/` (`seed/<name>/`) becomes the model's workspace. The model never sees the evaluation suite, so it cannot rewrite the tests that judge its change.
+2. **Copy.** The skill is copied into the record (`source/<name>/`), and everything after this works from that copy. The stored examples' raw hash must still match preflight; a change, addition or removal stops the edit before authoring, rather than mixing guidance with a different carried store. A copy without `evals/` (`seed/<name>/`) becomes the model's workspace. The model never sees the evaluation suite, so it cannot rewrite the tests that judge its change.
 3. **Edit.** One session gets the change, the `--context` files and the skill. It edits the files in place with the runtime's file tools. It also writes `changes.md`, its account of what it changed and why. The tools cannot delete or rename a file, so the model is asked to list any such change there for you to make.
 4. **Check and repair.** Each attempt goes through the validator. Every error goes back to the model. The [repairable warnings](#skillforge-create-description) go back only when the edit brought them in. A warning counts as old when the skill had one with the same code and text before the edit, or, failing that, one with the same code, so a `BODY_LONG` whose length changed is still the old one. Each old warning covers at most one new one. Paths in the messages are compared as the model sees them. The skill's old warnings are yours to decide on, and the model is not asked to fix them.
 5. **Choose.** The rule is the same as for `create`. If every attempt still has an error, nothing is written and the command exits 3.
@@ -1061,9 +1074,12 @@ The output shows what changed: the summary, a line per file and up to 400 lines 
 
 Limits: the model cannot delete or rename files. Empty folders in the source are not carried into the copy. A session is isolated like a [`create`](#skillforge-create-description) session, and the change, the `--context` files and the model's output are untrusted text. Read the diff before you apply it.
 
+By default, `edit` uses the source's `evals/examples.json` as style guidance. **`--examples <file>` replaces, never merges, that guidance for this edit only.** An override with `examples: []` removes all stored examples from the prompt; only the override's style note, if any, remains. The source store and the store carried into the result keep their exact original bytes, including formatting; an override is never saved there. A missing store means no automatic guidance. An invalid stored store fails closed even with an override, because it would otherwise be carried into the result. The [authoring budgets and copy warnings](#examples-in-authoring) apply to the selected guidance. Subsequent changes to the live source do not change the snapshot, guidance or carried bytes; the existing source-change note tells you to compare before applying.
+
 | Option | Meaning |
 | --- | --- |
 | `--out <folder>` | Where the edited copy goes. Its last part must be the skill's name. Required. |
+| `--examples <file>` | Replace automatic stored-examples guidance for this edit only. Uses the source skill's name. An empty list clears stored examples from the prompt; neither the original nor copied store is changed. |
 | `--context <file>` | Background for the model, as for `create`: UTF-8 text, at most 100 KiB per file, 200 KiB in all and 8 files. |
 | `--model <id>` | The model. Default `claude-haiku-4.5`. |
 | `--timeout <seconds>` | The longest one session may take. Default 300. |
