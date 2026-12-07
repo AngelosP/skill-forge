@@ -11,6 +11,7 @@ import type {
   TriggerEvaluation,
 } from "./improver.ts";
 import type { ExecScore, TriggerScore } from "./score.ts";
+import { copyGuardWarning } from "./taste.ts";
 
 const STOPS: Record<ImproveStopReason, string> = {
   perfect: "The best version passed every check in every trial.",
@@ -20,6 +21,9 @@ const STOPS: Record<ImproveStopReason, string> = {
   iterations: "Every iteration allowed was used.",
   cancelled: "The run was cancelled.",
   failed: "The run failed.",
+  "awaiting-review": "The run is paused until you give your verdicts on the taste outputs.",
+  "judge-not-verified":
+    "The AI taste judge did not meet the certainty bar against the current examples, so nothing was promoted.",
 };
 
 /** The most diagnosis entries and changes an iteration lists. */
@@ -138,6 +142,26 @@ function iterationSection(iteration: IterationRecord): string {
     }
     lines.push("");
   }
+  if (iteration.holdout) {
+    lines.push(`Held-aside cases: passed ${passRate(iteration.holdout.score)} scored trials.`, "");
+  }
+  if (iteration.guards && iteration.guards.length > 0) {
+    lines.push(
+      "Held back by the taste guards:",
+      "",
+      ...iteration.guards.map((guard) => `- ${esc(guard, 400)}`),
+      "",
+    );
+  }
+  if (iteration.copyGuard) {
+    const warning = copyGuardWarning(iteration.n, iteration.copyGuard);
+    lines.push(
+      warning === null
+        ? `Copy guard: no passages of the saved examples found in ${plural(iteration.copyGuard.scannedFiles, "file")}.`
+        : `**Warning.** ${esc(warning, 1000)}`,
+      "",
+    );
+  }
   lines.push(
     `Improvement session: ${plural(iteration.sessions, "session")}, ${iteration.premiumRequests.toFixed(2)} premium requests${
       iteration.unreportedSessions > 0 ? ` (${iteration.unreportedSessions} not reported)` : ""
@@ -211,6 +235,15 @@ export function renderImprovementReport(record: ImproveRecord): string {
     `- Up to ${plural(settings.iterations, "iteration")} of up to ${plural(1 + settings.maxRepairs, "improvement session")} each; the loop stops after ${settings.patience} in a row without improvement. At most ${plural(record.maxSessions, "session")} were planned.`,
     `- Author's notes: ${record.notes ? "given to every improvement session" : "none"}.`,
     `- A person's review: ${reviewText(record.review)}.`,
+    ...(record.taste
+      ? [
+          `- Taste checks, judged by ${record.taste.judge === "human" ? "you" : "the AI judge, verified against your examples before each evaluation and each promotion"}. ${plural(record.taste.holdout.holdout.length, "case")} held aside (seed \`${esc(record.taste.holdout.seed, 200)}\`): every version is evaluated on them too, but no session ever sees them.${
+            record.taste.reviewDropped > 0
+              ? ` ${plural(record.taste.reviewDropped, "review entry", "review entries")} on held-aside cases left out.`
+              : ""
+          }`,
+        ]
+      : []),
     `- Used: ${plural(record.usage.sessions, "session")}, ${record.usage.premiumRequests.toFixed(2)} premium requests${
       record.usage.unreportedSessions > 0
         ? ` (${plural(record.usage.unreportedSessions, "session")} reported none)`
@@ -219,6 +252,12 @@ export function renderImprovementReport(record: ImproveRecord): string {
     "",
     "A revision is promoted only when every case was scored, it passed a higher share of scored trials than the best version so far, and no case that the best version passed in every trial now fails in every trial.",
     "",
+    ...(record.taste
+      ? [
+          "With taste checks it must also have no pending or unverified taste outputs, turn no output the best version's taste check passed into a taste failure, pass at least as high a share of the held-aside cases' scored trials, and turn no passed held-aside taste output into a failure.",
+          "",
+        ]
+      : []),
     `Each improvement session was shown only the failing execution cases of the best version so far: their prompts, the checks that failed, and the agent's final answers. It never saw the suite, the passing cases or the trigger cases${record.review ? ", except that the review showed it the prompt of each case the person judged or commented on" : ""}.`,
     "",
     "The description was kept exactly as it was:",
@@ -256,7 +295,9 @@ export function renderImprovementReport(record: ImproveRecord): string {
     lines.push(
       "## Caveats",
       "",
-      "- The gain was measured on the same cases whose failures the sessions were shown. There is no holdout, so try the winner on tasks of your own before you rely on it.",
+      record.taste
+        ? "- The gain was measured on the cases whose failures the sessions were shown; the held-aside cases only guard against a regression, and they are few, so try the winner on tasks of your own before you rely on it."
+        : "- The gain was measured on the same cases whose failures the sessions were shown. There is no holdout, so try the winner on tasks of your own before you rely on it.",
       "- A changed body can change when the model picks the skill even though its description is the same, so the trigger cases are run again. Their trial-to-trial noise can hold back a winner that is no worse.",
       "",
     );

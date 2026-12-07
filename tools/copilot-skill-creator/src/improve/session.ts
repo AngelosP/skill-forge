@@ -16,7 +16,12 @@ import { fence } from "../evals/transcript.ts";
 import { errorMessage } from "../utils/errors.ts";
 import { readTextLimited } from "../utils/fs-safe.ts";
 import { clip, plural } from "../utils/text.ts";
-import { type Analysis, type CaseCause, isStrongRejection } from "./analysis.ts";
+import {
+  type Analysis,
+  type CaseCause,
+  isStrongRejection,
+  STYLE_DISAGREEMENT,
+} from "./analysis.ts";
 
 export const IMPROVEMENT_FILE = "improvement.json";
 const MAX_IMPROVEMENT_BYTES = 256 * 1024;
@@ -38,6 +43,26 @@ export const IMPROVABLE_CAUSES: ReadonlySet<CaseCause> = new Set([
   "flaky",
   "permission-tool",
 ]);
+
+/** With taste checks, an answer that is not the style wanted is improvable too. */
+export const IMPROVABLE_CAUSES_WITH_TASTE: ReadonlySet<CaseCause> = new Set([
+  ...IMPROVABLE_CAUSES,
+  STYLE_DISAGREEMENT,
+]);
+
+/**
+ * What a failed taste check says to an improvement session. A judge's own words may quote saved
+ * examples, and the session never sees those, so it gets this instead.
+ */
+export const TASTE_CHECK_MESSAGE = "The answer is not the style wanted.";
+
+/** How failures are shown when the suite has taste checks. */
+export interface TasteShowing {
+  /** Only these cases may be shown; every other case is held aside. */
+  allowed: ReadonlySet<string>;
+  /** The note a person saved on one output, if any. */
+  noteOf: (caseId: string, trial: number) => string | undefined;
+}
 
 /** Why the improvement session thinks a task failed. */
 export const DIAGNOSIS_CAUSES = [
@@ -79,6 +104,8 @@ export interface ShownTrial {
   /** Requests the sandbox refused that point to a permission or tool problem, as `kind: target`. */
   refused: string[];
   finalAnswer: string | null;
+  /** With taste checks only: the note a person saved on this answer. */
+  note?: string;
 }
 
 /** One failing case as the improvement session sees it: the task and its failed trials only. */
@@ -97,23 +124,33 @@ export interface ShownFailure {
 export async function shownFailures(
   analysis: Analysis,
   answerOf: (caseId: string, trial: number) => Promise<string | null>,
+  taste?: TasteShowing,
 ): Promise<{ failures: ShownFailure[]; omitted: string[] }> {
+  const causes = taste === undefined ? IMPROVABLE_CAUSES : IMPROVABLE_CAUSES_WITH_TASTE;
   const improvable = analysis.findings.filter(
-    (finding) => finding.kind === "execution" && IMPROVABLE_CAUSES.has(finding.cause),
+    (finding) =>
+      finding.kind === "execution" &&
+      causes.has(finding.cause) &&
+      (taste === undefined || taste.allowed.has(finding.caseId)),
   );
   const failures: ShownFailure[] = [];
   for (const finding of improvable.slice(0, MAX_SHOWN_CASES)) {
     const trials: ShownTrial[] = [];
     const failed = finding.evidence.filter((evidence) => evidence.result === "failed");
     for (const evidence of failed.slice(0, MAX_SHOWN_TRIALS)) {
+      const note = taste?.noteOf(finding.caseId, evidence.trial);
       trials.push({
         trial: evidence.trial,
-        failedChecks: evidence.failedChecks.map(({ id, message }) => ({ id, message })),
+        failedChecks: evidence.failedChecks.map(({ id, type, message }) => ({
+          id,
+          message: taste !== undefined && type === "taste" ? TASTE_CHECK_MESSAGE : message,
+        })),
         refused: evidence.rejections
           .filter(isStrongRejection)
           .slice(0, MAX_REFUSALS)
           .map((r) => (r.target ? `${r.kind}: ${r.target}` : r.kind)),
         finalAnswer: await answerOf(finding.caseId, evidence.trial),
+        ...(note === undefined ? {} : { note }),
       });
     }
     failures.push({
@@ -153,6 +190,9 @@ export function describeFailures(
           ? "The agent gave no final answer."
           : `The agent's final answer:\n\n${fence(clip(trial.finalAnswer, MAX_ANSWER_CHARS))}`,
       );
+      if (trial.note !== undefined) {
+        parts.push(`The reviewer's note on it:\n\n${fence(clip(trial.note, MAX_CHECK_CHARS * 2))}`);
+      }
     }
     return parts.join("\n\n");
   });
@@ -258,6 +298,8 @@ export interface ImproveSessionInput {
   notes: string;
   /** A person's review of the output, as `reviewForImprove` renders it, or "none". */
   review: string;
+  /** With taste checks only: the prompt's taste section; empty otherwise. */
+  taste?: string;
   /** A folder that holds `<name>/`: the skill to improve, without tool-side files. */
   seedDir: string;
   /** What the validator said about the skill before; its warnings are not repaired. */
@@ -303,6 +345,7 @@ export async function improveSkill(
           failures: describeFailures(input.failures, input.omitted),
           notes: input.notes,
           review: input.review,
+          taste: input.taste ?? "",
         }),
         seedDir: input.seedDir,
         folders: skillFolders(name),

@@ -1,7 +1,10 @@
+import type { HoldoutSplit } from "../evals/holdout.ts";
 import { buildPlan } from "../evals/plan.ts";
 import type { LoadedSuite } from "../evals/suite.ts";
+import type { TasteJudgeMode } from "../evals/taste-judge.ts";
 import { SkillforgeError } from "../utils/errors.ts";
 import { plural } from "../utils/text.ts";
+import { anyTaste } from "./taste.ts";
 
 export const DEFAULT_ITERATIONS = 2;
 export const MAX_ITERATIONS = 5;
@@ -28,6 +31,20 @@ export interface ImprovementPlan {
   triggerTrials: number;
   /** Every model session the run may start, if no iteration ends early. */
   maxSessions: number;
+  /** With taste checks only: the held-aside cases every version is also run on. */
+  holdout?: HoldoutPlan;
+  /** With taste checks only: the most AI taste sessions in one training evaluation. */
+  tasteSessions?: number;
+}
+
+export interface HoldoutPlan {
+  seed: string;
+  /** In suite order. */
+  cases: string[];
+  trials: number;
+  /** Every session one held-aside evaluation may start, its taste sessions included. */
+  sessions: number;
+  tasteSessions: number;
 }
 
 export interface ImprovePlanSettings {
@@ -36,6 +53,8 @@ export interface ImprovePlanSettings {
   maxRepairs: number;
   seed: number;
   maxRuns: number;
+  /** With taste checks: who judges taste, and the cases held aside from every session. */
+  taste?: { judge: TasteJudgeMode; split: HoldoutSplit };
 }
 
 function usage(message: string): SkillforgeError {
@@ -71,6 +90,7 @@ export function planImprovement(
   // The counts come from the benchmark's own planner, so they match what it will run.
   const count = { seed: settings.seed, maxRuns: Number.MAX_SAFE_INTEGER };
   const none = { caseIds: [], tags: [] };
+  if (settings.taste !== undefined) return planTasteImprovement(suite, settings, settings.taste);
   const evaluation = buildPlan(suite, {
     ...count,
     kind: "eval",
@@ -115,5 +135,79 @@ export function planImprovement(
     evaluationSessions,
     triggerTrials,
     maxSessions,
+  };
+}
+
+/**
+ * With taste checks every version is run twice: on the training cases, whose failures the
+ * improvement sessions see, and on the held-aside cases, which no session ever sees.
+ */
+function planTasteImprovement(
+  suite: Pick<LoadedSuite, "triggerCases" | "executionCases">,
+  settings: ImprovePlanSettings,
+  taste: { judge: TasteJudgeMode; split: HoldoutSplit },
+): ImprovementPlan {
+  const count = { seed: settings.seed, maxRuns: Number.MAX_SAFE_INTEGER };
+  const part = (caseIds: readonly string[]) =>
+    buildPlan(suite, {
+      ...count,
+      kind: "eval",
+      repeats: settings.repeats,
+      arms: ["with_skill"],
+      selection: { caseIds, tags: [] },
+      ...(anyTaste(suite, caseIds) ? { tasteJudge: taste.judge } : {}),
+    });
+  const train = part(taste.split.train);
+  const held = part(taste.split.holdout);
+  const triggers =
+    suite.triggerCases.length === 0
+      ? null
+      : buildPlan(suite, {
+          ...count,
+          kind: "trigger",
+          repeats: settings.repeats,
+          arms: ["with_skill"],
+          selection: { caseIds: [], tags: [] },
+        });
+  const triggerTrials = triggers?.trials.length ?? 0;
+  const perVersion = train.sessions + held.sessions;
+  const maxSessions =
+    perVersion * (1 + settings.iterations) +
+    settings.iterations * (1 + settings.maxRepairs) +
+    2 * triggerTrials;
+  if (maxSessions > settings.maxRuns) {
+    const triggerPart =
+      triggerTrials === 0
+        ? ""
+        : `, and ${triggerTrials} trigger trials each for the original and the winner`;
+    const judgePart =
+      train.tasteSessions + held.tasteSessions === 0
+        ? ""
+        : ` (${train.tasteSessions + held.tasteSessions} of them taste judge sessions)`;
+    throw usage(
+      `The improvement may start up to ${maxSessions} model sessions: ${perVersion} to evaluate each version on its training and held-aside cases${judgePart}, ` +
+        `for the original and ${plural(settings.iterations, "candidate")}, and up to ${1 + settings.maxRepairs} improvement sessions per iteration${triggerPart}. ` +
+        `That is more than --max-runs ${settings.maxRuns}. Lower --iterations, --repeats or --max-repairs, or pass --max-runs ${maxSessions} to allow it.`,
+    );
+  }
+  return {
+    repeats: settings.repeats,
+    iterations: settings.iterations,
+    maxRepairs: settings.maxRepairs,
+    executionCases: train.cases.map((testCase) => testCase.id),
+    triggerCases: triggers?.cases.map((testCase) => testCase.id) ?? [],
+    evaluationTrials: train.trials.length,
+    graderSessions: train.graderSessions,
+    evaluationSessions: train.sessions,
+    triggerTrials,
+    maxSessions,
+    tasteSessions: train.tasteSessions,
+    holdout: {
+      seed: taste.split.seed,
+      cases: held.cases.map((testCase) => testCase.id),
+      trials: held.trials.length,
+      sessions: held.sessions,
+      tasteSessions: held.tasteSessions,
+    },
   };
 }

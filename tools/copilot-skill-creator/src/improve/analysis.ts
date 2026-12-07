@@ -24,7 +24,26 @@ export const CASE_CAUSES = [
   "suspect-evaluator",
   "needs-judgement",
 ] as const;
-export type CaseCause = (typeof CASE_CAUSES)[number];
+
+/**
+ * A taste check rejected the answer as not the reviewer's style. It is counted only in analyses
+ * that include taste checks, so an analysis without them stays exactly as it was.
+ */
+export const STYLE_DISAGREEMENT = "style-disagreement";
+
+/** Every cause in order of precedence, including `style-disagreement` (after `permission-tool`). */
+export const CASE_CAUSES_WITH_TASTE = [
+  "not-scored",
+  "nonactivation",
+  "false-activation",
+  "permission-tool",
+  STYLE_DISAGREEMENT,
+  "flaky",
+  "suspect-evaluator",
+  "needs-judgement",
+] as const;
+export type CaseCause = (typeof CASE_CAUSES_WITH_TASTE)[number];
+type BaseCaseCause = (typeof CASE_CAUSES)[number];
 
 /** What each cause means and what to test next, for a reader of the report. */
 export const CAUSE_GUIDANCE: Readonly<Record<CaseCause, { meaning: string; next: string }>> = {
@@ -45,6 +64,11 @@ export const CAUSE_GUIDANCE: Readonly<Record<CaseCause, { meaning: string; next:
     meaning:
       "Every failing trial was refused a command, network or MCP request, or had a tool call fail where the passing trials had none.",
     next: "Read the refused requests and failed tool calls in the trial cards, and change the skill so it does not depend on them.",
+  },
+  [STYLE_DISAGREEMENT]: {
+    meaning:
+      "A taste check rejected the answer in every failing trial: it is not the style wanted.",
+    next: "Read the taste reasons and compare the answer with the liked examples; `skillforge improve` revises the instructions from these failures.",
   },
   flaky: {
     meaning: "The case both passed and failed with the skill in use.",
@@ -125,7 +149,8 @@ export interface Analysis {
   passing: string[];
   /** One per case that failed or could not be scored, in suite order. */
   findings: CaseFinding[];
-  counts: Record<CaseCause, number>;
+  /** Has a `style-disagreement` count only when the analysis includes taste checks. */
+  counts: Record<BaseCaseCause, number> & { [STYLE_DISAGREEMENT]?: number };
   skillFindings: SkillFinding[];
   suggestions: Suggestion[];
   notes: string[];
@@ -154,6 +179,31 @@ function scoredOf(trial: TrialResult): Scored | null {
 function usedSkill(trial: TrialResult): boolean {
   const verdict = trial.run.activation.verdict;
   return verdict === "invoked" || verdict === "forced";
+}
+
+/**
+ * The taste checks that rejected a scored trial's answer. A taste result enters the assertions only
+ * once its label is current, so a pending or unverified one is never a rejection.
+ */
+function rejectedTaste(trial: TrialResult): Array<{ id: string; message: string }> {
+  const { grading } = trial;
+  if (grading.kind !== "execution" || !grading.graded) return [];
+  return grading.assertions.filter((check) => check.type === "taste" && !check.passed);
+}
+
+/** Whether the benchmark has taste checks: in its suite, or in any trial's grading. */
+function hasTasteChecks(loaded: LoadedBenchmark): boolean {
+  return (
+    loaded.suite.cases.some(
+      (testCase) =>
+        testCase.kind === "execution" && testCase.assertions.some((a) => a.type === "taste"),
+    ) ||
+    loaded.trials.some(
+      ({ grading }) =>
+        grading.kind === "execution" &&
+        (grading.taste !== undefined || grading.assertions.some((a) => a.type === "taste")),
+    )
+  );
 }
 
 /** Whether a refused request is evidence of a permission or tool problem. */
@@ -305,6 +355,15 @@ function classifyExecution(
   }
 
   const usedAndFailed = failing.filter((s) => usedSkill(s.trial)).length;
+  const tasteRejected = failing.filter((s) => rejectedTaste(s.trial).length > 0);
+  if (tasteRejected.length === failing.length) {
+    const reasons = failing.flatMap((s) => rejectedTaste(s.trial).map((check) => check.message));
+    const others = checks.filter((check) => check.type !== "taste");
+    return {
+      cause: STYLE_DISAGREEMENT,
+      explanation: `A taste check rejected the answer in ${failing.length} of ${plural(scored.length, "scored trial")}: ${quoted(reasons)}.${others.length > 0 ? ` Other failed checks: ${checkList(others)}.` : ""} The answer is not the style wanted; the liked examples show what is.`,
+    };
+  }
   if (passing.some((s) => usedSkill(s.trial)) && usedAndFailed > 0) {
     return {
       cause: "flaky",
@@ -341,6 +400,7 @@ const ACTION_OF: Record<CaseCause, SuggestionAction> = {
   nonactivation: "optimize-description",
   "false-activation": "optimize-description",
   "permission-tool": "improve",
+  [STYLE_DISAGREEMENT]: "improve",
   flaky: "improve",
   "needs-judgement": "improve",
   "suspect-evaluator": "review-checks",
@@ -367,10 +427,8 @@ function suggestionText(action: SuggestionAction, missingFiles: boolean): string
 export function analyzeBenchmark(loaded: LoadedBenchmark, options: AnalyzeOptions = {}): Analysis {
   const { manifest, suite } = loaded;
   const baselineArm = manifest.arms.find((arm): arm is BaselineArm => arm !== "with_skill") ?? null;
-  const counts = Object.fromEntries(CASE_CAUSES.map((cause) => [cause, 0])) as Record<
-    CaseCause,
-    number
-  >;
+  const causes = hasTasteChecks(loaded) ? CASE_CAUSES_WITH_TASTE : CASE_CAUSES;
+  const counts = Object.fromEntries(causes.map((cause) => [cause, 0])) as Analysis["counts"];
   const passing: string[] = [];
   const findings: CaseFinding[] = [];
   let cases = 0;
@@ -398,7 +456,7 @@ export function analyzeBenchmark(loaded: LoadedBenchmark, options: AnalyzeOption
       testCase.kind === "trigger"
         ? classifyTrigger(testCase.shouldInvoke, trials, scored)
         : classifyExecution(trials, scored, baseline, baselineArm);
-    counts[classified.cause] += 1;
+    counts[classified.cause] = (counts[classified.cause] ?? 0) + 1;
     findings.push({
       caseId: testCase.id,
       kind: testCase.kind,

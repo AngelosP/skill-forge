@@ -18,7 +18,7 @@ The agent chooses the skill from its description, which is tuned separately. Do 
 
 Each task below was given to an agent that had this skill, in separate sessions, and automatic checks then tested what the agent produced. The agent in these tests can read and write files, but cannot run commands, scripts or programs, or use the network. These are the trials that failed.
 
-{{failures}}
+{{failures}}{{taste}}
 
 # Notes from the skill's author (may be "none")
 

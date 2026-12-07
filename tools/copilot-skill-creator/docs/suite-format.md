@@ -156,7 +156,7 @@ A `taste` assertion asks whether the trial's **final answer** matches your prefe
 
 An execution case can have at most one taste check. It can be the case's only check. Trigger cases cannot have assertions. The suite still uses `schemaVersion: 1`.
 
-`eval run` requires an explicit `--taste-judge ai|human`. AI taste uses selected examples and a certainty check; human taste remains pending until matching saved verdicts exist. Both preserve deterministic evidence without counting unknown taste as pass/fail. See [commands and limits](cli.md#taste-checks). General `validate` accepts taste suites and checks their format without choosing a judge. `trigger test`, authoring and improvement still refuse taste suites with `TASTE_NOT_SUPPORTED`. Anthropic export leaves taste checks out with a warning and refuses a case whose only check is taste; Anthropic import never creates one. Suites and runs with taste checks need Skillforge 1.1.0 or later.
+`eval run` requires an explicit `--taste-judge ai|human`. AI taste uses selected examples and a certainty check; human taste remains pending until matching saved verdicts exist. Both preserve deterministic evidence without counting unknown taste as pass/fail. See [commands and limits](cli.md#taste-checks). General `validate` accepts taste suites and checks their format without choosing a judge. `trigger test` and suite generation still refuse taste suites with `TASTE_NOT_SUPPORTED`; `improve` supports them with `--taste-judge` ([details](cli.md#improving-a-skill-with-taste-checks)). Anthropic export leaves taste checks out with a warning and refuses a case whose only check is taste; Anthropic import never creates one. Suites and runs with taste checks need Skillforge 1.1.0 or later.
 
 ## Examples file
 

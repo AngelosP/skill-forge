@@ -11,6 +11,7 @@ Notable user-visible changes to Skillforge. The format follows [Keep a Changelog
 - An optional `evals/examples.json` file for labelled examples and a style note, checked by `validate`. `package` and `install` leave it out by default and warn when it is included. This build defines the `taste` check, the per-run choice of an AI or human judge, and the `verdicts.json` and `certainty.json` record formats.
 - Enabled explicit AI/human taste evaluation and validation, saved-verdict reconciliation, and `eval certainty` with held-aside checks and session caps. Pending/unverified taste stays outside pass/fail rates; saved AI evidence is bound to its trial and answer, and example-copy protection rechecks inputs immediately before use.
 - Taste results in reports (judge, certainty, per-check counts, caveats, a separate taste-judge cost and an honest total) and in `compare` (taste regressions vs unknown changes, withheld across different judges); Anthropic export leaves taste checks out with a warning. Runs with taste checks need Skillforge 1.1.0 or later.
+- `improve` works with taste checks (`--taste-judge ai|human`): it holds cases aside that the rewriting sessions never see, never promotes a version that loses a liked output or does worse on the held-aside cases, warns about passages copied from saved examples, requires a current certainty check for an AI judge, and with a human judge pauses for verdicts and continues with `--resume` without rerunning finished sessions.
 
 ### Changed
 

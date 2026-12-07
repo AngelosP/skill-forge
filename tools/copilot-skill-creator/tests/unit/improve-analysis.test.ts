@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { TrialResult } from "../../src/evals/analytics.ts";
-import { analyzeBenchmark, type CaseFinding } from "../../src/improve/analysis.ts";
+import {
+  analyzeBenchmark,
+  CASE_CAUSES,
+  CASE_CAUSES_WITH_TASTE,
+  type CaseFinding,
+  STYLE_DISAGREEMENT,
+} from "../../src/improve/analysis.ts";
 import type { Manifest, RunRecord } from "../../src/schemas/run.ts";
 import type { Diagnostic } from "../../src/skills/frontmatter.ts";
 import { loadedBenchmark as bench, execTrial, triggerTrial } from "../support/records.ts";
@@ -348,5 +354,76 @@ describe("analyzeBenchmark: summary", () => {
     const analysis = analyzeBenchmark(loaded);
     expect(analysis.findings.map((f) => f.caseId)).toEqual(["b", "a"]);
     expect(analysis.notes.join(" ")).toContain("1 trial");
+  });
+});
+
+function tasteTrial(
+  evalId: string,
+  trial: number,
+  label: "liked" | "not-me" | null,
+  failedChecks: string[] = [],
+): TrialResult {
+  const result = execTrial({ evalId, trial, failedChecks });
+  if (result.grading.kind !== "execution") throw new Error("not an execution trial");
+  const taste = {
+    mode: "human" as const,
+    state: label === null ? ("pending" as const) : ("current" as const),
+    label,
+    session: null,
+    reasons: label === "not-me" ? ["too formal"] : [],
+  };
+  const assertions =
+    label === null
+      ? result.grading.assertions
+      : [
+          ...result.grading.assertions,
+          { id: "taste", type: "taste", passed: label === "liked", message: "too formal" },
+        ];
+  const passedCount = assertions.filter((a) => a.passed).length;
+  result.grading = {
+    ...result.grading,
+    graded: label !== null,
+    skippedReason: label === null ? "human taste pending" : null,
+    passed: label === null ? null : passedCount === assertions.length,
+    passedCount,
+    totalCount: assertions.length,
+    assertions,
+    taste,
+  };
+  return result;
+}
+
+describe("analyzeBenchmark: taste checks", () => {
+  it("leaves the counts of a benchmark without taste checks as they were", () => {
+    const analysis = analyzeBenchmark(bench([execTrial({ evalId: "hard", passed: false })]));
+    expect(Object.keys(analysis.counts)).toEqual([...CASE_CAUSES]);
+    expect(JSON.stringify(analysis)).not.toContain(STYLE_DISAGREEMENT);
+  });
+
+  it("calls a case style-disagreement when a taste check rejected every failing trial", () => {
+    const analysis = analyzeBenchmark(
+      bench([tasteTrial("tone", 1, "not-me"), tasteTrial("tone", 2, "liked")]),
+    );
+    const f = analysis.findings.find((x) => x.caseId === "tone");
+    expect(f?.cause).toBe("style-disagreement");
+    expect(f?.explanation).toContain("too formal");
+    expect(Object.keys(analysis.counts)).toEqual([...CASE_CAUSES_WITH_TASTE]);
+    expect(analysis.counts["style-disagreement"]).toBe(1);
+    expect(analysis.suggestions.map((s) => [s.action, s.cases])).toEqual([["improve", ["tone"]]]);
+  });
+
+  it("never counts a pending taste result, or a liked one with a failed check, as style-disagreement", () => {
+    const analysis = analyzeBenchmark(
+      bench([
+        tasteTrial("waiting", 1, null),
+        tasteTrial("broken", 1, "liked", ["check-1"]),
+        tasteTrial("broken", 2, "liked", ["check-1"]),
+      ]),
+    );
+    expect(analysis.findings.map((f) => [f.caseId, f.cause])).toEqual([
+      ["waiting", "not-scored"],
+      ["broken", "needs-judgement"],
+    ]);
+    expect(analysis.counts["style-disagreement"]).toBe(0);
   });
 });

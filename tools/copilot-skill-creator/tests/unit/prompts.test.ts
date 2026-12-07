@@ -87,7 +87,7 @@ const PLACEHOLDERS: Record<PromptName, string[]> = {
   "taste-judge": ["guidance", "task", "answer"],
   "compare-blind": ["task", "criteria", "answerA", "filesA", "answerB", "filesB"],
   "propose-description": ["name", "body", "current", "results", "history", "problems"],
-  "improve-from-failures": ["name", "description", "failures", "notes", "review"],
+  "improve-from-failures": ["name", "description", "failures", "taste", "notes", "review"],
   "repair-improvement": ["name", "problems", "description"],
   "authoring-examples": ["examples"],
 };
