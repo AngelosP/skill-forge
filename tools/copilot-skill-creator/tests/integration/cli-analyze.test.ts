@@ -1,11 +1,14 @@
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { ANALYZE_HELP } from "../../src/cli/commands/analyze.ts";
 import { main } from "../../src/cli/main.ts";
+import { readBenchmark } from "../../src/evals/artifacts.ts";
 import { executeBenchmark } from "../../src/evals/executor.ts";
 import type { Analysis } from "../../src/improve/analysis.ts";
 import { readFinalAnswer } from "../../src/improve/analysis.ts";
+import { finalizeBenchmark } from "../../src/reporting/benchmark.ts";
+import { loadReviewOutputs, pendingVerdicts } from "../../src/reporting/verdicts.ts";
 import { loadSkill } from "../../src/skills/repository.ts";
 import { ExitCode } from "../../src/utils/errors.ts";
 import { produceBenchmark } from "../support/benchmark.ts";
@@ -19,6 +22,7 @@ import {
   makeProject,
   type Project,
 } from "../support/project.ts";
+import { makeTasteProject } from "../support/taste.ts";
 import { TempDirs } from "../support/tmp.ts";
 
 const temp = new TempDirs();
@@ -92,6 +96,58 @@ describe("skillforge analyze", () => {
     ).toBeNull();
   });
 
+  it.each(["approved", "rejected"] as const)(
+    "shows only counted causes for a %s human taste verdict in analysis and the review page",
+    async (verdict) => {
+      const project = await makeTasteProject(temp);
+      const { runner } = fakeRuntime({
+        script: async (ctx) => {
+          ctx.usage();
+          ctx.invokeSkill("demo-skill");
+          await ctx.writeWorkspaceFile("report.json", JSON.stringify({ total: 2 }));
+          ctx.assistantSays("Esteemed patron, our exceptional logistics constellation awaits!");
+        },
+      });
+      const { runDir } = await executeBenchmark(
+        executeOptions(project, { tasteJudge: "human", arms: ["with_skill"], repeats: 1 }),
+        executeDeps(project, runner),
+      );
+      const loaded = await readBenchmark(runDir);
+      const verdicts = pendingVerdicts(
+        loaded.manifest.skill,
+        loaded.manifest.benchmarkId,
+        await loadReviewOutputs(loaded),
+      );
+      for (const output of verdicts.outputs) {
+        output.verdict = verdict;
+        output.note = "Too ornate.";
+      }
+      await writeFile(path.join(runDir, "verdicts.json"), JSON.stringify(verdicts));
+
+      const { code, out, err, loads } = await analyze(project, [runDir]);
+      expect(code, err).toBe(ExitCode.Ok);
+      expect(loads).toBe(0);
+      expect
+        .soft(out.match(/^ {2}causes\s+(.+)$/m)?.[1] ?? "")
+        .toBe(verdict === "rejected" ? "style-disagreement 1" : "");
+
+      const { files } = await finalizeBenchmark(runDir);
+      const html = await readFile(files.html, "utf8");
+      const table = /<div class="causes">([\s\S]*?)<\/div>/.exec(html)?.[1] ?? "";
+      const causes = [...table.matchAll(/<tr><td><code>([^<]+)<\/code><\/td>/g)].map(
+        (match) => match[1],
+      );
+      expect.soft(causes).toEqual(verdict === "rejected" ? ["style-disagreement"] : []);
+      if (verdict === "rejected") {
+        expect.soft(table).toContain('<a href="#case-1"><code>reply</code></a>');
+        expect.soft(table).toContain("A taste check rejected the answer");
+        expect.soft(table).toContain("compare the answer with the liked examples");
+      } else {
+        expect(html).not.toContain('<div class="causes">');
+      }
+    },
+  );
+
   it("points a missed trigger case at the description optimizer", async () => {
     const { project, runDir } = await produceBenchmark(temp, {
       script: neverInvokes,
@@ -162,6 +218,7 @@ describe("skillforge analyze", () => {
     const help = await analyze(project, ["--help"]);
     expect(help.code).toBe(ExitCode.Ok);
     expect(help.out).toBe(ANALYZE_HELP);
+    expect(help.out).toContain("style-disagreement");
 
     const none = await analyze(project, []);
     expect(none.code).toBe(ExitCode.Usage);

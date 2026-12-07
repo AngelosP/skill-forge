@@ -161,6 +161,10 @@ export interface AnalyzeOptions {
   diagnostics?: readonly Diagnostic[];
 }
 
+export function countedCaseCauses(analysis: Analysis): CaseCause[] {
+  return CASE_CAUSES_WITH_TASTE.filter((cause) => (analysis.counts[cause] ?? 0) > 0);
+}
+
 interface Scored {
   trial: TrialResult;
   passed: boolean;

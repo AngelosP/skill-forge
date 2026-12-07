@@ -4,8 +4,8 @@ import { CASES_DIR, readBenchmark } from "../../evals/artifacts.ts";
 import {
   type Analysis,
   analyzeRecordedBenchmark,
-  CASE_CAUSES,
   type CaseFinding,
+  countedCaseCauses,
 } from "../../improve/analysis.ts";
 import type { Diagnostic } from "../../skills/frontmatter.ts";
 import { ExitCode, SkillforgeError } from "../../utils/errors.ts";
@@ -27,6 +27,7 @@ Each case that fell short gets one cause, the first of these that fits:
   false-activation   a trigger case used the skill although it should not have
   permission-tool    every failing trial was refused a command, network or MCP request, or had a
                      tool call fail where the passing trials had none
+  style-disagreement a taste check rejected the answer in every failing trial
   flaky              the case both passed and failed with the skill in use
   suspect-evaluator  a check failed in every scored trial of both arms
   needs-judgement    anything else: the fault lies in what the skill says, or in the case
@@ -72,7 +73,7 @@ const SUGGESTION_COMMAND: Record<Analysis["suggestions"][number]["action"], stri
 
 function analysisText(analysis: Analysis, runDir: string): string {
   const failing = analysis.findings.length;
-  const causes = CASE_CAUSES.filter((cause) => analysis.counts[cause] > 0)
+  const causes = countedCaseCauses(analysis)
     .map((cause) => `${cause} ${analysis.counts[cause]}`)
     .join(", ");
   const rows: [string, string][] = [

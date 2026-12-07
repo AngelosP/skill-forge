@@ -3,10 +3,10 @@ import type { TranscriptText } from "../evals/artifacts.ts";
 import type { TasteSummary } from "../evals/taste-summary.ts";
 import {
   type Analysis,
-  CASE_CAUSES,
   CAUSE_GUIDANCE,
   type CaseCause,
   type CaseFinding,
+  countedCaseCauses,
 } from "../improve/analysis.ts";
 import {
   FEEDBACK_DECISIONS,
@@ -497,7 +497,7 @@ function analysisSection(
     const anchor = anchors.get(caseId);
     return anchor === undefined ? C(caseId) : html`<a href="#${anchor}">${C(caseId)}</a>`;
   };
-  const causes = CASE_CAUSES.filter((cause) => analysis.counts[cause] > 0);
+  const causes = countedCaseCauses(analysis);
   const met =
     kind === "trigger"
       ? "behaved as expected in every scored trial"
