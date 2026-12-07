@@ -117,7 +117,7 @@ The `files` list in `package.json` explicitly includes `npm-shrinkwrap.json`, al
 For a convenient global install (subject to the dependency-lock limitation below):
 
 ```powershell
-npm install --global release\copilot-skill-creator-1.0.0.tgz
+npm install --global release\copilot-skill-creator-1.1.0.tgz
 skillforge --version
 skillforge doctor
 ```
@@ -126,7 +126,7 @@ For an install that uses the exact locked dependency versions, extract into a ne
 
 ```powershell
 New-Item -ItemType Directory .\skillforge-release
-tar -xf .\release\copilot-skill-creator-1.0.0.tgz -C .\skillforge-release
+tar -xf .\release\copilot-skill-creator-1.1.0.tgz -C .\skillforge-release
 Set-Location .\skillforge-release\package
 Rename-Item .\npm-shrinkwrap.json package-lock.json
 npm ci --omit=dev --ignore-scripts

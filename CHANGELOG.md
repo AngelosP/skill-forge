@@ -4,6 +4,8 @@ Notable user-visible changes to Skillforge. The format follows [Keep a Changelog
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-07
+
 ### Added
 
 - **Optional human-led evaluations.** A skill can carry your own labelled examples in `evals/examples.json`: for each, a task, an output, your verdict (liked or not-me) and an optional note, plus an optional style note for the whole skill. Skills without examples, and their scores and saved records, behave as before. `validate` checks the file. The AI under test never sees it, and `package` and `install` leave it out by default and warn when it is included.
@@ -20,7 +22,7 @@ Notable user-visible changes to Skillforge. The format follows [Keep a Changelog
 ### Changed
 
 - **Privacy:** examples, style notes and review notes are sent to the Copilot service whenever authoring, judging or a certainty check needs them, and run records under `.skillforge/` can keep them in full. Snapshots and `apply` archives keep `evals/`. Leaving examples out of a package does not make them private.
-- Suites and runs with taste checks, and `verdicts.json` and `certainty.json` records, need Skillforge 1.1.0 or later (not yet released): earlier versions refuse them.
+- Suites and runs with taste checks, and `verdicts.json` and `certainty.json` records, need Skillforge 1.1.0 or later: earlier versions refuse them.
 - Lead the landing page with both benchmark wins: fewer mistaken activations and more matching-request activations, alongside a short introduction to Skillforge.
 
 ## 1.0.0 - 2026-12-05

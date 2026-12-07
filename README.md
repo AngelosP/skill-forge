@@ -4,7 +4,7 @@
 
 Describe a repeatable task in plain English. Skillforge writes a reusable skill, then helps you test whether Copilot chooses it for the right requests and gets the work right. A skill is a folder of instructions, starting with `SKILL.md`, that Copilot can load when it needs them. You can work in Copilot chat or use the `skillforge` command line.
 
-[Website](https://angelosp.github.io/skill-forge/) · [Get started](#quick-start) · [v1.0.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0) · [Full evidence](docs/BENCHMARKS.md)
+[Website](https://angelosp.github.io/skill-forge/) · [Get started](#quick-start) · [v1.1.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.1.0) · [Full evidence](docs/BENCHMARKS.md)
 
 ## Fewer mistaken skill loads in Copilot
 
@@ -28,7 +28,7 @@ Read the unchanged [original results, interruptions and limits](tests/benchmarks
 
 Use **Windows, PowerShell, Node.js 26 (recommended), the GitHub CLI, and VS Code with Copilot chat**. Sign in with `gh auth login` using an account with Copilot access. Windows is the only platform tested live. Supported Node versions and prerequisite links: [setup guide](docs/RUN.md#prerequisites).
 
-Download the [**v1.0.0 source ZIP**](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.0.0.zip), extract it, and open a PowerShell terminal in the extracted root: the folder containing `install.ps1` and `tools`. Prefer Git? The [setup guide](docs/RUN.md#set-up) has a clone alternative.
+Download the [**v1.1.0 source ZIP**](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.1.0.zip), extract it, and open a PowerShell terminal in the extracted root: the folder containing `install.ps1` and `tools`. Prefer Git? The [setup guide](docs/RUN.md#set-up) has a clone alternative.
 
 ### 2. Set up the tool and chat helper
 
@@ -65,7 +65,7 @@ Copilot should load the `copilot-skill-creator` helper, show a free preview, and
 
 For a copyable **free CLI creation preview**, explicit install destinations, and troubleshooting, follow [Create your first skill](docs/RUN.md#create-your-first-skill). No Claude installation or Anthropic account is needed. Skillforge is inspired by Anthropic's skill-creator, but is a separate tool built for Copilot.
 
-**Unreleased, not in v1.0.0:** a skill can optionally carry your own liked and disliked examples, so its outputs are judged by your taste, either by you or by an AI judge measured against you first. See [Judge style with your own examples](docs/RUN.md#optional-judge-style-with-your-own-examples).
+**New in v1.1.0:** a skill can optionally carry your own liked and disliked examples, so its outputs are judged by your taste, either by you or by an AI judge measured against you first. See [Judge style with your own examples](docs/RUN.md#optional-judge-style-with-your-own-examples).
 
 ## Is it safe to use?
 

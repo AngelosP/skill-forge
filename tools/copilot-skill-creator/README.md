@@ -2,7 +2,7 @@
 
 Write a GitHub Copilot skill, then find out whether Copilot really picks it up and whether it helps.
 
-[Website](https://angelosp.github.io/skill-forge/) · [First-skill setup guide](https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md) · [v1.0.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.0.0) · [Source](https://github.com/AngelosP/skill-forge)
+[Website](https://angelosp.github.io/skill-forge/) · [First-skill setup guide](https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md) · [v1.1.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.1.0) · [Source](https://github.com/AngelosP/skill-forge)
 
 `skillforge` runs a skill in disposable Copilot sessions, reads whether the runtime **actually invoked it** from the runtime's own `skill.invoked` event, and grades the files each run produced with deterministic checks, plus optional rubric criteria that a separate model session judges. It is built on the official [`@github/copilot-sdk`](https://github.com/github/copilot-sdk) in TypeScript. It needs Copilot but no Claude or Anthropic service. It is inspired by Anthropic's [skill-creator](https://github.com/anthropics/claude-plugins-official/tree/a2e251d9b97b909bf728b3e84fc8d17e6aba0063/plugins/skill-creator) but is a separate implementation. One module adapts code from its benchmark aggregator, under the same Apache-2.0 license; [NOTICE.md](NOTICE.md) names it. No other code or assets from it are included.
 
@@ -43,7 +43,7 @@ No Docker, WSL, Python, Claude installation or Anthropic account is needed.
 
 ## Quick start
 
-Download the [v1.0.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.0.0.zip), extract it, and open PowerShell in its `tools\copilot-skill-creator` folder. There is no `package.json` at the repository root. Run these one at a time, stopping if any fails:
+Download the [v1.1.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.1.0.zip), extract it, and open PowerShell in its `tools\copilot-skill-creator` folder. There is no `package.json` at the repository root. Run these one at a time, stopping if any fails:
 
 ```powershell
 npm ci --ignore-scripts
