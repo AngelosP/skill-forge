@@ -108,9 +108,10 @@ npm run skillforge -- doctor
               <p>Open the project where you want to use the skill, <strong>not the Skillforge source folder</strong>. Paste this into Copilot chat:</p>
               <pre class="chat-prompt"><code>Use copilot-skill-creator to create a skill named meeting-actions in .skillforge\drafts\meeting-actions in this project. Turn meeting notes into action-items.md: one checklist item per action, with its owner and due date. Include only actions supported by the notes. Mark missing owners or dates as Not specified; do not invent information.
 
-Use claude-sonnet-5.5 to author the skill. Preview every paid command, show its maximum session count, and wait for my approval of that command. Show me the draft and its assumptions, then help me review and test it. Ask again before installing it in this project.</code></pre>
+Use claude-sonnet-5.5 to author the skill.</code></pre>
+              <p>The helper tells Copilot to show a free preview of each command that spends premium requests, state the most sessions it can start, and wait for your yes to that command. It tells Copilot to show you the draft and its assumptions, help you review and test it, and ask again, naming the exact folder, before installing. You don’t need to ask for those steps.</p>
               <p>This explicitly chooses the study’s author model; the tool’s cheaper default remains <code>claude-haiku-4.5</code>. This example is not a rerun of the study.</p>
-              <p><strong>A draft is not installed.</strong> Review the skill, the tests and the results before approving <code>--project &lt;your-project-folder&gt;</code> or <code>--scope personal</code>. Start a new chat after installing. Without an explicit project, the nearest <code>.git</code> folder or current folder wins; that can point to Skillforge itself.</p>
+              <p><strong>A draft is not installed.</strong> After you review and test the draft, choose a project or personal install. If you use the command line, pass <code>--project &lt;your-project-folder&gt;</code> or <code>--scope personal</code>: otherwise the nearest <code>.git</code> folder or current folder can point to Skillforge itself. Start a new chat after installing.</p>
               <a class="text-link" href="https://github.com/AngelosP/skill-forge/blob/main/docs/RUN.md#alternative-preview-creation-from-the-cli">Prefer the CLI? Try a free creation preview <span aria-hidden="true">↗</span></a>
             </li>
           </ol>

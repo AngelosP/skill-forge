@@ -4,6 +4,10 @@ Notable user-visible changes to Skillforge. The format follows [Keep a Changelog
 
 ## Unreleased
 
+### Changed
+
+- The chat helper now tells Copilot to draft in the project's `.skillforge\drafts` first, show a free preview of each command that spends premium requests, state the most sessions it can start, and wait for your yes to that command. It tells Copilot to show the draft and its assumptions, help you review and test it, and never write into a skills folder without naming the exact destination and asking again. You don't have to ask for those steps. Reinstall the helper from the updated source to pick up the change: [Install the chat skill](docs/DEPLOY.md#install-the-chat-skill).
+
 ## 1.1.0 - 2026-12-07
 
 ### Added

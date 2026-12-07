@@ -29,4 +29,14 @@
 - 2026-12-03: `node --test tests/benchmarks` gave 2715 tests, 2708 pass, 6 skipped, 1 fail. The failure is the known one in the follow-up's packets test. `look-alikes-retry-20261203` alone: 339 pass, 1 skip.
 - Look-alikes `seal.mjs` guard errors start with `stopped: ` or are seal failures that `verifySealed` has already written to the study's `stop.json` as custody. They never start with `custody: `, so the dev catch's custody pattern never matches them.
 
+## Chat helper and CLI outputs (verified in src, 2026-12)
+
+- The chat skill (`skills/copilot-skill-creator`) has no CI. Its free check: `npm run skillforge -- validate ..\..\skills\copilot-skill-creator` from tools/copilot-skill-creator gives 0 errors and 1 `EXECUTABLE_BUNDLED` warning.
+- Dry-run session fields: create, edit, improve, optimize and eval generate report `maxSessions`. trigger test, eval run and eval certainty report `sessions`.
+- Text output clips `create` assumptions and `edit` changes.md at 30 lines (`recordedLines`). JSON has `assumptions` (create) and `changes` plus `notes` (edit).
+- `create --out` must be absent or an empty folder. Otherwise it exits 6, even with `--dry-run`. The CLI does not refuse an `--out` inside a skills root.
+- install: `--target` cannot be combined with `--scope` or `--project`; `--scope personal` cannot be combined with `--project`. All give a usage error.
+  - When the existing skill is identical, it prints "Nothing to install" and exits 0.
+  - When it differs, `--apply` without `--replace` exits 6.
+
 ## Open proposals
