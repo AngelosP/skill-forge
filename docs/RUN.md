@@ -118,6 +118,29 @@ The project destination is `<your-project>\.github\skills\meeting-actions`; the 
 
 Outside this repository, `.skillforge\` is not automatically git-ignored. Add `.skillforge/` to your project's `.gitignore`; its records can contain prompts, outputs and local paths. Review records before sharing them. More: [cost and safety](../tools/copilot-skill-creator/README.md#cost-and-safety).
 
+## Optional: judge style with your own examples
+
+**Unreleased: not in v1.0.0.** It will ship in the next release. Skills without examples work exactly as before.
+
+Some skills are about taste, such as writing the way you like. Ordinary checks can't measure that, so you can give a skill labelled examples of your own and have its outputs judged against them:
+
+1. **Collect examples.** Each one is a task, an output, your verdict (*liked* or *not me*) and, optionally, a note on why. A liked and a disliked answer to the same task teach the most. Copilot can help you put them in a file, but it must not invent or label any: they come only from you.
+2. **Give them to the skill.** Create a new skill with them, or add them to an existing one. They are saved in the skill's `evals\` folder, which the AI under test never sees. When creating or editing, the skill is told to learn your style, not copy it; a copy warning is a hint, so still read the skill.
+3. **Add a taste check** to a test case, then **choose the judge for each run**:
+   - **You.** On the run's review page, approve or reject each output and download your decisions. Copilot loads them into the run, then runs the `report` command that loading prints, because loading does not rebuild the report itself. Undecided outputs stay pending; nothing falls back to an AI judge.
+   - **An AI judge, measured first.** A certainty check hides some of your examples from the judge and reports how often it agrees with you, with a 95% range. AI results count only if that check is current and meets the bar: by default, at least 20 hidden examples and a lower end of at least 80%. Otherwise they are marked *judge unverified*. A small set is weak evidence, and no score guarantees future agreement.
+4. **Read and compare results.** The report names the judge and its certainty state, and counts approved, rejected, pending, unverified, invalid and missing outputs. Only approved and rejected outputs count; the others are never passes or failures. With an AI judge it shows the trials' cost, the judge's cost and the total separately. Comparing two runs flags a lower share of approved outputs as a taste regression, but only if both runs used the same judge (for an AI judge, also the same model and guidance). The comparison is unknown if any output is pending, unverified, invalid or missing.
+5. **Grow the set.** Outputs you approve or reject on a review page can be saved as new examples.
+6. **Improve with the same judge.** Improving a skill with taste checks holds some test cases aside, unseen by the improver, and keeps a new version only if it loses no output you liked and does no worse on those cases. With you as the judge, it pauses for your review and then continues where it stopped, without rerunning finished sessions. With an AI judge, it stops unless the certainty check is current and meets the bar.
+
+Every step that starts AI sessions is previewed for free first and needs your approval. The previewed count, and the `--max-runs` cap, include judge sessions. In chat you could start with:
+
+```text
+Use copilot-skill-creator to set up taste checks for my plain-english skill. My examples are in C:\Notes\style-examples.md. Put them in the examples format, show me every entry before saving, and don't invent or change any. Then help me choose a judge for each run, and preview every paid command before asking me.
+```
+
+**Privacy.** Packages and installs leave `evals\` out by default and warn if you include it. That does not keep your examples private: they, your style note and your review notes are sent to the Copilot service whenever a step needs them, and run records under `.skillforge\` can keep them in full. Snapshots and `apply` archives keep `evals\`. Commands and limits: [taste checks](../tools/copilot-skill-creator/docs/cli.md#taste-checks) and the [examples file](../tools/copilot-skill-creator/docs/suite-format.md#examples-file).
+
 ## Run the CLI
 
 From the source's `tools\copilot-skill-creator` folder:

@@ -656,7 +656,7 @@ For a tiny three-example store (two anchors, one held output), preview one sessi
 npm run skillforge -- eval certainty <skill-folder> --model claude-haiku-4.5 --anchor-count 2 --repeats 1 --max-runs 1 --out .\.skillforge\certainty-tiny --dry-run
 ```
 
-After approving the spend, remove `--dry-run` to run that exact plan. One held example cannot meet the default bar. For deliberately weak offline smoke checks only, tests use `--min-held-aside 1 --min-lower-bound 0`; that is not meaningful verification. The tiny made-up store and both command sequences are exercised with a fake runtime in `tests/end-to-end/taste-certainty.test.ts`. No live taste judgments have been tested.
+After approving the spend, remove `--dry-run` to run that exact plan. One held example cannot meet the default bar. For deliberately weak offline smoke checks only, tests use `--min-held-aside 1 --min-lower-bound 0`; that is not meaningful verification. The tiny made-up store and both command sequences are exercised with a fake runtime in `tests/end-to-end/taste-certainty.test.ts`. One approved live smoke check ran the three commands below on Windows with `claude-haiku-4.5` and made-up examples: 4 sessions, each recording 0.33 premium requests. The certainty check agreed on its 1 held example and correctly stayed below the bar, the AI evaluation stayed judge unverified, and the human evaluation stayed pending. That shows the machinery works live, not that a judge agrees with anyone's taste.
 
 To create that made-up fixture for a separately approved smoke run, the reusable `writeTasteSmokeFixture` helper in `tests/support/taste.ts` runs in native Node without Vitest or model sessions. From the package folder, choose a new or empty named temporary folder:
 

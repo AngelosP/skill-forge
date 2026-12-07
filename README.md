@@ -65,6 +65,8 @@ Copilot should load the `copilot-skill-creator` helper, show a free preview, and
 
 For a copyable **free CLI creation preview**, explicit install destinations, and troubleshooting, follow [Create your first skill](docs/RUN.md#create-your-first-skill). No Claude installation or Anthropic account is needed. Skillforge is inspired by Anthropic's skill-creator, but is a separate tool built for Copilot.
 
+**Unreleased, not in v1.0.0:** a skill can optionally carry your own liked and disliked examples, so its outputs are judged by your taste, either by you or by an AI judge measured against you first. See [Judge style with your own examples](docs/RUN.md#optional-judge-style-with-your-own-examples).
+
 ## Is it safe to use?
 
 Skillforge is careful with your money, your files and your secrets, and it says plainly where that care stops.
@@ -100,7 +102,7 @@ The details, including what is only tested offline: [security.md](tools/copilot-
 | Doc | Covers | Read when |
 | --- | --- | --- |
 | [tools/copilot-skill-creator/README.md](tools/copilot-skill-creator/README.md) | The CLI: commands, examples, cost and safety, with links to its full docs | You want to use Skillforge |
-| [docs/RUN.md](docs/RUN.md) | Download, setup, first skill, settings, tests, troubleshooting | You are getting started or running the tests |
+| [docs/RUN.md](docs/RUN.md) | Download, setup, first skill, optional style judging with your own examples, settings, tests, troubleshooting | You are getting started or running the tests |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | Installing the chat skill, rollback, CLI releases and GitHub Pages | You install, upgrade, release or publish the site |
 | [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | Every study comparing Skillforge with Anthropic's skill-creator | You want evidence that it works, or plan a new study |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The parts of the repository and how they connect | You need the big picture before changing something |
