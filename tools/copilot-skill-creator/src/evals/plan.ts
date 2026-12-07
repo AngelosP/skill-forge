@@ -1,10 +1,10 @@
 import type { Arm, BenchmarkKind, CaseKind, PlannedTrial } from "../schemas/run.ts";
-import { rubricCriteriaOf, type SuiteCase } from "../schemas/suite.ts";
+import { isTaste, rubricCriteriaOf, type SuiteCase } from "../schemas/suite.ts";
 import { SkillforgeError } from "../utils/errors.ts";
 import { sha256Hex } from "../utils/hash.ts";
 import { plural } from "../utils/text.ts";
-import { rejectTasteChecks } from "./assertions.ts";
 import type { LoadedSuite } from "./suite.ts";
+import { chooseTasteJudge, type TasteJudgeMode } from "./taste-judge.ts";
 
 export const DEFAULT_REPEATS = 3;
 export const MAX_REPEATS = 100;
@@ -32,6 +32,7 @@ export interface PlanSettings {
   maxRuns: number;
   /** Compare the two arms' outputs blind, in one extra session per (case, trial) pair. */
   blindCompare?: boolean;
+  tasteJudge?: TasteJudgeMode;
 }
 
 export interface BuiltPlan {
@@ -43,6 +44,7 @@ export interface BuiltPlan {
    * that cannot be scored is not graded, so the real number can be lower.
    */
   graderSessions: number;
+  tasteSessions: number;
   /**
    * The most blind comparison sessions: one per (case, trial) pair when asked for and there are
    * two arms. A pair is compared only when both of its trials were scored.
@@ -164,11 +166,18 @@ export function buildPlan(
 ): BuiltPlan {
   checkSettings(settings);
   const cases = selectCases(suite, settings.kind, settings.selection);
+  chooseTasteJudge(settings.tasteJudge, cases);
   const judged = new Set<string>();
+  const tasted = new Set<string>();
   for (const testCase of cases) {
     if (testCase.kind !== "execution") continue;
-    rejectTasteChecks(testCase);
     if (rubricCriteriaOf(testCase).length > 0) judged.add(testCase.id);
+    if (testCase.assertions.some(isTaste)) tasted.add(testCase.id);
+  }
+  if (settings.tasteJudge === "human" && (judged.size > 0 || settings.blindCompare)) {
+    throw usage(
+      "Human taste cannot be combined with rubric criteria or --blind-compare: human mode never starts judge sessions.",
+    );
   }
   const caseKind = CASE_KIND[settings.kind];
   const trials: PlannedTrial[] = [];
@@ -180,18 +189,20 @@ export function buildPlan(
     }
   }
   const graderSessions = trials.filter((t) => judged.has(t.evalId)).length;
+  const tasteSessions =
+    settings.tasteJudge === "ai" ? trials.filter((t) => tasted.has(t.evalId)).length : 0;
   const comparisonSessions =
     settings.blindCompare === true && settings.kind === "eval" && settings.arms.length === 2
       ? cases.length * settings.repeats
       : 0;
-  const sessions = trials.length + graderSessions + comparisonSessions;
+  const sessions = trials.length + graderSessions + tasteSessions + comparisonSessions;
   if (sessions > settings.maxRuns) {
     const shape = [
       plural(cases.length, "case"),
       plural(settings.repeats, "repeat"),
       plural(settings.arms.length, "arm"),
     ].join(" \u00d7 ");
-    const extras = judgeSessionsText({ graderSessions, comparisonSessions });
+    const extras = judgeSessionsText({ graderSessions, comparisonSessions, tasteSessions });
     const breakdown =
       extras === null ? shape : `${plural(trials.length, "trial")}: ${shape}, ${extras}`;
     throw usage(
@@ -200,7 +211,7 @@ export function buildPlan(
         `or pass --max-runs ${sessions} to confirm the spend.`,
     );
   }
-  return { cases, trials, graderSessions, comparisonSessions, sessions };
+  return { cases, trials, graderSessions, tasteSessions, comparisonSessions, sessions };
 }
 
 /**
@@ -209,9 +220,12 @@ export function buildPlan(
  * there are none.
  */
 export function judgeSessionsText(
-  plan: Pick<BuiltPlan, "graderSessions" | "comparisonSessions">,
+  plan: Pick<BuiltPlan, "graderSessions" | "comparisonSessions"> & { tasteSessions?: number },
 ): string | null {
   const extras = [
+    ...((plan.tasteSessions ?? 0) === 0
+      ? []
+      : [`up to ${plural(plan.tasteSessions ?? 0, "taste session")}`]),
     ...(plan.graderSessions === 0
       ? []
       : [`up to ${plural(plan.graderSessions, "grading session")}`]),

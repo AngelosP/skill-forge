@@ -15,7 +15,6 @@ import { ARMS, TRIGGER_RULE } from "../schemas/run.ts";
 import type { Suite, SuiteCase } from "../schemas/suite.ts";
 import { SkillforgeError } from "../utils/errors.ts";
 import { plural } from "../utils/text.ts";
-import { rejectTasteAssertion } from "./assertions.ts";
 import { describeEnd, scoredVerdict } from "./grader.ts";
 
 /**
@@ -371,6 +370,15 @@ export interface CaseArmSummary {
   failedChecks: FailedCheck[];
 }
 
+function ungradedTaste(trial: TrialResult): boolean {
+  return (
+    trial.run.validForScoring &&
+    trial.grading.kind === "execution" &&
+    !trial.grading.graded &&
+    trial.grading.taste !== undefined
+  );
+}
+
 /** Preserve the legacy JSON keys and only add previous_skill when that arm was planned. */
 type ArmSummaries<T> = Record<Exclude<Arm, "previous_skill">, T | null> & { previous_skill?: T };
 
@@ -500,7 +508,7 @@ function summarizeArm(arm: Arm, trials: readonly TrialResult[]): ArmSummary {
       deletionTrials += 1;
       deletedFiles += run.deletedFixtureFiles.length;
     }
-    if (!scoreOf(trial)) {
+    if (!scoreOf(trial) && !ungradedTaste(trial)) {
       increment(invalidByStatus as Record<string, number>, run.status);
     }
   }
@@ -533,7 +541,7 @@ function summarizeArm(arm: Arm, trials: readonly TrialResult[]): ArmSummary {
     arm,
     trials: trials.length,
     scored: scored.length,
-    invalid: trials.length - scored.length,
+    invalid: trials.length - scored.length - trials.filter(ungradedTaste).length,
     invalidByStatus,
     passed: scored.filter((trial) => trial.passed).length,
     passRate: ratio(scored.filter((trial) => trial.passed).length, scored.length),
@@ -589,7 +597,7 @@ function summarizeCaseArm(trials: readonly TrialResult[]): CaseArmSummary {
   return {
     trials: trials.length,
     scored: scored.length,
-    invalid: trials.length - scored.length,
+    invalid: trials.length - scored.length - trials.filter(ungradedTaste).length,
     passed,
     passRate: ratio(passed, scored.length),
     meanScore: mean(scored.map((trial) => trial.score)),
@@ -1252,7 +1260,6 @@ function summarizeModelGrading(
     }
     if (!grading.graded) continue;
     for (const check of grading.assertions) {
-      rejectTasteAssertion(check);
       if (check.type !== "rubric") continue;
       summary.verdicts += 1;
       if (check.passed) summary.passed += 1;

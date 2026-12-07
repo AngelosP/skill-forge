@@ -134,7 +134,7 @@ describe("skillforge validate", () => {
       expect(out).toContain("Not valid (1 error, 0 warnings, 0 notes).");
     });
 
-    it("fails with TASTE_NOT_SUPPORTED when the suite has a taste check", async () => {
+    it("validates runnable taste suites without choosing or starting a judge", async () => {
       const project = await makeProject(temp);
       await writeSuite(project, {
         ...DEMO_SUITE,
@@ -150,8 +150,9 @@ describe("skillforge validate", () => {
 
       const { code, out, loads } = await validate(project, SKILL);
 
-      expect(code).toBe(ExitCode.Invalid);
-      expect(out).toContain("[FAIL] [TASTE_NOT_SUPPORTED]");
+      expect(code).toBe(ExitCode.Ok);
+      expect(out).toContain('"demo-suite" is a valid suite');
+      expect(out).not.toContain("TASTE_NOT_SUPPORTED");
       expect(loads).toBe(0);
     });
 

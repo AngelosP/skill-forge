@@ -32,6 +32,8 @@ export interface PrepareRunOptions {
   fixturePath?: string;
   limits?: WalkLimits;
   keep?: boolean;
+  /** Caller-owned integrity policy, checked after creating the workspace and just before copying. */
+  beforeCopy?: () => Promise<void>;
 }
 
 /** Under the OS temp directory, which is normally outside any repository or project. */
@@ -154,6 +156,7 @@ export async function prepareRun(options: PrepareRunOptions = {}): Promise<Prepa
       if (!info) {
         throw new SkillforgeError("NOT_FOUND", `Fixture not found: ${options.fixturePath}`);
       }
+      await options.beforeCopy?.();
       const source = await hashTree(options.fixturePath, options.limits);
       const copied = await copyTreeSafe(options.fixturePath, workspaceDir, options.limits);
       const copiedHash = treeDigest(copied);
@@ -161,6 +164,8 @@ export async function prepareRun(options: PrepareRunOptions = {}): Promise<Prepa
         throw new SkillforgeError("INTERNAL", "Fixture copy does not match its source hash.");
       }
       fixture = { sha256: source.sha256, files: source.files };
+    } else {
+      await options.beforeCopy?.();
     }
   } catch (error) {
     try {

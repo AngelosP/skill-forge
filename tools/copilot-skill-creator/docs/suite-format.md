@@ -156,7 +156,7 @@ A `taste` assertion asks whether the trial's **final answer** matches your prefe
 
 An execution case can have at most one taste check. It can be the case's only check. Trigger cases cannot have assertions. The suite still uses `schemaVersion: 1`.
 
-**This version does not run taste checks.** The format recognises them, but `validate` reports `TASTE_NOT_SUPPORTED` for each one in a suite that passes the schema checks. `eval run` and `trigger test` refuse such a suite with exit 3 before starting a session, even if you select a different case. Taste judging will arrive later.
+`eval run` requires an explicit `--taste-judge ai|human`. AI taste uses selected examples and a certainty check; human taste remains pending until matching saved verdicts exist. Both preserve deterministic evidence without counting unknown taste as pass/fail. See [commands and limits](cli.md#taste-checks). General `validate` accepts taste suites and checks their format without choosing a judge. `trigger test`, authoring, improvement and Anthropic interoperability still refuse taste suites with `TASTE_NOT_SUPPORTED`.
 
 ## Examples file
 
@@ -203,7 +203,7 @@ Each example has these fields:
 }
 ```
 
-A liked and a not-me output for the same task give the clearest contrast. When AI taste judging ships, the examples shown as guidance (the anchors) and the style note will have a combined limit of 50,000 characters per prompt, counting each anchor's `task`, `output` and `note` plus the `styleNote`. This is separate from the limit on the file. Text lengths count UTF-16 code units, so a character such as an emoji can count as two.
+A liked and a not-me output for the same task give the clearest contrast. AI taste selects the first `--anchor-count` examples in store order (default 2), identically in `eval run` and `eval certainty`. Anchors plus the style note have a combined limit of 50,000 characters per prompt, counting each anchor's `task`, `output` and `note` plus the `styleNote`. This is separate from the limit on the file. Text lengths count UTF-16 code units, so a character such as an emoji can count as two. Exact duplicate outputs are refused when selecting anchors, to prevent leakage or counting duplicates as independent evidence.
 
 See [examples file diagnostics](#what-validate-checks-in-the-examples-file) and [what examples can be shared](security.md#secrets-and-private-paths).
 
@@ -235,7 +235,7 @@ Unknown output identities and changed answer digests reject the whole import. Om
 - A fixture may not contain the suite file (`FIXTURE_CONTAINS_SUITE`), for example `"fixture": "."` or a fixture that is the suite file itself. The fixture is copied into the workspace the model reads, and the suite holds the assertions it is graded against.
 - Suite validation refuses a fixture that is or contains the skill's `evals/examples.json` or a byte-for-byte copy under any name (`FIXTURE_CONTAINS_EXAMPLES`). At run start, `eval run` and `trigger test` also check every planned case's fixture and refuse a byte-for-byte copy of the candidate's or baseline's examples file (`INVALID_SUITE`, exit 3). These checks apply even in suites with no taste checks.
 - A fixture holds at most 5,000 files and 200 MiB.
-- Every trial gets its own fresh copy and the agent works on that copy. skillforge hashes the original again after every trial, and a trial that changed it is reported as invalid.
+- Every trial gets its own fresh copy and the agent works on that copy. Immediately before copying, evaluation rehashes the original against the loaded fixture and both versions' current and previously loaded examples digests. Before starting the trial session it rehashes the copied workspace and offered snapshot too, catching extra files added during copying. A failure prevents that trial session from starting. The original is checked again after the trial.
 
 If the suite has fixtures and the skill's examples store is linked, reached through a linked or junctioned `evals/`, or is not a readable regular file, suite validation refuses it (`FIXTURE_EXAMPLES_LINKED` or `FIXTURE_EXAMPLES_NOT_FILE`):
 
@@ -321,7 +321,7 @@ Not valid (4 errors, 3 warnings, 1 note).
 | `SUITE_ANTHROPIC_EVALS`, `SUITE_ANTHROPIC_TRIGGER_SET` | error | The file is the `evals.json` or a trigger eval set of Anthropic's skill-creator. The message gives the `eval import` command that turns it into a suite, and replaces the schema errors. See [Anthropic's eval formats](#anthropics-eval-formats). |
 | `SKILL_NAME_MISMATCH` | error | `skillName` is not the name of the skill under test. |
 | `SUITE_INSIDE_SKILL` | error | The suite file is inside the skill folder but not under `evals/`, so the model would be offered it. |
-| `TASTE_NOT_SUPPORTED` | error | A taste check uses the defined syntax, but this version cannot run it. |
+| `TASTE_NOT_SUPPORTED` | error | A taste check reaches a workflow that has not opted into taste evaluation. `validate` and `eval run` support it; authoring and interoperability do not yet. |
 | `DUPLICATE_CASE_ID` | error | Two cases share an id. |
 | `DUPLICATE_ASSERTION_ID` | error | Two assertions in one case share an id. |
 | `INVALID_REGEX` | error | A `regex` does not compile with its `flags`. |

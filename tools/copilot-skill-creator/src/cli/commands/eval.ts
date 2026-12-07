@@ -19,7 +19,7 @@ Copilot quota.`,
     ["--skip-baseline", "Run only the with-skill arm, so there is nothing to compare it with."],
     [
       "--grader-model <id>",
-      "The model that grades rubric criteria and compares outputs blind. Default: the model of the trials.",
+      "The model that judges taste, grades rubric criteria and compares outputs blind. Default: the model of the trials.",
     ],
     [
       "--blind-compare",
@@ -32,7 +32,23 @@ Copilot quota.`,
     ["--seed <n>", "Decides which arm of a pair runs first. Default: random, and recorded."],
     [
       `--taste-judge <${TASTE_JUDGE_MODES.join("|")}>`,
-      "Choose AI judging or human review for taste checks (not supported yet).",
+      "Required for taste checks: AI judging or pending human review. Human mode refuses rubric criteria and blind comparison; no judge sessions start.",
+    ],
+    [
+      "--anchor-count <n>",
+      "First n examples are taste anchors in store order. Default 2; use the same count in eval certainty.",
+    ],
+    [
+      "--certainty <file>",
+      "Explicit certainty.json for AI taste. Only a current result permits taste pass/fail; otherwise judge unverified.",
+    ],
+    [
+      "--min-held-aside <n>",
+      "Required certainty evidence count. Default 20 (independent examples, not repeats).",
+    ],
+    [
+      "--min-lower-bound <n>",
+      "Required Wilson95 lower bound. Default 0.8; an adjustable bar, not a guarantee.",
     ],
   ],
 );

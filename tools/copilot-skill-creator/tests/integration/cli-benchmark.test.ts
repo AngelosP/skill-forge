@@ -297,7 +297,7 @@ describe("a skill or suite that cannot be used", () => {
     expect(loads).toBe(0);
   });
 
-  it("refuses a taste check with or without a judge before anything starts", async () => {
+  it("requires a taste choice but can preview human taste without starting anything", async () => {
     const project = await makeProject(temp);
     await writeFile(
       project.suiteFile,
@@ -318,11 +318,12 @@ describe("a skill or suite that cannot be used", () => {
     const withoutJudge = await run(project, args);
     const withJudge = await run(project, [...args, "--taste-judge", "human"]);
 
-    expect(withoutJudge.code, withoutJudge.err).toBe(ExitCode.Invalid);
-    expect(withoutJudge.err).toContain("[TASTE_NOT_SUPPORTED]");
+    expect(withoutJudge.code, withoutJudge.err).toBe(ExitCode.Usage);
+    expect(withoutJudge.err).toContain("--taste-judge is required");
     expect(withoutJudge.out).toBe("");
     expect(withoutJudge.loads).toBe(0);
-    expect(withJudge).toEqual(withoutJudge);
+    expect(withJudge.code, withJudge.err).toBe(ExitCode.Ok);
+    expect(withJudge.loads).toBe(0);
     expect(await listDir(project.base)).toEqual([]);
   });
 
@@ -609,9 +610,7 @@ describe("looking before running", () => {
     expect(code).toBe(ExitCode.Ok);
     expect(out).toBe(help);
     if (name === "eval run") {
-      expect(out).toContain(
-        "  --taste-judge <ai|human>  Choose AI judging or human review for taste checks (not supported yet).\n",
-      );
+      expect(out).toContain("Required for taste checks: AI judging or pending human review.");
     } else {
       expect(out).not.toContain("--taste-judge");
     }

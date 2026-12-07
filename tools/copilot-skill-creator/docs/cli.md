@@ -10,6 +10,7 @@ The recorded live runs used Windows with Node 26. The [SDK compatibility report]
 | [`validate`](#skillforge-validate-skilldir) | No | Checks a skill folder and its evaluation suite. |
 | [`trigger test`](#skillforge-trigger-test-skilldir-and-skillforge-eval-run-skilldir) | Yes | Measures whether Copilot picks the skill on its own, optionally against a previous version. |
 | [`eval run`](#skillforge-trigger-test-skilldir-and-skillforge-eval-run-skilldir) | Yes | Grades output with the skill against output with no skill or with a previous version. |
+| [`eval certainty`](#skillforge-eval-certainty-skilldir) | Yes | Measures AI taste judges against held-aside human-labelled examples. |
 | [`report`](#skillforge-report-run-dir) | No | Rebuilds the reports of a finished or interrupted benchmark folder, and can export an evaluation for Anthropic's viewer. |
 | [`review load`](#skillforge-review-load-run) | No | Validates and saves per-output human verdicts without changing grades. |
 | [`examples add`](#skillforge-examples-add-skill) | No | Adds labelled examples from a file or explicitly selected saved review outputs. |
@@ -337,7 +338,10 @@ A case runs only in the command that matches its `kind`. See [suite-format.md](s
 | `--model <id>` | The model. Default `claude-haiku-4.5`. Only that model has been exercised. |
 | `--timeout <seconds>` | The longest one trial may take. Default 180. A timeout is not a failed check; a trigger trial can already have a decided outcome under its selected rule ([validity](evaluation-methodology.md#is-the-trial-valid)). |
 | `--trigger-rule any-time\|first-tool` | `trigger test` only, with or without a version baseline. `any-time` (default) counts a matching automatic activation anywhere in the session. `first-tool` counts it only when the first tool call loads the offered skill, confirmed by its event. `optimize description` always uses `first-tool`. |
-| `--taste-judge <ai\|human>` | `eval run` only. Choose AI judging or human review for taste checks (not supported yet). See [Taste checks](#taste-checks). |
+| `--taste-judge <ai\|human>` | Required when a selected case has a taste check; no default. Human mode starts no judge sessions. See [Taste checks](#taste-checks). |
+| `--anchor-count <n>` | AI taste only. First n examples in store order are guidance; default 2, the same selection used by `eval certainty`. |
+| `--certainty <file>` | AI taste only. Explicit `certainty.json`; only a current result permits taste scoring. |
+| `--min-held-aside <n>`, `--min-lower-bound <n>` | AI taste's required certainty bar; defaults 20 independent examples and 0.8 Wilson95 lower bound. |
 | `--case <id>` | Run only this case. Repeat the option, or separate ids with commas. |
 | `--tags <a,b>` | Run only the cases that carry at least one of these tags (case-insensitive). |
 | `--out <dir>` | Where the benchmark folder is made. Default `./.skillforge/runs`. |
@@ -416,7 +420,7 @@ In `benchmark.json`, `trigger` keeps the **candidate's** fields: `trials`, `grad
 
 When a selected execution case has [`rubric` assertions](suite-format.md#rubric-criteria-graded-by-a-model), each valid trial of it is followed by one grading session, which judges all of that case's criteria. Nothing else about the run changes.
 
-- **The grader model** is the trial model, or the one `--grader-model <id>` names. Before any session starts, it must be among the models your account is offered, like `--model`, or the command stops with exit 4 and names `--grader-model`. `--grader-model` with `trigger test` is a usage error (exit 2). With no rubric criteria in the selected cases, `eval run --grader-model` prints a `warning:` that there is nothing to grade, and starts no grader.
+- **The grader model** is the trial model, or the one `--grader-model <id>` names. Before any session starts, it must be among the models your account is offered, like `--model`, or the command stops with exit 4 and names `--grader-model`. `--grader-model` with `trigger test` is a usage error (exit 2). With no rubric, AI taste or blind comparison work, `eval run --grader-model` warns that there is nothing to grade.
 - **The plan counts the grading sessions.** `model sessions` and `--max-runs` include up to one grading session per trial: a trial that is not valid for scoring is not graded, so fewer may run. A grading session has the same `--timeout` as a trial.
 - **Each grading session is recorded** under `model-grading/sessions/<NN>-<case>-<arm>-trial-<NNN>/` in the benchmark folder: `prompt.md` (what the grader was shown), `answer.md`, `events.jsonl`, `session.json`, and `files/verdict.json`. The arm is in the folder name only; the grader's prompt does not say it. A trial's `grading.json` records its grader as `modelGrader`, with that folder as `record`.
 - **A grader that fails makes the trial unscorable** (exit 5), with an error such as `Could not grade the rubric criteria: The grader did not write verdict.json.`. It is not counted as a failure of the skill.
@@ -434,21 +438,17 @@ Model grading has been exercised with the offline tests and a fake runtime only;
 
 ### Taste checks
 
-`eval run --help` lists:
+`eval run` supports [taste checks](suite-format.md#taste-checks) on the **final answer**, not supporting files. Choose `--taste-judge ai` or `--taste-judge human` explicitly. Omitting the choice when needed, providing it without a selected taste check, or using it for `trigger test` is a usage error.
 
-```text
-  --taste-judge <ai|human>  Choose AI judging or human review for taste checks (not supported yet).
-```
+**Human:** only execution sessions run. Taste stays pending until a matching `verdicts.json` exists in the benchmark folder. `report` applies approved/rejected decisions without rewriting `grading.json`; absent, mismatched or stale answers remain pending. Deterministic evidence remains visible, but a pending trial is excluded from pass/fail rates. Human mode rejects selected rubric criteria and `--blind-compare` before any runtime starts. Verdict authoring/import and example-saving controls are not provided by these commands.
 
-**Taste checks are not supported yet.** A suite with a [taste check](suite-format.md#taste-checks) fails validation with `TASTE_NOT_SUPPORTED` (exit 3), even if you select a different case. Passing `--taste-judge` does not make that suite runnable.
+**AI:** one additional isolated session per valid taste trial uses `--grader-model` (or the trial model). The first `--anchor-count` examples, default 2, and the style note are guidance. Held-aside examples never enter trial prompts, judge guidance or `examples.snapshot.json`. Duplicate example outputs are refused. The judge sees only the target task and final answer, with no arm identity. Anchor text is limited to 50,000 UTF-16 units, all material to 100,000, the target answer to 20,000, and the full rendered prompt to 120,000; excess material is refused, not silently truncated.
 
-When a selected case has a taste check, `--taste-judge` is required. Otherwise, passing it is a usage error (exit 2). The messages are:
+Supply `--certainty <file>` explicitly. Its skill, registered prompt template, style, ordered anchors, held example digests/labels and selected model must match. Labels are checked against human verdicts again; aggregate agreement flags alone cannot verify a judge. Only `current` certainty permits taste pass/fail. Otherwise the trial remains valid but ungraded, with `skippedReason: "judge unverified"`, state and reasons. A judge failure also leaves deterministic evidence intact and exits 5; missing or below-bar certainty alone does not fail command execution. A passing certainty check is evidence of agreement, not a guarantee.
 
-- Invalid value: `skillforge: --taste-judge must be ai or human, not "auto".`
-- Missing choice when one is required: `skillforge: --taste-judge is required for taste checks. Choose ai or human.` This message cannot be reached while suite validation refuses taste checks.
-- Option given with no selected taste check: `skillforge: --taste-judge applies only to suites with taste checks. None of the selected cases has one.`
+The plan counts execution trials + rubric sessions + AI taste sessions + blind pairs. `--max-runs` is enforced before loading the runtime. Invalid trials can save judging work; no hidden retries occur. Taste sessions and evidence are saved under `taste-grading/sessions/`, separate from rubric `modelGrader` metadata.
 
-`trigger test <skilldir> --taste-judge ai` prints `skillforge: --taste-judge applies only to eval run.` (exit 2).
+Validation, evaluation and plain report replay support taste suites. `validate` checks their format without choosing or starting a judge. Authoring, improvement and Anthropic import/export retain their fail-closed taste restrictions; comparing two saved taste benchmarks is also refused.
 
 ### Blind comparison
 
@@ -634,6 +634,59 @@ The merged store must fit all per-field limits, **300 records** and **5 MiB of U
 
 Exit codes: 0 validated/merged, 2 usage error, 3 invalid input, 6 unsafe path. Both commands reject linked files and ancestor links/junctions, including an empty linked `evals/` destination. Writes use an exclusive sibling temporary file and rename, UTF-8 without a BOM; these host checks are not a race-proof filesystem sandbox. Keep a backup before deliberately changing a store.
 
+## `skillforge eval certainty <skilldir>`
+
+```text
+skillforge eval certainty <skilldir> --out <new-or-empty-folder> [--model <id>]
+  [--anchor-count 2] [--repeats 1] [--min-held-aside 20] [--min-lower-bound 0.8]
+  [--max-runs 60] [--timeout 180] [--sandbox-root <dir>] [--dry-run] [--json]
+```
+
+The first N examples in store order are anchors; all remaining examples are held aside. Each held output is judged alone, without its label, note or any other held output. `--model` can be repeated or comma-separated to compare models. Repeats are 1–10. An example agrees only if **every** repeat matches its human label; null or failed judgments count as disagreement. Wilson95 uses the number of independent held-aside examples, never the number of repeats.
+
+The exact maximum is models × held-aside examples × repeats, checked against `--max-runs` before runtime loading. There is no fallback model or retry. The record must fit the format's 1 MiB limit. `--out` is required and must be new or empty, outside the skill and sandbox folders. It holds `certainty.json`, `judgments.json` with labels/session references/failure and abort status, and each model's isolated session records under `model-N/`. Session-record warnings are printed and saved in `judgments.json`. Missing or inconsistent saved judge evidence makes that judgment null and exits 5; a parseable verdict larger than 256 KiB is also refused, never truncated into a usable label.
+
+The proposed default bar is at least 20 held-aside examples and a Wilson95 lower bound of at least 0.8. Both options are adjustable, and the same options set the caller-required bar in `eval run`. Meeting a weaker recorded bar never satisfies a stronger current requirement. Evaluation also requires complete judgments for its selected model: any null label leaves it unverified even if a deliberately weak numerical bar was met. Exit 0 means the check finished, **even below the bar**; failed judgments, interruption or incomplete cleanup exit 5.
+
+For a tiny three-example store (two anchors, one held output), preview one session with this low-cost model candidate:
+
+```powershell
+npm run skillforge -- eval certainty <skill-folder> --model claude-haiku-4.5 --anchor-count 2 --repeats 1 --max-runs 1 --out .\.skillforge\certainty-tiny --dry-run
+```
+
+After approving the spend, remove `--dry-run` to run that exact plan. One held example cannot meet the default bar. For deliberately weak offline smoke checks only, tests use `--min-held-aside 1 --min-lower-bound 0`; that is not meaningful verification. The tiny made-up store and both command sequences are exercised with a fake runtime in `tests/end-to-end/taste-certainty.test.ts`. No live taste judgments have been tested.
+
+To create that made-up fixture for a separately approved smoke run, the reusable `writeTasteSmokeFixture` helper in `tests/support/taste.ts` runs in native Node without Vitest or model sessions. From the package folder, choose a new or empty named temporary folder:
+
+```powershell
+$root = Join-Path $env:TEMP 'skillforge-taste-smoke-20261206'
+@'
+import { writeTasteSmokeFixture } from "./tests/support/taste.ts";
+console.log(JSON.stringify(await writeTasteSmokeFixture(process.argv[2]), null, 2));
+'@ | node --input-type=module - $root
+$skill = Join-Path $root 'demo-skill'
+$certainty = Join-Path $root 'certainty'
+$runs = Join-Path $root 'runs'
+```
+
+These are free previews: certainty is **1 session**, candidate-only AI evaluation is **2 sessions**, and candidate-only human evaluation is **1 session**.
+
+```powershell
+npm run skillforge -- eval certainty $skill --model claude-haiku-4.5 --anchor-count 2 --repeats 1 --max-runs 1 --out $certainty --dry-run
+npm run skillforge -- eval run $skill --taste-judge ai --model claude-haiku-4.5 --grader-model claude-haiku-4.5 --certainty (Join-Path $certainty 'certainty.json') --anchor-count 2 --skip-baseline --repeats 1 --max-runs 2 --out $runs --dry-run
+npm run skillforge -- eval run $skill --taste-judge human --model claude-haiku-4.5 --skip-baseline --repeats 1 --max-runs 1 --out $runs --dry-run
+```
+
+Only after approving each paid command, run its exact counterpart:
+
+```powershell
+npm run skillforge -- eval certainty $skill --model claude-haiku-4.5 --anchor-count 2 --repeats 1 --max-runs 1 --out $certainty
+npm run skillforge -- eval run $skill --taste-judge ai --model claude-haiku-4.5 --grader-model claude-haiku-4.5 --certainty (Join-Path $certainty 'certainty.json') --anchor-count 2 --skip-baseline --repeats 1 --max-runs 2 --out $runs
+npm run skillforge -- eval run $skill --taste-judge human --model claude-haiku-4.5 --skip-baseline --repeats 1 --max-runs 1 --out $runs
+```
+
+With the untouched default bar, the certainty check remains `below-bar` regardless of its one judgment. AI evaluation reports `judge unverified (below-bar)` (or `missing` before a certainty record exists); human evaluation stays pending until saved verdicts match. `claude-haiku-4.5` is the tool's default cheap-model candidate, not a promise of availability or current pricing. The generator refuses a nonempty destination; choose a fresh name rather than overwriting evidence.
+
 ## `skillforge report <run-dir>`
 
 ```text
@@ -646,7 +699,7 @@ The feature branch also wrote runs *before* that marker: some already have rubri
 
 **Integrity warnings are not new grades.** On replay, `report` warns if a saved skill snapshot is missing, unreadable or no longer matches the manifest. It also checks each skill-bearing trial's `skillName` and `skillSha256` against the manifest entry for **that arm** (`skill` or `baseline`); a mismatch names the trial and field. These warnings appear in the report and in `notes.warnings` with `--json`. The report still uses the recorded grades: inspect the trial and manifest before trusting a comparison. A changed `suite.snapshot.json` is different: its hash mismatch stops the rebuild (exit 3).
 
-**Taste records are not supported yet.** The reader refuses a `manifest.json` with `tasteJudge`, a `suite.snapshot.json` with a taste check, or a trial's `grading.json` with a taste assertion (`INVALID_ARTIFACT`, exit 3). For the last case it reports `<trial-folder>/grading.json: taste assertions are not supported yet in this version of Skillforge.`
+**Taste records:** plain `report` applies saved human verdicts and verifies AI evidence before retaining a scored taste result. It refuses a missing or inconsistent judge choice and an absent, invalid or byte-changed AI guidance snapshot (`INVALID_ARTIFACT`, exit 3). A changed or missing saved answer, transplanted grading metadata, missing binding, or changed/missing judge prompt, session record or verdict leaves AI taste unverified with an explicit warning. Raw grades are not rewritten. Bindings distinguish the cleaned answer shown to the judge from the clipped/redacted answer saved in the transcript. Pending or unverified taste is neither a pass/fail result nor an invalid execution.
 
 | Option | Meaning |
 | --- | --- |

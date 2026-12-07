@@ -5,7 +5,6 @@ import type {
   TriggerArmSummary,
   TriggerSummary,
 } from "../evals/analytics.ts";
-import { rejectTasteAssertion } from "../evals/assertions.ts";
 import { ARMS, type Arm } from "../schemas/run.ts";
 import { plural } from "../utils/text.ts";
 
@@ -77,7 +76,6 @@ export function shortHash(hash: string | null): string {
 
 /** A failed check and how often it failed; a rubric criterion says that a model judged it. */
 export function failedCheckText(check: FailedCheck): string {
-  rejectTasteAssertion(check);
   return `${check.id} (${check.type === "rubric" ? "model-graded, " : ""}${check.failures}/${check.of})`;
 }
 

@@ -24,7 +24,8 @@ import {
   type Selection,
 } from "../../evals/plan.ts";
 import { loadSuite } from "../../evals/suite.ts";
-import { chooseTasteJudge, parseTasteJudge } from "../../evals/taste-judge.ts";
+import { prepareTaste } from "../../evals/taste-config.ts";
+import { parseTasteJudge } from "../../evals/taste-judge.ts";
 import { finalizeBenchmark } from "../../reporting/benchmark.ts";
 import { renderConsole } from "../../reporting/console.ts";
 import { armLabel } from "../../reporting/format.ts";
@@ -42,6 +43,7 @@ import { usageErrors } from "../args.ts";
 import type { CliContext } from "../context.ts";
 import { listValues, parseTimeoutMs, parseWhole, shellPath } from "../options.ts";
 import { formatProgress, labelled, warningLine } from "../output.ts";
+import { CERTAINTY_OPTIONS, certaintyBar } from "./certainty.ts";
 
 export interface BenchmarkSpec {
   kind: BenchmarkKind;
@@ -51,6 +53,8 @@ export interface BenchmarkSpec {
 }
 
 const OPTIONS = {
+  ...CERTAINTY_OPTIONS,
+  certainty: { type: "string" },
   suite: { type: "string" },
   repeats: { type: "string" },
   model: { type: "string" },
@@ -213,6 +217,7 @@ function exitCodeFor(result: ExecutionResult): number {
     !result.aborted &&
     result.recorded === result.planned &&
     result.invalid === 0 &&
+    (result.tasteFailures ?? 0) === 0 &&
     result.leftovers.length === 0;
   return complete ? ExitCode.Ok : ExitCode.Incomplete;
 }
@@ -237,6 +242,7 @@ interface Planned {
   trials: number;
   /** The most sessions that grade rubric criteria, besides the trials. */
   graderSessions: number;
+  tasteSessions: number;
   /** The most blind comparison sessions, besides the trials. */
   comparisonSessions: number;
 }
@@ -245,6 +251,7 @@ interface Planned {
 function graderJobs(planned: Planned): string {
   const jobs = [
     ...(planned.graderSessions > 0 ? ["grades the rubric criteria"] : []),
+    ...(planned.tasteSessions > 0 ? ["judges taste"] : []),
     ...(planned.comparisonSessions > 0 ? ["compares the outputs blind"] : []),
   ];
   return jobs.join(" and ");
@@ -269,7 +276,7 @@ function printDryRun(
   const armLabels = Object.fromEntries(
     options.arms.map((arm) => [arm, armLabel(arm, options.arms)]),
   );
-  const extraSessions = planned.graderSessions + planned.comparisonSessions;
+  const extraSessions = planned.graderSessions + planned.comparisonSessions + planned.tasteSessions;
   const graderModel = extraSessions > 0 ? (options.graderModel ?? options.model) : null;
   if (json) {
     const result = {
@@ -289,6 +296,9 @@ function printDryRun(
       cases: planned.cases.map((testCase) => testCase.id),
       trials: planned.trials,
       graderSessions: planned.graderSessions,
+      ...(options.tasteJudge === undefined
+        ? {}
+        : { tasteSessions: planned.tasteSessions, tasteJudge: options.tasteJudge }),
       comparisonSessions: planned.comparisonSessions,
       sessions: planned.trials + extraSessions,
       concurrency: options.concurrency,
@@ -394,7 +404,7 @@ export async function runBenchmarkCommand(
   }
   const suite = await loadSuite(
     values.suite === undefined ? defaultSuite : path.resolve(ctx.cwd, values.suite),
-    { skillName: skill.name, skillDir: skill.dir },
+    { skillName: skill.name, skillDir: skill.dir, allowTaste: spec.kind === "eval" },
   );
 
   const baseDir = path.resolve(ctx.cwd, values.out ?? path.join(".skillforge", "runs"));
@@ -419,6 +429,14 @@ export async function runBenchmarkCommand(
     maxRuns,
     arms,
     selection,
+    ...(tasteJudge === undefined ? {} : { tasteJudge }),
+    ...(values["anchor-count"] === undefined
+      ? {}
+      : { anchorCount: parseWhole("--anchor-count", values["anchor-count"], 2) }),
+    ...(values.certainty === undefined
+      ? {}
+      : { certaintyFile: path.resolve(ctx.cwd, values.certainty) }),
+    certaintyBar: certaintyBar(values),
     ...(values["grader-model"] === undefined ? {} : { graderModel: values["grader-model"] }),
     ...(values["blind-compare"] === true ? { blindCompare: true } : {}),
     ...(activationMode === undefined ? {} : { activationMode }),
@@ -430,7 +448,18 @@ export async function runBenchmarkCommand(
 
   // The plan and the places for results and workspaces are checked before the SDK is loaded, so
   // a bad --case, --max-runs or --out fails at once, and a dry run reports it too.
-  checkOptions({ ...options, tasteJudge });
+  checkOptions(options);
+  if (
+    tasteJudge !== "ai" &&
+    [
+      values.certainty,
+      values["anchor-count"],
+      values["min-held-aside"],
+      values["min-lower-bound"],
+    ].some((v) => v !== undefined)
+  ) {
+    throw usage("--certainty, --anchor-count and certainty bar options require --taste-judge ai.");
+  }
   const plan = buildPlan(suite, {
     kind: spec.kind,
     repeats,
@@ -438,11 +467,19 @@ export async function runBenchmarkCommand(
     seed,
     selection,
     maxRuns,
+    ...(tasteJudge === undefined ? {} : { tasteJudge }),
     ...(options.blindCompare === true ? { blindCompare: true } : {}),
   });
-  if (spec.kind === "eval") chooseTasteJudge(tasteJudge, plan.cases);
+  const taste = await prepareTaste(options, skill.dir, options.graderModel ?? options.model);
   await checkPlacement(options, plan, ctx.home);
   if (values["dry-run"]) {
+    if (taste !== null && "certainty" in taste && taste.certainty.state !== "current") {
+      ctx.io.stderr(
+        warningLine(
+          `judge unverified (${taste.certainty.state}): ${taste.certainty.reasons.join("; ")}`,
+        ),
+      );
+    }
     for (const warning of gradingWarnings(options, plan)) {
       ctx.io.stderr(warningLine(warning));
     }
@@ -453,6 +490,7 @@ export async function runBenchmarkCommand(
         cases: plan.cases,
         trials: plan.trials.length,
         graderSessions: plan.graderSessions,
+        tasteSessions: plan.tasteSessions,
         comparisonSessions: plan.comparisonSessions,
       },
       values.json === true,
@@ -518,6 +556,7 @@ export async function runBenchmarkCommand(
       planned: result.planned,
       recorded: result.recorded,
       invalid: result.invalid,
+      ...(result.tasteFailures === undefined ? {} : { tasteFailures: result.tasteFailures }),
       aborted: result.aborted,
       warnings: result.warnings,
       leftovers: result.leftovers,

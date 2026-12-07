@@ -82,6 +82,11 @@ export function formatProgress(
         : [
             `The two arms' outputs are compared blind by ${judge}, in up to ${plural(event.comparisonSessions, "more session")}`,
           ]),
+      ...(judge === null || (event.tasteSessions ?? 0) === 0
+        ? []
+        : [
+            `Final answers are taste-judged by ${judge}, in up to ${plural(event.tasteSessions ?? 0, "more session")}`,
+          ]),
       `Results folder: ${event.runDir}`,
     ].join("\n");
   }

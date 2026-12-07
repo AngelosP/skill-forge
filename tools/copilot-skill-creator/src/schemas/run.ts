@@ -285,6 +285,14 @@ export const TRIGGER_RULE = "first-tool";
 const triggerRuleSchema = z.enum(["any-time", TRIGGER_RULE]);
 export type TriggerRule = z.infer<typeof triggerRuleSchema>;
 
+export const tasteEvidenceSchema = z.strictObject({
+  sessionSha256: sha256,
+  verdictSha256: sha256,
+  promptSha256: sha256,
+  promptFileSha256: sha256,
+});
+export type TasteEvidence = z.infer<typeof tasteEvidenceSchema>;
+
 export const gradingSchema = z.discriminatedUnion("kind", [
   z.strictObject({
     schemaVersion: z.literal(ARTIFACT_SCHEMA_VERSION),
@@ -309,6 +317,34 @@ export const gradingSchema = z.discriminatedUnion("kind", [
     assertions: z.array(assertionResultSchema),
     /** Present only when the case had rubric criteria and a grader session ran for them. */
     modelGrader: modelGraderSchema.optional(),
+    /** Taste evidence is separate from the rubric grader; pending labels are never assertions. */
+    taste: z
+      .strictObject({
+        mode: z.enum(["ai", "human"]),
+        state: z.enum([
+          "pending",
+          "current",
+          "missing",
+          "stale",
+          "no-result-for-model",
+          "below-bar",
+          "failed",
+        ]),
+        label: z.enum(["liked", "not-me"]).nullable(),
+        session: modelGraderSchema.nullable(),
+        reasons: z.array(z.string()),
+        binding: z
+          .strictObject({
+            runId: z.string().min(1),
+            answerSha256: sha256,
+            judgedAnswerSha256: sha256,
+            examplesSha256: sha256,
+            templateSha256: sha256,
+            evidence: tasteEvidenceSchema,
+          })
+          .optional(),
+      })
+      .optional(),
   }),
 ]);
 export type Grading = z.infer<typeof gradingSchema>;

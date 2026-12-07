@@ -64,6 +64,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     given || (await isFile(suiteFile))
       ? await validateSuiteFile(suiteFile, {
           skillDir: skill.path,
+          allowTaste: true,
           ...(skill.skill ? { skillName: skill.skill.name } : {}),
         })
       : null;

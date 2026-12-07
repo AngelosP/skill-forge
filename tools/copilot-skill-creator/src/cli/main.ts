@@ -2,6 +2,7 @@ import { ExitCode, errorMessage, SkillforgeError } from "../utils/errors.ts";
 import { redactText } from "../utils/redact.ts";
 import { analyzeCommand } from "./commands/analyze.ts";
 import { applyCommand } from "./commands/apply.ts";
+import { certaintyCommand } from "./commands/certainty.ts";
 import { compareCommand } from "./commands/compare.ts";
 import { createCommand } from "./commands/create.ts";
 import { diffCommand } from "./commands/diff.ts";
@@ -37,6 +38,7 @@ const COMMANDS: ReadonlyMap<string, Command> = new Map([
   ["snapshot list", snapshotListCommand],
   ["trigger test", triggerTestCommand],
   ["eval run", evalRunCommand],
+  ["eval certainty", certaintyCommand],
   ["eval generate", evalGenerateCommand],
   ["eval import", evalImportCommand],
   ["eval export", evalExportCommand],

@@ -398,11 +398,12 @@ describe("gradeExecution", () => {
     expect(grading).toMatchObject({ passed: false, passedCount: 0, totalCount: 2 });
   });
 
-  it("fails closed if a taste check reaches grading", async () => {
+  it("leaves a taste check ungraded without a known verdict", async () => {
     const withTaste = executionCase({ assertions: [{ id: "sounds-like-me", type: "taste" }] });
-    await expect(gradeExecution(withTaste, [])).rejects.toMatchObject({
-      code: "INTERNAL",
-      message: expect.stringContaining('Taste check "sounds-like-me" reached runtime'),
+    await expect(gradeExecution(withTaste, [])).resolves.toMatchObject({
+      graded: false,
+      passed: null,
+      skippedReason: "judge unverified",
     });
   });
 

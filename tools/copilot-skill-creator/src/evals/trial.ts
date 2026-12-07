@@ -23,6 +23,7 @@ import {
 } from "../runtime/isolation/workspace.ts";
 import {
   type Arm,
+  type ExecutionGrading,
   type Grading,
   gradingSchema,
   type ModelGrader,
@@ -35,6 +36,7 @@ import { type ExecutionCase, rubricCriteriaOf, type SuiteCase } from "../schemas
 import type { LoadedSkill } from "../skills/repository.ts";
 import { errorCode, errorMessage, SkillforgeError } from "../utils/errors.ts";
 import { hashTree } from "../utils/fs-safe.ts";
+import { sha256Hex } from "../utils/hash.ts";
 import { redactDeep, redactText } from "../utils/redact.ts";
 import {
   listIssues,
@@ -44,7 +46,6 @@ import {
   trialPaths,
   writeTrialArtifacts,
 } from "./artifacts.ts";
-import { rejectTasteChecks } from "./assertions.ts";
 import type { ComparedOutput } from "./comparator.ts";
 import {
   assessTrial,
@@ -59,7 +60,10 @@ import { gatherMaterial, type MaterialFile, type RubricGrader } from "./model-gr
 import { benchmarkRelative, buildRunRecord } from "./record.ts";
 import { createScrubber, type PathMapping, scrubDeep } from "./scrub.ts";
 import type { LoadedSuite, ResolvedFixture } from "./suite.ts";
-import { renderTranscript } from "./transcript.ts";
+import type { PreparedTaste } from "./taste-config.ts";
+import type { TasteEvidence } from "./taste-evidence.ts";
+import type { TasteGrader } from "./taste-session.ts";
+import { parseFinalAnswer, renderTranscript } from "./transcript.ts";
 
 /**
  * Both kinds of benchmark run under the same policy: the model may read the workspace and the
@@ -88,6 +92,13 @@ export interface TrialContext {
   activationMode: ActivationMode;
   /** Judges rubric criteria in a session of its own; null when no planned case has any. */
   rubricGrader: RubricGrader | null;
+  taste?: PreparedTaste | null;
+  tasteGrader?: TasteGrader | null;
+  checkInputs?: (
+    fixture: ResolvedFixture | null,
+    workspaceDir: string | null,
+    arm: Arm,
+  ) => Promise<void>;
   /**
    * Keep what a scored execution trial produced, cleaned, on its report, for the blind
    * comparison that runs once both trials of its pair are done.
@@ -130,6 +141,8 @@ export interface TrialReport {
    * it and the trial was scored and graded.
    */
   compared: ComparedOutput | null;
+  tasteFailed?: boolean;
+  tasteFailure?: string;
 }
 
 interface ExecutorError {
@@ -291,6 +304,7 @@ async function grade(
   validity: TrialValidity,
   outputs: readonly OutputFile[],
   rubricFor: (testCase: ExecutionCase) => Promise<RubricGrading | null>,
+  tasteFor: (testCase: ExecutionCase) => Promise<ExecutionGrading["taste"]>,
 ): Promise<Grading> {
   if (testCase.kind === "trigger") {
     return gradeTrigger(testCase, verdict, validity, triggerRule);
@@ -298,7 +312,7 @@ async function grade(
   if (!validity.validForScoring) {
     return skipExecution(testCase, validity.invalidReasons.join("; "));
   }
-  return gradeExecution(testCase, outputs, await rubricFor(testCase));
+  return gradeExecution(testCase, outputs, await rubricFor(testCase), await tasteFor(testCase));
 }
 
 /** Validates what the executor itself built; a mismatch is a defect here, not a bad trial. */
@@ -329,7 +343,13 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       `The plan lists "${planned.evalId}" as a ${planned.caseKind} case, and the suite has no such case.`,
     );
   }
-  rejectTasteChecks(testCase);
+  if (
+    testCase.kind === "execution" &&
+    testCase.assertions.some((a) => a.type === "taste") &&
+    !ctx.taste
+  ) {
+    throw new SkillforgeError("USAGE", "--taste-judge is required for taste checks.");
+  }
   const snapshot = ctx.snapshotFor(planned.arm);
   if ((snapshot === null) !== (planned.arm === "without_skill")) {
     throw new SkillforgeError(
@@ -370,6 +390,9 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       prepared = await prepareRun({
         sandboxRoot: ctx.sandboxRoot,
         ...(fixture ? { fixturePath: fixture.path } : {}),
+        beforeCopy: async () => {
+          await ctx.checkInputs?.(fixture, null, planned.arm);
+        },
       });
     } catch (error) {
       errors.push(harnessError("prepare the trial's workspace", error));
@@ -386,6 +409,7 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       };
     } else {
       try {
+        await ctx.checkInputs?.(fixture, prepared.workspaceDir, planned.arm);
         output = await ctx.runner.run(
           buildRequest(ctx, testCase, prepared, runId, offer, activationMode),
         );
@@ -488,6 +512,47 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       stage = "grade the trial";
       return { verdicts: graded.verdicts, grader: graded.session };
     };
+    let tasteEvidence: TasteEvidence | null = null;
+    const tasteFor = async (execution: ExecutionCase): Promise<ExecutionGrading["taste"]> => {
+      if (!execution.assertions.some((a) => a.type === "taste")) return undefined;
+      const configured = ctx.taste;
+      if (!configured) throw new SkillforgeError("INTERNAL", "Taste configuration is missing.");
+      if (configured.manifest.mode === "human") {
+        return {
+          mode: "human",
+          state: "pending",
+          label: null,
+          session: null,
+          reasons: ["Waiting for a saved human verdict."],
+        };
+      }
+      if (!("certainty" in configured) || !ctx.tasteGrader)
+        throw new SkillforgeError("INTERNAL", "Taste judge is missing.");
+      const judged =
+        finalAnswer === null
+          ? {
+              label: null,
+              evidence: null,
+              session: null,
+              fingerprints: null,
+              error: new Error("The trial has no final answer to judge."),
+            }
+          : await ctx.tasteGrader.grade(
+              `${planned.evalId}-${planned.arm}-${trialFolder(planned.trial)}`,
+              {
+                task: cleanText(execution.prompt),
+                output: finalAnswer,
+              },
+            );
+      tasteEvidence = judged.fingerprints;
+      const reasons = [...configured.certainty.reasons];
+      if (judged.error !== null)
+        reasons.push(`Taste judgment failed: ${errorMessage(judged.error)}`);
+      if (judged.evidence !== null) reasons.push(judged.evidence);
+      const state = judged.label === null ? "failed" : configured.certainty.state;
+      if (state !== "current") warnings.push(`judge unverified (${state}): ${reasons.join("; ")}`);
+      return { mode: "ai", state, label: judged.label, session: judged.session, reasons };
+    };
 
     let validity = assess();
     let grading: Grading;
@@ -499,6 +564,7 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
         validity,
         outputs,
         rubricFor,
+        tasteFor,
       );
     } catch (error) {
       errors.push(harnessError(stage, error));
@@ -570,8 +636,6 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       ),
       "run record",
     );
-    const gradingRecord = checked(gradingSchema, clean(grading), "grading");
-
     const events = scrub(serializeEvents(rawEvents, redaction));
     const transcript = scrub(
       redactText(
@@ -604,6 +668,25 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       ),
     );
 
+    const savedAnswer = parseFinalAnswer(transcript);
+    if (
+      grading.kind === "execution" &&
+      grading.taste?.mode === "ai" &&
+      ctx.taste?.manifest.mode === "ai" &&
+      tasteEvidence !== null &&
+      savedAnswer !== null &&
+      finalAnswer !== null
+    ) {
+      grading.taste.binding = {
+        runId,
+        answerSha256: sha256Hex(savedAnswer),
+        judgedAnswerSha256: sha256Hex(finalAnswer),
+        examplesSha256: ctx.taste.manifest.examples.sha256,
+        templateSha256: ctx.taste.manifest.promptSha256,
+        evidence: tasteEvidence,
+      };
+    }
+    const gradingRecord = checked(gradingSchema, clean(grading), "grading");
     await writeTrialArtifacts(paths, { record, grading: gradingRecord, events, transcript });
 
     return {
@@ -617,6 +700,14 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       passed: gradingRecord.kind === "execution" ? gradingRecord.passed : null,
       wallTimeMs: record.wallTimeMs,
       compared,
+      ...(gradingRecord.kind === "execution" && gradingRecord.taste?.mode === "ai"
+        ? {
+            tasteFailed: gradingRecord.taste.state === "failed",
+            ...(gradingRecord.taste.state === "failed"
+              ? { tasteFailure: gradingRecord.taste.reasons.join("; ") }
+              : {}),
+          }
+        : {}),
     };
   } finally {
     await removeSandbox();

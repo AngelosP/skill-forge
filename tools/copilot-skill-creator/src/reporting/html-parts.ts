@@ -8,7 +8,6 @@ import type {
 } from "../evals/analytics.ts";
 import type { TranscriptText } from "../evals/artifacts.ts";
 import { CASES_DIR, OUTPUTS_DIR, recordedArmFolder, trialLabel } from "../evals/artifacts.ts";
-import { rejectTasteAssertion } from "../evals/assertions.ts";
 import type { Arm, RunRecord, TriggerOutcome } from "../schemas/run.ts";
 import type { SuiteCase } from "../schemas/suite.ts";
 import { plural } from "../utils/text.ts";
@@ -232,11 +231,12 @@ export function expectation(testCase: SuiteCase): SafeHtml {
   const items: SafeHtml[] = [
     ...testCase.expectedArtifacts.map((path) => html`<li>produces ${C(path)}</li>`),
     ...testCase.assertions.map((a) => {
-      rejectTasteAssertion(a);
       const note = a.description ? html` <span class="muted">${a.description}</span>` : null;
       return a.type === "rubric"
         ? html`<li>${C(a.id)} (rubric, model-graded): ${a.criterion}${note}</li>`
-        : html`<li>${C(a.id)} (${a.type}) on ${C(a.path)}${note}</li>`;
+        : a.type === "taste"
+          ? html`<li>${C(a.id)} (taste): final answer${note}</li>`
+          : html`<li>${C(a.id)} (${a.type}) on ${C(a.path)}${note}</li>`;
     }),
   ];
   return html`<p><strong>Expected:</strong> the run produces the files below, and every check passes.</p><ul>${items}</ul>`;
@@ -410,7 +410,6 @@ export function trialCard(
       ? html`<h5>Checks</h5>${tableOf(
           ["Check", "Type", "Result", "Detail"],
           grading.assertions.map((a) => {
-            rejectTasteAssertion(a);
             return [
               C(a.id),
               a.type === "rubric" ? "rubric (model-graded)" : a.type,

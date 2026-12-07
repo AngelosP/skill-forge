@@ -1135,7 +1135,7 @@ describe("readBenchmark", () => {
     { archived: false, tasteJudge: { mode: "human" } },
     { archived: true, tasteJudge: null },
   ])(
-    "refuses a saved manifest with tasteJudge (legacy: $archived)",
+    "refuses an inconsistent saved taste choice (legacy: $archived)",
     async ({ archived, tasteJudge }) => {
       const { dir } = await buildBenchmark(() => true);
       await editJson(path.join(dir, "manifest.json"), (manifest) => {
@@ -1148,12 +1148,14 @@ describe("readBenchmark", () => {
 
       await expect(readBenchmark(dir)).rejects.toMatchObject({
         code: "INVALID_ARTIFACT",
-        message: expect.stringMatching(/manifest\.json.*tasteJudge.*not supported yet/),
+        message: expect.stringMatching(
+          archived ? /tasteJudge/ : /taste judge choice.*selected suite/,
+        ),
       });
     },
   );
 
-  it("refuses an archived suite with a taste check even when its hash matches", async () => {
+  it("refuses an archived taste suite without a saved judge choice", async () => {
     const { dir, manifest } = await buildBenchmark(() => true);
     const snapshot = JSON.stringify({
       ...SUITE_FILE,
@@ -1175,7 +1177,7 @@ describe("readBenchmark", () => {
     await expect(readBenchmark(dir)).rejects.toMatchObject({
       code: "INVALID_ARTIFACT",
       message: expect.stringContaining(
-        'suite.snapshot.json: case "exec-1" assertion "sounds-like-me": taste checks are not supported yet',
+        "The saved taste judge choice does not match the selected suite cases.",
       ),
     });
   });
@@ -1193,8 +1195,7 @@ describe("readBenchmark", () => {
 
     await expect(readBenchmark(dir)).rejects.toMatchObject({
       code: "INVALID_ARTIFACT",
-      message:
-        "cases/exec-1/with_skill/trial-001/grading.json: taste assertions are not supported yet in this version of Skillforge.",
+      message: expect.stringContaining("taste grading has no suite assertion"),
     });
   });
 

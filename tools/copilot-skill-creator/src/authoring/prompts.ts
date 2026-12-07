@@ -12,6 +12,7 @@ export const PROMPT_NAMES = [
   "generate-evals",
   "repair-evals",
   "grade-rubric",
+  "taste-judge",
   "compare-blind",
   "propose-description",
   "improve-from-failures",

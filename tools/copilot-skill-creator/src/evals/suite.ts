@@ -62,6 +62,8 @@ export interface SuiteValidation {
 }
 
 export interface SuiteValidationOptions {
+  /** Evaluation explicitly opts in; authoring, import and improvement remain fail-closed. */
+  allowTaste?: boolean;
   /** The skill under test; a suite written for another skill is an error. */
   skillName?: string;
   /**
@@ -550,6 +552,7 @@ export async function validateSuiteFile(
   }
   const suite = parsed.data;
   for (const feature of unsupportedSuiteFeatures(suite)) {
+    if (options.allowTaste) continue;
     add(diagnostics, suiteFile, "error", feature.code, feature.message, feature.hint);
   }
 

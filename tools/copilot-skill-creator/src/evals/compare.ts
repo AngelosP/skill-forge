@@ -750,6 +750,12 @@ function caveatsOf(
  * figure is an observed count, and no difference is called significant.
  */
 export function compareBenchmarks(input: CompareInput): BenchmarkComparison {
+  if (input.before.loaded.manifest.tasteJudge || input.after.loaded.manifest.tasteJudge) {
+    throw new SkillforgeError(
+      "INVALID_ARTIFACT",
+      "Comparing taste benchmarks is not supported yet; report each run separately.",
+    );
+  }
   const { before, after } = input;
   const kind = before.summary.kind;
   if (after.summary.kind !== kind) {

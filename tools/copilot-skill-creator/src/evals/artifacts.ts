@@ -16,6 +16,7 @@ import {
   type BenchmarkKind,
   type Comparison,
   comparisonSchema,
+  EXAMPLES_SNAPSHOT_FILE,
   type Grading,
   gradingSchema,
   type Manifest,
@@ -25,7 +26,7 @@ import {
   SKILL_SNAPSHOT_DIR,
   SUITE_SNAPSHOT_FILE,
 } from "../schemas/run.ts";
-import { ID_PATTERN, type Suite, suiteSchema, unsupportedSuiteFeatures } from "../schemas/suite.ts";
+import { ID_PATTERN, type Suite, suiteSchema } from "../schemas/suite.ts";
 import { type LoadedSkill, snapshotSkill } from "../skills/repository.ts";
 import { errorCode, errorMessage, SkillforgeError } from "../utils/errors.ts";
 import {
@@ -40,6 +41,7 @@ import { canonicalize, relativePathProblem, resolveInside, samePath } from "../u
 import type { TrialResult } from "./analytics.ts";
 import { EXAMPLES_PATH, locateExamplesStore } from "./examples.ts";
 import { type LoadedSuite, MAX_SUITE_BYTES, refuseOfferedSuiteCopy } from "./suite.ts";
+import { applySavedTaste, checkTasteSnapshot } from "./taste-read.ts";
 
 export const MANIFEST_FILE = "manifest.json";
 export const CASES_DIR = "cases";
@@ -228,6 +230,7 @@ export async function createRunDir(
 }
 
 export interface InitializeOptions {
+  examplesSnapshot?: string;
   baseDir: string;
   makeId: () => string;
   skill: LoadedSkill;
@@ -343,6 +346,9 @@ export async function initializeBenchmark(
       );
     }
     await writeFileImmutable(path.join(dir, SUITE_SNAPSHOT_FILE), options.suite.rawText);
+    if (options.examplesSnapshot !== undefined) {
+      await writeFileImmutable(path.join(dir, EXAMPLES_SNAPSHOT_FILE), options.examplesSnapshot);
+    }
     const manifest = manifestSchema.parse({
       schemaVersion: ARTIFACT_SCHEMA_VERSION,
       benchmarkId: id,
@@ -724,12 +730,6 @@ export async function readBenchmark(runDir: string): Promise<LoadedBenchmark> {
     MANIFEST_FILE,
     await readArtifactText(path.join(dir, MANIFEST_FILE), MANIFEST_FILE),
   );
-  if (isRecord(rawManifest) && Object.hasOwn(rawManifest, "tasteJudge")) {
-    throw new SkillforgeError(
-      "INVALID_ARTIFACT",
-      `${MANIFEST_FILE}: records with tasteJudge are not supported yet in this version of Skillforge.`,
-    );
-  }
   const archived =
     isRecord(rawManifest) &&
     (rawManifest.baseline === null ||
@@ -761,13 +761,7 @@ export async function readBenchmark(runDir: string): Promise<LoadedBenchmark> {
     manifest.suite.snapshotFile,
     suiteBytes.toString("utf8"),
   );
-  const [unsupported] = unsupportedSuiteFeatures(suite);
-  if (unsupported !== undefined) {
-    throw new SkillforgeError(
-      "INVALID_ARTIFACT",
-      `${manifest.suite.snapshotFile}: ${unsupported.message}.`,
-    );
-  }
+  await checkTasteSnapshot(dir, manifest, suite);
 
   const found: Array<{ key: string; order: number; result: TrialResult }> = [];
   const interrupted: string[] = [];
@@ -826,15 +820,6 @@ export async function readBenchmark(runDir: string): Promise<LoadedBenchmark> {
             `${relativeDir}/${GRADING_FILE}`,
           ),
         );
-        if (
-          grading.kind === "execution" &&
-          grading.assertions.some(({ type }) => type === "taste")
-        ) {
-          throw new SkillforgeError(
-            "INVALID_ARTIFACT",
-            `${relativeDir}/${GRADING_FILE}: taste assertions are not supported yet in this version of Skillforge.`,
-          );
-        }
         checkTrialMatchesItsFolder(manifest, record, grading, {
           evalId,
           arm: canonicalArm,
@@ -861,6 +846,10 @@ export async function readBenchmark(runDir: string): Promise<LoadedBenchmark> {
     if (problem !== null) warnings.push(problem);
   }
   const trials = found.map((entry) => entry.result);
+  await applySavedTaste(dir, manifest, suite, trials, warnings, async (run) => {
+    const read = await readTrialTranscript(dir, run, MAX_ARTIFACT_BYTES);
+    return read === null || read.truncated ? null : read.text;
+  });
   for (const { run } of trials) {
     if (run.arm === "without_skill") continue;
     const key = run.arm === "with_skill" ? "skill" : "baseline";

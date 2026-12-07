@@ -32,7 +32,6 @@ import {
   trialLabel,
   writeComparison,
 } from "./artifacts.ts";
-import { rejectTasteChecks } from "./assertions.ts";
 import {
   type BlindComparator,
   type BlindLabels,
@@ -40,11 +39,13 @@ import {
   type ComparedOutput,
   SessionBlindComparator,
 } from "./comparator.ts";
+import { createExamplesGuard } from "./examples-guard.ts";
 import { RUBRIC_RECORD_DIR, SessionRubricGrader } from "./model-grader.ts";
 import { type BuiltPlan, buildPlan, type Selection } from "./plan.ts";
 import { createScrubber, folderAndHomeMappings, homeMappings, type PathMapping } from "./scrub.ts";
 import { type LoadedSuite, refuseOfferedSuiteCopy } from "./suite.ts";
-import type { TasteJudgeMode } from "./taste-judge.ts";
+import { prepareTaste, type TasteOptions } from "./taste-config.ts";
+import { SessionTasteGrader, TASTE_RECORD_DIR } from "./taste-session.ts";
 import { runTrial, type TrialContext, type TrialReport } from "./trial.ts";
 
 export const DEFAULT_CONCURRENCY = 1;
@@ -56,7 +57,7 @@ export const DEFAULT_CONCURRENCY = 1;
 export const MAX_CONCURRENCY = 8;
 export const DEFAULT_TIMEOUT_MS = 180_000;
 
-export interface ExecuteOptions {
+export interface ExecuteOptions extends TasteOptions {
   skill: LoadedSkill;
   /** The earlier version run as the previous_skill arm; resolved and verified by the CLI. */
   baseline?: { skill: LoadedSkill; storeSnapshotId: string | null };
@@ -105,6 +106,7 @@ export type ProgressEvent =
       arms: readonly Arm[];
       /** The most sessions that grade rubric criteria, besides the trials. */
       graderSessions: number;
+      tasteSessions?: number;
       /** The most blind comparison sessions, besides the trials. */
       comparisonSessions: number;
       /** The model that grades and compares; null when nothing is judged by a model. */
@@ -171,6 +173,8 @@ export interface ExecutionResult {
   recorded: number;
   /** Recorded trials that cannot be scored; they are reported, never counted as failures. */
   invalid: number;
+  /** Failed taste judgments do not invalidate execution evidence, but are not a clean finish. */
+  tasteFailures?: number;
   /** True when the benchmark stopped before every planned trial had started. */
   aborted: boolean;
   /** Things the preflight noticed that did not stop the benchmark. */
@@ -187,9 +191,7 @@ function usage(message: string): SkillforgeError {
   return new SkillforgeError("USAGE", message);
 }
 
-export function checkOptions(
-  options: ExecuteOptions & { tasteJudge?: TasteJudgeMode | undefined },
-): void {
+export function checkOptions(options: ExecuteOptions): void {
   const { concurrency, timeoutMs, startupTimeoutMs, skill, baseline, arms } = options;
   if (arms.includes("previous_skill") !== (baseline !== undefined)) {
     throw usage("A baseline skill must be given exactly when the previous_skill arm is planned.");
@@ -263,9 +265,14 @@ function checkActivation({ activationMode, kind, skill, baseline }: ExecuteOptio
 /** A grader model chosen for a plan that has nothing for it to grade or compare. */
 export function gradingWarnings(
   { graderModel }: ExecuteOptions,
-  plan: Pick<BuiltPlan, "graderSessions" | "comparisonSessions">,
+  plan: Pick<BuiltPlan, "graderSessions" | "comparisonSessions"> & { tasteSessions?: number },
 ): string[] {
-  if (graderModel === undefined || plan.graderSessions > 0 || plan.comparisonSessions > 0) {
+  if (
+    graderModel === undefined ||
+    plan.graderSessions > 0 ||
+    plan.comparisonSessions > 0 ||
+    (plan.tasteSessions ?? 0) > 0
+  ) {
     return [];
   }
   return [
@@ -497,7 +504,6 @@ async function comparePair(
   labels: BlindLabels,
   clean: (text: string) => string,
 ): Promise<Comparison> {
-  rejectTasteChecks(testCase);
   const outputOf = (arm: Arm): ComparedOutput => {
     const output = pair.outputs.get(arm);
     if (output === undefined) {
@@ -580,6 +586,7 @@ export async function executeBenchmark(
     seed: options.seed,
     selection: options.selection,
     maxRuns: options.maxRuns,
+    ...(options.tasteJudge === undefined ? {} : { tasteJudge: options.tasteJudge }),
     ...(options.blindCompare === true ? { blindCompare: true } : {}),
   });
   throwIfCancelled(deps.signal, "before it started");
@@ -587,9 +594,15 @@ export async function executeBenchmark(
   const { baseDir, sandboxRoot } = await checkPlacement(options, plan, deps.home);
 
   const graderModel = options.graderModel ?? options.model;
+  const taste = await prepareTaste(options, options.skill.dir, graderModel);
+  const guard = await createExamplesGuard(
+    options.skill,
+    options.baseline?.skill,
+    taste !== null && "storeSha256" in taste ? [taste.storeSha256] : [],
+  );
   const grading = plan.graderSessions > 0;
   const comparing = plan.comparisonSessions > 0;
-  const judging = grading || comparing;
+  const judging = grading || comparing || plan.tasteSessions > 0;
   const gate = await preflightGate(
     deps,
     sandboxRoot,
@@ -612,6 +625,7 @@ export async function executeBenchmark(
     skill: options.skill,
     ...(options.baseline === undefined ? {} : { baseline: options.baseline }),
     suite: options.suite,
+    ...(taste !== null && "snapshotText" in taste ? { examplesSnapshot: taste.snapshotText } : {}),
     settings: {
       kind: options.kind,
       createdAt: created.toISOString(),
@@ -620,6 +634,7 @@ export async function executeBenchmark(
       activationMode: options.activationMode ?? "auto",
       ...(grading ? { modelGrading: { model: graderModel } } : {}),
       ...(comparing ? { blindComparison: { model: graderModel } } : {}),
+      ...(taste === null ? {} : { tasteJudge: taste.manifest }),
       repeats: options.repeats,
       seed: options.seed,
       concurrency: options.concurrency,
@@ -657,6 +672,7 @@ export async function executeBenchmark(
     repeats: options.repeats,
     arms: options.arms,
     graderSessions: plan.graderSessions,
+    tasteSessions: plan.tasteSessions,
     comparisonSessions: plan.comparisonSessions,
     graderModel: judging ? graderModel : null,
     activationMode: options.activationMode ?? "auto",
@@ -670,7 +686,7 @@ export async function executeBenchmark(
   // The grader and comparator sessions keep their records inside the benchmark folder, numbered
   // as they start.
   let gradingRun: AuthoringRun | null = null;
-  if (judging) {
+  if (grading || comparing) {
     try {
       gradingRun = await AuthoringRun.start(
         {
@@ -708,6 +724,37 @@ export async function executeBenchmark(
     }
   }
 
+  let tasteRun: AuthoringRun | null = null;
+  if (taste !== null && "guidance" in taste) {
+    try {
+      tasteRun = await AuthoringRun.start(
+        {
+          ...deps,
+          onProgress: undefined,
+          onLeftover: (leftover) => {
+            leftovers.push(leftover);
+          },
+        },
+        {
+          model: graderModel,
+          timeoutMs: options.timeoutMs,
+          sandboxRoot,
+          noun: "taste judging session",
+          ...(options.startupTimeoutMs === undefined
+            ? {}
+            : { startupTimeoutMs: options.startupTimeoutMs }),
+        },
+        {
+          baseDir: initialized.dir,
+          kind: "grading",
+          name: options.skill.name,
+          id: TASTE_RECORD_DIR,
+        },
+      );
+    } catch (error) {
+      throw withPartialResults(error, initialized.dir, initialized.benchmarkId, leftovers);
+    }
+  }
   const context: TrialContext = {
     runner: deps.runner,
     suite: options.suite,
@@ -719,6 +766,14 @@ export async function executeBenchmark(
     model: options.model,
     activationMode: options.activationMode ?? "auto",
     rubricGrader: gradingRun === null || !grading ? null : new SessionRubricGrader(gradingRun),
+    taste,
+    tasteGrader:
+      tasteRun !== null && taste !== null && "guidance" in taste
+        ? new SessionTasteGrader(tasteRun, taste.guidance)
+        : null,
+    checkInputs: async (fixture, workspaceDir, arm) => {
+      await guard.checkTrial(fixture, workspaceDir, [snapshots[arm]]);
+    },
     keepForComparison: comparing,
     timeoutMs: options.timeoutMs,
     startupTimeoutMs: options.startupTimeoutMs,
@@ -838,11 +893,25 @@ export async function executeBenchmark(
     planned: total,
     recorded: reports.length,
     invalid: reports.filter((report) => !report.validForScoring).length,
+    ...(options.tasteJudge === "ai"
+      ? { tasteFailures: reports.filter((report) => report.tasteFailed).length }
+      : {}),
     aborted: outcome.started < total || comparisonsStarted < pairs.length,
     warnings: [
       ...gradingWarnings(options, plan),
       ...gate.warnings,
       ...(gradingRun?.warnings ?? []),
+      ...(tasteRun?.warnings ?? []),
+      ...reports.flatMap((report) =>
+        report.tasteFailed
+          ? [
+              `${report.evalId} (${report.arm}, trial ${report.trial}): judge unverified (failed): ${report.tasteFailure ?? "No usable judgment."}`,
+            ]
+          : [],
+      ),
+      ...(taste !== null && "certainty" in taste && taste.certainty.state !== "current"
+        ? [`judge unverified (${taste.certainty.state}): ${taste.certainty.reasons.join("; ")}`]
+        : []),
     ],
     leftovers,
   };

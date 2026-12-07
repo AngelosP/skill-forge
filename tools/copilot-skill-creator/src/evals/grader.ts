@@ -23,7 +23,6 @@ import {
   evaluateAssertion,
   evaluateExpectedArtifact,
   type FinalWorkspace,
-  rejectTasteAssertion,
   workspaceOf,
 } from "./assertions.ts";
 
@@ -161,13 +160,24 @@ export async function gradeExecution(
   testCase: ExecutionCase,
   outputs: readonly OutputFile[],
   rubric: RubricGrading | null = null,
+  taste?: ExecutionGrading["taste"],
 ): Promise<ExecutionGrading> {
   const workspace: FinalWorkspace = workspaceOf(outputs);
   const assertions = [
     ...testCase.expectedArtifacts.map((artifact) => evaluateExpectedArtifact(artifact, workspace)),
   ];
   for (const assertion of testCase.assertions) {
-    rejectTasteAssertion(assertion);
+    if (assertion.type === "taste") {
+      if (taste?.state === "current" && taste.label !== null) {
+        assertions.push({
+          id: assertion.id,
+          type: "taste",
+          passed: taste.label === "liked",
+          message: taste.reasons.join("; ") || `${taste.mode} taste: ${taste.label}`,
+        });
+      }
+      continue;
+    }
     if (assertion.type !== "rubric") {
       assertions.push(await evaluateAssertion(assertion, workspace));
       continue;
@@ -187,16 +197,56 @@ export async function gradeExecution(
     });
   }
   const passedCount = assertions.filter((a) => a.passed).length;
+  const pending =
+    testCase.assertions.some((a) => a.type === "taste") &&
+    (taste?.state !== "current" || taste.label === null);
   return {
     schemaVersion: ARTIFACT_SCHEMA_VERSION,
     kind: "execution",
-    graded: true,
-    skippedReason: null,
-    passed: passedCount === assertions.length,
+    graded: !pending,
+    skippedReason: pending
+      ? taste?.mode === "human"
+        ? "human taste pending"
+        : "judge unverified"
+      : null,
+    passed: pending ? null : passedCount === assertions.length,
     passedCount,
     totalCount: assertions.length,
     assertions,
     ...(rubric === null ? {} : { modelGrader: rubric.grader }),
+    ...(taste === undefined ? {} : { taste }),
+  };
+}
+
+/** Reconciles a taste decision without discarding deterministic evidence or changing raw grades. */
+export function applyTaste(
+  grading: ExecutionGrading,
+  id: string,
+  taste: NonNullable<ExecutionGrading["taste"]>,
+): ExecutionGrading {
+  const assertions = grading.assertions.filter((assertion) => assertion.type !== "taste");
+  const known = taste.state === "current" && taste.label !== null;
+  if (known)
+    assertions.push({
+      id,
+      type: "taste",
+      passed: taste.label === "liked",
+      message: taste.reasons.join("; ") || `${taste.mode} taste: ${taste.label}`,
+    });
+  const passedCount = assertions.filter((assertion) => assertion.passed).length;
+  return {
+    ...grading,
+    taste,
+    assertions,
+    passedCount,
+    totalCount: assertions.length,
+    graded: known,
+    passed: known ? passedCount === assertions.length : null,
+    skippedReason: known
+      ? null
+      : taste.mode === "human"
+        ? "human taste pending"
+        : "judge unverified",
   };
 }
 
