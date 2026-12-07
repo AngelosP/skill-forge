@@ -4,7 +4,7 @@
 
 Describe a repeatable task in plain English. Skillforge writes a reusable skill, then helps you test whether Copilot chooses it for the right requests and gets the work right. A skill is a folder of instructions, starting with `SKILL.md`, that Copilot can load when it needs them. You can work in Copilot chat or use the `skillforge` command line.
 
-[Website](https://angelosp.github.io/skill-forge/) · [Get started](#quick-start) · [v1.1.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.1.0) · [Full evidence](docs/BENCHMARKS.md)
+[Website](https://angelosp.github.io/skill-forge/) · [Get started](#quick-start) · [v1.2.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.2.0) · [Full evidence](docs/BENCHMARKS.md)
 
 ## Fewer mistaken skill loads in Copilot
 
@@ -28,7 +28,7 @@ Read the unchanged [original results, interruptions and limits](tests/benchmarks
 
 Use **Windows, PowerShell, Node.js 26 (recommended), the GitHub CLI, and VS Code with Copilot chat**. Sign in with `gh auth login` using an account with Copilot access. Windows is the only platform tested live. Supported Node versions and prerequisite links: [setup guide](docs/RUN.md#prerequisites).
 
-Download the [**v1.1.0 source ZIP**](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.1.0.zip), extract it, and open a PowerShell terminal in the extracted root: the folder containing `install.ps1` and `tools`. Prefer Git? The [setup guide](docs/RUN.md#set-up) has a clone alternative.
+Download the [**v1.2.0 source ZIP**](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.2.0.zip), extract it, and open a PowerShell terminal in the extracted root: the folder containing `install.ps1` and `tools`. Prefer Git? The [setup guide](docs/RUN.md#set-up) has a clone alternative.
 
 ### 2. Set up the tool and chat helper
 

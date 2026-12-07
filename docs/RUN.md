@@ -2,7 +2,7 @@
 
 Last verified: 2026-12-07
 
-Start here to download Skillforge v1.1.0, set it up on Windows, and create your first Copilot skill. A skill is a reusable set of instructions in a folder with a `SKILL.md` file. Skillforge can draft that folder and help you test it before you install it for Copilot to use.
+Start here to download Skillforge v1.2.0, set it up on Windows, and create your first Copilot skill. A skill is a reusable set of instructions in a folder with a `SKILL.md` file. Skillforge can draft that folder and help you test it before you install it for Copilot to use.
 
 The [website](https://angelosp.github.io/skill-forge/) introduces the tool and its measured results. Upgrades, rollback and release packaging are in [DEPLOY.md](DEPLOY.md).
 
@@ -21,12 +21,12 @@ Open a new terminal after installing prerequisites so it picks up changes to `PA
 
 ### 1. Download and extract the source
 
-Download the [v1.1.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.1.0.zip) from the [v1.1.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.1.0). Use **Extract All**, choose a location you will keep, and open PowerShell in the extracted root, usually `skill-forge-1.1.0`. You should see `README.md`, `install.ps1` and a `tools` folder there.
+Download the [v1.2.0 source ZIP](https://github.com/AngelosP/skill-forge/archive/refs/tags/v1.2.0.zip) from the [v1.2.0 release](https://github.com/AngelosP/skill-forge/releases/tag/v1.2.0). Use **Extract All**, choose a location you will keep, and open PowerShell in the extracted root, usually `skill-forge-1.2.0`. You should see `README.md`, `install.ps1` and a `tools` folder there.
 
 If you prefer Git, this gets the same tagged source instead:
 
 ```powershell
-git clone --branch v1.1.0 --depth 1 https://github.com/AngelosP/skill-forge.git
+git clone --branch v1.2.0 --depth 1 https://github.com/AngelosP/skill-forge.git
 Set-Location .\skill-forge
 ```
 
