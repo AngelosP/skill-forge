@@ -1,5 +1,6 @@
 import type { BenchmarkSummary, BlindComparisonSummary, TrialResult } from "../evals/analytics.ts";
 import type { TranscriptText } from "../evals/artifacts.ts";
+import type { TasteSummary } from "../evals/taste-summary.ts";
 import {
   type Analysis,
   CASE_CAUSES,
@@ -30,6 +31,12 @@ import {
   premium,
   seconds,
   shortHash,
+  tasteCertaintyText,
+  tasteCountsText,
+  tasteJudgeText,
+  tasteRows,
+  tasteSessionsText,
+  totalCostText,
   triggerSections,
 } from "./format.ts";
 import {
@@ -183,7 +190,7 @@ function overview(summary: BenchmarkSummary, notes: ReportNotes, review: ReviewD
       "Settings",
       `${plural(settings.repeats, "repeat")}, seed ${settings.seed}, concurrency ${settings.concurrency}, timeout ${seconds(settings.timeoutMs)}, arms ${settings.arms.join(", ")}${settings.activationMode === "forced" ? ", activation forced" : ""}, selection ${selection.length > 0 ? selection.join("; ") : "all cases"}`,
     ],
-    ["Premium requests", spent],
+    ["Premium requests", summary.cost.total === undefined ? spent : `trials: ${spent}`],
     ...(summary.modelGrading === null
       ? []
       : ([
@@ -200,6 +207,19 @@ function overview(summary: BenchmarkSummary, notes: ReportNotes, review: ReviewD
             html`${C(summary.blindComparison.model)}: ${blindComparisonText(summary.blindComparison)}`,
           ],
         ] as [string, Fragment][])),
+    ...(summary.taste === null
+      ? []
+      : ([
+          [
+            "Taste judge",
+            summary.taste.judge.mode === "ai" && summary.taste.sessions !== null
+              ? html`${C(summary.taste.judge.model)}: ${tasteSessionsText(summary.taste.sessions)}`
+              : tasteJudgeText(summary.taste),
+          ],
+        ] as [string, Fragment][])),
+    ...(totalCostText(summary) === null
+      ? []
+      : ([["Total premium requests", totalCostText(summary) ?? ""]] as [string, Fragment][])),
     ["Started", summary.startedAt],
     ["Report generated", summary.generatedAt],
     ["Tool", `${summary.tool.name} ${summary.tool.version}`],
@@ -232,6 +252,22 @@ function caveatNotices(
     ),
   ];
   return items.length > 0 ? joinHtml(items) : html`<p class="muted">No caveats were raised.</p>`;
+}
+
+function tasteResults(summary: BenchmarkSummary, taste: TasteSummary): SafeHtml {
+  const certainty = tasteCertaintyText(taste);
+  const reasons = taste.certainty?.reasons ?? [];
+  const [header = [], ...rows] = tasteRows(taste, summary.settings.arms);
+  return html`
+<h3 id="taste">Taste</h3>
+<p>Judged by ${tasteJudgeText(taste)}. Approved and rejected outputs count toward pass or fail; pending and unverified outputs are neither passed nor failed, and their trials are not scored. Missing outputs were planned but never recorded.</p>
+${certainty === null ? null : html`<p>Certainty: ${certainty}</p>`}
+${reasons.length === 0 ? null : html`<ul>${reasons.map((reason) => html`<li>${reason}</li>`)}</ul>`}
+<p>All outputs: ${tasteCountsText(taste.totals)}.${taste.reviewComplete ? null : " Not every recorded output has a known verdict yet."}</p>
+${tableOf(
+  header,
+  rows.map(([evalId = "", checkId = "", ...cells]) => [C(evalId), C(checkId), ...cells]),
+)}`;
 }
 
 function blindComparisonResults(blind: BlindComparisonSummary): SafeHtml | null {
@@ -557,6 +593,7 @@ ${questionsSection(summary)}
 <h2 id="results">Results</h2>
 ${triggerSections(summary.trigger).map((section) => triggerResults(section, true))}
 ${summary.execution ? executionResults(summary.execution, summary.settings.arms) : null}
+${summary.taste ? tasteResults(summary, summary.taste) : null}
 ${summary.blindComparison ? blindComparisonResults(summary.blindComparison) : null}
 ${invalidTrials(summary.trials, summary.settings.arms)}
 ${review.versions ? versionsSection(review.versions) : null}
@@ -565,7 +602,7 @@ ${caseSections(input, review)}
 ${reviewSection(summary, review.feedback, review.outputs !== undefined)}
 <h2 id="about">About these numbers</h2>
 <p>${summary.statisticsNote}</p>
-<p class="muted">Derived from the run artifacts in this folder (manifest.json, and each trial's run.json and grading.json${summary.blindComparison ? ", and each pair's comparison.json" : ""}). <code>skillforge report</code> regenerates it. Your review never changes a number on this page.</p>`;
+<p class="muted">Derived from the run artifacts in this folder (manifest.json, and each trial's run.json and grading.json${summary.blindComparison ? ", and each pair's comparison.json" : ""}). <code>skillforge report</code> regenerates it. ${summary.taste?.judge.mode === "human" ? "Case feedback never changes a number on this page; saved human taste verdicts do, once loaded with skillforge review load and this report is rebuilt." : "Your review never changes a number on this page."}</p>`;
   return html`<!doctype html>
 <html lang="en">
 <head>

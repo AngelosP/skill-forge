@@ -156,7 +156,7 @@ A `taste` assertion asks whether the trial's **final answer** matches your prefe
 
 An execution case can have at most one taste check. It can be the case's only check. Trigger cases cannot have assertions. The suite still uses `schemaVersion: 1`.
 
-`eval run` requires an explicit `--taste-judge ai|human`. AI taste uses selected examples and a certainty check; human taste remains pending until matching saved verdicts exist. Both preserve deterministic evidence without counting unknown taste as pass/fail. See [commands and limits](cli.md#taste-checks). General `validate` accepts taste suites and checks their format without choosing a judge. `trigger test`, authoring, improvement and Anthropic interoperability still refuse taste suites with `TASTE_NOT_SUPPORTED`.
+`eval run` requires an explicit `--taste-judge ai|human`. AI taste uses selected examples and a certainty check; human taste remains pending until matching saved verdicts exist. Both preserve deterministic evidence without counting unknown taste as pass/fail. See [commands and limits](cli.md#taste-checks). General `validate` accepts taste suites and checks their format without choosing a judge. `trigger test`, authoring and improvement still refuse taste suites with `TASTE_NOT_SUPPORTED`. Anthropic export leaves taste checks out with a warning and refuses a case whose only check is taste; Anthropic import never creates one. Suites and runs with taste checks need Skillforge 1.1.0 or later.
 
 ## Examples file
 
@@ -321,7 +321,7 @@ Not valid (4 errors, 3 warnings, 1 note).
 | `SUITE_ANTHROPIC_EVALS`, `SUITE_ANTHROPIC_TRIGGER_SET` | error | The file is the `evals.json` or a trigger eval set of Anthropic's skill-creator. The message gives the `eval import` command that turns it into a suite, and replaces the schema errors. See [Anthropic's eval formats](#anthropics-eval-formats). |
 | `SKILL_NAME_MISMATCH` | error | `skillName` is not the name of the skill under test. |
 | `SUITE_INSIDE_SKILL` | error | The suite file is inside the skill folder but not under `evals/`, so the model would be offered it. |
-| `TASTE_NOT_SUPPORTED` | error | A taste check reaches a workflow that has not opted into taste evaluation. `validate` and `eval run` support it; authoring and interoperability do not yet. |
+| `TASTE_NOT_SUPPORTED` | error | A taste check reaches a workflow that has not opted into taste evaluation. `validate`, `eval run`, `report` and `compare` support it; authoring and improvement do not yet. Anthropic export leaves it out with `ANTHROPIC_TASTE_LEFT_OUT`. |
 | `DUPLICATE_CASE_ID` | error | Two cases share an id. |
 | `DUPLICATE_ASSERTION_ID` | error | Two assertions in one case share an id. |
 | `INVALID_REGEX` | error | A `regex` does not compile with its `flags`. |
@@ -388,10 +388,11 @@ What an import does not carry over:
 - **Any other field** is named in a warning, with how many evals or queries have it (`ANTHROPIC_UNKNOWN_FIELD`). The original file keeps it.
 - **Expectations about how the agent worked**, rather than what it produced, fail. skillforge's grader is shown the task, the final answer and the files, never the transcript.
 
-This version refuses to export suites with taste checks rather than treating them as rubric criteria.
+An import never creates a taste check, and refuses a suite that already has one.
 
 What an export does not carry over:
 
+- **Taste checks are left out**, with the warning `ANTHROPIC_TASTE_LEFT_OUT` naming each case and check, rather than being turned into rubric statements. A case whose only check is a taste check stops the export, because Anthropic's format would get an eval with no expectations.
 - **Checks that skillforge decides by reading a file become statements** that Anthropic's grader judges by reading the outputs (`ANTHROPIC_CHECKS_AS_TEXT`), so a model decides them there, not a program. An expected artifact comes first, as `The run creates or changes the file "stock-report.json".`, then each assertion, for example `In the JSON file "stock-report.json", the value at "/lowStockCount" is 5.` A rubric criterion is copied as it is.
 - **The suite's `id` and `description`, tags, and the descriptions and fixtures of trigger cases** have no place in Anthropic's formats and are left out, with the warning `ANTHROPIC_NOT_EXPORTED`. The ids of trigger cases and assertions are not kept either, so importing an export names them `trigger-<n>` and `expectation-<n>`.
 

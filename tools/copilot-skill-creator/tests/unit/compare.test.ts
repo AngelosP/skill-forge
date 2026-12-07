@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { BenchmarkComparison } from "../../src/evals/compare.ts";
 import type { Arm, TriggerOutcome } from "../../src/schemas/run.ts";
+import type { SuiteCase } from "../../src/schemas/suite.ts";
 import { SkillforgeError } from "../../src/utils/errors.ts";
 import {
   AFTER_SKILL,
@@ -93,6 +94,57 @@ describe("compareBenchmarks: evaluations", () => {
     expect(comparison.cost.trials.before).toBeCloseTo(3.96);
     expect(comparison.cost.trials.delta).toBeCloseTo(0);
     expect(comparison.cost.modelGrading).toEqual({ before: null, after: null, delta: null });
+    // Without taste checks, no taste fields appear at all.
+    expect(comparison).not.toHaveProperty("taste");
+    expect(comparison.cost).not.toHaveProperty("tasteJudge");
+    expect(comparison.cost).not.toHaveProperty("total");
+  });
+
+  it("adds the AI taste judge's cost apart from the trials when one run used it", () => {
+    const tasted: SuiteCase = {
+      ...executionCase("c1"),
+      assertions: [{ id: "voice", type: "taste" }],
+    } as SuiteCase;
+    const judge = {
+      mode: "ai",
+      model: "judge-a",
+      promptSha256: "a".repeat(64),
+      examples: { snapshotFile: "examples.snapshot.json", sha256: "b".repeat(64) },
+    } as const;
+    const judged = (evalId: string, arm: Arm, trial: number) => {
+      const made = execTrial({ evalId, arm, trial, passed: true });
+      if (made.grading.kind !== "execution") return made;
+      return {
+        ...made,
+        grading: {
+          ...made.grading,
+          taste: {
+            mode: "ai" as const,
+            state: "current" as const,
+            label: "liked" as const,
+            session: {
+              model: "judge-a",
+              record: `taste-grading/sessions/${evalId}-${arm}-${trial}`,
+              status: "completed" as const,
+              usable: true,
+              wallTimeMs: 1,
+              premiumRequests: 0.5,
+            },
+            reasons: ["Meets the bar."],
+          },
+        },
+      };
+    };
+    const comparison = compare(
+      beforeRun({ cases: [tasted], manifest: { tasteJudge: { mode: "human" } } }),
+      afterRun({ cases: [tasted], trial: judged, manifest: { tasteJudge: judge } }),
+    );
+
+    expect(comparison.cost.tasteJudge).toEqual({ before: null, after: 3, delta: null });
+    const trials = comparison.cost.trials;
+    expect(comparison.cost.total?.before).toBeCloseTo(trials.before ?? 0);
+    expect(comparison.cost.total?.after).toBeCloseTo((trials.after ?? 0) + 3);
+    expect(comparison.cost.total?.delta).toBeCloseTo(3);
   });
 
   it("keeps the six questions apart, answered for each run", () => {

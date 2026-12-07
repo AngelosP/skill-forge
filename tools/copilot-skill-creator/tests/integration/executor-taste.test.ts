@@ -3,6 +3,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { loadPromptTemplate } from "../../src/authoring/prompts.ts";
 import { main } from "../../src/cli/main.ts";
+import { summarizeBenchmark } from "../../src/evals/analytics.ts";
 import { readBenchmark, trialPaths } from "../../src/evals/artifacts.ts";
 import { exampleDigest, partitionExamples } from "../../src/evals/certainty.ts";
 import { styleNoteSha256 } from "../../src/evals/examples.ts";
@@ -124,6 +125,7 @@ describe("taste evaluation", () => {
           expect(ctx.options.model).toBe(
             ctx.prompt.startsWith("Judge whether") ? "cheap-judge" : DEMO_MODEL,
           );
+          ctx.usage();
           return scripted(ctx);
         },
       },
@@ -169,6 +171,23 @@ describe("taste evaluation", () => {
     expect(grade.modelGrader?.record).toMatch(/^model-grading\//);
     expect(grade.taste?.session?.record).toMatch(/^taste-grading\//);
     expect(grade.graded).toBe(true);
+
+    // The taste judge's sessions are a separate cost line, counted once in the total.
+    const { cost, modelGrading, blindComparison } = summarizeBenchmark({
+      ...loaded,
+      generatedAt: "2026-12-01T00:00:00.000Z",
+    });
+    expect(cost.tasteJudge).toBeCloseTo(0.66);
+    expect(cost.total).toBeCloseTo(
+      (cost.premiumRequests ?? 0) +
+        (modelGrading?.premiumRequests ?? 0) +
+        (blindComparison?.premiumRequests ?? 0) +
+        0.66,
+    );
+    const report = cliHarness(p);
+    expect(await main(["report", loaded.dir], report.ctx)).toBe(0);
+    expect(report.stdout()).toMatch(/taste judge .*0\.66 premium requests/);
+    expect(report.stdout()).toMatch(/total cost\s+1\.32 premium requests \(trials \+ /);
   });
 
   it("returns incomplete for a failed AI judge while preserving valid execution evidence", async () => {

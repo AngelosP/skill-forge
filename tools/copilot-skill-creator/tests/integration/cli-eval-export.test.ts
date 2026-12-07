@@ -7,6 +7,7 @@ import { ExitCode } from "../../src/utils/errors.ts";
 import { toPosix } from "../../src/utils/paths.ts";
 import { cliHarness } from "../support/cli.ts";
 import { DEMO_SUITE, listDir, makeProject, type Project } from "../support/project.ts";
+import { makeTasteProject } from "../support/taste.ts";
 import { TempDirs, tryLinkDir, writeTree } from "../support/tmp.ts";
 
 /** Lets one test make the write of one file fail, to see the export undone. */
@@ -338,6 +339,41 @@ describe("skillforge eval export", () => {
 
     expect(code).toBe(ExitCode.Usage);
     expect(err).toContain("not a folder");
+  });
+
+  it("leaves taste checks out with a warning naming each, and refuses a taste-only case", async () => {
+    const mixed = await makeTasteProject(temp);
+    const harness = cliHarness(mixed);
+    const out = path.join(mixed.root, "exported");
+    expect(await main(["eval", "export", mixed.skillDir, "--out", out], harness.ctx)).toBe(
+      ExitCode.Ok,
+    );
+    expect(harness.stdout()).toMatch(/ANTHROPIC_TASTE_LEFT_OUT.*case "reply" check "voice"/);
+    const evals = JSON.parse(await readFile(path.join(out, "evals.json"), "utf8"));
+    expect(evals.evals[0].expectations).toEqual([
+      'The run creates or changes the file "report.json".',
+      'The file "report.json" exists.',
+    ]);
+
+    const only = await makeTasteProject(
+      temp,
+      [],
+      [
+        {
+          id: "voice-only",
+          kind: "execution",
+          prompt: "Say hi.",
+          assertions: [{ id: "tone", type: "taste" }],
+        },
+      ],
+    );
+    const refused = cliHarness(only);
+    const target = path.join(only.root, "exported");
+    expect(await main(["eval", "export", only.skillDir, "--out", target], refused.ctx)).toBe(
+      ExitCode.Invalid,
+    );
+    expect(refused.stdout() + refused.stderr()).toMatch(/voice-only/);
+    expect(await listDir(only.root)).not.toContain("exported");
   });
 
   it("explains itself with --help and is listed with the other commands", async () => {

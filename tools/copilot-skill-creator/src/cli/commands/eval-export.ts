@@ -29,9 +29,11 @@ Writes a skillforge suite in the formats of Anthropic's skill-creator. The suite
   - Execution cases become <dir>/${EVALS_NAME}. A case named eval-<n> keeps its number; any other
     is numbered after the highest. The case's description becomes expected_output, and the files
     of its fixture become the eval's files, named relative to the skill folder.
-  - Every check becomes an expectation. A rubric criterion is copied as it is. Each expected
-    artifact, and each check that skillforge decides by reading a file, is written as a statement
-    that Anthropic's grader judges by reading the outputs.
+  - Every check but a taste check becomes an expectation. A rubric criterion is copied as it is.
+    Each expected artifact, and each check that skillforge decides by reading a file, is written as
+    a statement that Anthropic's grader judges by reading the outputs.
+  - Taste checks are left out, with a warning naming each one, since Anthropic's formats have no
+    place for them. A case whose only check is a taste check is refused.
   - The "Input files:" line that "skillforge eval import" adds to a prompt is taken off again.
   - Trigger cases become <dir>/${EVAL_SET_NAME}, the trigger eval set that Anthropic's description
     optimizer reads with --eval-set.
@@ -301,7 +303,11 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     throw usage(`No suite was given, and there is none at ${defaultSuite}. Pass --suite <file>.`);
   }
   const suiteFile = values.suite === undefined ? defaultSuite : path.resolve(ctx.cwd, values.suite);
-  const loaded = await loadSuite(suiteFile, { skillName: skill.name, skillDir: skill.dir });
+  const loaded = await loadSuite(suiteFile, {
+    skillName: skill.name,
+    skillDir: skill.dir,
+    allowTaste: true,
+  });
   await checkOut(skill, out);
 
   const files = await fixtureFiles(loaded, skill);

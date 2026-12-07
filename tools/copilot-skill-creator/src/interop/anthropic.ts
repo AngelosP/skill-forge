@@ -9,6 +9,7 @@ import {
   type Assertion,
   type ExecutionCase,
   fileAssertionsOf,
+  isTaste,
   MAX_CASE_DESCRIPTION_CHARS,
   MAX_CRITERION_CHARS,
   SUITE_SCHEMA_VERSION,
@@ -16,7 +17,7 @@ import {
   type SuiteCase,
   suiteSchema,
   type TriggerCase,
-  unsupportedSuiteFeatures,
+  tasteChecksOf,
 } from "../schemas/suite.ts";
 import type { Diagnostic } from "../skills/frontmatter.ts";
 import { SkillforgeError } from "../utils/errors.ts";
@@ -509,14 +510,16 @@ export function anthropicToNative(input: ImportInput): NativeImport {
     }
     return result(null);
   }
-  for (const feature of unsupportedSuiteFeatures(parsed.data)) {
-    out.add(
-      "error",
-      feature.code,
-      feature.message,
-      input.evalsFile ?? input.triggerSetFile,
-      feature.hint,
-    );
+  for (const testCase of parsed.data.cases) {
+    if (testCase.kind !== "execution") continue;
+    for (const check of tasteChecksOf(testCase)) {
+      out.add(
+        "error",
+        "ANTHROPIC_TASTE",
+        `case "${testCase.id}" assertion "${check.id}": an import cannot create a taste check, since Anthropic's formats have none`,
+        input.evalsFile ?? input.triggerSetFile,
+      );
+    }
   }
   return result(out.failed ? null : parsed.data);
 }
@@ -559,6 +562,8 @@ function expectationText(assertion: Assertion): string {
 /**
  * A case's checks as Anthropic expectations, in the order the grader records them: the expected
  * artifacts first, then the assertions. `key` is the id of the check's result in grading.json.
+ * Taste checks are left out: Anthropic's formats have no place for a judgement anchored on the
+ * user's own examples, so {@link leaveOutTaste} warns about them instead.
  */
 export function expectationsOf(testCase: ExecutionCase): { key: string; text: string }[] {
   return [
@@ -566,11 +571,39 @@ export function expectationsOf(testCase: ExecutionCase): { key: string; text: st
       key: `artifact:${artifact}`,
       text: `The run creates or changes the file ${quoted(artifact)}.`,
     })),
-    ...testCase.assertions.map((assertion) => ({
-      key: assertion.id,
-      text: expectationText(assertion),
-    })),
+    ...testCase.assertions
+      .filter((assertion) => !isTaste(assertion))
+      .map((assertion) => ({
+        key: assertion.id,
+        text: expectationText(assertion),
+      })),
   ];
+}
+
+/**
+ * Warns that taste checks are left out of an export, naming each one, and refuses a case whose
+ * only checks are taste checks, since it would be exported with no expectations at all.
+ */
+export function leaveOutTaste(cases: readonly ExecutionCase[], diagnostics: Diagnostic[]): void {
+  const tasteOnly = cases.filter(
+    (testCase) => tasteChecksOf(testCase).length > 0 && expectationsOf(testCase).length === 0,
+  );
+  if (tasteOnly.length > 0) {
+    throw new SkillforgeError(
+      "INVALID_SUITE",
+      `Cannot export: ${tasteOnly.map((testCase) => `case "${testCase.id}"`).join(", ")} ${tasteOnly.length === 1 ? "has" : "have"} only a taste check, which Anthropic's formats cannot hold, so ${tasteOnly.length === 1 ? "it" : "they"} would be exported with no expectations. Add another check to the case, or leave it out of the suite you export.`,
+    );
+  }
+  const left = cases.flatMap((testCase) =>
+    tasteChecksOf(testCase).map((check) => `case "${testCase.id}" check "${check.id}"`),
+  );
+  if (left.length > 0) {
+    diagnostics.push({
+      severity: "warning",
+      code: "ANTHROPIC_TASTE_LEFT_OUT",
+      message: `Anthropic's formats have no taste checks, so ${plural(left.length, "taste check is", "taste checks are")} left out of the expectations, pass counts and pass rates: ${left.join(", ")}`,
+    });
+  }
 }
 
 /** A case named `eval-<n>` keeps its number; any other is numbered after the highest. */
@@ -639,13 +672,10 @@ export function nativeToAnthropic(
   suite: Suite,
   filesOf: (testCase: SuiteCase) => readonly string[],
 ): AnthropicExport {
-  const [unsupported] = unsupportedSuiteFeatures(suite);
-  if (unsupported !== undefined) {
-    throw new SkillforgeError("INVALID_SUITE", `Cannot export: ${unsupported.message}.`);
-  }
   const diagnostics: Diagnostic[] = [];
   const executions = suite.cases.filter((c): c is ExecutionCase => c.kind === "execution");
   const triggers = suite.cases.filter((c): c is TriggerCase => c.kind === "trigger");
+  leaveOutTaste(executions, diagnostics);
   const numbers = exportNumbers(executions, diagnostics);
 
   let checksAsText = 0;

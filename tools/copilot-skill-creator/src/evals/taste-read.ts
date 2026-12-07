@@ -21,6 +21,7 @@ import { applyTaste } from "./grader.ts";
 import { MAX_EXAMPLES_BYTES } from "./judge-limits.ts";
 import { readTasteEvidence } from "./taste-evidence.ts";
 import { TASTE_RECORD_DIR } from "./taste-session.ts";
+import { addCertaintyReason, certaintyReasonsOf } from "./taste-summary.ts";
 import { parseFinalAnswer } from "./transcript.ts";
 
 async function plainText(dir: string, name: string, limit: number): Promise<string> {
@@ -179,27 +180,32 @@ export async function applySavedTaste(
             throw new Error("The persisted taste judgment changed.");
         } catch (error) {
           taste.state = "failed";
-          taste.reasons.push(`Cannot verify saved taste evidence: ${errorMessage(error)}`);
+          addCertaintyReason(taste, `Cannot verify saved taste evidence: ${errorMessage(error)}`);
         }
       }
       trial.grading = applyTaste(trial.grading, check.id, taste);
       if (taste.state !== "current")
         warnings.push(
-          `${trial.run.runId}: judge unverified (${taste.state}): ${taste.reasons.join("; ")}`,
+          `${trial.run.runId}: judge unverified (${taste.state}): ${certaintyReasonsOf(taste).join("; ")}`,
         );
     }
     return;
   }
+  // The review page records a verdict for every recorded output, so reconcile against all of them.
+  const tasted = new Set(eligible.filter((t) => cases.get(t.run.evalId)?.assertions.some(isTaste)));
   const outputs = await Promise.all(
-    eligible.map(async ({ run }) => {
+    trials.map(async (trial) => {
+      const { run } = trial;
       let answer: string | null = null;
       try {
         const transcript = await transcriptOf(run);
         answer = transcript === null ? null : parseFinalAnswer(transcript);
       } catch (error) {
-        warnings.push(
-          `${run.runId}: Cannot read final answer for human taste: ${errorMessage(error)}`,
-        );
+        // Only outputs that a verdict would score need a warning; the rest stay unreviewable.
+        if (tasted.has(trial))
+          warnings.push(
+            `${run.runId}: Cannot read final answer for human taste: ${errorMessage(error)}`,
+          );
       }
       return {
         evalId: run.evalId,
@@ -234,13 +240,20 @@ export async function applySavedTaste(
   warnings.push(
     ...(reconciled?.problems ?? []).map((problem) => `Human taste pending: ${problem}`),
   );
-  for (const [index, trial] of eligible.entries()) {
+  const keyOf = (output: { evalId: string; arm: string; trial: number }) =>
+    JSON.stringify([output.evalId, output.arm, output.trial]);
+  const byKey = new Map(
+    outputs.map((output, index) => [
+      keyOf(output),
+      { answerSha256: output.answerSha256, verdict: reconciled?.outputs[index]?.verdict },
+    ]),
+  );
+  for (const trial of eligible) {
     if (trial.grading.kind !== "execution") continue;
     const check = cases.get(trial.run.evalId)?.assertions.find(isTaste);
     if (!check) continue;
-    const entry = reconciled?.outputs[index];
-    const verdict =
-      outputs[index]?.answerSha256 == null ? "pending" : (entry?.verdict ?? "pending");
+    const entry = byKey.get(keyOf(trial.run));
+    const verdict = entry?.answerSha256 == null ? "pending" : (entry.verdict ?? "pending");
     trial.grading = applyTaste(trial.grading, check.id, {
       mode: "human",
       state: verdict === "pending" ? "pending" : "current",

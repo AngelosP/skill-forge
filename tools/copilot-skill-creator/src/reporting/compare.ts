@@ -10,12 +10,19 @@ import type {
   SharedResult,
   TriggerComparison,
 } from "../evals/compare.ts";
+import type {
+  TasteCaseChange,
+  TasteChangeKind,
+  TasteComparison,
+  TasteSide,
+} from "../evals/taste-compare.ts";
 import type { BenchmarkKind } from "../schemas/run.ts";
 import { diffPatchLines, diffStatLines, diffSummary, type TreeDiff } from "../skills/diff.ts";
 import { oneLine, plural, showControls } from "../utils/text.ts";
 import { columns } from "./console.ts";
 import {
   armLabel,
+  certaintyStatesText,
   fraction,
   percent,
   points,
@@ -25,6 +32,7 @@ import {
   signedDecimal,
   signedSeconds,
   signedWhole,
+  tasteCountsText,
   whole,
 } from "./format.ts";
 import { C, diffLine, MAX_VERSION_DIFF_LINES, pill, STYLE, tableOf } from "./html.ts";
@@ -293,8 +301,71 @@ function costMeasures(comparison: BenchmarkComparison): Measure[] {
     row("trials", cost.trials),
     ...(optional(cost.modelGrading) ? [row("model grading", cost.modelGrading)] : []),
     ...(optional(cost.blindComparison) ? [row("blind comparison", cost.blindComparison)] : []),
+    ...(cost.tasteJudge === undefined ? [] : [tasteJudgeRow(comparison, cost.tasteJudge)]),
+    ...(cost.total === undefined ? [] : [row("total", cost.total)]),
   ];
 }
+
+/** A run judged by human review, or without taste checks, has no judge sessions to report. */
+function tasteJudgeRow(comparison: BenchmarkComparison, value: Change): Measure {
+  const side = (side: "before" | "after") => {
+    const mode = comparison.taste?.[side]?.mode;
+    if (value[side] !== null || mode === "ai") return premium(value[side]);
+    return mode === "human" ? "none (human review)" : "none (no taste checks)";
+  };
+  return ["taste judge", side("before"), side("after"), signedDecimal(value.delta)];
+}
+
+const TASTE_CHANGE_LABELS: Record<TasteChangeKind, string> = {
+  regression: "worse",
+  better: "better",
+  same: "same",
+  unknown: "unknown",
+};
+
+const TASTE_CHANGE_TONES: Record<TasteChangeKind, "good" | "bad" | "warn" | "plain"> = {
+  regression: "bad",
+  better: "good",
+  same: "plain",
+  unknown: "warn",
+};
+
+const TASTE_INTRO =
+  "Each shared case's with-skill outputs, grouped by verdict rather than matched by trial. Worse means a smaller share of outputs is approved than before; unknown means an output on either side has no known verdict, which is not a regression.";
+
+function tasteSideText(side: TasteSide | null): string {
+  if (side === null) return "no taste checks";
+  if (side.mode === "human") return "human review";
+  const states =
+    side.certainty === null ? "" : `; certainty ${certaintyStatesText(side.certainty.states)}`;
+  return `AI judge ${side.model ?? "unknown"}${states}`;
+}
+
+function tasteMeasures(taste: TasteComparison): Measure[] {
+  const counts = (side: TasteSide | null) => (side === null ? "-" : tasteCountsText(side.totals));
+  return [
+    ["judge", tasteSideText(taste.before), tasteSideText(taste.after), ""],
+    ["all taste outputs", counts(taste.before), counts(taste.after), ""],
+  ];
+}
+
+function tasteChangeText(c: TasteCaseChange): string {
+  return c.change === "unknown"
+    ? `unknown (${c.unknownBecause.join(", ")})`
+    : TASTE_CHANGE_LABELS[c.change];
+}
+
+function tasteCaseCells(c: TasteCaseChange): string[] {
+  return [
+    c.caseId,
+    c.checkId,
+    tasteCountsText(c.before),
+    tasteCountsText(c.after),
+    tasteChangeText(c),
+  ];
+}
+
+const TASTE_CASE_HEADER = ["Case", "Check", "Before (with skill)", "After (with skill)", "Change"];
 
 /** Each run's own warnings, labelled with the run they belong to. */
 function runCaveats(comparison: BenchmarkComparison): [string, string][] {
@@ -386,6 +457,27 @@ function consoleResults(comparison: BenchmarkComparison): string[] {
       `  confusion after:  ${confusionLine(trigger.confusion.after)}`,
       `  ${falsePositiveSentence(trigger)}`,
     );
+  }
+  if (comparison.taste !== undefined) {
+    const { taste } = comparison;
+    lines.push(
+      "",
+      "Taste (shared cases)",
+      consoleMeasures(
+        tasteMeasures(taste).map((row) => row.map((cell) => oneLine(cell, 120)) as Measure),
+      ),
+    );
+    if (taste.withheld !== null) {
+      lines.push(`  not compared: ${oneLine(taste.withheld, 400)}`);
+    } else if (taste.cases.length > 0) {
+      lines.push(
+        `  ${TASTE_INTRO}`,
+        columns([
+          TASTE_CASE_HEADER.map((cell) => cell.toUpperCase()),
+          ...taste.cases.map((c) => tasteCaseCells(c).map((cell) => oneLine(cell, 80))),
+        ]),
+      );
+    }
   }
   return lines;
 }
@@ -566,6 +658,26 @@ function markdownResults(comparison: BenchmarkComparison): string[] {
       esc(falsePositiveSentence(trigger), 600),
     );
   }
+  if (comparison.taste !== undefined) {
+    const { taste } = comparison;
+    lines.push("", "### Taste", "", markdownMeasures(tasteMeasures(taste)));
+    if (taste.withheld !== null) {
+      lines.push("", `Not compared: ${esc(taste.withheld, 600)}.`);
+    } else if (taste.cases.length > 0) {
+      lines.push(
+        "",
+        TASTE_INTRO,
+        "",
+        table(
+          TASTE_CASE_HEADER,
+          taste.cases.map((c) => {
+            const [id = "", check = "", ...rest] = tasteCaseCells(c);
+            return [code(id, 80), code(check, 80), ...rest.map((cell) => esc(cell, 300))];
+          }),
+        ),
+      );
+    }
+  }
   return lines;
 }
 
@@ -735,11 +847,31 @@ ${tableOf(["Arm", "Measure", "Before", "After", "Change"], [...rows, ...(lift ==
 ${htmlMeasures(triggerMeasures(trigger))}
 ${htmlMeasures(confusionMeasures(trigger), "Outcome")}
 <p>${falsePositiveSentence(trigger)}</p>`;
+  const taste = comparison.taste;
+  const tasteHtml =
+    taste === undefined
+      ? null
+      : html`<h3>Taste</h3>
+${htmlMeasures(tasteMeasures(taste))}
+${
+  taste.withheld !== null
+    ? html`<p>Not compared: ${taste.withheld}.</p>`
+    : taste.cases.length === 0
+      ? null
+      : html`<p class="muted">${TASTE_INTRO}</p>
+${tableOf(
+  TASTE_CASE_HEADER,
+  taste.cases.map((c): Fragment[] => {
+    const [, , before = "", after = "", text = ""] = tasteCaseCells(c);
+    return [C(c.caseId), C(c.checkId), before, after, pill(text, TASTE_CHANGE_TONES[c.change])];
+  }),
+)}`
+}`;
   return html`<h2 id="results">Results</h2>
 <p class="muted">Only cases that are the same task in both runs are compared.</p>
 ${found === null ? null : htmlCases(kind, found.cases, found.shared)}
 ${arms}
-${rates}`;
+${rates}${tasteHtml}`;
 }
 
 /** The comparison as one self-contained page: no script, no external request, every value escaped. */

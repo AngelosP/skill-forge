@@ -10,6 +10,7 @@ Notable user-visible changes to Skillforge. The format follows [Keep a Changelog
 - Per-output pending/approved/rejected decisions in current review pages, with separate `verdicts.json` download/import controls. Offline `review load` validates run, snapshot, skill and complete recorded-answer bindings; `examples add` imports a full examples store or only explicitly selected saved decisions, deduplicating by content without changing automatic grades or existing case feedback.
 - An optional `evals/examples.json` file for labelled examples and a style note, checked by `validate`. `package` and `install` leave it out by default and warn when it is included. This build defines the `taste` check, the per-run choice of an AI or human judge, and the `verdicts.json` and `certainty.json` record formats.
 - Enabled explicit AI/human taste evaluation and validation, saved-verdict reconciliation, and `eval certainty` with held-aside checks and session caps. Pending/unverified taste stays outside pass/fail rates; saved AI evidence is bound to its trial and answer, and example-copy protection rechecks inputs immediately before use.
+- Taste results in reports (judge, certainty, per-check counts, caveats, a separate taste-judge cost and an honest total) and in `compare` (taste regressions vs unknown changes, withheld across different judges); Anthropic export leaves taste checks out with a warning. Runs with taste checks need Skillforge 1.1.0 or later.
 
 ### Changed
 

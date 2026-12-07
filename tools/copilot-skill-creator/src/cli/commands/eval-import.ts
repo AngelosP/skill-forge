@@ -3,7 +3,6 @@ import { constants } from "node:fs";
 import { copyFile, lstat, mkdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { rejectTasteChecks } from "../../evals/assertions.ts";
 import { MAX_SUITE_BYTES, type SuiteValidation, validateSuiteFile } from "../../evals/suite.ts";
 import {
   ANTHROPIC_EVALS_NAME,
@@ -12,7 +11,7 @@ import {
   SUITE_FILE_NAME,
   SUITE_FOLDER,
 } from "../../interop/anthropic.ts";
-import { rubricCriteriaOf, type Suite } from "../../schemas/suite.ts";
+import { rubricCriteriaOf, type Suite, tasteChecksOf } from "../../schemas/suite.ts";
 import type { Diagnostic } from "../../skills/frontmatter.ts";
 import { type LoadedSkill, loadSkill } from "../../skills/repository.ts";
 import { isToolSidePath } from "../../skills/validator.ts";
@@ -355,7 +354,13 @@ function countsOf(suite: Suite): ImportCounts {
   const counts = { execution: 0, rubricCriteria: 0, trigger: 0, positive: 0, negative: 0 };
   for (const testCase of suite.cases) {
     if (testCase.kind === "execution") {
-      rejectTasteChecks(testCase);
+      const [taste] = tasteChecksOf(testCase);
+      if (taste !== undefined) {
+        throw new SkillforgeError(
+          "INVALID_SUITE",
+          `Case "${testCase.id}" has taste check "${taste.id}", but an import never creates taste checks: Anthropic's formats have none.`,
+        );
+      }
       counts.execution += 1;
       counts.rubricCriteria += rubricCriteriaOf(testCase).length;
     } else {

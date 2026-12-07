@@ -16,6 +16,7 @@ import type { Suite, SuiteCase } from "../schemas/suite.ts";
 import { SkillforgeError } from "../utils/errors.ts";
 import { plural } from "../utils/text.ts";
 import { describeEnd, scoredVerdict } from "./grader.ts";
+import { summarizeTaste, type TasteSummary } from "./taste-summary.ts";
 
 /**
  * 2: the comparison names its baseline arm, which may be an earlier version of the skill, and the
@@ -790,7 +791,10 @@ export type CaveatCode =
   | "MIXED_TRIGGER_RULE"
   | "UNPAIRED_TRIALS"
   | "MODEL_GRADED"
-  | "BLIND_COMPARED";
+  | "BLIND_COMPARED"
+  | "TASTE_JUDGE_UNVERIFIED"
+  | "TASTE_HUMAN_REVIEWED"
+  | "TASTE_PENDING";
 
 export interface Caveat {
   code: CaveatCode;
@@ -898,11 +902,24 @@ export interface BenchmarkSummary {
   trigger: TriggerSummary | null;
   execution: ExecutionSummary | null;
   /** What the benchmark spent, as the runtime reported it. */
-  cost: { premiumRequests: number | null; trialsReporting: number; trials: number };
+  cost: {
+    premiumRequests: number | null;
+    trialsReporting: number;
+    trials: number;
+    /** Only with an AI taste judge: its sessions' premium requests, not in `premiumRequests`. */
+    tasteJudge?: number | null;
+    /**
+     * Only with an AI taste judge: trials + model grading + blind comparison + taste judge, each
+     * counted once; null when none reported a cost.
+     */
+    total?: number | null;
+  };
   /** Null unless the benchmark graded rubric criteria; their cost is not in `cost`. */
   modelGrading: ModelGradingSummary | null;
   /** Null unless the benchmark compared the arms' outputs blind; their cost is not in `cost`. */
   blindComparison: BlindComparisonSummary | null;
+  /** Null unless the run has taste checks; pending and unverified outputs are neither pass nor fail. */
+  taste: TasteSummary | null;
   trials: TrialRow[];
   caveats: Caveat[];
   statisticsNote: string;
@@ -1045,7 +1062,7 @@ function describeLeftBehind(rows: readonly TrialRow[]): string {
 function buildCaveats(
   summary: Pick<
     BenchmarkSummary,
-    "progress" | "settings" | "trigger" | "execution" | "modelGrading" | "blindComparison"
+    "progress" | "settings" | "trigger" | "execution" | "modelGrading" | "blindComparison" | "taste"
   >,
   rows: readonly TrialRow[],
   skillName: string,
@@ -1205,6 +1222,36 @@ function buildCaveats(
   const blind = summary.blindComparison;
   if (blind !== null && (blind.rows.length > 0 || blind.notCompared > 0)) {
     add("BLIND_COMPARED", "info", describeBlindComparison(blind));
+  }
+
+  const taste = summary.taste;
+  if (taste !== null) {
+    const { totals } = taste;
+    if (taste.judge.mode === "ai" && totals.unverified > 0) {
+      const states = Object.entries(taste.certainty?.states ?? {})
+        .filter(([state]) => state !== "current")
+        .map(([state, count]) => `${state} \u00d7${count}`)
+        .join(", ");
+      add(
+        "TASTE_JUDGE_UNVERIFIED",
+        "warning",
+        `Taste judge unverified for ${plural(totals.unverified, "output")} (${states}): ${taste.judge.model} has no current certainty for this run, so ${totals.unverified === 1 ? "that taste check is" : "those taste checks are"} neither passed nor failed and ${totals.unverified === 1 ? "its trial is" : "their trials are"} not scored.`,
+      );
+    }
+    if (taste.judge.mode === "human" && totals.approved + totals.rejected > 0) {
+      add(
+        "TASTE_HUMAN_REVIEWED",
+        "info",
+        `Taste results are human-reviewed: ${totals.approved} approved and ${totals.rejected} rejected ${totals.approved + totals.rejected === 1 ? "output counts" : "outputs count"} toward pass or fail.`,
+      );
+    }
+    if (taste.judge.mode === "human" && totals.pending > 0) {
+      add(
+        "TASTE_PENDING",
+        "warning",
+        `${plural(totals.pending, "output")} still ${totals.pending === 1 ? "awaits" : "await"} a human taste verdict and ${totals.pending === 1 ? "is" : "are"} neither passed nor failed. Review them on the review page, then run skillforge review load <run> --from <verdicts.json>, then skillforge report <run>.`,
+      );
+    }
   }
   return caveats;
 }
@@ -1397,6 +1444,39 @@ function summarizeBlindComparison(
   return summary;
 }
 
+/** Adds the reported parts; null when none of them reported a cost. */
+export function sumReported(parts: readonly (number | null)[]): number | null {
+  const known = parts.filter((part): part is number => part !== null);
+  return known.length === 0 ? null : known.reduce((sum, part) => sum + part, 0);
+}
+
+function costOf(
+  premiumRows: readonly TrialRow[],
+  trials: number,
+  modelGrading: ModelGradingSummary | null,
+  blindComparison: BlindComparisonSummary | null,
+  taste: TasteSummary | null,
+): BenchmarkSummary["cost"] {
+  const premiumRequests =
+    premiumRows.length === 0
+      ? null
+      : premiumRows.reduce((sum, row) => sum + (row.premiumRequests ?? 0), 0);
+  const cost = { premiumRequests, trialsReporting: premiumRows.length, trials };
+  if (taste?.sessions == null) return cost;
+  // Taste judge sessions are recorded on their trials' grading, never in the trials' own usage.
+  const tasteJudge = taste.sessions.premiumRequests;
+  return {
+    ...cost,
+    tasteJudge,
+    total: sumReported([
+      premiumRequests,
+      modelGrading?.premiumRequests ?? null,
+      blindComparison?.premiumRequests ?? null,
+      tasteJudge,
+    ]),
+  };
+}
+
 /**
  * Turns a benchmark's recorded trials into the numbers a report shows. It is pure: the executor's
  * end-of-run summary and `skillforge report` both call it on trials read from disk, so a report
@@ -1431,6 +1511,7 @@ export function summarizeBenchmark(input: BenchmarkInput): BenchmarkSummary {
     input.comparisons ?? [],
     caseOrder,
   );
+  const taste = summarizeTaste(manifest, suite, trials);
 
   const premiumRows = rows.filter((row) => row.premiumRequests !== null);
   const progress = {
@@ -1465,19 +1546,13 @@ export function summarizeBenchmark(input: BenchmarkInput): BenchmarkSummary {
     settings,
     trigger,
     execution,
-    cost: {
-      premiumRequests:
-        premiumRows.length === 0
-          ? null
-          : premiumRows.reduce((sum, row) => sum + (row.premiumRequests ?? 0), 0),
-      trialsReporting: premiumRows.length,
-      trials: rows.length,
-    },
+    cost: costOf(premiumRows, rows.length, modelGrading, blindComparison, taste),
     modelGrading,
     blindComparison,
+    taste,
     trials: rows,
     caveats: buildCaveats(
-      { progress, settings, trigger, execution, modelGrading, blindComparison },
+      { progress, settings, trigger, execution, modelGrading, blindComparison, taste },
       rows,
       manifest.skill.name,
     ),

@@ -1,10 +1,18 @@
 import type {
+  BenchmarkSummary,
   BlindComparisonSummary,
   FailedCheck,
   ModelGradingSummary,
   TriggerArmSummary,
   TriggerSummary,
 } from "../evals/analytics.ts";
+import {
+  emptyTasteCounts,
+  type TasteCounts,
+  type TasteJudgeSessions,
+  type TasteStatus,
+  type TasteSummary,
+} from "../evals/taste-summary.ts";
 import { ARMS, type Arm } from "../schemas/run.ts";
 import { plural } from "../utils/text.ts";
 
@@ -178,4 +186,111 @@ export function triggerSections(trigger: TriggerSummary | null): TriggerSection[
 export function executionTableArms(arms: readonly Arm[]): Arm[] {
   const legacyPlaceholder = arms.length === 1 && arms[0] === "with_skill";
   return ARMS.filter((arm) => arms.includes(arm) || (legacyPlaceholder && arm === "without_skill"));
+}
+
+/** Taste statuses in the order every report lists them. */
+export const TASTE_STATUSES: readonly TasteStatus[] = [
+  "approved",
+  "rejected",
+  "pending",
+  "unverified",
+  "invalid",
+  "missing",
+];
+
+/** Column headings for the taste statuses; pending and unverified are neither pass nor fail. */
+export const TASTE_STATUS_LABELS: Record<TasteStatus, string> = {
+  approved: "approved (liked)",
+  rejected: "rejected (not me)",
+  pending: "pending",
+  unverified: "unverified",
+  invalid: "invalid",
+  missing: "missing",
+};
+
+/** Who judged taste: a person on the review page, or a named AI judge model. */
+export function tasteJudgeText(taste: TasteSummary): string {
+  return taste.judge.mode === "human"
+    ? "human review (each output approved or rejected by a person)"
+    : `AI judge ${taste.judge.model}`;
+}
+
+/** Certainty states with their output counts, most common first. */
+export function certaintyStatesText(states: Record<string, number>): string {
+  const listed = Object.entries(states)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([state, count]) => `${state} \u00d7${count}`);
+  return listed.length === 0 ? "no recorded output was judged" : listed.join(", ");
+}
+
+/** The AI judge's certainty states, or null for human review. */
+export function tasteCertaintyText(taste: TasteSummary): string | null {
+  if (taste.certainty === null) return null;
+  return `${certaintyStatesText(taste.certainty.states)}. Only current labels count; any other state leaves the output judge unverified.`;
+}
+
+/** Counts of each status, always naming approved and rejected and only the other non-zero ones. */
+export function tasteCountsText(counts: TasteCounts): string {
+  return TASTE_STATUSES.filter(
+    (status) => status === "approved" || status === "rejected" || counts[status] > 0,
+  )
+    .map((status) => `${counts[status]} ${status}`)
+    .join(", ");
+}
+
+/** What the taste judge sessions did and cost; each report puts the judge model's name before it. */
+export function tasteSessionsText(sessions: TasteJudgeSessions): string {
+  const cost = sessionsCost(
+    sessions.premiumRequests,
+    sessions.sessionsReporting,
+    sessions.sessions,
+  );
+  return `${plural(sessions.sessions, "judge session")}, ${sessions.usable} with a usable label; ${cost}, not counted in the trials' cost`;
+}
+
+/** Everything the benchmark spent, each part counted once; null unless the summary has a total. */
+export function totalCostText(summary: BenchmarkSummary): string | null {
+  if (summary.cost.total === undefined) return null;
+  const parts = [
+    "trials",
+    ...(summary.modelGrading === null ? [] : ["model grading"]),
+    ...(summary.blindComparison === null ? [] : ["blind comparison"]),
+    "taste judge",
+  ];
+  return summary.cost.total === null
+    ? `not reported (${parts.join(" + ")})`
+    : `${premium(summary.cost.total)} premium requests (${parts.join(" + ")})`;
+}
+
+/** One row per taste check and arm, with a heading row first. */
+export function tasteRows(taste: TasteSummary, arms: readonly Arm[]): string[][] {
+  return [
+    ["Case", "Check", "Arm", ...TASTE_STATUSES.map((status) => TASTE_STATUS_LABELS[status])],
+    ...taste.checks.flatMap((check) =>
+      ARMS.flatMap((arm) => {
+        const counts = check.arms[arm];
+        return counts === undefined
+          ? []
+          : [
+              [
+                check.evalId,
+                check.checkId,
+                armLabel(arm, arms),
+                ...TASTE_STATUSES.map((status) => String(counts[status])),
+              ],
+            ];
+      }),
+    ),
+  ];
+}
+
+/** The with-skill counts over every taste check: what the skill's own outputs got. */
+export function tasteSkillCounts(taste: TasteSummary): TasteCounts {
+  const counts = emptyTasteCounts();
+  for (const check of taste.checks) {
+    const arm = check.arms.with_skill;
+    if (arm === undefined) continue;
+    for (const status of TASTE_STATUSES) counts[status] += arm[status];
+  }
+  return counts;
 }

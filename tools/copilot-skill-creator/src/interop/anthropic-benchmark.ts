@@ -14,7 +14,7 @@ import { ARMS, type Arm, type Comparison, type Manifest } from "../schemas/run.t
 import type { ExecutionCase, Suite } from "../schemas/suite.ts";
 import type { Diagnostic } from "../skills/frontmatter.ts";
 import { plural } from "../utils/text.ts";
-import { expectationsOf, exportNumbers } from "./anthropic.ts";
+import { expectationsOf, exportNumbers, leaveOutTaste } from "./anthropic.ts";
 
 export interface BenchmarkExportInput {
   manifest: Manifest;
@@ -252,24 +252,47 @@ const attributeSafe = (text: string): string => text.replaceAll('"', "\u201d");
 const byPythonName = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 /** The reason a trial is not scored, or null when it is. */
-function leftOutReason(trial: TrialResult): string | null {
+function leftOutReason(trial: TrialResult, testCase: ExecutionCase): string | null {
   const { run, grading } = trial;
   if (!run.validForScoring) {
     return run.invalidReasons.length > 0
       ? run.invalidReasons.join("; ")
       : "the run was not valid for scoring";
   }
-  if (grading.kind !== "execution" || !grading.graded || grading.passed === null) {
+  if (grading.kind !== "execution") return grading.skippedReason ?? "it was not graded";
+  // A taste check is left out of the export, so only the other checks need results: a pending
+  // human verdict or an unverified judge leaves them all recorded.
+  const tasteOnlyMissing =
+    grading.taste !== undefined &&
+    !grading.graded &&
+    untasted(grading.assertions).length === expectationsOf(testCase).length;
+  if (!tasteOnlyMissing && (!grading.graded || grading.passed === null)) {
     return grading.skippedReason ?? "it was not graded";
   }
   return null;
 }
 
+function untasted<Result extends { type: string }>(results: readonly Result[]): Result[] {
+  return results.filter((result) => result.type !== "taste");
+}
+
+/**
+ * A warning as the export writes it. Taste warnings can quote the judge's free-text reasoning or
+ * human-taste details, which may paraphrase private examples, so each becomes a fixed sentence.
+ * A judge warning keeps only what came before it (a trial's id).
+ */
+export function exportedWarning(warning: string): string {
+  const judge = /judge unverified \(([a-z-]+)\)/.exec(warning);
+  if (judge !== null) return `${warning.slice(0, judge.index)}taste judge unverified (${judge[1]})`;
+  if (/human taste/i.test(warning)) return "human taste pending; see the skillforge report";
+  return warning;
+}
 /** Plans the export of an evaluation: what each file holds, and what is left out and why. */
 export function planAnthropicBenchmark(input: BenchmarkExportInput): AnthropicBenchmarkPlan {
   const { manifest } = input;
   const diagnostics: Diagnostic[] = [];
   const executions = input.suite.cases.filter((c): c is ExecutionCase => c.kind === "execution");
+  leaveOutTaste(executions, diagnostics);
   const numbers = exportNumbers(executions, diagnostics);
   const evalsById = new Map(
     executions.map((testCase, index) => {
@@ -290,7 +313,7 @@ export function planAnthropicBenchmark(input: BenchmarkExportInput): AnthropicBe
     const target = evalsById.get(trial.run.evalId);
     const { run, grading } = trial;
     if (target === undefined) continue;
-    const reason = leftOutReason(trial);
+    const reason = leftOutReason(trial, target.testCase);
     if (reason !== null || grading.kind !== "execution") {
       leftOut.push({
         evalId: run.evalId,
@@ -302,13 +325,15 @@ export function planAnthropicBenchmark(input: BenchmarkExportInput): AnthropicBe
       continue;
     }
     const texts = new Map(expectationsOf(target.testCase).map((e) => [e.key, e.text]));
-    const expectations = grading.assertions.map((assertion) => ({
+    const checks = untasted(grading.assertions);
+    const expectations = checks.map((assertion) => ({
       text: texts.get(assertion.id) ?? `The check ${JSON.stringify(assertion.id)} passes.`,
       passed: assertion.passed,
       evidence: attributeSafe(assertion.message),
     }));
-    const passed = grading.passedCount;
-    const total = grading.totalCount;
+    const tasted = checks.length !== grading.assertions.length || grading.taste !== undefined;
+    const passed = tasted ? checks.filter((check) => check.passed).length : grading.passedCount;
+    const total = tasted ? checks.length : grading.totalCount;
     const passRate = pythonRound(total === 0 ? (grading.passed ? 1 : 0) : passed / total, 4);
     const tokens = run.tokenUsage?.total ?? null;
     const seconds = run.wallTimeMs / 1000;
@@ -330,7 +355,7 @@ export function planAnthropicBenchmark(input: BenchmarkExportInput): AnthropicBe
         },
         user_notes_summary: {
           uncertainties: [],
-          needs_review: [...run.warnings],
+          needs_review: run.warnings.map(exportedWarning),
           workarounds: [],
         },
       },
@@ -355,7 +380,7 @@ export function planAnthropicBenchmark(input: BenchmarkExportInput): AnthropicBe
           errors: run.errors.length,
         },
         expectations,
-        notes: [...run.warnings],
+        notes: run.warnings.map(exportedWarning),
       },
     });
   }
@@ -396,7 +421,7 @@ export function planAnthropicBenchmark(input: BenchmarkExportInput): AnthropicBe
       `${plural(input.interrupted.length, "trial")} started but never finished: ${input.interrupted.join(", ")}.`,
     );
   }
-  notes.push(...input.warnings);
+  notes.push(...input.warnings.map(exportedWarning));
   for (const run of leftOut) {
     notes.push(
       `Eval ${run.eval} (${JSON.stringify(run.evalId)}), ${run.configuration}, run ${run.run} is left out: ${run.reason}.`,

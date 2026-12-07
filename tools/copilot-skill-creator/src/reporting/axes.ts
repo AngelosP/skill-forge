@@ -6,7 +6,7 @@ import type {
 } from "../evals/analytics.ts";
 import { plural } from "../utils/text.ts";
 import { comparisonText } from "./comparison.ts";
-import { percent, points } from "./format.ts";
+import { percent, points, tasteCountsText, tasteSkillCounts } from "./format.ts";
 
 /** One of the brief's six quality questions, answered from the recorded trials. */
 export interface Axis {
@@ -98,15 +98,23 @@ function completed(summary: BenchmarkSummary, skillLabel: string, trialLabel: st
     ? "Recorded checks, including rubric criteria judged by a model. These estimates count toward pass or fail."
     : "Deterministic checks on the files the run produced, listed under each trial. A final answer alone never counts as success.";
   const arm = summary.execution.arms.with_skill;
+  const taste = tasteSentence(summary);
   if (arm === null) {
-    return { question, answer: `No ${trialLabel} has been recorded.`, evidence };
+    return { question, answer: `No ${trialLabel} has been recorded.${taste}`, evidence };
   }
   const invalid = arm.invalid > 0 ? ` ${plural(arm.invalid, "invalid trial")} not scored.` : "";
   return {
     question,
-    answer: `With ${skillLabel}, ${arm.passed} of ${plural(arm.scored, "scored trial")} passed every check (${percent(arm.passRate)}).${invalid}`,
+    answer: `With ${skillLabel}, ${arm.passed} of ${plural(arm.scored, "scored trial")} passed every check (${percent(arm.passRate)}).${invalid}${taste}`,
     evidence,
   };
+}
+
+/** One sentence on the skill's taste outputs; empty when the run has no taste checks. */
+function tasteSentence(summary: BenchmarkSummary): string {
+  if (summary.taste === null) return "";
+  const judge = summary.taste.judge.mode === "human" ? "human review" : "AI judge";
+  return ` Taste (${judge}): ${tasteCountsText(tasteSkillCounts(summary.taste))}; pending and unverified outputs are neither passed nor failed.`;
 }
 
 function outperformed(summary: BenchmarkSummary, previous: boolean): Axis {

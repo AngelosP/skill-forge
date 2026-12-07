@@ -13,9 +13,11 @@ import {
   type ConfusionMatrix,
   MIN_REPEATS_FOR_COMPARISON,
   STATISTICS_NOTE,
+  sumReported,
   type TriggerRuleUsed,
 } from "./analytics.ts";
 import type { LoadedBenchmark } from "./artifacts.ts";
+import { compareTaste, type TasteComparison, type TasteUnknownReason } from "./taste-compare.ts";
 
 export const COMPARISON_SCHEMA_VERSION = 1;
 
@@ -82,7 +84,10 @@ export type CompareCaveatCode =
   | "DIFFERENT_REPEATS"
   | "DIFFERENT_RUNTIME"
   | "INCOMPLETE"
-  | "LOW_REPEATS";
+  | "LOW_REPEATS"
+  | "DIFFERENT_TASTE_JUDGE"
+  | "TASTE_REGRESSION"
+  | "TASTE_UNKNOWN";
 
 export interface CompareCaveat {
   code: CompareCaveatCode;
@@ -211,8 +216,19 @@ export interface BenchmarkComparison {
   axes: AxisChange[];
   execution: ExecutionComparison | null;
   trigger: TriggerComparison | null;
-  /** Premium requests as each runtime reported them. */
-  cost: { trials: Change; modelGrading: Change; blindComparison: Change };
+  /** Taste checks of shared cases; absent when neither run has taste checks. */
+  taste?: TasteComparison;
+  /**
+   * Premium requests as each runtime reported them. The taste judge and the total appear only when
+   * either run used an AI taste judge.
+   */
+  cost: {
+    trials: Change;
+    modelGrading: Change;
+    blindComparison: Change;
+    tasteJudge?: Change;
+    total?: Change;
+  };
   statisticsNote: string;
 }
 
@@ -586,6 +602,7 @@ function caveatsOf(
   cases: readonly CaseChange[],
   shared: SharedResult,
   baselines: ExecutionComparison["baselineArm"] | null,
+  taste: TasteComparison | null,
 ): CompareCaveat[] {
   const a = input.before.summary;
   const b = input.after.summary;
@@ -741,7 +758,66 @@ function caveatsOf(
         : `The ${low[0] === a ? "before" : "after"} run repeated each case ${times(low[0]?.settings.repeats ?? 0)}, fewer than the ${MIN_REPEATS_FOR_COMPARISON} a comparison needs; treat any difference as a smoke check.`,
     );
   }
+  if (taste !== null) tasteCaveats(taste, add, tastedSharedCases(input, cases));
   return caveats;
+}
+
+const UNKNOWN_WORDS: Record<TasteUnknownReason, string> = {
+  pending: "human verdicts pending",
+  unverified: "AI judge unverified",
+  missing: "outputs missing",
+  invalid: "invalid trials",
+};
+
+/** Shared, same-task cases that have a taste check in either run. */
+function tastedSharedCases(
+  input: CompareInput,
+  cases: readonly { caseId: string; change: string }[],
+): string[] {
+  const tasted = new Set(
+    [input.before, input.after].flatMap((run) =>
+      (run.summary.taste?.checks ?? []).map((check) => check.evalId),
+    ),
+  );
+  return cases
+    .filter((c) => c.change !== "task-changed" && c.change !== "removed" && c.change !== "added")
+    .map((c) => c.caseId)
+    .filter((id) => tasted.has(id));
+}
+
+function tasteCaveats(
+  taste: TasteComparison,
+  add: (code: CompareCaveatCode, severity: CompareCaveat["severity"], message: string) => void,
+  tasted: readonly string[],
+): void {
+  if (taste.withheld !== null) {
+    add(
+      "DIFFERENT_TASTE_JUDGE",
+      "warning",
+      `Taste results are not compared because ${taste.withheld}. Rerun both with the same taste judge settings to compare them.${
+        tasted.length === 0
+          ? ""
+          : ` Known taste results still count toward pass or fail, so an execution change in ${plural(tasted.length, "case")} with a taste check may come from the judge change alone: ${tasted.join(", ")}.`
+      }`,
+    );
+    return;
+  }
+  const regressed = taste.cases.filter((c) => c.change === "regression").map((c) => c.caseId);
+  if (regressed.length > 0) {
+    add(
+      "TASTE_REGRESSION",
+      "warning",
+      `Taste got worse in ${plural(regressed.length, "case")}: a smaller share of outputs is approved than before, so previously approved outputs are now worse (${regressed.join(", ")}).`,
+    );
+  }
+  const unknown = taste.cases.filter((c) => c.change === "unknown");
+  if (unknown.length > 0) {
+    add(
+      "TASTE_UNKNOWN",
+      "info",
+      `The taste change is unknown, not a regression, in ${plural(unknown.length, "case")}: ${unknown.map((c) => `${c.caseId} (${c.unknownBecause.map((reason) => UNKNOWN_WORDS[reason]).join(", ")})`).join(", ")}.`,
+    );
+  }
 }
 
 /**
@@ -750,12 +826,6 @@ function caveatsOf(
  * figure is an observed count, and no difference is called significant.
  */
 export function compareBenchmarks(input: CompareInput): BenchmarkComparison {
-  if (input.before.loaded.manifest.tasteJudge || input.after.loaded.manifest.tasteJudge) {
-    throw new SkillforgeError(
-      "INVALID_ARTIFACT",
-      "Comparing taste benchmarks is not supported yet; report each run separately.",
-    );
-  }
   const { before, after } = input;
   const kind = before.summary.kind;
   if (after.summary.kind !== kind) {
@@ -771,17 +841,27 @@ export function compareBenchmarks(input: CompareInput): BenchmarkComparison {
     throw new Error("unreachable: a benchmark is an evaluation or a trigger test");
   const a = before.summary;
   const b = after.summary;
+  const taste = compareTaste(
+    { before: before.loaded.manifest.tasteJudge, after: after.loaded.manifest.tasteJudge },
+    a,
+    b,
+    cases
+      .filter((c) => c.change !== "task-changed" && c.change !== "removed" && c.change !== "added")
+      .map((c) => c.caseId),
+  );
+  const tasteCost = a.cost.total !== undefined || b.cost.total !== undefined;
   return {
     schemaVersion: COMPARISON_SCHEMA_VERSION,
     kind,
     generatedAt: input.generatedAt,
     before: comparedRun(before),
     after: comparedRun(after),
-    caveats: caveatsOf(input, cases, shared, execution?.baselineArm ?? null),
+    caveats: caveatsOf(input, cases, shared, execution?.baselineArm ?? null, taste),
     skill: skillChange(input),
     axes: axesOf(a, b),
     execution,
     trigger,
+    ...(taste === null ? {} : { taste }),
     cost: {
       trials: change(a.cost.premiumRequests, b.cost.premiumRequests),
       modelGrading: change(
@@ -792,7 +872,23 @@ export function compareBenchmarks(input: CompareInput): BenchmarkComparison {
         a.blindComparison?.premiumRequests ?? null,
         b.blindComparison?.premiumRequests ?? null,
       ),
+      ...(tasteCost
+        ? {
+            tasteJudge: change(a.cost.tasteJudge ?? null, b.cost.tasteJudge ?? null),
+            total: change(totalOf(a), totalOf(b)),
+          }
+        : {}),
     },
     statisticsNote: COMPARISON_STATISTICS_NOTE,
   };
+}
+
+/** Every premium request a run reported, whether or not it used an AI taste judge. */
+function totalOf(summary: BenchmarkSummary): number | null {
+  if (summary.cost.total !== undefined) return summary.cost.total;
+  return sumReported([
+    summary.cost.premiumRequests,
+    summary.modelGrading?.premiumRequests ?? null,
+    summary.blindComparison?.premiumRequests ?? null,
+  ]);
 }

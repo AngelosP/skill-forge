@@ -287,6 +287,7 @@ A metric over nothing is undefined: the reports print `n/a` and `benchmark.json`
 
 - **Time and tokens** are means over the scored trials of an arm. Wall time covers the prompt phase only: from sending the prompt until the turn ends (startup is recorded separately). Tokens are input plus output tokens from the runtime's usage events (its input count includes cached tokens), averaged over the scored trials that reported usage. Trials overlap when `--concurrency` is above 1, and the service's speed varies, so small differences are not evidence of an effect. In the live runs the sign of the with-versus-without difference flipped between the one-repeat run (the skill's arm was 3.5 s faster and used 3,043 fewer tokens) and the three-repeat run (0.7 s slower, and 9,263 more tokens per trial).
 - **Premium requests** are summed over every trial that reported usage, invalid trials included, so the figure covers what the run spent and not only what was scored. The report says how many trials reported (for example "reported by 6 of 6 trials"). The service charges per prompt, not per model call: the tool reads `totalPremiumRequests` from the session's shutdown or usage-checkpoint event and never adds up the per-call `cost` values ([sdk-compatibility.md §7](./sdk-compatibility.md#7-usage-and-billing)). A trial with no usage report counts as unknown, never as zero. The one timed-out run observed in M0 reported none, and whether the service still charged for it is unknown.
+- **Grader sessions are counted apart from the trials.** Rubric grading, blind comparison and an AI taste judge each report their own sessions and premium requests. A trial's own figure never includes its taste judge, which is recorded on the trial's grading. With an AI taste judge the report labels the trials' figure `trial cost`, adds a `taste judge` line, and gives a `total cost`: trials + model grading + blind comparison + taste judge, each counted once.
 - **Standard deviations** of the score and of the wall time are in `benchmark.json` (`scoreStdDev` and `wallTimeMs.stdDev`: sample standard deviations, `null` below two trials). The reports do not print them.
 
 ### When neither arm passes
@@ -315,6 +316,9 @@ Every report lists the caveats that apply in one block called "Read this first":
 | `UNPAIRED_TRIALS` | info | Some (case, trial) pairs have no scored result in one of the arms, so the paired comparison covers only the pairs that have one in both. |
 | `MODEL_GRADED` | info | Grading sessions judged rubric criteria. It says how many verdicts were given by which model, that they count toward pass or fail and are estimates, and how many sessions gave no usable verdict. Their premium requests are reported apart from the trials' (`modelGrading` in `benchmark.json`). |
 | `BLIND_COMPARED` | info | A run with `--blind-compare` compared pairs of outputs, or had pairs it could not compare. It says how many pairs which model compared, how often it preferred each output or called a tie, that the preference is an estimate that does not change pass or fail, and how many comparisons gave no usable answer or were not made. The comparator's premium requests are reported apart from the trials' (`blindComparison` in `benchmark.json`). |
+| `TASTE_JUDGE_UNVERIFIED` | warning | An AI taste judge's result is not `current` for some outputs (judge unverified). It names the certainty states and reasons. Those outputs are neither passed nor failed. |
+| `TASTE_PENDING` | warning | Human taste outputs still await a verdict. Review them on the review page, save the download with `review load`, then rebuild with `report`. |
+| `TASTE_HUMAN_REVIEWED` | info | Taste results come from human review of the outputs, not from a model. |
 
 ## Checking a result by hand
 
@@ -378,7 +382,7 @@ An AI `binding` names `runId`, `answerSha256` (the parsed saved transcript answe
 
 ### Human verdicts
 
-`verdicts.json` is a version 1 record in the benchmark folder, next to the independent case-level `feedback.json`. Each entry identifies one recorded output by its case id (`evalId`), `arm` and `trial`. Its `verdict` is `approved`, `rejected` or `pending`. Current review controls cover recorded trial outputs, without requiring a taste assertion or a passing automatic grade. An output omitted from an imported file becomes pending. The loader reports a review complete only when all recorded outputs have decisions; the file does not declare its own completeness. Future taste scoring will separately determine which trials are eligible to count.
+`verdicts.json` is a version 1 record in the benchmark folder, next to the independent case-level `feedback.json`. Each entry identifies one recorded output by its case id (`evalId`), `arm` and `trial`. Its `verdict` is `approved`, `rejected` or `pending`. Current review controls cover recorded trial outputs, without requiring a taste assertion or a passing automatic grade. An output omitted from an imported file becomes pending. The loader reports a review complete only when all recorded outputs have decisions; the file does not declare its own completeness. A planned output that was never recorded is reported as missing, not pending, and does not make a review incomplete. In human taste mode the saved file is validated against every recorded output, taste case or not, and only the outputs of eligible taste trials then become taste results.
 
 The `benchmarkId`, skill name and `skill.snapshotSha256` tie the file to one run. Each entry also carries `answerSha256`, the SHA-256 digest of the complete UTF-8 final answer parsed from saved `transcript.md`, after its clipping and redaction, or `null` when no answer can be read. Never hash the raw runtime answer or the HTML preview instead. Imports reject mismatched bindings, unknown outputs and changed answer digests. During saved-result replay, an eligible output with a mismatched digest remains pending, as does a missing answer even if both digests are null. A rebuilt review page shows a note instead of using invalid saved decisions.
 
@@ -399,6 +403,32 @@ For each model, the record keeps the labels from all repeats and one agreement d
 The evaluation caller supplies `--certainty` and its own required bar. It validates the record, checks skill identity, recomputes agreement from saved labels and human truth, then uses the certainty-status helper to check freshness and the bar. A forged `agrees` or `meetsBar` cannot verify a judge. The selected model must also have complete judgments: a null label leaves it `below-bar` even when an intentionally weak numerical bar was met. No result except `current` enables taste scoring.
 
 `judgments.json` beside `certainty.json` records per-target/repeat labels, session references and errors, plus planned/started counts, separate failure/abort flags and session-record warnings. Warnings are also printed. Model session folders are `model-N/sessions/`. A label is usable only after its session record, prompt and verdict have been persisted and checked. A missing record or an oversized/truncated verdict yields a null label and counts as disagreement, not a successful check. The command starts exactly models × held-aside examples × repeats at most, with no retries or fallback; cancellation skips remaining sessions. A failed judgment exits 5, while a completed below-bar check exits 0. See the [certainty command](cli.md#skillforge-eval-certainty-skilldir) for a one-session preview.
+
+### Taste in reports and comparisons
+
+Runs and suites with taste checks need **Skillforge 1.1.0 or later** to read. Each taste output in a report has one status:
+
+| Status | Meaning | Counted as |
+| --- | --- | --- |
+| approved (liked) | The human reviewer approved it, or a `current` AI judge labelled it liked. | pass of the taste check |
+| rejected (not me) | The reviewer rejected it, or a `current` AI judge labelled it not-me. | fail of the taste check |
+| pending | Human review: no saved verdict yet, or the answer changed since it was saved. | neither |
+| unverified | AI judge: certainty is `missing`, `stale`, `no-result-for-model`, `below-bar` or `failed`, or the judge's evidence did not verify. | neither |
+| invalid | The trial was invalid, so it is not scored at all. | neither |
+| missing | The output was planned but never recorded (the run was cut short). | neither |
+
+Only approved and rejected results count; a trial with a pending or unverified taste result is left out of pass rates, like any unscored trial. The report adds a judge line (human review, or the AI judge's model and certainty state with its reasons), the counts per check and arm, and the caveats `TASTE_PENDING`, `TASTE_JUDGE_UNVERIFIED` and `TASTE_HUMAN_REVIEWED` [above](#caveats-a-report-can-raise). Case-level feedback stays advisory and never changes a result.
+
+`compare` reads both runs with their current saved verdicts and verified AI evidence. It compares taste only when both runs used the same judge: both human review, or the same AI model, judge prompt and examples; otherwise it raises `DIFFERENT_TASTE_JUDGE` and compares nothing, because a change of judge is not a change of the skill. Known taste results still count toward each run's pass or fail, so the warning also names the shared cases with a taste check: an execution change there may come from the judge change alone. For each shared, same-task case with a taste check it groups the with-skill outputs by status, not by trial number, and compares the share of approved outputs among the known ones:
+
+| Change | When |
+| --- | --- |
+| `regression` | Every output on both sides is known and a smaller share is approved than before: previously approved outputs are now worse (`TASTE_REGRESSION`). |
+| `better` | Every output on both sides is known and a larger share is approved than before. |
+| `same` | Every output is known and the approved share is equal, for example 1 approved and 1 rejected on both sides. |
+| `unknown` | Some output on either side is pending, unverified, invalid or missing, or a side has no known output (`TASTE_UNKNOWN`, with the reason). Unknown is not a regression. |
+
+These are observed labels on a handful of outputs. No significance test is run and no change is called statistically significant; the statistics note applies as to every other figure.
 
 ## How the optimizer and the improvement loop decide
 

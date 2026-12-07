@@ -9,6 +9,7 @@ import { ExitCode } from "../../src/utils/errors.ts";
 import { toPosix } from "../../src/utils/paths.ts";
 import { cliHarness } from "../support/cli.ts";
 import { makeProject, type Project } from "../support/project.ts";
+import { makeTasteProject } from "../support/taste.ts";
 import { TempDirs, tryLinkDir, writeTree } from "../support/tmp.ts";
 
 /** Lets one test make the last step of an import fail, to see the import undone. */
@@ -291,6 +292,36 @@ describe("skillforge eval import", () => {
 
     expect(code).toBe(ExitCode.Refused);
     expect(err).toContain("already a skillforge suite");
+    expect(await tree(project.skillDir)).toEqual(before);
+  });
+
+  it("never creates a taste check, even from an expectation about taste", async () => {
+    const project = await anthropicProject({
+      skill_name: "demo-skill",
+      evals: [
+        { id: 1, prompt: "Reply to a late delivery.", expectations: ["taste: sounds like me"] },
+      ],
+    });
+
+    const { code } = await importEvals(project, []);
+
+    expect(code).toBe(ExitCode.Ok);
+    const suite = await readJson(project.suiteFile);
+    expect(JSON.stringify(suite)).not.toContain('"type":"taste"');
+    expect(suite.cases).toMatchObject([
+      { assertions: [{ type: "rubric", criterion: "taste: sounds like me" }] },
+    ]);
+  });
+
+  it("refuses a skillforge suite with taste checks, as it refuses any skillforge suite", async () => {
+    const project = await makeTasteProject(temp);
+    const before = await tree(project.skillDir);
+    const harness = cliHarness(project);
+
+    const code = await main(["eval", "import", project.skillDir], harness.ctx);
+
+    expect(code).toBe(ExitCode.Refused);
+    expect(harness.stderr()).toContain("already a skillforge suite");
     expect(await tree(project.skillDir)).toEqual(before);
   });
 

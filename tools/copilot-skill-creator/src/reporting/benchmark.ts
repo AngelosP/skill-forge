@@ -123,13 +123,16 @@ export async function finalizeBenchmark(
     loaded.manifest.activationMode === undefined &&
     summary.modelGrading === null &&
     summary.blindComparison === null &&
+    summary.taste === null &&
     !loaded.trials.some(
       ({ run, grading }) =>
         run.activation.firstToolVerdict !== undefined ||
         (grading.kind === "trigger" && grading.rule !== undefined),
     );
   if (archival) summary.schemaVersion = 1;
-  const documentSummary = archival ? archiveSummary(summary) : summary;
+  // Archived reports predate taste checks, so their frozen summary never gains a `taste` field.
+  const { taste: _taste, ...untasted } = summary;
+  const documentSummary = archival ? archiveSummary(untasted as ReportSummary) : summary;
   // Existing API callers also serialize `summary` directly (notably `report --json`).
   // Keep the richer internal model usable by renderers without leaking its v2-only fields.
   if (archival) Object.defineProperty(summary, "toJSON", { value: () => documentSummary });

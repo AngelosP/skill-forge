@@ -20,6 +20,12 @@ import {
   premium,
   seconds,
   shortHash,
+  tasteCertaintyText,
+  tasteCountsText,
+  tasteJudgeText,
+  tasteRows,
+  tasteSessionsText,
+  totalCostText,
   triggerObservationText,
   triggerRuleText,
   triggerSections,
@@ -84,7 +90,7 @@ function header(summary: BenchmarkSummary): string[] {
         `${plural(settings.repeats, "repeat")}, concurrency ${settings.concurrency}, timeout ${seconds(settings.timeoutMs)}, seed ${settings.seed}${settings.activationMode === "forced" ? ", activation forced" : ""}`,
       ],
       ["trials", progress],
-      ["cost", spent],
+      [summary.cost.total === undefined ? "cost" : "trial cost", spent],
       ...(summary.modelGrading === null
         ? []
         : [
@@ -101,7 +107,37 @@ function header(summary: BenchmarkSummary): string[] {
               `${oneLine(summary.blindComparison.model, 80)}: ${blindComparisonText(summary.blindComparison)}`,
             ],
           ]),
+      ...(summary.taste?.sessions == null || summary.taste.judge.mode !== "ai"
+        ? []
+        : [
+            [
+              "taste judge",
+              `${oneLine(summary.taste.judge.model, 80)}: ${tasteSessionsText(summary.taste.sessions)}`,
+            ],
+          ]),
+      ...(totalCostText(summary) === null ? [] : [["total cost", totalCostText(summary) ?? ""]]),
     ]),
+  ];
+}
+
+function tasteLines(summary: BenchmarkSummary): string[] {
+  const taste = summary.taste;
+  if (taste === null) return [];
+  const certainty = tasteCertaintyText(taste);
+  return [
+    heading("Taste (pending and unverified outputs are neither passed nor failed)"),
+    `  judge: ${oneLine(tasteJudgeText(taste), 120)}`,
+    ...(certainty === null ? [] : [`  certainty: ${oneLine(certainty, 300)}`]),
+    ...(taste.certainty?.reasons ?? []).map((reason) => `    - ${oneLine(reason, 300)}`),
+    `  outputs: ${tasteCountsText(taste.totals)}${taste.reviewComplete ? "" : "; not every recorded output has a known verdict"}`,
+    "",
+    columns(
+      tasteRows(taste, summary.settings.arms).map((row, index) =>
+        index === 0
+          ? row.map((cell) => cell.toUpperCase())
+          : row.map((cell, column) => (column < 2 ? oneLine(cell, 40) : cell)),
+      ),
+    ),
   ];
 }
 
@@ -278,6 +314,7 @@ export function renderConsole(summary: BenchmarkSummary, options: ConsoleOptions
         : [];
     }),
     ...executionLines(summary),
+    ...tasteLines(summary),
     ...blindComparisonLines(summary),
     ...invalidLines(summary),
     heading("Six separate questions (not combined into one score)"),

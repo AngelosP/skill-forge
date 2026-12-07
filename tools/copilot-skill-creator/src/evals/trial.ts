@@ -548,9 +548,11 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       const reasons = [...configured.certainty.reasons];
       if (judged.error !== null)
         reasons.push(`Taste judgment failed: ${errorMessage(judged.error)}`);
-      if (judged.evidence !== null) reasons.push(judged.evidence);
       const state = judged.label === null ? "failed" : configured.certainty.state;
+      // The judge's rationale may paraphrase private examples: keep it out of warnings.
       if (state !== "current") warnings.push(`judge unverified (${state}): ${reasons.join("; ")}`);
+      // Kept last and only with a label, so readers can tell it from certainty reasons.
+      if (judged.evidence !== null && judged.label !== null) reasons.push(judged.evidence);
       return { mode: "ai", state, label: judged.label, session: judged.session, reasons };
     };
 

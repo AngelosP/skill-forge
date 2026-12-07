@@ -5,6 +5,7 @@ import type {
   ExecutionSummary,
   TrialRow,
 } from "../evals/analytics.ts";
+import type { TasteSummary } from "../evals/taste-summary.ts";
 import type { Arm } from "../schemas/run.ts";
 import { oneLine, plural } from "../utils/text.ts";
 import { buildAxes } from "./axes.ts";
@@ -29,6 +30,12 @@ import {
   signedSeconds,
   signedWhole,
   type TriggerSection,
+  tasteCertaintyText,
+  tasteCountsText,
+  tasteJudgeText,
+  tasteRows,
+  tasteSessionsText,
+  totalCostText,
   triggerObservationText,
   triggerRuleText,
   triggerSections,
@@ -107,7 +114,7 @@ function setup(summary: BenchmarkSummary): string {
       "Settings",
       `${plural(settings.repeats, "repeat")}, seed ${settings.seed}, concurrency ${settings.concurrency}, timeout ${seconds(settings.timeoutMs)}, arms ${esc(settings.arms.join(", "))}${settings.activationMode === "forced" ? ", activation forced" : ""}, selection ${selection.length > 0 ? esc(selection.join("; ")) : "all cases"}`,
     ],
-    ["Premium requests", spent],
+    ["Premium requests", summary.cost.total === undefined ? spent : `trials: ${spent}`],
     ...(summary.modelGrading === null
       ? []
       : ([
@@ -124,6 +131,19 @@ function setup(summary: BenchmarkSummary): string {
             `${code(summary.blindComparison.model)}: ${esc(blindComparisonText(summary.blindComparison), 400)}`,
           ],
         ] as [string, string][])),
+    ...(summary.taste === null
+      ? []
+      : ([
+          [
+            "Taste judge",
+            summary.taste.judge.mode === "ai" && summary.taste.sessions !== null
+              ? `${code(summary.taste.judge.model)}: ${esc(tasteSessionsText(summary.taste.sessions), 400)}`
+              : esc(tasteJudgeText(summary.taste)),
+          ],
+        ] as [string, string][])),
+    ...(totalCostText(summary) === null
+      ? []
+      : ([["Total premium requests", esc(totalCostText(summary) ?? "")]] as [string, string][])),
     ["Started", esc(summary.startedAt)],
     ["Report generated", esc(summary.generatedAt)],
     ["Tool", `${esc(summary.tool.name)} ${esc(summary.tool.version)}`],
@@ -352,6 +372,23 @@ function blindComparisonSection(blind: BlindComparisonSummary): string {
   ].join("\n\n");
 }
 
+function tasteSection(summary: BenchmarkSummary, taste: TasteSummary): string {
+  const certainty = tasteCertaintyText(taste);
+  const reasons = taste.certainty?.reasons ?? [];
+  const [header = [], ...rows] = tasteRows(taste, summary.settings.arms);
+  return [
+    "## Taste",
+    `Judged by ${esc(tasteJudgeText(taste))}. Approved and rejected outputs count toward pass or fail; pending and unverified outputs are neither passed nor failed, and their trials are not scored. Missing outputs were planned but never recorded.`,
+    ...(certainty === null ? [] : [`Certainty: ${esc(certainty, 400)}`]),
+    ...(reasons.length === 0 ? [] : [reasons.map((reason) => `- ${esc(reason, 400)}`).join("\n")]),
+    `All outputs: ${esc(tasteCountsText(taste.totals))}.${taste.reviewComplete ? "" : " Not every recorded output has a known verdict yet."}`,
+    table(
+      header,
+      rows.map(([evalId = "", checkId = "", ...cells]) => [code(evalId), code(checkId), ...cells]),
+    ),
+  ].join("\n\n");
+}
+
 function resultOf(row: TrialRow): string {
   if (!row.valid) return "invalid, not scored";
   if (row.outcome !== null) return row.outcome;
@@ -409,6 +446,7 @@ export function renderMarkdown(summary: BenchmarkSummary, notes: ReportNotes): s
       triggerSection(section, summary.schemaVersion === 1),
     ),
     ...(summary.execution ? [executionSection(summary.execution, summary.settings.arms)] : []),
+    ...(summary.taste === null ? [] : [tasteSection(summary, summary.taste)]),
     ...(blind !== null && blind.rows.length > 0 ? [blindComparisonSection(blind)] : []),
     trialsSection(summary.trials, summary.settings.arms),
     [

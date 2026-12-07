@@ -49,6 +49,15 @@ function filesFrom(copies: { from: string; to: string }[]) {
 }
 
 describe("importing Anthropic's evals.json", () => {
+  it("never creates a taste check, even from an expectation about taste", () => {
+    const { suite } = imported({
+      skillName: SKILL,
+      evals: anthropicEvals([evalItem(1, { expectations: ["taste: sounds like me"] })]),
+    });
+    expect(suite.cases[0]).toMatchObject({
+      assertions: [{ id: "expectation-1", type: "rubric", criterion: "taste: sounds like me" }],
+    });
+  });
   it("makes each eval an execution case with one rubric criterion per expectation", () => {
     const { suite, copies } = imported({
       skillName: SKILL,
@@ -355,7 +364,7 @@ describe("exporting to Anthropic's formats", () => {
     );
   });
 
-  it("refuses to export a taste check as an Anthropic expectation", () => {
+  it("refuses a case whose only check is a taste check", () => {
     const suite = nativeSuite([
       {
         id: "refund",
@@ -367,11 +376,30 @@ describe("exporting to Anthropic's formats", () => {
     expect(() => nativeToAnthropic(suite, () => [])).toThrow(
       expect.objectContaining({
         code: "INVALID_SUITE",
-        message: expect.stringContaining(
-          'case "refund" assertion "sounds-like-me": taste checks are not supported yet',
-        ),
+        message: expect.stringContaining('case "refund" has only a taste check'),
       }),
     );
+  });
+
+  it("leaves taste checks out of the expectations with a warning naming each", () => {
+    const suite = nativeSuite([
+      {
+        id: "refund",
+        kind: "execution",
+        prompt: "Write a reply about a late refund.",
+        assertions: [
+          { id: "polite", type: "rubric", criterion: "The reply is polite." },
+          { id: "sounds-like-me", type: "taste" },
+        ],
+      },
+    ]);
+    const result = nativeToAnthropic(suite, () => []);
+    expect(result.evals?.evals[0]?.expectations).toEqual(["The reply is polite."]);
+    expect(codes(result)).toContain("ANTHROPIC_TASTE_LEFT_OUT");
+    expect(result.diagnostics.find((d) => d.code === "ANTHROPIC_TASTE_LEFT_OUT")).toMatchObject({
+      severity: "warning",
+      message: expect.stringContaining('case "refund" check "sounds-like-me"'),
+    });
   });
 
   it("warns about an input file outside the skill folder", () => {

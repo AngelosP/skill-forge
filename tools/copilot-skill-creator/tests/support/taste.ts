@@ -38,7 +38,11 @@ export const TINY_EXAMPLES: ExamplesStore = {
 };
 
 /** Standalone offline smoke generator; accepts only a new or empty caller-selected folder. */
-export async function writeTasteSmokeFixture(root: string, extraAssertions: unknown[] = []) {
+export async function writeTasteSmokeFixture(
+  root: string,
+  extraAssertions: unknown[] = [],
+  extraCases: unknown[] = [],
+) {
   await assertFree(root);
   const skillDir = path.join(root, "demo-skill");
   const suiteFile = path.join(skillDir, "evals", "evals.json");
@@ -59,6 +63,7 @@ export async function writeTasteSmokeFixture(root: string, extraAssertions: unkn
           ...extraAssertions,
         ],
       },
+      ...extraCases,
     ],
   };
   await writeTree(skillDir, {
@@ -84,8 +89,9 @@ export async function writeTasteSmokeFixture(root: string, extraAssertions: unkn
 export async function makeTasteProject(
   temp: TempDirs,
   extraAssertions: unknown[] = [],
+  extraCases: unknown[] = [],
 ): Promise<Project> {
-  const paths = await writeTasteSmokeFixture(await temp.make("taste"), extraAssertions);
+  const paths = await writeTasteSmokeFixture(await temp.make("taste"), extraAssertions, extraCases);
   const home = path.join(paths.root, "home");
   await mkdir(home);
   const skill = await loadSkill(paths.skillDir);

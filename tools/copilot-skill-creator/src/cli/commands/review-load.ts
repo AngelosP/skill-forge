@@ -10,7 +10,9 @@ export const REVIEW_LOAD_HELP = `Usage: skillforge review load <run> --from <ver
 
 Validate per-output decisions and save canonical verdicts.json beside the run.
 Missing decisions remain pending. Wrong bindings, unknown outputs and changed answer digests
-are rejected. Grades and feedback.json are never changed. Starts no model sessions.
+are rejected. The recorded grading files and feedback.json are never changed. In a run judged by
+human taste review, the saved verdicts decide its taste results when the report is rebuilt, so
+run skillforge report <run> next. Starts no model sessions.
 
 Options:
   --from <file>  Required verdicts.json downloaded from the review page.
@@ -52,7 +54,7 @@ export const reviewLoadCommand: Command = {
     ctx.io.stdout(
       values.json
         ? `${JSON.stringify({ schemaVersion: 1, ...result }, null, 2)}\n`
-        : `${result.dryRun ? "Validated (dry run)" : result.written ? "Saved" : "Unchanged"}: ${showControls(result.file)}\n${result.record.outputs.length - result.pending} decided; ${result.pending} pending; ${result.complete ? "complete" : "in progress"}.\n`,
+        : `${result.dryRun ? "Validated (dry run)" : result.written ? "Saved" : "Unchanged"}: ${showControls(result.file)}\n${result.record.outputs.length - result.pending} decided; ${result.pending} pending; ${result.complete ? "complete" : "in progress"}.\n${result.dryRun ? "" : `Next: skillforge report ${showControls(positionals[0] ?? "")} rebuilds the report with these verdicts.\n`}`,
     );
     return ExitCode.Ok;
   },
