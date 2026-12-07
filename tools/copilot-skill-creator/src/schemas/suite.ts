@@ -103,12 +103,18 @@ export const rubricSchema = z.strictObject({
     }),
 });
 
+export const tasteSchema = z.strictObject({
+  ...assertionBase,
+  type: z.literal("taste"),
+});
+
 export const assertionSchema = z.discriminatedUnion("type", [
   fileExistsSchema,
   fileContainsSchema,
   jsonSchemaSchema,
   jsonEqualsSchema,
   rubricSchema,
+  tasteSchema,
 ]);
 
 export const triggerCaseSchema = z.strictObject({
@@ -138,6 +144,15 @@ export const executionCaseSchema = z
   })
   .refine((value) => value.expectedArtifacts.length + value.assertions.length > 0, {
     error: "needs at least one assertion or expected artifact, otherwise every run would pass",
+  })
+  .superRefine((value, ctx) => {
+    if (value.assertions.filter(isTaste).length > 1) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["assertions"],
+        message: "at most one taste check is allowed per case",
+      });
+    }
   });
 
 export const caseSchema = z.discriminatedUnion("kind", [triggerCaseSchema, executionCaseSchema]);
@@ -160,8 +175,17 @@ export type FileContainsAssertion = z.infer<typeof fileContainsSchema>;
 export type JsonSchemaAssertion = z.infer<typeof jsonSchemaSchema>;
 export type JsonEqualsAssertion = z.infer<typeof jsonEqualsSchema>;
 export type RubricAssertion = z.infer<typeof rubricSchema>;
+export type TasteAssertion = z.infer<typeof tasteSchema>;
+
+const FILE_ASSERTION_TYPES = [
+  "file-exists",
+  "file-contains",
+  "json-schema",
+  "json-equals",
+] as const;
+const fileAssertionTypes: ReadonlySet<string> = new Set(FILE_ASSERTION_TYPES);
 /** The checks the tool decides itself, by reading a file in the run's workspace. */
-export type FileAssertion = Exclude<Assertion, RubricAssertion>;
+export type FileAssertion = Extract<Assertion, { type: (typeof FILE_ASSERTION_TYPES)[number] }>;
 export type TriggerCase = z.infer<typeof triggerCaseSchema>;
 export type ExecutionCase = z.infer<typeof executionCaseSchema>;
 export type SuiteCase = z.infer<typeof caseSchema>;
@@ -173,5 +197,24 @@ export const isRubric = (assertion: Assertion): assertion is RubricAssertion =>
 export const rubricCriteriaOf = (testCase: ExecutionCase): RubricAssertion[] =>
   testCase.assertions.filter(isRubric);
 
+export const isTaste = (assertion: Assertion): assertion is TasteAssertion =>
+  assertion.type === "taste";
+
+export const tasteChecksOf = (testCase: ExecutionCase): TasteAssertion[] =>
+  testCase.assertions.filter(isTaste);
+
 export const fileAssertionsOf = (testCase: ExecutionCase): FileAssertion[] =>
-  testCase.assertions.filter((a): a is FileAssertion => !isRubric(a));
+  testCase.assertions.filter((a): a is FileAssertion => fileAssertionTypes.has(a.type));
+
+/** Checks the capabilities of this version separately from the suite's format. */
+export function unsupportedSuiteFeatures(suite: Suite) {
+  return suite.cases.flatMap((testCase) =>
+    testCase.kind === "execution"
+      ? tasteChecksOf(testCase).map((assertion) => ({
+          code: "TASTE_NOT_SUPPORTED" as const,
+          message: `case "${testCase.id}" assertion "${assertion.id}": taste checks are not supported yet in this version of Skillforge`,
+          hint: "Remove this check to run the suite.",
+        }))
+      : [],
+  );
+}

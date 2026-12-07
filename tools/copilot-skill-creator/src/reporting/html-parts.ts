@@ -8,6 +8,7 @@ import type {
 } from "../evals/analytics.ts";
 import type { TranscriptText } from "../evals/artifacts.ts";
 import { CASES_DIR, OUTPUTS_DIR, recordedArmFolder, trialLabel } from "../evals/artifacts.ts";
+import { rejectTasteAssertion } from "../evals/assertions.ts";
 import type { Arm, RunRecord, TriggerOutcome } from "../schemas/run.ts";
 import type { SuiteCase } from "../schemas/suite.ts";
 import { plural } from "../utils/text.ts";
@@ -231,6 +232,7 @@ export function expectation(testCase: SuiteCase): SafeHtml {
   const items: SafeHtml[] = [
     ...testCase.expectedArtifacts.map((path) => html`<li>produces ${C(path)}</li>`),
     ...testCase.assertions.map((a) => {
+      rejectTasteAssertion(a);
       const note = a.description ? html` <span class="muted">${a.description}</span>` : null;
       return a.type === "rubric"
         ? html`<li>${C(a.id)} (rubric, model-graded): ${a.criterion}${note}</li>`
@@ -407,12 +409,15 @@ export function trialCard(
     grading.kind === "execution" && grading.assertions.length > 0
       ? html`<h5>Checks</h5>${tableOf(
           ["Check", "Type", "Result", "Detail"],
-          grading.assertions.map((a) => [
-            C(a.id),
-            a.type === "rubric" ? "rubric (model-graded)" : a.type,
-            a.passed ? "\u2713 passed" : "\u2717 failed",
-            a.message,
-          ]),
+          grading.assertions.map((a) => {
+            rejectTasteAssertion(a);
+            return [
+              C(a.id),
+              a.type === "rubric" ? "rubric (model-graded)" : a.type,
+              a.passed ? "\u2713 passed" : "\u2717 failed",
+              a.message,
+            ];
+          }),
         )}`
       : null;
   const savedPreviews = run.outputs.flatMap((o) => {

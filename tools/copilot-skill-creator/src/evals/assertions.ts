@@ -7,7 +7,9 @@ import type {
   FileExistsAssertion,
   JsonEqualsAssertion,
   JsonSchemaAssertion,
+  SuiteCase,
 } from "../schemas/suite.ts";
+import { SkillforgeError } from "../utils/errors.ts";
 import { readTextLimited } from "../utils/fs-safe.ts";
 import {
   firstJsonDifference,
@@ -200,14 +202,28 @@ async function jsonEquals(
   );
 }
 
-/**
- * Evaluates one file check against the final workspace. It never throws; a crash is a failed check.
- * Rubric criteria are not file checks: a separate model session judges them.
- */
+export function rejectTasteAssertion<Check extends { id: string; type: string }>(
+  check: Check,
+): asserts check is Exclude<Check, { type: "taste" }> {
+  if (check.type === "taste") {
+    throw new SkillforgeError(
+      "INTERNAL",
+      `Taste check "${check.id}" reached runtime, but taste checks are not supported yet.`,
+    );
+  }
+}
+
+export function rejectTasteChecks(testCase: SuiteCase): void {
+  if (testCase.kind !== "execution") return;
+  for (const assertion of testCase.assertions) rejectTasteAssertion(assertion);
+}
+
+/** Evaluates one file check against the final workspace. A file-check error is a failed check. */
 export async function evaluateAssertion(
   assertion: FileAssertion,
   workspace: FinalWorkspace,
 ): Promise<AssertionResult> {
+  rejectTasteAssertion(assertion);
   try {
     switch (assertion.type) {
       case "file-exists":

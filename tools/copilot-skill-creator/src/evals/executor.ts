@@ -32,6 +32,7 @@ import {
   trialLabel,
   writeComparison,
 } from "./artifacts.ts";
+import { rejectTasteChecks } from "./assertions.ts";
 import {
   type BlindComparator,
   type BlindLabels,
@@ -43,6 +44,7 @@ import { RUBRIC_RECORD_DIR, SessionRubricGrader } from "./model-grader.ts";
 import { type BuiltPlan, buildPlan, type Selection } from "./plan.ts";
 import { createScrubber, folderAndHomeMappings, homeMappings, type PathMapping } from "./scrub.ts";
 import { type LoadedSuite, refuseOfferedSuiteCopy } from "./suite.ts";
+import type { TasteJudgeMode } from "./taste-judge.ts";
 import { runTrial, type TrialContext, type TrialReport } from "./trial.ts";
 
 export const DEFAULT_CONCURRENCY = 1;
@@ -185,7 +187,9 @@ function usage(message: string): SkillforgeError {
   return new SkillforgeError("USAGE", message);
 }
 
-export function checkOptions(options: ExecuteOptions): void {
+export function checkOptions(
+  options: ExecuteOptions & { tasteJudge?: TasteJudgeMode | undefined },
+): void {
   const { concurrency, timeoutMs, startupTimeoutMs, skill, baseline, arms } = options;
   if (arms.includes("previous_skill") !== (baseline !== undefined)) {
     throw usage("A baseline skill must be given exactly when the previous_skill arm is planned.");
@@ -229,6 +233,9 @@ export function checkOptions(options: ExecuteOptions): void {
         "--blind-compare compares the skill's outputs with a baseline's, so it cannot be used with --skip-baseline.",
       );
     }
+  }
+  if (options.tasteJudge !== undefined && options.kind !== "eval") {
+    throw usage("--taste-judge applies only to eval run.");
   }
   checkActivation(options);
 }
@@ -490,6 +497,7 @@ async function comparePair(
   labels: BlindLabels,
   clean: (text: string) => string,
 ): Promise<Comparison> {
+  rejectTasteChecks(testCase);
   const outputOf = (arm: Arm): ComparedOutput => {
     const output = pair.outputs.get(arm);
     if (output === undefined) {

@@ -10,6 +10,7 @@ import {
   readPackage,
   selectFromFiles,
   selectFromFolder,
+  selectionWarnings,
 } from "../../src/publish/package.ts";
 import { SkillforgeError } from "../../src/utils/errors.ts";
 import { sha256Hex } from "../../src/utils/hash.ts";
@@ -127,6 +128,19 @@ describe("LeftOutRules with --include", () => {
       { path: "evals/fixtures", kind: "folder", reason: "evals" },
       { path: "evals/logs", kind: "folder", reason: "evals" },
     ]);
+  });
+
+  it("does not warn when the examples store is left out, even with a similar path kept", () => {
+    const selection = selectFromFiles(
+      files({
+        "SKILL.md": SKILL_MD,
+        "evals/examples.json": "private",
+        "evals/evals.json": "{}",
+        "references/evals/examples.json": "public",
+      }),
+      new LeftOutRules(["evals/evals.json"]),
+    );
+    expect(selectionWarnings(selection.files)).toEqual([]);
   });
 
   it("matches case-insensitively and reports an include that matched nothing left out", () => {

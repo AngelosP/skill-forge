@@ -2,7 +2,7 @@
 
 An evaluation suite is a JSON file that says which prompts to try and what counts as success. By default it is `<skill>/evals/evals.json`, and `skillforge validate`, `trigger test` and `eval run` all read it from there. Pass `--suite <file>` to use another file.
 
-The `evals/` folder belongs to the tooling, not to the skill. It is left out when skillforge hashes, snapshots and offers a skill, so the model never sees the suite or its expected answers.
+The `evals/` folder belongs to the tooling, not to the skill. Evaluation runs leave it out of the skill hash and the copy made for a trial, so the model under test is not offered the suite, its expected answers or the examples file.
 
 Every object in the file rejects unknown fields, so a misspelled `shouldInvoke` is reported instead of ignored. The format has one version, `schemaVersion: 1`.
 
@@ -87,7 +87,7 @@ An execution case asks: when the skill is used for this task, is the result righ
 | --- | --- | --- |
 | `id`, `kind`, `prompt`, `fixture`, `tags`, `description` | as above | `kind` is `"execution"`. |
 | `expectedArtifacts` | no | Up to 50 paths the run must **create or change**. |
-| `assertions` | no | Up to 100 checks on the files the run left behind. |
+| `assertions` | no | Up to 100 checks on what the run produced. |
 
 An execution case needs at least one expected artifact or assertion. Otherwise every run would pass.
 
@@ -95,9 +95,9 @@ Each expected artifact and each assertion is one check. A trial **passes** when 
 
 ## Assertions
 
-Most assertions are deterministic checks on the files in the trial's workspace after the run. The exception is [`rubric`](#rubric-criteria-graded-by-a-model), which a separate model session judges. A deterministic check never reads the model's final answer.
+Most assertions are deterministic checks on the files in the trial's workspace after the run. A separate model session judges [`rubric`](#rubric-criteria-graded-by-a-model). Neither a rubric nor a [taste check](#taste-checks) is a deterministic file check.
 
-All assertions take `id` and an optional `description`. All but `rubric` also take a `path`.
+All assertions take `id` and an optional `description` of at most 500 characters. Only the file checks take a `path`. A deterministic check never reads the model's final answer.
 
 **Paths** are relative to the workspace root and may use `/` or `\`. They are case-sensitive. A path may not be absolute, have a `..` segment, contain `:` (so no drive letters), name a reserved Windows device such as `NUL`, with or without an extension (`nul.txt` counts too), contain `< > " | ? *`, or have a segment ending in a dot or a space. A suite with such a path is invalid, and the same rules apply to `fixture` and `expectedArtifacts`. The device check does not cover the superscript spellings (`COM¹`), `CONIN$` or `CONOUT$`. An assertion reads at most 2 MiB of a file; a larger file fails the check.
 
@@ -108,6 +108,7 @@ All assertions take `id` and an optional `description`. All but `rubric` also ta
 | `json-schema` | `schema` (required) | The file is valid JSON and satisfies the inline JSON Schema, which is written as an object. |
 | `json-equals` | `expected` (required), `pointer` (optional) | The JSON value at `pointer` equals `expected`. |
 | `rubric` | `criterion` (required, at most 2,000 characters); no `path` | A separate model session, shown the task, the final answer and the files, judges that the criterion is met. See [below](#rubric-criteria-graded-by-a-model). |
+| `taste` | none; no `path` | Defined by the format but not run in this version. See [Taste checks](#taste-checks). |
 
 Details:
 
@@ -145,6 +146,67 @@ What to keep in mind:
 
 Rubric criteria are for `eval run` only. A trigger case has no assertions.
 
+### Taste checks
+
+A `taste` assertion asks whether the trial's **final answer** matches your preferences. The judge can be a separate model or a person. This check ignores any files the trial produced and uses the examples and optional style note in the skill's [examples file](#examples-file), not a path in the suite. Put it in `assertions` on an execution case:
+
+```json
+{ "id": "sounds-like-me", "type": "taste" }
+```
+
+An execution case can have at most one taste check. It can be the case's only check. Trigger cases cannot have assertions. The suite still uses `schemaVersion: 1`.
+
+**This version does not run taste checks.** The format recognises them, but `validate` reports `TASTE_NOT_SUPPORTED` for each one in a suite that passes the schema checks. `eval run` and `trigger test` refuse such a suite with exit 3 before starting a session, even if you select a different case. Taste judging will arrive later.
+
+## Examples file
+
+Keep your labelled examples in `<skill>/evals/examples.json`. `validate` checks the file when it is present, even without a suite. `--suite` does not change where it looks for examples. Use a readable regular file of at most 5 MiB, written as UTF-8 JSON. Unknown fields are errors in every object. If the store is present, neither it nor its `evals/` folder may be a symbolic link or junction.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `schemaVersion` | yes | Must be `1`. |
+| `skillName` | yes | The name of the skill folder. At most 64 characters: lowercase letters and digits in groups separated by `-`, with no reserved Windows device names. |
+| `styleNote` | no | The style you want overall. Not blank, at most 2,000 characters. |
+| `examples` | yes | 0 to 300 labelled examples. An empty list is a warning. |
+
+Each example has these fields:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `id` | yes | A unique id, following the same rule as a [case id](#top-level-fields). |
+| `task` | yes | The request that led to the output. Not blank, at most 4,000 characters. |
+| `output` | yes | The answer you are labelling. Not blank, at most 10,000 characters. |
+| `verdict` | yes | `"liked"` or `"not-me"`. |
+| `note` | no | Why you labelled the answer that way, at most 1,000 characters. |
+| `source` | no | An object for an output from a saved review: `kind: "review"`, a non-empty `benchmarkId`, an `evalId` (the case id), `arm` (`"with_skill"`, `"without_skill"` or `"previous_skill"`) and a whole-number `trial` starting at 1. This is a note about where it came from, not proof. |
+
+```json
+{
+  "schemaVersion": 1,
+  "skillName": "plain-english",
+  "styleNote": "Short sentences. Everyday words. No hype.",
+  "examples": [
+    {
+      "id": "refund-liked",
+      "task": "Tell a customer their refund is late and will reach them by Friday.",
+      "output": "Sorry, your refund is late. It will reach you by Friday.",
+      "verdict": "liked",
+      "note": "Direct and warm."
+    },
+    {
+      "id": "refund-stiff",
+      "task": "Tell a customer their refund is late and will reach them by Friday.",
+      "output": "We regret to inform you that your refund has been delayed. Please be advised that it will reach you by Friday.",
+      "verdict": "not-me"
+    }
+  ]
+}
+```
+
+A liked and a not-me output for the same task give the clearest contrast. When AI taste judging ships, the examples shown as guidance (the anchors) and the style note will have a combined limit of 50,000 characters per prompt, counting each anchor's `task`, `output` and `note` plus the `styleNote`. This is separate from the limit on the file. Text lengths count UTF-16 code units, so a character such as an emoji can count as two.
+
+See [examples file diagnostics](#what-validate-checks-in-the-examples-file) and [what examples can be shared](security.md#secrets-and-private-paths).
+
 ## Fixtures
 
 `fixture` names a file or a folder, **relative to the suite file**, that is copied into each trial's workspace.
@@ -153,8 +215,25 @@ Rubric criteria are for `eval run` only. A trigger case has no assertions.
 - The contents of a folder are copied to the workspace root, with its subfolders.
 - A fixture must live under the folder that holds the suite file. A `..` or absolute path is a schema error (`SUITE_SCHEMA`). A link whose target is outside that folder is `FIXTURE_OUTSIDE_SUITE`, and a link inside a fixture folder is `FIXTURE_LINK_REFUSED`: links are never followed.
 - A fixture may not contain the suite file (`FIXTURE_CONTAINS_SUITE`), for example `"fixture": "."` or a fixture that is the suite file itself. The fixture is copied into the workspace the model reads, and the suite holds the assertions it is graded against.
+- Suite validation refuses a fixture that is or contains the skill's `evals/examples.json` or a byte-for-byte copy under any name (`FIXTURE_CONTAINS_EXAMPLES`). At run start, `eval run` and `trigger test` also check every planned case's fixture and refuse a byte-for-byte copy of the candidate's or baseline's examples file (`INVALID_SUITE`, exit 3). These checks apply even in suites with no taste checks.
 - A fixture holds at most 5,000 files and 200 MiB.
 - Every trial gets its own fresh copy and the agent works on that copy. skillforge hashes the original again after every trial, and a trial that changed it is reported as invalid.
+
+If the suite has fixtures and the skill's examples store is linked, reached through a linked or junctioned `evals/`, or is not a readable regular file, suite validation refuses it (`FIXTURE_EXAMPLES_LINKED` or `FIXTURE_EXAMPLES_NOT_FILE`):
+
+```text
+Cannot check fixtures for copies of the private examples store (evals/examples.json): {reason}.
+```
+
+Run start also refuses either version's unsafe store, even without fixtures (`INVALID_SUITE`, exit 3):
+
+```text
+Cannot check the {version} skill for copies of its private examples store (evals/examples.json): {reason}.
+```
+
+`{version}` is `candidate` or `baseline`. For a linked store, `{reason}` is `evals/ and examples.json must be inside the skill folder and not be links`; otherwise it is `the examples store must be a readable regular file`.
+
+These checks do not refuse a linked `evals/` without `examples.json`. A zero-byte store is invalid JSON but is not used to match copies, so unrelated empty files are not refused as copies.
 
 ### Where the suite file may live
 
@@ -164,6 +243,8 @@ The model is offered a copy of the skill folder without its `evals/` folder. A s
 
 - a file outside `evals/` in the candidate or in the earlier version given with `--baseline` that is a byte-for-byte copy of the suite file, such as a renamed copy or a hard link ("The candidate skill file "notes/answers.json" is a byte-for-byte copy of the suite outside evals/ …");
 - a fixture that is or contains either skill folder ("fixture "…" is or contains the baseline skill folder"), because every trial copies its fixture into the workspace the model can read, so one version would see the other.
+
+Before any trial starts, both commands also refuse a byte-for-byte copy of the candidate's or baseline's examples file among the offered skill files (exit 3).
 
 ## Writing cases that mean something
 
@@ -222,6 +303,7 @@ Not valid (4 errors, 3 warnings, 1 note).
 | `SUITE_ANTHROPIC_EVALS`, `SUITE_ANTHROPIC_TRIGGER_SET` | error | The file is the `evals.json` or a trigger eval set of Anthropic's skill-creator. The message gives the `eval import` command that turns it into a suite, and replaces the schema errors. See [Anthropic's eval formats](#anthropics-eval-formats). |
 | `SKILL_NAME_MISMATCH` | error | `skillName` is not the name of the skill under test. |
 | `SUITE_INSIDE_SKILL` | error | The suite file is inside the skill folder but not under `evals/`, so the model would be offered it. |
+| `TASTE_NOT_SUPPORTED` | error | A taste check uses the defined syntax, but this version cannot run it. |
 | `DUPLICATE_CASE_ID` | error | Two cases share an id. |
 | `DUPLICATE_ASSERTION_ID` | error | Two assertions in one case share an id. |
 | `INVALID_REGEX` | error | A `regex` does not compile with its `flags`. |
@@ -230,6 +312,8 @@ Not valid (4 errors, 3 warnings, 1 note).
 | `FIXTURE_OUTSIDE_SUITE` | error | A fixture is a link that resolves outside the suite's folder. |
 | `FIXTURE_LINK_REFUSED` | error | A link or junction inside a fixture folder. |
 | `FIXTURE_CONTAINS_SUITE` | error | A fixture is the suite file or a folder that contains it, so the model would be offered the assertions. |
+| `FIXTURE_CONTAINS_EXAMPLES` | error | A fixture is the skill's examples file or a byte-for-byte copy of it, or a folder containing either. |
+| `FIXTURE_EXAMPLES_LINKED`, `FIXTURE_EXAMPLES_NOT_FILE` | error | The examples store cannot be checked for fixture copies because it is reached through a link or is not a readable regular file. |
 | `FIXTURE_OUTPUT_TOO_LARGE` | error | A fixture has more than 5,000 files or 200 MiB. |
 | `FIXTURE_<code>`, `FIXTURE_UNREADABLE` | error | Any other fixture problem, named after the underlying error. |
 | `DUPLICATE_PROMPT` | warning | Two trigger cases have the same prompt, ignoring case and spacing. |
@@ -248,6 +332,23 @@ Schema errors name the case and assertion by the id you gave them. These are rea
   [FAIL] [SUITE_SCHEMA] cases[2] "empty-exec": needs at least one assertion or expected artifact, otherwise every run would pass
   [FAIL] [SUITE_SCHEMA] cases[1] "escape" > fixture: path escapes its base directory ('..')
 ```
+
+## What `validate` checks in the examples file
+
+The [examples file](#examples-file) has its own diagnostics. A schema error names the field at fault, for example `examples[3].output`. As with the suite, errors exit 3, and warnings exit 3 only with `--strict`.
+
+| Code | Severity | When |
+| --- | --- | --- |
+| `EXAMPLES_LINKED` | error | The store is a link or is reached through a linked or junctioned `evals/` folder. |
+| `EXAMPLES_NOT_FILE` | error | The store is not a readable regular file. |
+| `EXAMPLES_TOO_LARGE` | error | The file is larger than 5 MiB. |
+| `EXAMPLES_INVALID_JSON` | error | The file is not valid UTF-8 JSON. |
+| `EXAMPLES_SCHEMA` | error | A field is missing, has the wrong type or value, exceeds a limit or is not allowed. |
+| `EXAMPLES_SKILL_MISMATCH` | error | `skillName` does not match the name of the skill folder. |
+| `EXAMPLES_DUPLICATE_ID` | error | More than one example has the same id. |
+| `EXAMPLES_DUPLICATE_OUTPUT` | warning | More than one example has exactly the same output text. |
+| `EXAMPLES_ONE_SIDED` | warning | A non-empty examples list has no `liked` or no `not-me` verdict. |
+| `EXAMPLES_EMPTY` | warning | The list has no examples. |
 
 ## Anthropic's eval formats
 
@@ -268,6 +369,8 @@ What an import does not carry over:
 - **An eval with no expectations is left out**, with the warning `ANTHROPIC_NO_EXPECTATIONS`, because an execution case needs a check. Blank expectations are dropped (`ANTHROPIC_BLANK_EXPECTATION`).
 - **Any other field** is named in a warning, with how many evals or queries have it (`ANTHROPIC_UNKNOWN_FIELD`). The original file keeps it.
 - **Expectations about how the agent worked**, rather than what it produced, fail. skillforge's grader is shown the task, the final answer and the files, never the transcript.
+
+This version refuses to export suites with taste checks rather than treating them as rubric criteria.
 
 What an export does not carry over:
 

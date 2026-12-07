@@ -16,8 +16,10 @@ import {
   type SuiteCase,
   suiteSchema,
   type TriggerCase,
+  unsupportedSuiteFeatures,
 } from "../schemas/suite.ts";
 import type { Diagnostic } from "../skills/frontmatter.ts";
+import { SkillforgeError } from "../utils/errors.ts";
 import { relativePathProblem, toPosix } from "../utils/paths.ts";
 import { plural } from "../utils/text.ts";
 
@@ -507,7 +509,16 @@ export function anthropicToNative(input: ImportInput): NativeImport {
     }
     return result(null);
   }
-  return result(parsed.data);
+  for (const feature of unsupportedSuiteFeatures(parsed.data)) {
+    out.add(
+      "error",
+      feature.code,
+      feature.message,
+      input.evalsFile ?? input.triggerSetFile,
+      feature.hint,
+    );
+  }
+  return result(out.failed ? null : parsed.data);
 }
 
 export interface AnthropicExport {
@@ -525,6 +536,11 @@ function expectationText(assertion: Assertion): string {
   switch (assertion.type) {
     case "rubric":
       return assertion.criterion;
+    case "taste":
+      throw new SkillforgeError(
+        "INTERNAL",
+        `Taste check "${assertion.id}" cannot be exported as an Anthropic expectation.`,
+      );
     case "file-exists":
       return `The file ${quoted(assertion.path)} exists.`;
     case "file-contains":
@@ -623,6 +639,10 @@ export function nativeToAnthropic(
   suite: Suite,
   filesOf: (testCase: SuiteCase) => readonly string[],
 ): AnthropicExport {
+  const [unsupported] = unsupportedSuiteFeatures(suite);
+  if (unsupported !== undefined) {
+    throw new SkillforgeError("INVALID_SUITE", `Cannot export: ${unsupported.message}.`);
+  }
   const diagnostics: Diagnostic[] = [];
   const executions = suite.cases.filter((c): c is ExecutionCase => c.kind === "execution");
   const triggers = suite.cases.filter((c): c is TriggerCase => c.kind === "trigger");

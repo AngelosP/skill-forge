@@ -350,9 +350,10 @@ async function proveCase(
   const after = overlaid(before, reference);
   const proofs: CheckProof[] = [];
   for (const assertion of testCase.assertions) {
-    if (assertion.type === "rubric") {
+    if (assertion.type === "rubric" || assertion.type === "taste") {
+      const kind = assertion.type === "rubric" ? "a rubric criterion" : "a taste check";
       problems.push(
-        `${label} check "${assertion.id}" is a rubric criterion. A generated suite may use only file checks, which can be proven against the fixture and the reference output; replace it with one, or remove it.`,
+        `${label} check "${assertion.id}" is ${kind}. A generated suite may use only file checks, which can be proven against the fixture and the reference output; replace it with one, or remove it.`,
       );
       continue;
     }

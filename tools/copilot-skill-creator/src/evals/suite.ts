@@ -9,11 +9,13 @@ import {
 } from "../interop/anthropic.ts";
 import {
   type ExecutionCase,
+  fileAssertionsOf,
   ID_PATTERN,
   type Suite,
   type SuiteCase,
   suiteSchema,
   type TriggerCase,
+  unsupportedSuiteFeatures,
 } from "../schemas/suite.ts";
 import type { Diagnostic } from "../skills/frontmatter.ts";
 import { isToolSidePath } from "../skills/validator.ts";
@@ -21,6 +23,7 @@ import { SkillforgeError } from "../utils/errors.ts";
 import { hashTree } from "../utils/fs-safe.ts";
 import { type FileDigest, sha256Hex } from "../utils/hash.ts";
 import { canonicalize, isInside, resolveInside, samePath, toPosix } from "../utils/paths.ts";
+import { EXAMPLES_PATH, locateExamplesStore } from "./examples.ts";
 import { compileJsonSchema } from "./json-schema.ts";
 
 export const MAX_SUITE_BYTES = 5 * 1024 * 1024;
@@ -207,6 +210,7 @@ function lintSuite(suite: Suite, file: string, diagnostics: Diagnostic[]): void 
           );
         }
         assertionIds.add(assertion.id);
+        if (assertion.type === "taste") continue;
         if (assertion.type === "file-contains" && assertion.regex !== undefined) {
           try {
             new RegExp(assertion.regex, assertion.flags ?? "");
@@ -316,9 +320,27 @@ async function resolveFixtures(
   suiteDir: string,
   file: string,
   suiteFile: string,
+  skillDir: string | undefined,
   diagnostics: Diagnostic[],
 ): Promise<Map<string, ResolvedFixture>> {
+  const store =
+    skillDir !== undefined && suite.cases.some((testCase) => testCase.fixture !== undefined)
+      ? await locateExamplesStore(skillDir)
+      : null;
   const resolved = new Map<string, ResolvedFixture>();
+  if (store?.state === "refused") {
+    add(
+      diagnostics,
+      file,
+      "error",
+      `FIXTURE_${store.code}`,
+      `Cannot check fixtures for copies of the private examples store (${EXAMPLES_PATH}): ${store.message}.`,
+      "A fixture is copied into the workspace the AI can read. Fix the examples store before running the suite.",
+    );
+    return resolved;
+  }
+  const examples = store?.state === "present" ? store : null;
+  const examplesDigest = examples !== null && examples.size > 0 ? examples.sha256 : null;
   const failed = new Set<string>();
   for (const testCase of suite.cases) {
     const relative = testCase.fixture;
@@ -342,8 +364,8 @@ async function resolveFixtures(
       const canonical = await canonicalize(absolute);
       // A fixture is copied whole into the workspace the model works in, and the suite file holds
       // the assertions it is graded against. Checked before hashing, which could be a large tree.
-      if (isInside(canonical, suiteFile)) {
-        failed.add(relative);
+      const containsSuite = isInside(canonical, suiteFile);
+      if (containsSuite) {
         add(
           diagnostics,
           file,
@@ -352,9 +374,31 @@ async function resolveFixtures(
           `case "${testCase.id}": fixture "${relative}" contains the suite file itself`,
           "A fixture is copied into the workspace the model can read, which would hand it the assertions. Keep fixtures in a folder of their own beside the suite file.",
         );
+      }
+      const containsExamples = examples !== null && isInside(canonical, examples.file);
+      const tree = containsSuite || containsExamples ? null : await hashTree(canonical);
+      const copy =
+        examplesDigest === null
+          ? undefined
+          : tree?.files.find((file) => file.sha256 === examplesDigest);
+      if (containsExamples || copy !== undefined) {
+        const leak =
+          copy === undefined
+            ? `contains the private examples store (${EXAMPLES_PATH})`
+            : `includes "${copy.relativePath}", a byte-for-byte copy of the private examples store (${EXAMPLES_PATH})`;
+        add(
+          diagnostics,
+          file,
+          "error",
+          "FIXTURE_CONTAINS_EXAMPLES",
+          `case "${testCase.id}": fixture "${relative}" ${leak}`,
+          "A fixture is copied into the workspace the AI can read. Keep the examples store and its copies out of fixtures.",
+        );
+      }
+      if (tree === null || copy !== undefined) {
+        failed.add(relative);
         continue;
       }
-      const tree = await hashTree(canonical);
       resolved.set(relative, { path: canonical, sha256: tree.sha256, files: tree.files });
     } catch (error) {
       failed.add(relative);
@@ -395,8 +439,7 @@ function lintFixtures(
     const present = new Set(
       fixture.files.map((f) => f.relativePath.replaceAll("\\", "/").toLowerCase()),
     );
-    for (const assertion of testCase.assertions) {
-      if (assertion.type === "rubric") continue;
+    for (const assertion of fileAssertionsOf(testCase)) {
       if (present.has(assertion.path.replaceAll("\\", "/").toLowerCase())) {
         add(
           diagnostics,
@@ -506,6 +549,9 @@ export async function validateSuiteFile(
     return fail();
   }
   const suite = parsed.data;
+  for (const feature of unsupportedSuiteFeatures(suite)) {
+    add(diagnostics, suiteFile, "error", feature.code, feature.message, feature.hint);
+  }
 
   if (options.skillName !== undefined && suite.skillName !== options.skillName) {
     add(
@@ -526,7 +572,14 @@ export async function validateSuiteFile(
   if (options.skillDir !== undefined) {
     await checkSuiteLocation(canonicalFile, options.skillDir, suiteFile, diagnostics);
   }
-  const fixtures = await resolveFixtures(suite, dir, suiteFile, canonicalFile, diagnostics);
+  const fixtures = await resolveFixtures(
+    suite,
+    dir,
+    suiteFile,
+    canonicalFile,
+    options.skillDir,
+    diagnostics,
+  );
   lintFixtures(suite, fixtures, suiteFile, diagnostics);
 
   const ok = !diagnostics.some((d) => d.severity === "error");

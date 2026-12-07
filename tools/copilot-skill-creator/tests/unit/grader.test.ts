@@ -398,6 +398,14 @@ describe("gradeExecution", () => {
     expect(grading).toMatchObject({ passed: false, passedCount: 0, totalCount: 2 });
   });
 
+  it("fails closed if a taste check reaches grading", async () => {
+    const withTaste = executionCase({ assertions: [{ id: "sounds-like-me", type: "taste" }] });
+    await expect(gradeExecution(withTaste, [])).rejects.toMatchObject({
+      code: "INTERNAL",
+      message: expect.stringContaining('Taste check "sounds-like-me" reached runtime'),
+    });
+  });
+
   it("records no model grader for a case without rubric criteria", async () => {
     const grading = await gradeExecution(executionCase(), [output("report.json", "created")]);
     expect(grading).not.toHaveProperty("modelGrader");

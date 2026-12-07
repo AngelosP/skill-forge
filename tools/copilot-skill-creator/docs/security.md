@@ -52,6 +52,8 @@ A skill, a fixture or a model's output can contain text written to steer a model
 - **Deterministic checks decide.** A check reads the output files and compares them with the suite; no text in them can change the verdict. Rubric criteria and the blind comparison are judged by a model and can be swayed, so every report labels them as estimates, and the blind comparison never changes pass or fail.
 - **Activation comes from events.** Whether a skill was used is read from the runtime's `skill.invoked` events, never from what the model says.
 - **The suite is kept from the model.** A trial is offered the skill without its `evals/` folder, and a suite kept elsewhere in the skill, or a fixture that holds the suite, is refused. `edit`, `improve` and `optimize description` sessions are never shown the suite file: `improve` sessions see the task, the failed checks and the final answer of failing trials, and `optimize description` sessions see only train results.
+- **Examples stay out of the offered skill.** Leaving out `evals/` hides the [examples file](suite-format.md#examples-file) from the model under test. Suite validation refuses a fixture that is or contains the skill's own examples file or a byte-for-byte copy. At run start, the tool refuses byte-for-byte copies of the candidate's or baseline's examples file in the offered skill files or any planned case's fixture (`INVALID_SUITE`, exit 3). The same hiding and copy checks apply to benchmarks started by `improve` and `optimize description` as to `eval run` and `trigger test`. These checks do not look for example text pasted into other files.
+- **The examples store must be a readable regular file.** `validate` reports `EXAMPLES_LINKED` in `Examples:` for a store that is a link or is reached through a linked or junctioned `evals/` folder. It reports `EXAMPLES_NOT_FILE` if the store is not a readable regular file. Suite validation refuses either problem when the suite has fixtures, and run start refuses it for either the candidate or baseline even without fixtures (`INVALID_SUITE`, exit 3). A linked `evals/` with no examples file does not trigger an examples-store error. A zero-byte store is not used for copy matching.
 - **Model output is data.** What a session writes is read with size limits, validated against a schema where one applies, and escaped before it reaches a page or a terminal. Control characters and bidirectional overrides are shown as visible `\u{…}` markers in terminal output ([text.ts](../src/utils/text.ts)).
 - **A review can carry it too.** `improve --feedback` shows your `feedback.json` to the improvement sessions. The file is capped at 1 MiB, each task at 4,000 characters and the whole review at 100,000, and the review never decides a promotion. Only use a review file you wrote or trust.
 
@@ -72,6 +74,10 @@ It does not catch:
 - a snapshot's `snapshot.json`, which records the absolute path the snapshot was taken from.
 
 Error messages on the console go through the same redaction. `doctor` never prints a credential, and a benchmark's `manifest.json` records the names of the influential variables, never their values.
+
+When AI taste judging ships, the model service will receive the selected examples and the style note in judge prompts. The run will save those prompts and `examples.snapshot.json`, a copy of the examples shown as guidance and the style note, without the held-aside examples. Sharing the run folder can share that material too. The planned certainty check will also send held-aside examples to the model service so the judge can label them without seeing your labels. Do not put secrets or material you cannot send to the service in the examples or style note.
+
+The `improve`, `optimize description` and `edit` record folders already keep a copy of the source skill, including `evals/examples.json` when present. That source copy is not the filtered skill copy a trial sees.
 
 **Read a results folder, a review page or a snapshot before you share it.**
 
@@ -105,6 +111,8 @@ The page was checked in a real browser (VS Code's integrated browser): the polic
 - The skill is assembled and validated in a temporary folder. An invalid skill is refused unless you pass `--allow-invalid`. A bundled executable or script (such as `.exe`, `.ps1`, `.bat` or `.cmd`) is reported as an `EXECUTABLE_BUNDLED` warning.
 - Without `--apply`, nothing is written. A different installed version is replaced only with `--replace`, after it is archived; the archive is checked against the installed folder before the swap. A folder there that has no `SKILL.md` is never replaced.
 - A skill with the same name in another folder Copilot reads is reported, because which one Copilot uses is then unclear.
+
+Both `package` and `install` warn when `--include` keeps `evals/examples.json`, even in a preview. `install` also warns when it keeps the file from an archive. Skill snapshots made with `snapshot`, and the archives `apply` saves before replacing a skill, keep `evals/` including the examples. These are not the snapshots a trial sees.
 
 What `install` does not do is judge a skill's instructions. A skill tells Copilot what to do, and its scripts run with the tools your Copilot has. **Read a skill from someone else before you install it**, as you would read a script.
 

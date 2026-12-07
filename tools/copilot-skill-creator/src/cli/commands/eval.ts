@@ -1,3 +1,4 @@
+import { TASTE_JUDGE_MODES } from "../../evals/taste-judge.ts";
 import type { Command } from "../context.ts";
 import { benchmarkHelp, runBenchmarkCommand } from "./benchmark.ts";
 
@@ -29,6 +30,10 @@ Copilot quota.`,
       "auto (the default) leaves it to the model to pick the skill. forced injects the skill before the case prompt of each with-skill (and earlier-version) trial, as /<name> would, to measure the skill once it is in use rather than whether it is picked.",
     ],
     ["--seed <n>", "Decides which arm of a pair runs first. Default: random, and recorded."],
+    [
+      `--taste-judge <${TASTE_JUDGE_MODES.join("|")}>`,
+      "Choose AI judging or human review for taste checks (not supported yet).",
+    ],
   ],
 );
 

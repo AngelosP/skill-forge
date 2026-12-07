@@ -392,6 +392,25 @@ describe("skillforge eval generate", () => {
     expect(await exists(path.join(project.skillDir, "evals"))).toBe(false);
   });
 
+  it("refuses to write a generated suite containing a taste check", async () => {
+    const project = await freshProject();
+    const withTaste = {
+      ...EXECUTION,
+      assertions: [...EXECUTION.assertions, { id: "sounds-like-me", type: "taste" }],
+    };
+    const h = cliHarness(project, {
+      runtime: { script: writes([...GOOD_CASES.slice(0, 4), withTaste]) },
+    });
+
+    const code = await main(generateArgs(project, ["--max-repairs", "0"]), h.ctx);
+
+    expect(code).toBe(ExitCode.Invalid);
+    expect(h.stderr()).toContain(
+      '[TASTE_NOT_SUPPORTED] case "exec-report" assertion "sounds-like-me": taste checks are not supported yet',
+    );
+    expect(await exists(path.join(project.skillDir, "evals"))).toBe(false);
+  });
+
   it("writes nothing for an execution case without a reference output", async () => {
     const project = await freshProject();
     const files = { ...GOOD_FILES };

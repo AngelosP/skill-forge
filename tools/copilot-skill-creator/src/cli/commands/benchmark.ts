@@ -24,6 +24,7 @@ import {
   type Selection,
 } from "../../evals/plan.ts";
 import { loadSuite } from "../../evals/suite.ts";
+import { chooseTasteJudge, parseTasteJudge } from "../../evals/taste-judge.ts";
 import { finalizeBenchmark } from "../../reporting/benchmark.ts";
 import { renderConsole } from "../../reporting/console.ts";
 import { armLabel } from "../../reporting/format.ts";
@@ -65,6 +66,7 @@ const OPTIONS = {
   "skip-baseline": { type: "boolean" },
   "grader-model": { type: "string" },
   "blind-compare": { type: "boolean" },
+  "taste-judge": { type: "string" },
   activation: { type: "string" },
   "trigger-rule": { type: "string" },
   "dry-run": { type: "boolean" },
@@ -380,6 +382,7 @@ export async function runBenchmarkCommand(
   const selection: Selection = { caseIds: listValues(values.case), tags: listValues(values.tags) };
   const activationMode = parseActivation(values.activation);
   const triggerRule = parseTriggerRule(values["trigger-rule"]);
+  const tasteJudge = parseTasteJudge(values["taste-judge"]);
 
   const skill = await loadSkill(path.resolve(ctx.cwd, skillArg));
   const baselineFolder = values.baseline === "none" ? undefined : values.baseline;
@@ -427,7 +430,7 @@ export async function runBenchmarkCommand(
 
   // The plan and the places for results and workspaces are checked before the SDK is loaded, so
   // a bad --case, --max-runs or --out fails at once, and a dry run reports it too.
-  checkOptions(options);
+  checkOptions({ ...options, tasteJudge });
   const plan = buildPlan(suite, {
     kind: spec.kind,
     repeats,
@@ -437,6 +440,7 @@ export async function runBenchmarkCommand(
     maxRuns,
     ...(options.blindCompare === true ? { blindCompare: true } : {}),
   });
+  if (spec.kind === "eval") chooseTasteJudge(tasteJudge, plan.cases);
   await checkPlacement(options, plan, ctx.home);
   if (values["dry-run"]) {
     for (const warning of gradingWarnings(options, plan)) {

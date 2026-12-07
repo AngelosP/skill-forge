@@ -23,6 +23,7 @@ import {
   evaluateAssertion,
   evaluateExpectedArtifact,
   type FinalWorkspace,
+  rejectTasteAssertion,
   workspaceOf,
 } from "./assertions.ts";
 
@@ -166,6 +167,7 @@ export async function gradeExecution(
     ...testCase.expectedArtifacts.map((artifact) => evaluateExpectedArtifact(artifact, workspace)),
   ];
   for (const assertion of testCase.assertions) {
+    rejectTasteAssertion(assertion);
     if (assertion.type !== "rubric") {
       assertions.push(await evaluateAssertion(assertion, workspace));
       continue;

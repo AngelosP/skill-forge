@@ -1,4 +1,4 @@
-import { writeFile } from "node:fs/promises";
+import { stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { VALIDATE_HELP } from "../../src/cli/commands/validate.ts";
@@ -8,7 +8,7 @@ import type { Diagnostic } from "../../src/skills/frontmatter.ts";
 import { ExitCode } from "../../src/utils/errors.ts";
 import { cliHarness } from "../support/cli.ts";
 import { DEMO_SUITE, makeProject, type Project } from "../support/project.ts";
-import { TempDirs } from "../support/tmp.ts";
+import { TempDirs, writeTree } from "../support/tmp.ts";
 
 const temp = new TempDirs();
 afterAll(() => temp.cleanup());
@@ -74,15 +74,42 @@ describe("skillforge validate", () => {
   });
 
   describe("which suite it checks", () => {
-    it("checks none when the skill has no evals/evals.json and none was named", async () => {
+    it("keeps text and JSON unchanged when the skill has no suite or examples", async () => {
       const project = await makeProject(temp, { suiteOutsideSkill: true });
 
       const text = await validate(project, SKILL);
       const json = await validate(project, [...SKILL, "--json"]);
 
       expect(text.code).toBe(ExitCode.Ok);
-      expect(text.out).not.toContain("Suite:");
-      expect(JSON.parse(json.out)).toMatchObject({ ok: true, suite: null });
+      expect(text.out).toBe(
+        [
+          "skillforge validate",
+          "",
+          `Skill: ${project.skillDir}`,
+          '  [ok]   "demo-skill" is a valid skill (1 file)',
+          "",
+          "Valid (0 errors, 0 warnings, 0 notes).",
+          "",
+        ].join("\n"),
+      );
+      expect(json.code).toBe(ExitCode.Ok);
+      const bytes = (await stat(path.join(project.skillDir, "SKILL.md"))).size;
+      const expected = {
+        schemaVersion: 1,
+        ok: true,
+        strict: false,
+        counts: { errors: 0, warnings: 0, notes: 0 },
+        skill: {
+          path: project.skillDir,
+          ok: true,
+          name: "demo-skill",
+          description: `${DESCRIPTION} Writes report.json.`,
+          stats: { files: 1, bytes, scriptFiles: 0, bodyLines: 4 },
+          diagnostics: [],
+        },
+        suite: null,
+      };
+      expect(json.out).toBe(`${JSON.stringify(expected, null, 2)}\n`);
     });
 
     it("checks the suite --suite names, wherever it is", async () => {
@@ -107,6 +134,27 @@ describe("skillforge validate", () => {
       expect(out).toContain("Not valid (1 error, 0 warnings, 0 notes).");
     });
 
+    it("fails with TASTE_NOT_SUPPORTED when the suite has a taste check", async () => {
+      const project = await makeProject(temp);
+      await writeSuite(project, {
+        ...DEMO_SUITE,
+        cases: [
+          {
+            id: "explain-delay",
+            kind: "execution",
+            prompt: "Explain the delay.",
+            assertions: [{ id: "sounds-like-me", type: "taste" }],
+          },
+        ],
+      });
+
+      const { code, out, loads } = await validate(project, SKILL);
+
+      expect(code).toBe(ExitCode.Invalid);
+      expect(out).toContain("[FAIL] [TASTE_NOT_SUPPORTED]");
+      expect(loads).toBe(0);
+    });
+
     it("checks a suite for another skill against this one", async () => {
       const project = await makeProject(temp);
       await writeSuite(project, { ...DEMO_SUITE, skillName: "another-skill" });
@@ -126,6 +174,61 @@ describe("skillforge validate", () => {
 
       expect(code).toBe(ExitCode.Invalid);
       expect(out).toContain("[FAIL] [SUITE_INSIDE_SKILL]");
+    });
+  });
+
+  describe("which examples it checks", () => {
+    it("fails with examples diagnostics in text and JSON even when there is no suite", async () => {
+      const project = await makeProject(temp, { suiteOutsideSkill: true });
+      await writeTree(project.skillDir, { "evals/examples.json": "{" });
+
+      const text = await validate(project, SKILL);
+      const json = await validate(project, [...SKILL, "--json"]);
+
+      expect(text.code).toBe(ExitCode.Invalid);
+      expect(text.out).toContain("[FAIL] [EXAMPLES_INVALID_JSON]");
+      expect(text.out).toContain("Not valid (1 error, 0 warnings, 0 notes).");
+      expect(json.code).toBe(ExitCode.Invalid);
+      expect(JSON.parse(json.out)).toMatchObject({
+        ok: false,
+        counts: { errors: 1, warnings: 0, notes: 0 },
+        suite: null,
+        examples: {
+          file: path.join(project.skillDir, "evals", "examples.json"),
+          ok: false,
+          diagnostics: [
+            { severity: "error", code: "EXAMPLES_INVALID_JSON", file: "evals/examples.json" },
+          ],
+        },
+      });
+    });
+
+    it("checks examples from the skill, not next to the explicit suite, and honors --strict", async () => {
+      const project = await makeProject(temp, { suiteOutsideSkill: true });
+      await writeTree(project.skillDir, {
+        "evals/examples.json": JSON.stringify({
+          schemaVersion: 1,
+          skillName: "demo-skill",
+          examples: [],
+        }),
+      });
+      await writeFile(path.join(path.dirname(project.suiteFile), "examples.json"), "{");
+
+      const { code, out } = await validate(project, [
+        ...SKILL,
+        "--suite",
+        project.suiteFile,
+        "--json",
+        "--strict",
+      ]);
+
+      expect(code).toBe(ExitCode.Invalid);
+      expect(JSON.parse(out)).toMatchObject({
+        ok: false,
+        counts: { errors: 0, warnings: 1, notes: 1 },
+        suite: { ok: true },
+        examples: { ok: true, diagnostics: [{ severity: "warning", code: "EXAMPLES_EMPTY" }] },
+      });
     });
   });
 
@@ -333,6 +436,8 @@ describe("skillforge validate", () => {
 
       expect(code).toBe(ExitCode.Ok);
       expect(out).toBe(VALIDATE_HELP);
+      expect(out).toContain("It also checks evals/examples.json when present.");
+      expect(out).toContain("3 invalid skill, suite, or examples store");
       expect(err).toBe("");
       for (const option of ["--suite", "--strict", "--json", "--help"]) {
         expect(out).toContain(option);

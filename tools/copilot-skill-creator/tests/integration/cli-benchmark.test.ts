@@ -184,6 +184,21 @@ describe("a plan that cannot run is refused before anything starts", () => {
       "--trigger-rule applies only to trigger test.",
     ],
     [
+      "an unrecognized taste judge",
+      ["eval", "run", SKILL, "--dry-run", "--taste-judge", "auto"],
+      '--taste-judge must be ai or human, not "auto".',
+    ],
+    [
+      "a taste judge without a selected taste check",
+      ["eval", "run", SKILL, "--dry-run", "--taste-judge", "human"],
+      "--taste-judge applies only to suites with taste checks. None of the selected cases has one.",
+    ],
+    [
+      "a taste judge for a trigger test",
+      ["trigger", "test", SKILL, "--dry-run", "--taste-judge", "ai"],
+      "--taste-judge applies only to eval run.",
+    ],
+    [
       "skipping the baseline of a trigger test",
       ["trigger", "test", SKILL, "--skip-baseline"],
       "--skip-baseline does not apply to a trigger test.",
@@ -280,6 +295,35 @@ describe("a skill or suite that cannot be used", () => {
     expect(code).toBe(ExitCode.Invalid);
     expect(err).toMatch(/Suite .*none\.json is invalid:\n {2}- \[SUITE_NOT_FOUND\]/);
     expect(loads).toBe(0);
+  });
+
+  it("refuses a taste check with or without a judge before anything starts", async () => {
+    const project = await makeProject(temp);
+    await writeFile(
+      project.suiteFile,
+      JSON.stringify({
+        ...DEMO_SUITE,
+        cases: [
+          {
+            id: "taste-check",
+            kind: "execution",
+            prompt: "Write the report summary.",
+            assertions: [{ id: "sounds-like-me", type: "taste" }],
+          },
+        ],
+      }),
+    );
+
+    const args = ["eval", "run", SKILL, "--dry-run", ...inProject(project)];
+    const withoutJudge = await run(project, args);
+    const withJudge = await run(project, [...args, "--taste-judge", "human"]);
+
+    expect(withoutJudge.code, withoutJudge.err).toBe(ExitCode.Invalid);
+    expect(withoutJudge.err).toContain("[TASTE_NOT_SUPPORTED]");
+    expect(withoutJudge.out).toBe("");
+    expect(withoutJudge.loads).toBe(0);
+    expect(withJudge).toEqual(withoutJudge);
+    expect(await listDir(project.base)).toEqual([]);
   });
 
   it("refuses a suite that was written for another skill", async () => {
@@ -564,6 +608,13 @@ describe("looking before running", () => {
 
     expect(code).toBe(ExitCode.Ok);
     expect(out).toBe(help);
+    if (name === "eval run") {
+      expect(out).toContain(
+        "  --taste-judge <ai|human>  Choose AI judging or human review for taste checks (not supported yet).\n",
+      );
+    } else {
+      expect(out).not.toContain("--taste-judge");
+    }
     expect(err).toBe("");
     expect(loads).toBe(0);
   });
@@ -610,24 +661,29 @@ describe("looking before running", () => {
     ]);
 
     expect(code).toBe(ExitCode.Ok);
-    const plan = JSON.parse(out);
-    expect(plan).not.toHaveProperty("baseline");
-    expect(plan).toMatchObject({
+    const expected = {
       schemaVersion: 1,
       command: "eval run",
       dryRun: true,
-      skill: { name: "demo-skill" },
-      suite: { id: "demo-suite" },
+      skill: { name: "demo-skill", dir: project.skill.dir },
+      suite: { id: "demo-suite", file: project.suite.file },
       model: "claude-haiku-4.5",
+      graderModel: null,
+      blindCompare: false,
+      activationMode: "auto",
       repeats: 3,
       arms: ["with_skill", "without_skill"],
       cases: ["exec-1"],
       trials: 6,
+      graderSessions: 0,
+      comparisonSessions: 0,
+      sessions: 6,
       concurrency: 1,
       timeoutMs: 180_000,
       maxRuns: 60,
       outDir: project.base,
-    });
+    };
+    expect(out).toBe(`${JSON.stringify(expected, null, 2)}\n`);
     expect(err).toBe("");
     expect(loads).toBe(0);
   });

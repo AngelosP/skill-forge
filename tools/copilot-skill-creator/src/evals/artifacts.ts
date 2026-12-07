@@ -12,6 +12,7 @@ import {
   archivedManifestSchema,
   archivedRunRecordSchema,
   BASELINE_SNAPSHOT_DIR,
+  BENCHMARK_ID_PATTERN,
   type BenchmarkKind,
   type Comparison,
   comparisonSchema,
@@ -24,7 +25,7 @@ import {
   SKILL_SNAPSHOT_DIR,
   SUITE_SNAPSHOT_FILE,
 } from "../schemas/run.ts";
-import { ID_PATTERN, type Suite, suiteSchema } from "../schemas/suite.ts";
+import { ID_PATTERN, type Suite, suiteSchema, unsupportedSuiteFeatures } from "../schemas/suite.ts";
 import { type LoadedSkill, snapshotSkill } from "../skills/repository.ts";
 import { errorCode, errorMessage, SkillforgeError } from "../utils/errors.ts";
 import {
@@ -37,6 +38,7 @@ import {
 import { sha256File, sha256Hex } from "../utils/hash.ts";
 import { canonicalize, relativePathProblem, resolveInside, samePath } from "../utils/paths.ts";
 import type { TrialResult } from "./analytics.ts";
+import { EXAMPLES_PATH, locateExamplesStore } from "./examples.ts";
 import { type LoadedSuite, MAX_SUITE_BYTES, refuseOfferedSuiteCopy } from "./suite.ts";
 
 export const MANIFEST_FILE = "manifest.json";
@@ -183,8 +185,7 @@ export function comparisonPaths(
   return { relativeDir, dir, file: path.join(dir, COMPARISON_RECORD_FILE) };
 }
 
-/** A benchmark id is a single folder name, so one that carries a separator or `..` is refused. */
-export const BENCHMARK_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
+export { BENCHMARK_ID_PATTERN };
 
 /**
  * Creates the benchmark folder, which must not already exist. A random suffix that happens to
@@ -249,6 +250,44 @@ export interface InitializedBenchmark {
   manifest: Manifest;
 }
 
+type SkillVersion = "candidate" | "baseline";
+
+function refuseFixtureExamplesCopy(
+  suite: LoadedSuite,
+  plan: Manifest["plan"],
+  examplesDigests: ReadonlyMap<string, SkillVersion>,
+): void {
+  if (examplesDigests.size === 0) return;
+  const plannedCaseIds = new Set(plan.map((trial) => trial.evalId));
+  for (const testCase of suite.suite.cases) {
+    if (!plannedCaseIds.has(testCase.id)) continue;
+    const fixture = suite.fixtureOf(testCase);
+    if (fixture === null) continue;
+    for (const file of fixture.files) {
+      const version = examplesDigests.get(file.sha256);
+      if (version === undefined) continue;
+      throw new SkillforgeError(
+        "INVALID_SUITE",
+        `Case "${testCase.id}": fixture "${testCase.fixture ?? fixture.path}" contains "${file.relativePath}", a byte-for-byte copy of the ${version} skill's private examples store (${EXAMPLES_PATH}). The fixture would be copied into the workspace the AI can read. Remove the copy from the fixture.`,
+      );
+    }
+  }
+}
+
+function refuseOfferedExamplesCopy(
+  snapshot: LoadedSkill,
+  examplesDigests: ReadonlyMap<string, SkillVersion>,
+  version: SkillVersion,
+): void {
+  if (examplesDigests.size === 0) return;
+  const copy = snapshot.files.find((file) => examplesDigests.has(file.sha256));
+  if (copy === undefined) return;
+  throw new SkillforgeError(
+    "INVALID_SUITE",
+    `The ${version} skill file "${copy.relativePath}" is a byte-for-byte copy of the private examples store (${EXAMPLES_PATH}), so it would be copied into the snapshot the AI can read. Remove the copy or move it under evals/.`,
+  );
+}
+
 /**
  * Creates the benchmark folder with everything a trial needs before it starts: verified copies of
  * the offered skills, the exact suite text, and the manifest, written last. If any step fails the
@@ -257,10 +296,29 @@ export interface InitializedBenchmark {
 export async function initializeBenchmark(
   options: InitializeOptions,
 ): Promise<InitializedBenchmark> {
+  const baseline = options.baseline;
+  const examplesDigests = new Map<string, SkillVersion>();
+  for (const [version, source] of [
+    ["candidate", options.skill],
+    ["baseline", baseline?.skill],
+  ] as const) {
+    if (source === undefined) continue;
+    const store = await locateExamplesStore(source.dir);
+    if (store.state === "refused") {
+      throw new SkillforgeError(
+        "INVALID_SUITE",
+        `Cannot check the ${version} skill for copies of its private examples store (${EXAMPLES_PATH}): ${store.message}.`,
+      );
+    }
+    if (store.state === "present" && store.size > 0 && !examplesDigests.has(store.sha256)) {
+      examplesDigests.set(store.sha256, version);
+    }
+  }
+  refuseFixtureExamplesCopy(options.suite, options.settings.plan, examplesDigests);
+
   const { id, dir } = await createRunDir(options.baseDir, options.makeId);
   try {
     const snapshot = await snapshotSkill(options.skill, path.join(dir, SKILL_SNAPSHOT_DIR));
-    const baseline = options.baseline;
     const baselineSnapshot =
       baseline === undefined
         ? null
@@ -269,6 +327,9 @@ export async function initializeBenchmark(
     refuseOfferedSuiteCopy(options.suite, snapshot.files, "candidate");
     if (baselineSnapshot !== null)
       refuseOfferedSuiteCopy(options.suite, baselineSnapshot.files, "baseline");
+    refuseOfferedExamplesCopy(snapshot, examplesDigests, "candidate");
+    if (baselineSnapshot !== null)
+      refuseOfferedExamplesCopy(baselineSnapshot, examplesDigests, "baseline");
     // A verified store id and the distinct-version check describe the loaded bytes, not later edits.
     if (
       baseline !== undefined &&
@@ -663,6 +724,12 @@ export async function readBenchmark(runDir: string): Promise<LoadedBenchmark> {
     MANIFEST_FILE,
     await readArtifactText(path.join(dir, MANIFEST_FILE), MANIFEST_FILE),
   );
+  if (isRecord(rawManifest) && Object.hasOwn(rawManifest, "tasteJudge")) {
+    throw new SkillforgeError(
+      "INVALID_ARTIFACT",
+      `${MANIFEST_FILE}: records with tasteJudge are not supported yet in this version of Skillforge.`,
+    );
+  }
   const archived =
     isRecord(rawManifest) &&
     (rawManifest.baseline === null ||
@@ -694,6 +761,13 @@ export async function readBenchmark(runDir: string): Promise<LoadedBenchmark> {
     manifest.suite.snapshotFile,
     suiteBytes.toString("utf8"),
   );
+  const [unsupported] = unsupportedSuiteFeatures(suite);
+  if (unsupported !== undefined) {
+    throw new SkillforgeError(
+      "INVALID_ARTIFACT",
+      `${manifest.suite.snapshotFile}: ${unsupported.message}.`,
+    );
+  }
 
   const found: Array<{ key: string; order: number; result: TrialResult }> = [];
   const interrupted: string[] = [];
@@ -752,6 +826,15 @@ export async function readBenchmark(runDir: string): Promise<LoadedBenchmark> {
             `${relativeDir}/${GRADING_FILE}`,
           ),
         );
+        if (
+          grading.kind === "execution" &&
+          grading.assertions.some(({ type }) => type === "taste")
+        ) {
+          throw new SkillforgeError(
+            "INVALID_ARTIFACT",
+            `${relativeDir}/${GRADING_FILE}: taste assertions are not supported yet in this version of Skillforge.`,
+          );
+        }
         checkTrialMatchesItsFolder(manifest, record, grading, {
           evalId,
           arm: canonicalArm,

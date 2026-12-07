@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { link, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { shellPath } from "../../src/cli/options.ts";
@@ -275,6 +275,74 @@ describe("validateSuiteFile", () => {
     expect(text).toContain('Unrecognized key: "pth"');
   });
 
+  it("reports each taste check as unsupported, even on a case with no file checks", async () => {
+    const suite = {
+      schemaVersion: 1,
+      skillName: "stock-level-report",
+      cases: [
+        execution("refund", {
+          expectedArtifacts: [],
+          assertions: [{ id: "sounds-like-me", type: "taste", description: "Match my tone." }],
+        }),
+        execution("delay", { assertions: [{ id: "tone", type: "taste" }] }),
+      ],
+    };
+    const dir = await suiteDir(suite, { "fixtures/data.csv": "x" });
+    const file = path.join(dir, "evals.json");
+    const result = await validateSuiteFile(file);
+
+    expect(result).toMatchObject({ ok: false, loaded: null });
+    expect(result.diagnostics).toEqual(
+      ['case "refund" assertion "sounds-like-me"', 'case "delay" assertion "tone"'].map(
+        (label) => ({
+          severity: "error",
+          code: "TASTE_NOT_SUPPORTED",
+          message: `${label}: taste checks are not supported yet in this version of Skillforge`,
+          file,
+          hint: "Remove this check to run the suite.",
+        }),
+      ),
+    );
+    await expect(loadSuite(file)).rejects.toMatchObject({
+      code: "INVALID_SUITE",
+      exitCode: 3,
+      message: expect.stringContaining("[TASTE_NOT_SUPPORTED]"),
+    });
+  });
+
+  it("rejects a second taste check in the same execution case", async () => {
+    const suite = goodSuite([
+      execution("two-taste-checks", {
+        assertions: [
+          { id: "first", type: "taste" },
+          { id: "second", type: "taste" },
+        ],
+      }),
+    ]);
+    const dir = await suiteDir(suite, { "fixtures/data.csv": "x" });
+    const result = await validateSuiteFile(path.join(dir, "evals.json"));
+
+    expect(result.ok).toBe(false);
+    expect(codes(result)).toEqual(["SUITE_SCHEMA"]);
+    expect(messages(result)).toBe(
+      'cases[3] "two-taste-checks" > assertions: at most one taste check is allowed per case',
+    );
+  });
+
+  it("rejects a taste check on a trigger case", async () => {
+    const suite = goodSuite([
+      trigger("trigger-taste", "Write the reply.", true, {
+        assertions: [{ id: "sounds-like-me", type: "taste" }],
+      }),
+    ]);
+    const dir = await suiteDir(suite, { "fixtures/data.csv": "x" });
+    const result = await validateSuiteFile(path.join(dir, "evals.json"));
+
+    expect(result.ok).toBe(false);
+    expect(codes(result)).toEqual(["SUITE_SCHEMA"]);
+    expect(messages(result)).toMatch(/"trigger-taste".*Unrecognized key: "assertions"/);
+  });
+
   it("accepts a rubric criterion, which names no file, beside the file checks", async () => {
     const suite = goodSuite([
       execution("judged", {
@@ -458,6 +526,98 @@ describe("suite fixtures", () => {
     expect(sameCase).toBeDefined();
     if (!sameCase) return;
     expect(second.fixtureOf(sameCase)?.sha256).not.toBe(before?.sha256);
+  });
+});
+
+describe("a fixture must not expose labelled examples", () => {
+  const rawExamples = "Not valid JSON, but still private.\r\n";
+
+  it("refuses a directory fixture containing the store, even without a taste check", async () => {
+    const dir = await suiteDir(goodSuite([execution("private", { fixture: "skill/evals" })]), {
+      "fixtures/data.csv": "x",
+      "skill/evals/examples.json": rawExamples,
+    });
+
+    const result = await validateSuiteFile(path.join(dir, "evals.json"), {
+      skillDir: path.join(dir, "skill"),
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.diagnostics).toContainEqual(
+      expect.objectContaining({
+        code: "FIXTURE_CONTAINS_EXAMPLES",
+        severity: "error",
+        message: expect.stringContaining('fixture "skill/evals"'),
+        hint: expect.stringContaining("workspace the AI can read"),
+      }),
+    );
+  });
+
+  it("cannot check fixtures if a store exists behind a junction", async ({ skip }) => {
+    const dir = await suiteDir(goodSuite([execution("copy", { fixture: "tree" })]), {
+      "fixtures/data.csv": "x",
+      "tree/input.txt": rawExamples,
+      "skill/SKILL.md": "# Skill\n",
+      "private/examples.json": rawExamples,
+    });
+    const skillDir = path.join(dir, "skill");
+    if (!(await tryLinkDir(path.join(dir, "private"), path.join(skillDir, "evals"))))
+      skip("cannot create a directory link here");
+
+    const result = await validateSuiteFile(path.join(dir, "evals.json"), { skillDir });
+
+    expect(result.ok).toBe(false);
+    expect(result.diagnostics).toContainEqual(
+      expect.objectContaining({
+        code: "FIXTURE_EXAMPLES_LINKED",
+        severity: "error",
+        message:
+          "Cannot check fixtures for copies of the private examples store (evals/examples.json): evals/ and examples.json must be inside the skill folder and not be links.",
+      }),
+    );
+  });
+
+  it("refuses a single-file fixture hard-linked to the store", async () => {
+    const dir = await suiteDir(goodSuite([execution("linked", { fixture: "linked.txt" })]), {
+      "fixtures/data.csv": "x",
+      "skill/evals/examples.json": rawExamples,
+    });
+    const skillDir = path.join(dir, "skill");
+    await link(path.join(skillDir, "evals", "examples.json"), path.join(dir, "linked.txt"));
+
+    const result = await validateSuiteFile(path.join(dir, "evals.json"), { skillDir });
+
+    expect(result.ok).toBe(false);
+    expect(codes(result)).toContain("FIXTURE_CONTAINS_EXAMPLES");
+  });
+
+  it.each([
+    ["a byte copy of the store", rawExamples, rawExamples, false],
+    ["a different file beside an invalid store", rawExamples, "fixture data", true],
+    ["the same bytes when the skill has no store", null, rawExamples, true],
+    ["an empty file beside an empty store", "", "", true],
+  ] as const)("validates a fixture with %s", async (_label, store, fixture, ok) => {
+    const dir = await suiteDir(goodSuite([execution("copy", { fixture: "tree" })]), {
+      "fixtures/data.csv": "x",
+      "tree/input.txt": fixture,
+      "skill/SKILL.md": "# Skill\n",
+      ...(store === null ? {} : { "skill/evals/examples.json": store }),
+    });
+
+    const result = await validateSuiteFile(path.join(dir, "evals.json"), {
+      skillDir: path.join(dir, "skill"),
+    });
+
+    expect(result.ok).toBe(ok);
+    if (!ok) {
+      expect(result.diagnostics).toContainEqual(
+        expect.objectContaining({
+          code: "FIXTURE_CONTAINS_EXAMPLES",
+          severity: "error",
+          message: expect.stringContaining('"input.txt"'),
+        }),
+      );
+    }
   });
 });
 

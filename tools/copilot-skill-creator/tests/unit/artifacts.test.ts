@@ -632,6 +632,155 @@ describe("initializeBenchmark", () => {
     });
   });
 
+  it.each([
+    { version: "candidate", storeVersion: "candidate" },
+    { version: "baseline", storeVersion: "baseline" },
+    { version: "baseline", storeVersion: "candidate" },
+  ])(
+    "refuses a byte copy in the $version snapshot after the $storeVersion store changes",
+    async ({ version, storeVersion }) => {
+      const project = await makeProject();
+      const baselineDir = path.join(path.dirname(project.base), "previous", project.skill.name);
+      await writeTree(baselineDir, {
+        "SKILL.md": await readFile(project.skill.skillMdPath, "utf8"),
+        "references/guide.md": "# Previous guide\n",
+      });
+      const storeDir = storeVersion === "candidate" ? project.skillDir : baselineDir;
+      const copyDir = version === "candidate" ? project.skillDir : baselineDir;
+      const exampleBytes = '{"schemaVersion":1,"skillName":"demo-skill","examples":[]}\r\n';
+      await writeTree(storeDir, { "evals/examples.json": "{}\n" });
+      await writeTree(copyDir, { "references/copy.json": exampleBytes });
+      const skill = await loadSkill(project.skillDir);
+      const baseline = await loadSkill(baselineDir);
+      await writeFile(path.join(storeDir, "evals", "examples.json"), exampleBytes);
+      const arms = ["with_skill", "previous_skill"] as const;
+
+      await expect(
+        initializeBenchmark({
+          baseDir: project.base,
+          makeId: () => "bench-1",
+          skill,
+          baseline: { skill: baseline, storeSnapshotId: null },
+          suite: project.suite,
+          settings: {
+            ...settings(
+              arms.map((arm) => ({ evalId: "exec-1", caseKind: "execution", arm, trial: 1 })),
+            ),
+            arms: [...arms],
+          },
+        }),
+      ).rejects.toMatchObject({
+        code: "INVALID_SUITE",
+        message: expect.stringContaining(`The ${version} skill file "references/copy.json"`),
+      });
+      expect(await readdir(project.base)).toEqual([]);
+    },
+  );
+
+  it.for([
+    { evalId: "exec-1", caseKind: "execution", store: "baseline", copiesExamples: true },
+    { evalId: "t-pos", caseKind: "trigger", store: "baseline", copiesExamples: true },
+    { evalId: "t-neg", caseKind: "trigger", store: "baseline", copiesExamples: false },
+    { evalId: "exec-1", caseKind: "execution", store: "candidate", copiesExamples: true },
+    { evalId: "exec-1", caseKind: "execution", store: "junction", copiesExamples: true },
+    { evalId: "exec-1", caseKind: "execution", store: "empty", copiesExamples: false },
+  ] as const)(
+    "checks fixture privacy for $evalId ($store store)",
+    async ({ evalId, caseKind, store, copiesExamples }, { skip }) => {
+      const project = await makeProject();
+      const baselineDir = path.join(path.dirname(project.base), "previous", project.skill.name);
+      const exampleBytes =
+        store === "empty"
+          ? ""
+          : JSON.stringify({
+              schemaVersion: 1,
+              skillName: project.skill.name,
+              examples: [
+                { id: "liked-1", task: "Write a greeting.", output: "Hello!", verdict: "liked" },
+              ],
+            });
+      await writeTree(baselineDir, {
+        "SKILL.md": await readFile(project.skill.skillMdPath, "utf8"),
+        "references/guide.md": "# Previous guide\n",
+      });
+      const fixture = "fixtures/input";
+      await writeTree(project.suite.dir, {
+        "evals.json": JSON.stringify({
+          ...SUITE_FILE,
+          cases: SUITE_FILE.cases.map((testCase) =>
+            testCase.id === "exec-1" || testCase.id === "t-pos"
+              ? { ...testCase, fixture }
+              : testCase,
+          ),
+        }),
+        [`${fixture}/sample.txt`]: exampleBytes,
+      });
+      const suite = await loadSuite(project.suite.file, { skillDir: project.skillDir });
+      const storeVersion = store === "candidate" ? "candidate" : "baseline";
+      if (store === "junction") {
+        const target = path.join(path.dirname(project.base), "private");
+        await writeTree(target, { "examples.json": exampleBytes });
+        if (!(await tryLinkDir(target, path.join(baselineDir, "evals"))))
+          skip("cannot create a directory link here");
+      } else {
+        const storeDir = storeVersion === "candidate" ? project.skillDir : baselineDir;
+        await writeTree(storeDir, { "evals/examples.json": exampleBytes });
+      }
+      const arms = ["with_skill", "previous_skill"] as const;
+      const options: InitializeOptions = {
+        baseDir: project.base,
+        makeId: () => "bench-1",
+        skill: project.skill,
+        baseline: { skill: await loadSkill(baselineDir), storeSnapshotId: null },
+        suite,
+        settings: {
+          ...settings(arms.map((arm) => ({ evalId, caseKind, arm, trial: 1 }))),
+          kind: caseKind === "trigger" ? "trigger" : "eval",
+          arms: [...arms],
+          selection: { caseIds: [evalId], tags: [] },
+        },
+      };
+
+      if (copiesExamples) {
+        const message =
+          store === "junction"
+            ? "Cannot check the baseline skill for copies of its private examples store (evals/examples.json): evals/ and examples.json must be inside the skill folder and not be links."
+            : `Case "${evalId}": fixture "fixtures/input" contains "sample.txt", a byte-for-byte copy of the ${storeVersion} skill's private examples store (evals/examples.json). The fixture would be copied into the workspace the AI can read. Remove the copy from the fixture.`;
+        expect(await failureOf(initializeBenchmark(options))).toEqual({
+          code: "INVALID_SUITE",
+          message,
+        });
+        expect(await exists(project.base)).toBe(false);
+      } else {
+        await expect(initializeBenchmark(options)).resolves.toMatchObject({
+          benchmarkId: "bench-1",
+        });
+      }
+    },
+  );
+
+  it("refuses a non-file candidate examples store even without fixtures", async () => {
+    const project = await makeProject();
+    await mkdir(path.join(project.skillDir, "evals", "examples.json"));
+
+    const error = await failureOf(
+      initializeBenchmark({
+        baseDir: project.base,
+        makeId: () => "bench-1",
+        skill: project.skill,
+        suite: project.suite,
+        settings: settings(),
+      }),
+    );
+
+    expect(error).toEqual({
+      code: "INVALID_SUITE",
+      message:
+        "Cannot check the candidate skill for copies of its private examples store (evals/examples.json): the examples store must be a readable regular file.",
+    });
+    expect(await exists(project.base)).toBe(false);
+  });
+
   it("records the hash of what the model can see, not of the source with its evals", async () => {
     const project = await makeProject();
     const init = await initializeBenchmark({
@@ -944,6 +1093,7 @@ describe("readBenchmark", () => {
     const built = await buildBenchmark(() => true);
     await editJson(path.join(built.dir, "manifest.json"), (m) => {
       m.schemaVersion = 2;
+      m.tasteJudge = { mode: "human" };
     });
     const error = await failureOf(readBenchmark(built.dir));
     expect(error.code).toBe("INVALID_ARTIFACT");
@@ -979,6 +1129,73 @@ describe("readBenchmark", () => {
     const error = await failureOf(readBenchmark(built.dir));
     expect(error.code).toBe("INVALID_ARTIFACT");
     expect(error.message).toMatch(/does not match the hash/);
+  });
+
+  it.each([
+    { archived: false, tasteJudge: { mode: "human" } },
+    { archived: true, tasteJudge: null },
+  ])(
+    "refuses a saved manifest with tasteJudge (legacy: $archived)",
+    async ({ archived, tasteJudge }) => {
+      const { dir } = await buildBenchmark(() => true);
+      await editJson(path.join(dir, "manifest.json"), (manifest) => {
+        if (archived) {
+          manifest.baseline = null;
+          delete manifest.reportFormat;
+        }
+        manifest.tasteJudge = tasteJudge;
+      });
+
+      await expect(readBenchmark(dir)).rejects.toMatchObject({
+        code: "INVALID_ARTIFACT",
+        message: expect.stringMatching(/manifest\.json.*tasteJudge.*not supported yet/),
+      });
+    },
+  );
+
+  it("refuses an archived suite with a taste check even when its hash matches", async () => {
+    const { dir, manifest } = await buildBenchmark(() => true);
+    const snapshot = JSON.stringify({
+      ...SUITE_FILE,
+      cases: SUITE_FILE.cases.map((testCase) =>
+        testCase.kind === "execution"
+          ? { ...testCase, assertions: [{ id: "sounds-like-me", type: "taste" }] }
+          : testCase,
+      ),
+    });
+    await writeFile(path.join(dir, manifest.suite.snapshotFile), snapshot);
+    await writeFile(
+      path.join(dir, "manifest.json"),
+      JSON.stringify({
+        ...manifest,
+        suite: { ...manifest.suite, sha256: sha256Hex(snapshot) },
+      }),
+    );
+
+    await expect(readBenchmark(dir)).rejects.toMatchObject({
+      code: "INVALID_ARTIFACT",
+      message: expect.stringContaining(
+        'suite.snapshot.json: case "exec-1" assertion "sounds-like-me": taste checks are not supported yet',
+      ),
+    });
+  });
+
+  it("refuses a taste assertion in trial grading even when the archived suite has none", async () => {
+    const { dir } = await buildBenchmark(
+      (entry) => entry.evalId !== "exec-1" || entry.arm !== "with_skill" || entry.trial !== 1,
+    );
+    const paths = trialPaths(dir, "exec-1", "with_skill", 1);
+    await editJson(paths.gradingFile, (grading) => {
+      grading.assertions = [{ id: "tone", type: "taste", passed: true, message: "OK" }];
+      grading.passedCount = 1;
+      grading.totalCount = 1;
+    });
+
+    await expect(readBenchmark(dir)).rejects.toMatchObject({
+      code: "INVALID_ARTIFACT",
+      message:
+        "cases/exec-1/with_skill/trial-001/grading.json: taste assertions are not supported yet in this version of Skillforge.",
+    });
   });
 
   it("refuses a run.json that has no grading.json beside it", async () => {

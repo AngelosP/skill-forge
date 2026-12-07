@@ -8,6 +8,7 @@ import {
   type Selection,
   selectFromFiles,
   selectFromFolder,
+  selectionWarnings,
   stageSkill,
 } from "../../publish/package.ts";
 import { diffTrees } from "../../skills/diff.ts";
@@ -23,7 +24,7 @@ import { usageErrors } from "../args.ts";
 import type { CliContext, Command } from "../context.ts";
 import { DEFAULT_PATCH_LINES, diffJson, diffTextLines } from "../diff-output.ts";
 import { parseWhole, shellPath } from "../options.ts";
-import { countsText, diagnosticLines, labelled, OK_MARKER, tally } from "../output.ts";
+import { countsText, diagnosticLines, labelled, OK_MARKER, tally, warningLine } from "../output.ts";
 import { skillSource } from "../skill-folders.ts";
 import { leftOutLines } from "./package.ts";
 
@@ -60,9 +61,10 @@ ${labelled([
   ["--target <folder>", "<folder>/<name>, anywhere else Copilot is told to look for skills."],
 ])}
 
-What is installed is what "skillforge package" packages: the skill's evals/ folder (its tests),
-files that commonly hold secrets and clutter are left out unless you keep them with --include. The
-files are validated as a skill, and an invalid skill is refused unless you pass --allow-invalid.
+What is installed is what "skillforge package" packages: the skill's evals/ folder (its tests,
+fixtures, logs and labelled examples), files that commonly hold secrets and clutter are left out
+unless you keep them with --include. The files are validated as a skill, and an invalid skill is
+refused unless you pass --allow-invalid.
 A skill of the same name elsewhere in the folders Copilot reads is reported, because two skills
 with one name make it ambiguous which one is used.
 
@@ -387,6 +389,10 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
           ]
         : []),
     ];
+    const warnings = selectionWarnings(source.selection.files);
+    if (!values.json) {
+      for (const warning of warnings) ctx.io.stderr(warningLine(warning));
+    }
     const base = {
       schemaVersion: 1,
       command: "install",
@@ -406,6 +412,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
       ignored: source.ignored,
       treeSha256: wanted,
       validation: { ok: report.ok, counts, diagnostics: report.diagnostics },
+      ...(warnings.length === 0 ? {} : { warnings }),
       state,
     };
     const print = (json: Record<string, unknown>, lines: readonly string[]): void => {

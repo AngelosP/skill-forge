@@ -15,6 +15,7 @@ import { ARMS, TRIGGER_RULE } from "../schemas/run.ts";
 import type { Suite, SuiteCase } from "../schemas/suite.ts";
 import { SkillforgeError } from "../utils/errors.ts";
 import { plural } from "../utils/text.ts";
+import { rejectTasteAssertion } from "./assertions.ts";
 import { describeEnd, scoredVerdict } from "./grader.ts";
 
 /**
@@ -1251,6 +1252,7 @@ function summarizeModelGrading(
     }
     if (!grading.graded) continue;
     for (const check of grading.assertions) {
+      rejectTasteAssertion(check);
       if (check.type !== "rubric") continue;
       summary.verdicts += 1;
       if (check.passed) summary.passed += 1;

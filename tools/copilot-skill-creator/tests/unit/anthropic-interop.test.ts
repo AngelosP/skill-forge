@@ -355,6 +355,25 @@ describe("exporting to Anthropic's formats", () => {
     );
   });
 
+  it("refuses to export a taste check as an Anthropic expectation", () => {
+    const suite = nativeSuite([
+      {
+        id: "refund",
+        kind: "execution",
+        prompt: "Write a reply about a late refund.",
+        assertions: [{ id: "sounds-like-me", type: "taste" }],
+      },
+    ]);
+    expect(() => nativeToAnthropic(suite, () => [])).toThrow(
+      expect.objectContaining({
+        code: "INVALID_SUITE",
+        message: expect.stringContaining(
+          'case "refund" assertion "sounds-like-me": taste checks are not supported yet',
+        ),
+      }),
+    );
+  });
+
   it("warns about an input file outside the skill folder", () => {
     const suite = nativeSuite([
       {

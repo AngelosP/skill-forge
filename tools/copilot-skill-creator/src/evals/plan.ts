@@ -3,6 +3,7 @@ import { rubricCriteriaOf, type SuiteCase } from "../schemas/suite.ts";
 import { SkillforgeError } from "../utils/errors.ts";
 import { sha256Hex } from "../utils/hash.ts";
 import { plural } from "../utils/text.ts";
+import { rejectTasteChecks } from "./assertions.ts";
 import type { LoadedSuite } from "./suite.ts";
 
 export const DEFAULT_REPEATS = 3;
@@ -163,6 +164,12 @@ export function buildPlan(
 ): BuiltPlan {
   checkSettings(settings);
   const cases = selectCases(suite, settings.kind, settings.selection);
+  const judged = new Set<string>();
+  for (const testCase of cases) {
+    if (testCase.kind !== "execution") continue;
+    rejectTasteChecks(testCase);
+    if (rubricCriteriaOf(testCase).length > 0) judged.add(testCase.id);
+  }
   const caseKind = CASE_KIND[settings.kind];
   const trials: PlannedTrial[] = [];
   for (let trial = 1; trial <= settings.repeats; trial += 1) {
@@ -172,9 +179,6 @@ export function buildPlan(
       }
     }
   }
-  const judged = new Set(
-    cases.filter((c) => c.kind === "execution" && rubricCriteriaOf(c).length > 0).map((c) => c.id),
-  );
   const graderSessions = trials.filter((t) => judged.has(t.evalId)).length;
   const comparisonSessions =
     settings.blindCompare === true && settings.kind === "eval" && settings.arms.length === 2

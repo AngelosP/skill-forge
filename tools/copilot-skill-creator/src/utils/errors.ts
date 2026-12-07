@@ -23,6 +23,7 @@ export type ErrorCode =
   | "NOT_FOUND"
   | "INVALID_SKILL"
   | "INVALID_SUITE"
+  | "INVALID_EXAMPLES"
   | "INVALID_ARTIFACT"
   | "ENVIRONMENT"
   | "AUTH_MISSING"
@@ -48,6 +49,7 @@ const EXIT_BY_CODE: Record<ErrorCode, ExitCodeValue> = {
   NOT_FOUND: ExitCode.Invalid,
   INVALID_SKILL: ExitCode.Invalid,
   INVALID_SUITE: ExitCode.Invalid,
+  INVALID_EXAMPLES: ExitCode.Invalid,
   INVALID_ARTIFACT: ExitCode.Invalid,
   ENVIRONMENT: ExitCode.Environment,
   AUTH_MISSING: ExitCode.Environment,

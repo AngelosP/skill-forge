@@ -44,6 +44,7 @@ import {
   trialPaths,
   writeTrialArtifacts,
 } from "./artifacts.ts";
+import { rejectTasteChecks } from "./assertions.ts";
 import type { ComparedOutput } from "./comparator.ts";
 import {
   assessTrial,
@@ -328,6 +329,7 @@ export async function runTrial(ctx: TrialContext, planned: PlannedTrial): Promis
       `The plan lists "${planned.evalId}" as a ${planned.caseKind} case, and the suite has no such case.`,
     );
   }
+  rejectTasteChecks(testCase);
   const snapshot = ctx.snapshotFor(planned.arm);
   if ((snapshot === null) !== (planned.arm === "without_skill")) {
     throw new SkillforgeError(

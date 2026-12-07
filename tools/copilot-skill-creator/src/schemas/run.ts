@@ -11,6 +11,10 @@ export const SKILL_SNAPSHOT_DIR = "candidate.snapshot";
 /** Where a benchmark keeps the earlier version of the skill it compared with, when it had one. */
 export const BASELINE_SNAPSHOT_DIR = "baseline.snapshot";
 export const SUITE_SNAPSHOT_FILE = "suite.snapshot.json";
+export const EXAMPLES_SNAPSHOT_FILE = "examples.snapshot.json";
+
+/** A benchmark id is also the name of its folder. */
+export const BENCHMARK_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/, { message: "must be a SHA-256 hex digest" });
 const isoTime = z.iso.datetime({ offset: true });
@@ -385,6 +389,17 @@ const plannedTrialSchema = z.strictObject({
   trial: z.number().int().min(1),
 });
 
+const tasteJudgeSchema = z.discriminatedUnion("mode", [
+  z.strictObject({ mode: z.literal("human") }),
+  z.strictObject({
+    mode: z.literal("ai"),
+    model: z.string(),
+    promptSha256: sha256,
+    examples: z.strictObject({ snapshotFile: z.literal(EXAMPLES_SNAPSHOT_FILE), sha256 }),
+  }),
+]);
+export type TasteJudge = z.infer<typeof tasteJudgeSchema>;
+
 const manifestFields = {
   schemaVersion: z.literal(ARTIFACT_SCHEMA_VERSION),
   /** Absent in older archives; they retain their original report layout. */
@@ -413,6 +428,7 @@ const manifestFields = {
   activationMode: activationModeSchema.optional(),
   modelGrading: z.strictObject({ model: z.string() }).optional(),
   blindComparison: z.strictObject({ model: z.string() }).optional(),
+  tasteJudge: tasteJudgeSchema.optional(),
   repeats: z.number().int().min(1),
   seed: z.number().int().min(0),
   concurrency: z.number().int().min(1),

@@ -4,6 +4,10 @@ Notable user-visible changes to Skillforge. The format follows [Keep a Changelog
 
 ## Unreleased
 
+### Added
+
+- An optional `evals/examples.json` file for labelled examples and a style note, checked by `validate`. `package` and `install` leave it out by default and warn when it is included. This build defines the `taste` check, the per-run choice of an AI or human judge, and the `verdicts.json` and `certainty.json` record formats. It refuses taste checks with `TASTE_NOT_SUPPORTED`; judging and the commands that write these records come later.
+
 ### Changed
 
 - Lead the landing page with both benchmark wins: fewer mistaken activations and more matching-request activations, alongside a short introduction to Skillforge.

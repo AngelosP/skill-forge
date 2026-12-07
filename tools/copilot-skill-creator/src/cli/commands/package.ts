@@ -12,6 +12,7 @@ import {
   readPackage,
   type Selection,
   selectFromFolder,
+  selectionWarnings,
   stageSkill,
 } from "../../publish/package.ts";
 import { validateSkillDir } from "../../skills/validator.ts";
@@ -23,7 +24,7 @@ import { oneLine, plural } from "../../utils/text.ts";
 import { usageErrors } from "../args.ts";
 import type { CliContext, Command } from "../context.ts";
 import { shellPath } from "../options.ts";
-import { countsText, diagnosticLines, labelled, OK_MARKER, tally } from "../output.ts";
+import { countsText, diagnosticLines, labelled, OK_MARKER, tally, warningLine } from "../output.ts";
 import { skillSource } from "../skill-folders.ts";
 
 export const DEFAULT_PACKAGE_DIR = path.join(".skillforge", "packages");
@@ -39,11 +40,11 @@ file with its SHA-256. The same files always make the same bytes. The file is na
 skill and the start of its own SHA-256, and <file>.sha256 beside it holds the whole hash in the
 format sha256sum reads.
 
-Left out unless you keep them with --include: the skill's evals/ folder (its tests, fixtures and
-logs), files that commonly hold secrets (.env, *.pem, *.key, id_rsa, .npmrc and the like), and
-clutter (.git, node_modules, __pycache__, .DS_Store and the like). A link anywhere in what is
-packaged is refused. The packaged files are validated as a skill, and an invalid skill is refused
-unless you pass --allow-invalid.
+Left out unless you keep them with --include: the skill's evals/ folder (its tests, fixtures, logs
+and labelled examples), files that commonly hold secrets (.env, *.pem, *.key, id_rsa, .npmrc and
+the like), and clutter (.git, node_modules, __pycache__, .DS_Store and the like). A link anywhere
+in what is packaged is refused. The packaged files are validated as a skill, and an invalid skill
+is refused unless you pass --allow-invalid.
 
 Options:
 ${labelled([
@@ -204,6 +205,10 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     ["Skill", source.dir],
     ["Format", format === "zip" ? "zip, with skillforge-package.json" : "skill, the folder only"],
   ]);
+  const warnings = selectionWarnings(selection.files);
+  if (!values.json) {
+    for (const warning of warnings) ctx.io.stderr(warningLine(warning));
+  }
   const base = {
     schemaVersion: 1,
     command: "package",
@@ -218,6 +223,7 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
     })),
     leftOut: selection.leftOut,
     validation: { ok: report.ok, counts, diagnostics: report.diagnostics },
+    ...(warnings.length === 0 ? {} : { warnings }),
   };
   const contentLines = [
     `Packaged ${plural(selection.files.length, "file")}, ${plural(

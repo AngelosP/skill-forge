@@ -1,6 +1,7 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { EXAMPLES_PATH, validateExamplesFile } from "../../evals/examples.ts";
 import { validateSuiteFile } from "../../evals/suite.ts";
 import { validateSkillDir } from "../../skills/validator.ts";
 import { ExitCode, SkillforgeError } from "../../utils/errors.ts";
@@ -12,6 +13,7 @@ import { countsText, diagnosticLines, OK_MARKER, tally } from "../output.ts";
 export const VALIDATE_HELP = `Usage: skillforge validate <skilldir> [options]
 
 Checks a skill folder against the Agent Skills format and, when it has one, its evaluation suite.
+It also checks evals/examples.json when present.
 It sends no prompt, so it costs no premium requests.
 
 Options:
@@ -20,7 +22,7 @@ Options:
   --json           Print the result as JSON.
   -h, --help       Show this help.
 
-Exit codes: 0 valid, 2 usage error, 3 the skill or suite has errors (or warnings, with --strict).
+Exit codes: 0 valid, 2 usage error, 3 invalid skill, suite, or examples store (or warnings with --strict).
 `;
 
 async function isFile(file: string): Promise<boolean> {
@@ -66,7 +68,12 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
         })
       : null;
 
-  const counts = tally([...skill.diagnostics, ...(suite?.diagnostics ?? [])]);
+  const examples = await validateExamplesFile(skill.path);
+  const counts = tally([
+    ...skill.diagnostics,
+    ...(suite?.diagnostics ?? []),
+    ...(examples?.diagnostics ?? []),
+  ]);
   const strict = values.strict === true;
   const ok = counts.errors === 0 && !(strict && counts.warnings > 0);
 
@@ -97,6 +104,11 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
                 : null,
               diagnostics: suite.diagnostics,
             },
+      ...(examples === null
+        ? {}
+        : {
+            examples: { file: examples.file, ok: examples.ok, diagnostics: examples.diagnostics },
+          }),
     };
     ctx.io.stdout(`${JSON.stringify(result, null, 2)}\n`);
     return ok ? ExitCode.Ok : ExitCode.Invalid;
@@ -117,6 +129,15 @@ async function run(args: readonly string[], ctx: CliContext): Promise<number> {
       );
     }
     lines.push(...diagnosticLines(suite.diagnostics, suite.file));
+  }
+  if (examples !== null) {
+    lines.push(`Examples: ${examples.file}`);
+    if (examples.loaded) {
+      lines.push(
+        `  ${OK_MARKER} Valid examples store (${plural(examples.loaded.store.examples.length, "example")})`,
+      );
+    }
+    lines.push(...diagnosticLines(examples.diagnostics, EXAMPLES_PATH));
   }
   lines.push("");
   if (ok) {

@@ -50,7 +50,7 @@ The source form needs Node 22.18 or later, which strips the TypeScript types its
 | 0 | Ok | The command did what it was asked. A skill that is not chosen, or fails its checks, is a **result** and does not change the exit code. |
 | 1 | Failure | An unexpected error (a bug in skillforge) or an error the SDK reported. |
 | 2 | Usage | A wrong, missing or unknown argument or option. |
-| 3 | Invalid | The skill, the suite or the benchmark folder is missing, or has errors. |
+| 3 | Invalid | A skill, suite, examples file or benchmark folder has errors or is missing when required. Loading an invalid examples file uses `INVALID_EXAMPLES`. |
 | 4 | Environment | This machine cannot run live sessions: no sign-in, the model is unavailable, a policy blocks the session, or the runtime cannot start. Run `skillforge doctor`. |
 | 5 | Incomplete | The command finished, or was stopped, but some planned trials were not scored (invalid, blocked or timed out), or the run was interrupted, or something could not be cleaned up: a runtime that was not confirmed stopped, or a temporary workspace that could not be removed. The report still describes what was recorded. |
 | 6 | Refused | A safety policy refused the operation: a path that escapes its folder, a link where a file should be written, a results or sandbox folder placed somewhere unsafe, or a file that would be overwritten. |
@@ -191,7 +191,7 @@ Writes a first evaluation suite for a skill, in the [suite format](suite-format.
 skillforge eval generate skills\meeting-actions --positives 4 --negatives 4 --executions 2 --dry-run
 ```
 
-By default the suite goes to `<skilldir>\evals\evals.json`, where the [benchmark commands](#skillforge-trigger-test-skilldir-and-skillforge-eval-run-skilldir) look, so they need no `--suite`. The fixture and reference folders go beside the suite file, so the suite's folder must not exist yet or must be empty. When `evals\` already has files, write somewhere else with `--out`, for example `--out <skilldir>\evals\generated\evals.json`, and pass the same path to the benchmark commands with `--suite`. A suite file inside the skill folder but outside `evals\` is refused, because every benchmark would show it, with its checks, to the model it grades. Neither the record nor the sandbox root may be inside the skill folder or the suite's folder.
+By default the suite goes to `<skilldir>\evals\evals.json`, where the [benchmark commands](#skillforge-trigger-test-skilldir-and-skillforge-eval-run-skilldir) look, so they need no `--suite`. The fixture and reference folders go beside the suite file, so the suite's folder must not exist yet or must be empty. If `evals\` already has files, even just `examples.json`, write somewhere else with `--out`, for example `--out <skilldir>\evals\generated\evals.json`, and pass the same path to the benchmark commands with `--suite`. A suite file inside the skill folder but outside `evals\` is refused, because every benchmark would show it, with its checks, to the model it grades. Neither the record nor the sandbox root may be inside the skill folder or the suite's folder.
 
 What happens, in order:
 
@@ -246,7 +246,7 @@ Limitations: no ambiguous trigger cases are written, only positives, near-misses
 skillforge validate <skilldir> [--suite <file>] [--strict] [--json]
 ```
 
-Checks the folder against the Agent Skills format and, when there is one, the evaluation suite. No model session is used.
+Checks a skill folder against the Agent Skills format and, when it has one, its evaluation suite. It also checks [`evals/examples.json`](suite-format.md#examples-file) when present. No model session is used.
 
 | Option | Meaning |
 | --- | --- |
@@ -254,11 +254,23 @@ Checks the folder against the Agent Skills format and, when there is one, the ev
 | `--strict` | Treat warnings as failures. |
 | `--json` | Print the result as JSON. |
 
-Exit codes: 0 valid, 2 usage error, 3 the skill or suite has errors (or warnings, with `--strict`).
+Exit codes: 0 valid, 2 usage error, 3 invalid skill, suite, or examples store (or warnings with `--strict`).
 
 Each problem is a diagnostic with a severity (`error`, `warning` or `info`), a stable code such as `NAME_DIR_MISMATCH` or `ASSERTS_ON_FIXTURE`, a message and, usually, a hint. The suite codes are listed in [suite-format.md](suite-format.md#what-validate-checks-in-a-suite). The skill checks cover the name and its match with the folder name, the description (missing, short, over-long or spread over several lines), unknown front-matter fields, `allowed-tools` (which gives a trial no extra access), a skill that disables model invocation, an empty or very long body, referenced files that are missing or unsafe, bundled scripts and executables, name collisions, links inside the folder, and the encoding. The authoritative list is in [validator.ts](../src/skills/validator.ts).
 
 A Markdown link in SKILL.md must name a file that exists inside the skill folder. That covers inline links and images, `<…>` destinations with spaces, reference definitions and `<file:…>` autolinks. Percent-encoding is decoded first, so `my%20guide.md` means `my guide.md`. A target that is absolute, starts with `//` or `\\` (a network share), names a drive or `file:`, or climbs out with `..` is an error (`RESOURCE_UNSAFE`), and so is a missing one (`RESOURCE_MISSING`). That holds even for a protocol-relative web address such as `//cdn.example.com/x`, which has no page to resolve against inside a skill. Web, `mailto:` and `#anchor` links are skipped. A path that is only mentioned in prose under `references/`, `scripts/` or `assets/` gives a warning when it is missing. HTML `href`/`src` attributes, and definitions inside block quotes or list items, are not checked.
+
+When `<skilldir>/evals/examples.json` exists, the text result adds an `Examples:` section (path shortened):
+
+```text
+Examples: <skilldir>\evals\examples.json
+  [ok]   Valid examples store (2 examples)
+```
+
+- **Errors:** `EXAMPLES_LINKED`, `EXAMPLES_NOT_FILE`, `EXAMPLES_TOO_LARGE`, `EXAMPLES_INVALID_JSON`, `EXAMPLES_SCHEMA`, `EXAMPLES_SKILL_MISMATCH` and `EXAMPLES_DUPLICATE_ID`.
+- **Warnings:** `EXAMPLES_DUPLICATE_OUTPUT`, `EXAMPLES_ONE_SIDED` and `EXAMPLES_EMPTY`.
+
+See [what each diagnostic means](suite-format.md#what-validate-checks-in-the-examples-file). The examples file is checked even when there is no suite. Changing `--suite` does not change which examples file is checked.
 
 `--json` prints (paths shortened):
 
@@ -288,16 +300,16 @@ A Markdown link in SKILL.md must name a file that exists inside the skill folder
 }
 ```
 
-`suite` is `null` when there is no suite, and its `id` and `cases` are `null` when the suite could not be loaded.
+`suite` is `null` when there is no suite, and its `id` and `cases` are `null` when the suite could not be loaded. When the examples file exists, `--json` adds `examples: { file, ok, diagnostics }`. A missing store adds neither that field nor the text section, even if `evals/` is linked. A store reached through a symbolic link or junction is reported as `EXAMPLES_LINKED`. A store that is not a readable regular file is reported as `EXAMPLES_NOT_FILE`.
 
 ## `skillforge trigger test <skilldir>` and `skillforge eval run <skilldir>`
 
 ```text
 skillforge trigger test <skilldir> [--trigger-rule any-time|first-tool] [options]
-skillforge eval run     <skilldir> [options]
+skillforge eval run     <skilldir> [--taste-judge <ai|human>] [options]
 ```
 
-Both run the same engine and share their options. They differ in what they run:
+Both run the same engine and share most options. They differ in what they run:
 
 - **`trigger test`** sends each *trigger case* prompt to a fresh Copilot session and records whether the runtime emitted `skill.invoked`. The agent is not told to use the skill. By default only the candidate is tested; `--baseline <folder|snapshot>` tests the previous version on the same cases and repeats, in separate sessions. Each version gets its own confusion matrix (TP, FN, FP, TN), precision, recall, specificity, F1 and per-case results. No output file is graded.
 - **`eval run`** runs each *execution case* twice, with the skill and without any skill, in separate workspaces that each hold a copy of the case's fixture, then grades the files each run left behind with the case's assertions. The result is the pass rate and mean share of checks passed per arm, the difference between them, and paired comparisons. `--baseline <folder>` replaces the no-skill arm with an earlier version of the same skill ([Comparing with an earlier version](#comparing-with-an-earlier-version)), and `--skip-baseline` runs only the with-skill arm.
@@ -311,6 +323,7 @@ A case runs only in the command that matches its `kind`. See [suite-format.md](s
 | `--model <id>` | The model. Default `claude-haiku-4.5`. Only that model has been exercised. |
 | `--timeout <seconds>` | The longest one trial may take. Default 180. A timeout is not a failed check; a trigger trial can already have a decided outcome under its selected rule ([validity](evaluation-methodology.md#is-the-trial-valid)). |
 | `--trigger-rule any-time\|first-tool` | `trigger test` only, with or without a version baseline. `any-time` (default) counts a matching automatic activation anywhere in the session. `first-tool` counts it only when the first tool call loads the offered skill, confirmed by its event. `optimize description` always uses `first-tool`. |
+| `--taste-judge <ai\|human>` | `eval run` only. Choose AI judging or human review for taste checks (not supported yet). See [Taste checks](#taste-checks). |
 | `--case <id>` | Run only this case. Repeat the option, or separate ids with commas. |
 | `--tags <a,b>` | Run only the cases that carry at least one of these tags (case-insensitive). |
 | `--out <dir>` | Where the benchmark folder is made. Default `./.skillforge/runs`. |
@@ -404,6 +417,24 @@ The dry run shows the grader and the sessions it may add:
 ```
 
 Model grading has been exercised with the offline tests and a fake runtime only; no live run has graded a rubric yet.
+
+### Taste checks
+
+`eval run --help` lists:
+
+```text
+  --taste-judge <ai|human>  Choose AI judging or human review for taste checks (not supported yet).
+```
+
+**Taste checks are not supported yet.** A suite with a [taste check](suite-format.md#taste-checks) fails validation with `TASTE_NOT_SUPPORTED` (exit 3), even if you select a different case. Passing `--taste-judge` does not make that suite runnable.
+
+When a selected case has a taste check, `--taste-judge` is required. Otherwise, passing it is a usage error (exit 2). The messages are:
+
+- Invalid value: `skillforge: --taste-judge must be ai or human, not "auto".`
+- Missing choice when one is required: `skillforge: --taste-judge is required for taste checks. Choose ai or human.` This message cannot be reached while suite validation refuses taste checks.
+- Option given with no selected taste check: `skillforge: --taste-judge applies only to suites with taste checks. None of the selected cases has one.`
+
+`trigger test <skilldir> --taste-judge ai` prints `skillforge: --taste-judge applies only to eval run.` (exit 2).
 
 ### Blind comparison
 
@@ -565,6 +596,8 @@ Rebuilds `benchmark.json`, `benchmark.md` and `review.html` from the recorded tr
 The feature branch also wrote runs *before* that marker: some already have rubric grades, blind comparisons or explicit `first-tool` grades. Those are not converted to plain v1 results. Earlier version runs from that writer used `old_skill` and `baseline.snapshotId`; the reader recognises that spelling, but new records use `previous_skill` and `baseline.storeSnapshotId`. Do not rename a saved trial folder to make it look like a new run.
 
 **Integrity warnings are not new grades.** On replay, `report` warns if a saved skill snapshot is missing, unreadable or no longer matches the manifest. It also checks each skill-bearing trial's `skillName` and `skillSha256` against the manifest entry for **that arm** (`skill` or `baseline`); a mismatch names the trial and field. These warnings appear in the report and in `notes.warnings` with `--json`. The report still uses the recorded grades: inspect the trial and manifest before trusting a comparison. A changed `suite.snapshot.json` is different: its hash mismatch stops the rebuild (exit 3).
+
+**Taste records are not supported yet.** The reader refuses a `manifest.json` with `tasteJudge`, a `suite.snapshot.json` with a taste check, or a trial's `grading.json` with a taste assertion (`INVALID_ARTIFACT`, exit 3). For the last case it reports `<trial-folder>/grading.json: taste assertions are not supported yet in this version of Skillforge.`
 
 | Option | Meaning |
 | --- | --- |
@@ -1153,11 +1186,19 @@ Both leave out the same files unless you keep them with `--include <path>` (rela
 
 | Left out | Why |
 | --- | --- |
-| `evals/` at the skill's root | The skill's tests: suites, fixtures and logs. |
+| `evals/` at the skill's root | Tests, fixtures, logs and labelled examples. |
 | `.env` and `.env.*` (except `.env.example`, `.env.sample` and `.env.template`), `.git-credentials`, `.netrc`, `.npmrc`, `.pypirc`, `id_rsa`, `id_dsa`, `id_ecdsa`, `id_ed25519`, and `*.kdbx`, `*.key`, `*.p12`, `*.pem`, `*.pfx` | They commonly hold a secret. |
 | `.git`, `.skillforge`, `.venv`, `__MACOSX`, `__pycache__`, `node_modules`, `.DS_Store`, `desktop.ini`, `Thumbs.db`, `*.pyc` | Generated or system clutter. |
 
 Names are matched at any depth, ignoring the case of ASCII letters, and everything under a left-out folder is left out with it. Each left-out path is listed with its reason. These rules catch common names only: they do not read the files, so a secret in `SKILL.md` or a script is packaged. Read what is listed before you share a package. An `--include` that matches nothing left out is a usage error.
+
+When `--include` keeps `evals/examples.json`, `package` and `install` print this warning to stderr in text mode, even in a preview or when installing from an archive:
+
+```text
+warning: evals/examples.json holds your labelled examples. They are private by default; including this file will share them.
+```
+
+With `--json`, the same message goes in a top-level `warnings` array of strings, without the `warning: ` prefix, and is not printed to stderr. The `warnings` field is omitted when empty.
 
 ## `skillforge package <skilldir>`
 
@@ -1185,7 +1226,7 @@ Packs a skill's folder into a zip that [`install`](#skillforge-install-source) c
 The paths are relative to the skill's folder. The manifest holds no time and no absolute path, and the zip's entries are sorted and dated 1980-01-01, so the same files always make the same bytes. `--format skill` writes the folder only, without the manifest, in the layout of the `.skill` file Anthropic's packager makes.
 
 - The files that are packaged are validated as a skill first, and an invalid skill is refused with exit 3 unless you pass `--allow-invalid`.
-- A link anywhere in the skill is refused with exit 6. Two names that differ only in case, which Windows would treat as one file, are refused with exit 3.
+- A link anywhere in what is packaged is refused with exit 6. Two names that differ only in case, which Windows would treat as one file, are refused with exit 3.
 - The package is named `<name>-<first 8 hex digits of its SHA-256>.zip` (or `.skill`) and written to `--out`. Beside it, `<file>.sha256` holds the whole hash in the format `sha256sum -c` reads. It is written to a temporary file, read back and checked against its manifest, then renamed into place. When the same file is already there, it is kept and reported as already packaged. A different file with that name is refused.
 - `--out` must be outside the skill's folder.
 
@@ -1193,13 +1234,13 @@ The paths are relative to the skill's folder. The manifest holds no time and no 
 | --- | --- |
 | `--out <folder>` | Where the package goes. Default `./.skillforge/packages`. |
 | `--format <format>` | `zip`, the default, with the manifest; or `skill`, the folder only. |
-| `--include <path>` | Package a path that is left out by default. Repeat it for more. |
+| `--include <path>` | Package a path that is left out by default. Repeat it for more. Keeping the examples file [raises a warning](#sharing-a-skill). |
 | `--allow-invalid` | Package a skill that fails validation. |
 | `--dry-run` | Check everything and show what would be packaged, with the file name and hash. Nothing is written. |
 | `--json` | Print the result as JSON. |
 | `-h`, `--help` | Show the help. |
 
-Exit codes: 0 packaged, already packaged, or previewed; 2 usage error; 3 the skill does not exist or is not valid; 6 refused by a safety policy (a link in the skill, or a different file where the package would go).
+Exit codes: 0 packaged, already packaged, or previewed; 2 usage error; 3 the skill does not exist or is not valid; 6 refused by a safety policy (a link in what is packaged, or a different file where the package would go).
 
 `--json` prints `{ schemaVersion: 1, command: "package", skill, name, format, dryRun, files, leftOut, validation: { ok, counts, diagnostics }, exitCode, file, sha256, bytes, reused, checksumFile }`. Each file is `{ path, bytes, sha256 }` and each left-out entry `{ path, kind, reason }`. A refused invalid skill has `file: null` and `refused: "invalid-skill"`.
 
@@ -1250,7 +1291,7 @@ A Copilot session reads its skills when it starts, so start a new chat session (
 | `--scope <scope>` | `project` (the default) or `personal`. |
 | `--project <folder>` | The project to install into, instead of the one found from the current folder. |
 | `--target <folder>` | Install into this skills folder instead of a scope's. |
-| `--include <path>` | Install a path that is left out by default. Repeat it for more. |
+| `--include <path>` | Install a path that is left out by default. Repeat it for more. Keeping the examples file [raises a warning](#sharing-a-skill). |
 | `--allow-invalid` | Install a skill that fails validation. |
 | `--store <dir>` | Where a replaced version is archived. Default `./.skillforge/snapshots`. |
 | `--max-lines <n>` | Lines of the difference to print. Default 400. |

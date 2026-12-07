@@ -86,7 +86,7 @@ What the diagram compresses:
 - **Activation comes from events only.** [activation.ts](../src/runtime/copilot/activation.ts) checks that the name and path in `skill.invoked` match the offered skill. The runner cross-checks the result with the runtime's own list. `trigger test` defaults to any-time invocation; `--trigger-rule first-tool` scores the first tool call instead. The optimizer uses first-tool scoring throughout ([choosing the trigger rule](evaluation-methodology.md#choosing-the-trigger-rule)).
 - **Cleanup always runs.** Disconnect, delete, stop and, if needed, force-stop are bounded by timeouts, and what did not finish is recorded in the trial and reported, not hidden.
 
-The runner never sees the suite. It takes a prompt, folders and limits, and returns events and a status. Collecting output files and grading belong to the evaluation layer, which keeps the file-system policy in one place ([§11 of sdk-compatibility.md](sdk-compatibility.md#11-deviations-from-the-brief)).
+The trial runner never sees the suite or the [examples store](suite-format.md#examples-file). The store lives under `evals/`, the tool-side folder left out of the skill hash and copy used for a trial. Model sessions do not write the store: draft handling drops any `evals/` files a model puts in a draft. The runner takes a prompt, folders and limits, and returns events and a status. Collecting output files and grading belong to the evaluation layer, which keeps the file-system policy in one place ([§11 of sdk-compatibility.md](sdk-compatibility.md#11-deviations-from-the-brief)).
 
 ## The record comes first
 
@@ -115,6 +115,8 @@ flowchart TD
 ```
 
 [`finalizeBenchmark`](../src/reporting/benchmark.ts) reads the folder with `readBenchmark`, summarizes it, renders all three reports, and only then replaces each file whole. So `report` gives the same result after a crash, an interruption or a change to the report code, and an interrupted benchmark can still be reported and compared. `analyze`, `compare` and the export read the same folder and never change it. `review.html` is a static file. Your review leaves it only through a download, as `feedback.json`, and a rebuilt page fills its controls from that file again.
+
+Two more [record formats](evaluation-methodology.md#records-for-taste-checks) are defined for taste checks, but this version does not write them. `verdicts.json` holds per-output human verdicts beside a benchmark without changing its trial grades. `certainty.json` belongs to a separate run that measures how often an AI judge agrees with the labels you supplied.
 
 Every JSON file that skillforge reads back has a `schemaVersion`, and a reader refuses a version it does not know ([src/schemas](../src/schemas)). A record names the files it holds by paths relative to itself, so the folder can be moved.
 

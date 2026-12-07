@@ -7,6 +7,7 @@
 import { lstat, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { EXAMPLES_PATH } from "../evals/examples.ts";
 import {
   type LeftOut,
   type LeftOutReason,
@@ -161,6 +162,14 @@ export interface Selection {
   files: PackageFile[];
   /** Sorted by path; a left-out folder is listed once, not file by file. */
   leftOut: LeftOut[];
+}
+
+export function selectionWarnings(files: readonly PackageFile[]): string[] {
+  return files.some((file) => fold(file.path) === EXAMPLES_PATH)
+    ? [
+        `${EXAMPLES_PATH} holds your labelled examples. They are private by default; including this file will share them.`,
+      ]
+    : [];
 }
 
 /** Applies the rules to files already in memory, such as those of an archive. */

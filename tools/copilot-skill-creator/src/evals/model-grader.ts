@@ -7,17 +7,15 @@ import type { ModelGrader } from "../schemas/run.ts";
 import type { RubricAssertion } from "../schemas/suite.ts";
 import { errorMessage, SkillforgeError } from "../utils/errors.ts";
 import type { RubricVerdict } from "./grader.ts";
+import { MAX_EVIDENCE_CHARS, MAX_FILE_CHARS, MAX_MATERIAL_CHARS } from "./judge-limits.ts";
 import { fence } from "./transcript.ts";
+
+export { MAX_EVIDENCE_CHARS, MAX_FILE_CHARS, MAX_MATERIAL_CHARS } from "./judge-limits.ts";
 
 /** The record folder, inside the benchmark folder, of the rubric grader and comparator sessions. */
 export const RUBRIC_RECORD_DIR = "model-grading";
 /** What the grader writes in its workspace. */
 export const VERDICT_FILE = "verdict.json";
-/** The most of one file, or of the final answer, the grader is shown. */
-export const MAX_FILE_CHARS = 20_000;
-/** The most text from all the files together the grader is shown. */
-export const MAX_MATERIAL_CHARS = 100_000;
-export const MAX_EVIDENCE_CHARS = 1000;
 
 /** One file of the trial's workspace as the grader sees it: its text, or a note on why not. */
 export interface MaterialFile {

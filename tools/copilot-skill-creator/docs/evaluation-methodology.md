@@ -9,7 +9,7 @@ Terms used throughout:
 | Case | One prompt from the suite, with an optional fixture folder and its checks. A case is a `trigger` case or an `execution` case. |
 | Arm | `with_skill` (the runtime is offered the skill), `without_skill` (it is offered no skill at all) or `previous_skill` (it is offered an earlier version of the skill, with `--baseline <folder>`). |
 | Trial | One session: one case, in one arm, for one repeat number. |
-| Check | One test of what the run produced: an expected artifact or an assertion. Every type but `rubric` is deterministic; a `rubric` criterion is judged by a separate model session. |
+| Check | One test of what the run produced: an expected artifact or an assertion. The file checks are deterministic; a `rubric` criterion is judged by a separate model session. |
 | Verdict | What the runtime's events say about the skill in one trial: `invoked`, `not_invoked`, `forced` or `unknown`. |
 
 ## Two questions, never one score
@@ -345,6 +345,7 @@ benchmark.json         everything the reports show, as data
 benchmark.md           the Markdown report
 review.html            self-contained HTML; new runs include review controls, legacy v1 is script-free
 feedback.json          your review, downloaded from review.html and moved here; only if you saved one
+verdicts.json          per-output human verdicts for taste checks; format only in this version
 ```
 
 To verify a number:
@@ -362,6 +363,30 @@ For an offline example, open the [frozen execution version comparison](../tests/
 To compare two benchmarks made on different machines or shells, read `environment` in each `manifest.json`. Besides the OS and Node versions it records, by name only, what of the host can change a run: `tokenSource` (the variable the token came from, or `null` for the `gh` sign-in), `variables` (the passed proxy, certificate, locale, time-zone and XDG variables that were set), `addedPathDirs` (folders appended to the runtime's `PATH`, with your home folder replaced) and `sandboxRoot` (`default` or `custom`). Values are never recorded, because a proxy URL can carry a password, so two runs with the same names can still differ. Manifests written before these fields existed have only `os` and `node`.
 
 A results folder holds your prompts, every answer, and the files the model wrote, exactly as it wrote them. Recognisable secrets are redacted and local paths replaced (the sandbox shows as `<sandbox>`) in the run record, the grading, the events and the transcript, on a best-effort basis; the copies in `outputs/` are not touched. Read a folder before you share it.
+
+## Records for taste checks
+
+This version defines these formats. It does not run [taste checks](./suite-format.md#taste-checks). The commands that write these records will arrive later, with human review and the certainty check.
+
+A run with taste checks will record its judge choice under `tasteJudge` in `manifest.json`. Human mode records only `mode: "human"`. AI mode records `mode: "ai"`, the judge model and the SHA-256 digests of the judge prompt and `examples.snapshot.json`. This snapshot holds the style note and the examples shown as guidance, in prompt order, not the held-aside examples. Runs without taste checks omit `tasteJudge`.
+
+### Human verdicts
+
+`verdicts.json` is a version 1 record in the benchmark folder, next to `feedback.json`. It records your decisions on individual outputs, not your opinion of a whole case. Each entry identifies one output by its case id (`evalId`), `arm` and `trial`. Its `verdict` is `approved`, `rejected` or `pending`. Outputs from valid trials of cases with a taste check are eligible for review. An eligible output with no entry is pending. A review is complete only when all eligible outputs are approved or rejected; the file does not declare its own completeness.
+
+The `benchmarkId` and `skill.snapshotSha256` tie the file to one run. A record for a different benchmark or snapshot cannot be used. Each entry also carries `answerSha256`, the SHA-256 digest of the UTF-8 final answer read from `transcript.md`, or `null` if no final answer can be read. An eligible output whose digest does not match its entry counts as pending.
+
+An entry can have a `note` of at most 1,000 characters. Only an approved or rejected output can be marked `saveAsExample`: approval maps to `liked`, rejection to `not-me`. The file holds at most 5,000 entries and 5 MiB.
+
+In human mode these verdicts are the taste results. Pending outputs stay pending: human mode never falls back to AI judging. The trial's `grading.json` is never rewritten.
+
+### Certainty check
+
+`certainty.json` is a version 1 record in the certainty check's own run folder, not the benchmark folder. It names the skill and binds the results to the judge prompt, the style note if there is one, the ids and content digests of the examples shown as guidance (the anchors, in prompt order), and the ids, content digests and labels of the held-aside examples. A change to an example's task, output, verdict or note changes its digest; a change to its `source` does not.
+
+A result goes stale if the judge prompt or style note changes, the anchors change or are reordered, or any held-aside example is missing, changed or relabelled. Adding unused examples does not make it stale. Results are per model: changing to a model without its own result leaves you without a result for that model.
+
+For each model, the record keeps the labels from all repeats and one agreement decision per held-aside example. The judge labels these examples without being shown your labels. The record reports the agreement rate and a two-sided 95% Wilson interval. Repeating a judgment tests how steady it is, but does not add independent examples to the interval. The proposed starting bar is **at least 20 held-aside examples and a lower bound of at least 0.8 (80%)**. The bar is stored with the result. Meeting it is not a guarantee of agreement on new tasks.
 
 ## How the optimizer and the improvement loop decide
 

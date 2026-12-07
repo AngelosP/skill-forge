@@ -36,6 +36,9 @@ async function editBody(dir: string): Promise<void> {
 
 const SKILL_MD = "---\nname: demo-skill\ndescription: Use when testing installs.\n---\n# Demo\n";
 
+const EXAMPLES_WARNING =
+  "evals/examples.json holds your labelled examples. They are private by default; including this file will share them.";
+
 describe("skillforge install", () => {
   it("previews by default: shows the destination and the files, and writes nothing", async () => {
     const project = await makeProject(temp);
@@ -75,6 +78,60 @@ describe("skillforge install", () => {
       state: "identical",
       applied: false,
     });
+  });
+
+  it("warns on stderr when a dry run would install labelled examples from a folder", async () => {
+    const project = await makeProject(temp);
+    await writeTree(project.skillDir, { "evals/examples.json": "{}\n" });
+
+    const { code, out, err } = await cli(project, [
+      "install",
+      "skills/demo-skill",
+      "--dry-run",
+      "--include",
+      "evals",
+    ]);
+
+    expect(code, err).toBe(ExitCode.Ok);
+    expect(err).toBe(`warning: ${EXAMPLES_WARNING}\n`);
+    expect(out).toContain("evals/examples.json");
+    expect(out).not.toContain(EXAMPLES_WARNING);
+    expect(await listDir(path.join(project.root, ".github"))).toEqual([]);
+  });
+
+  it("leaves archive examples out by default, and warns in JSON when included regardless of case", async () => {
+    const project = await makeProject(temp);
+    const archive = path.join(project.root, "demo-skill.skill");
+    const archivedPath = "Evals/Examples.JSON";
+    await writeFile(
+      archive,
+      writeZip([
+        { path: "demo-skill/SKILL.md", data: Buffer.from(SKILL_MD) },
+        { path: `demo-skill/${archivedPath}`, data: Buffer.from("{}\n") },
+      ]),
+    );
+
+    const preview = await cli(project, ["install", archive, "--dry-run", "--json"]);
+    expect(preview.code, preview.err).toBe(ExitCode.Ok);
+    expect(preview.err).toBe("");
+    const result = JSON.parse(preview.out);
+    expect(result.files).toEqual([expect.objectContaining({ path: "SKILL.md" })]);
+    expect(result).not.toHaveProperty("warnings");
+
+    const applied = await cli(project, [
+      "install",
+      archive,
+      "--apply",
+      "--include",
+      "evals",
+      "--json",
+    ]);
+    expect(applied.code, applied.err).toBe(ExitCode.Ok);
+    expect(applied.err).toBe("");
+    expect(JSON.parse(applied.out)).toMatchObject({ applied: true, warnings: [EXAMPLES_WARNING] });
+    expect(
+      await readFile(path.join(installedIn(project), ...archivedPath.split("/")), "utf8"),
+    ).toBe("{}\n");
   });
 
   it("installs a package after checking it against its manifest", async () => {

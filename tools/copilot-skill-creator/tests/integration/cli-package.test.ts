@@ -19,6 +19,9 @@ async function cli(project: Project, args: string[]) {
   return { code, out: harness.stdout(), err: harness.stderr(), loads: harness.loads() };
 }
 
+const EXAMPLES_WARNING =
+  "evals/examples.json holds your labelled examples. They are private by default; including this file will share them.";
+
 function packagesOf(project: Project): string {
   return path.join(project.root, ".skillforge", "packages");
 }
@@ -89,8 +92,9 @@ describe("skillforge package", () => {
     });
   });
 
-  it("--include keeps a path that is left out by default", async () => {
+  it("--include keeps the examples and warns in JSON when packaging them", async () => {
     const project = await richProject();
+    await writeTree(project.skillDir, { "evals/examples.json": "{}\n" });
 
     const { code, out, err } = await cli(project, [
       "package",
@@ -102,10 +106,13 @@ describe("skillforge package", () => {
 
     expect(code, err).toBe(ExitCode.Ok);
     const result = JSON.parse(out);
+    expect(err).toBe("");
+    expect(result.warnings).toEqual([EXAMPLES_WARNING]);
     const opened = readPackage(await readFile(result.file));
     expect(opened.files.map((file) => file.path)).toEqual([
       "SKILL.md",
       "evals/evals.json",
+      "evals/examples.json",
       "evals/fixtures/data/data.csv",
       "references/guide.md",
     ]);
@@ -154,8 +161,9 @@ describe("skillforge package", () => {
     expect(readPackage(await readFile(result.file)).manifest?.validation.ok).toBe(false);
   });
 
-  it("--dry-run shows the package it would make and writes nothing", async () => {
+  it("--dry-run leaves out examples by default and warns on stderr when included", async () => {
     const project = await richProject();
+    await writeTree(project.skillDir, { "evals/examples.json": "{}\n" });
 
     const { code, out, err } = await cli(project, [
       "package",
@@ -167,6 +175,8 @@ describe("skillforge package", () => {
     expect(code, err).toBe(ExitCode.Ok);
     const result = JSON.parse(out);
     expect(result).toMatchObject({ dryRun: true, reused: false, name: "demo-skill" });
+    expect(result).not.toHaveProperty("warnings");
+    expect(err).toBe("");
     expect(result.file).toMatch(/demo-skill-[0-9a-f]{8}\.zip$/u);
     expect(result.files.map((file: { path: string }) => file.path)).toEqual([
       "SKILL.md",
@@ -174,9 +184,47 @@ describe("skillforge package", () => {
     ]);
     expect(await listDir(path.join(project.root, ".skillforge"))).toEqual([]);
 
-    const text = await cli(project, ["package", "skills/demo-skill", "--dry-run"]);
+    const defaultText = await cli(project, ["package", "skills/demo-skill", "--dry-run"]);
+    expect(defaultText.code, defaultText.err).toBe(ExitCode.Ok);
+    expect(defaultText.err).toBe("");
+    expect(defaultText.out).toContain("dry run: nothing was written");
+    expect(defaultText.out).toContain("Would write");
+    expect(defaultText.out).toMatch(/evals\/\s+the skill's tests: suites, fixtures and logs/u);
+    expect(defaultText.out).not.toContain("evals/examples.json");
+
+    const text = await cli(project, [
+      "package",
+      "skills/demo-skill",
+      "--dry-run",
+      "--include",
+      "evals",
+    ]);
+    expect(text.code, text.err).toBe(ExitCode.Ok);
+    expect(text.err).toBe(`warning: ${EXAMPLES_WARNING}\n`);
     expect(text.out).toContain("dry run: nothing was written");
+    expect(text.out).toContain("evals/examples.json");
+    expect(text.out).not.toContain(EXAMPLES_WARNING);
     expect(text.out).toContain("Would write");
+    expect(await listDir(path.join(project.root, ".skillforge"))).toEqual([]);
+  });
+
+  it("warns for a case-variant examples path", async () => {
+    const project = await makeProject(temp, { suiteOutsideSkill: true });
+    await writeTree(project.skillDir, { "Evals/Examples.json": "{}\n" });
+
+    const { code, out, err } = await cli(project, [
+      "package",
+      "skills/demo-skill",
+      "--dry-run",
+      "--include",
+      "evals",
+      "--json",
+    ]);
+
+    expect(code, err).toBe(ExitCode.Ok);
+    const result = JSON.parse(out);
+    expect(result.files).toContainEqual(expect.objectContaining({ path: "Evals/Examples.json" }));
+    expect(result.warnings).toEqual([EXAMPLES_WARNING]);
   });
 
   it("--format skill writes the folder only, as a .skill file, to --out", async () => {
