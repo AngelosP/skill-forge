@@ -207,6 +207,24 @@ A liked and a not-me output for the same task give the clearest contrast. When A
 
 See [examples file diagnostics](#what-validate-checks-in-the-examples-file) and [what examples can be shared](security.md#secrets-and-private-paths).
 
+Use [`examples add`](cli.md#skillforge-examples-add-skill) to validate and merge a complete store from a file, or to add explicitly selected saved review outputs. It deduplicates by task, output, verdict and optional note, not merely by id. Conflicting ids or style notes are rejected; the merged file must still meet all limits above. Review imports copy exact recorded task/output text and never truncate it to fit.
+
+### Per-output review verdicts
+
+The current review page can download a separate `verdicts.json` for any benchmark. It is not the examples store or the case-level `feedback.json`. [`review load`](cli.md#skillforge-review-load-run) checks and reconciles it before saving it beside the run.
+
+| Field | Meaning |
+| --- | --- |
+| `schemaVersion` | `1`. Unknown fields are refused throughout. |
+| `benchmarkId` | The run's exact benchmark id. |
+| `skill` | `{ name, snapshotSha256 }`, matching the benchmark manifest. |
+| `savedAt` | ISO date-time with a UTC or numeric offset. |
+| `outputs` | At most 5,000 entries, with unique `(evalId, arm, trial)` identities. |
+
+Each output carries `evalId`, `arm`, `trial`, `answerSha256`, `verdict` (`pending`, `approved`, `rejected`), optional `note` (at most 1,000 characters), and optional boolean `saveAsExample` **only when decided**. `answerSha256` hashes the complete parsed recorded final answer as UTF-8, or is null when no complete answer was recorded. A display preview never supplies the digest. The file is capped at 5 MiB before parsing.
+
+Unknown output identities and changed answer digests reject the whole import. Omitted outputs remain pending, with their current recorded digest and no `saveAsExample` property. A saved review may be incomplete; completeness means every recorded output has a decision, not that every planned trial finished. Only `saveAsExample: true` decisions become examples: approved maps to liked, rejected to not-me. The source is `{ kind: "review", benchmarkId, evalId, arm, trial }`. This changes no automatic grades.
+
 ## Fixtures
 
 `fixture` names a file or a folder, **relative to the suite file**, that is copied into each trial's workspace.

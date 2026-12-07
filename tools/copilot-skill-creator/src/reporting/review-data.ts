@@ -8,11 +8,13 @@ import {
   type Feedback,
   MAX_FEEDBACK_BYTES,
 } from "../schemas/feedback.ts";
+import type { Verdicts } from "../schemas/verdicts.ts";
 import { diffTrees, type TreeDiff } from "../skills/diff.ts";
 import { parseSkillMd } from "../skills/frontmatter.ts";
 import { errorCode, errorMessage, SkillforgeError } from "../utils/errors.ts";
 import { canonicalize, resolveInside, samePath } from "../utils/paths.ts";
 import { redactText } from "../utils/redact.ts";
+import { loadReviewOutputs, loadSavedVerdicts, type ReviewOutput } from "./verdicts.ts";
 
 /** The most of one text file a preview shows; the saved copy has the rest. */
 export const MAX_PREVIEW_BYTES = 64 * 1024;
@@ -63,6 +65,10 @@ export interface ReviewData {
   analysis: Analysis | null;
   /** The benchmark folder's feedback.json, when it has one for this benchmark. */
   feedback: Feedback | null;
+  /** Full recorded answers and their digests, independent of previews. */
+  outputs?: readonly ReviewOutput[];
+  /** Only a fully validated, reconciled saved record; invalid records become a visible note. */
+  verdicts?: Verdicts | null;
   /** What could not be loaded, for the page to say. */
   notes: string[];
 }
@@ -259,5 +265,20 @@ export async function loadReviewData(loaded: LoadedBenchmark): Promise<ReviewDat
     null,
   );
   const feedback = await attempt(FEEDBACK_FILE, () => loadFeedback(loaded, notes), null);
-  return { previews, versions, analysis, feedback, notes };
+  const outputs = await attempt(
+    "The complete recorded answers for per-output verdicts",
+    () => loadReviewOutputs(loaded),
+    null,
+  );
+  if (outputs === null) return { previews, versions, analysis, feedback, notes };
+  const saved = await attempt("verdicts.json", () => loadSavedVerdicts(loaded, outputs), null);
+  return {
+    previews,
+    versions,
+    analysis,
+    feedback,
+    outputs,
+    verdicts: saved?.record ?? null,
+    notes,
+  };
 }

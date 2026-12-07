@@ -1,9 +1,12 @@
 import { JSDOM, VirtualConsole } from "jsdom";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { renderHtml } from "../../src/reporting/html.ts";
+import { renderHtml, verdictControls } from "../../src/reporting/html.ts";
 import type { ReviewData } from "../../src/reporting/review-data.ts";
 import { REVIEW_SCRIPT } from "../../src/reporting/review-script.ts";
+import { pendingVerdicts } from "../../src/reporting/verdicts.ts";
 import { type Feedback, feedbackSchema } from "../../src/schemas/feedback.ts";
+import { type Verdicts, verdictsSchema } from "../../src/schemas/verdicts.ts";
+import { sha256Hex } from "../../src/utils/hash.ts";
 import {
   evalInput,
   type RenderInput,
@@ -17,12 +20,15 @@ interface DomEvent {
 
 interface DomElement {
   value: string;
+  checked: boolean;
+  disabled: boolean;
   readonly textContent: string | null;
   click(): void;
   dispatchEvent(event: DomEvent): boolean;
 }
 
 interface DomWindow {
+  TextDecoder: typeof TextDecoder;
   readonly document: {
     querySelector(selectors: string): DomElement | null;
     querySelectorAll(selectors: string): ArrayLike<DomElement>;
@@ -50,6 +56,9 @@ interface Page {
   comment: (id: string) => DomElement;
   exportFeedback: () => Promise<Feedback>;
   load: (name: string, text: string) => Promise<void>;
+  element: (selector: string) => DomElement;
+  exportVerdicts: () => Promise<Verdicts>;
+  loadVerdicts: (text: string | Uint8Array, size?: number) => Promise<void>;
 }
 
 const open: DomWindow[] = [];
@@ -83,6 +92,7 @@ function openPage(input: RenderInput, review?: ReviewData): Page {
     virtualConsole,
   });
   const window = dom.window as DomWindow;
+  window.TextDecoder = TextDecoder;
   open.push(window);
   const blobs: { text(): Promise<string> }[] = [];
   window.URL.createObjectURL = (blob) => {
@@ -90,6 +100,9 @@ function openPage(input: RenderInput, review?: ReviewData): Page {
     return `blob:null/${blobs.length}`;
   };
   window.URL.revokeObjectURL = () => undefined;
+  window.eval(`document.addEventListener("click", (event) => {
+    if (event.target.closest("a[download]")) event.preventDefault();
+  });`);
   window.eval(REVIEW_SCRIPT);
   const element = (selector: string): DomElement => {
     const found = window.document.querySelector(selector);
@@ -100,6 +113,7 @@ function openPage(input: RenderInput, review?: ReviewData): Page {
   const page: Page = {
     window,
     downloads: [],
+    element,
     status,
     decision: (id) => element(`#${id}-decision`),
     comment: (id) => element(`#${id}-comment`),
@@ -120,6 +134,25 @@ function openPage(input: RenderInput, review?: ReviewData): Page {
       loader.dispatchEvent(new window.Event("change", { bubbles: true }));
       await vi.waitFor(() => {
         if (status() === before) throw new Error(`The page did not respond to ${name}`);
+      });
+    },
+    exportVerdicts: async () => {
+      const before = blobs.length;
+      element("#verdicts-export").click();
+      const blob = blobs[before];
+      if (!blob) throw new Error(element("#verdicts-status").textContent ?? "No download");
+      return JSON.parse(await blob.text()) as Verdicts;
+    },
+    loadVerdicts: async (text, size) => {
+      const bytes = typeof text === "string" ? new TextEncoder().encode(text) : text;
+      const loader = element("#verdicts-load");
+      Object.defineProperty(loader, "files", {
+        configurable: true,
+        value: [{ size: size ?? bytes.byteLength, arrayBuffer: async () => bytes }],
+      });
+      loader.dispatchEvent(new window.Event("change", { bubbles: true }));
+      await vi.waitFor(() => {
+        expect(element("#verdicts-status").textContent).toMatch(/Loaded|Could not load/);
       });
     },
   };
@@ -145,6 +178,239 @@ describe("the review page script", () => {
     expect(page.status()).toBe("1 of 2 cases reviewed. Not downloaded yet.");
     choose(page, "review-overall", "needs-work");
     expect(page.status()).toBe("1 of 2 cases reviewed. Not downloaded yet.");
+  });
+
+  function outputReview(input: RenderInput): ReviewData {
+    const { review } = reviewDataFor(input);
+    review.outputs = input.trials.map(({ run }) => ({
+      evalId: run.evalId,
+      arm: run.arm,
+      trial: run.trial,
+      task: "Recorded task",
+      answer: "Recorded answer",
+      answerSha256: sha256Hex("Recorded answer"),
+    }));
+    return review;
+  }
+
+  describe("per-output verdict controls", () => {
+    it("renders escaped output controls independently of taste grading guards", () => {
+      const input = evalInput();
+      const trial = input.trials[0];
+      if (trial?.grading.kind !== "execution") throw new Error("Missing execution trial");
+      trial.grading.assertions.push({
+        id: "taste",
+        type: "taste",
+        passed: false,
+        message: "Waiting for a human verdict",
+      });
+      const output = {
+        evalId: trial.run.evalId,
+        arm: trial.run.arm,
+        trial: trial.run.trial,
+        task: "A synthetic taste task",
+        answer: '<script>alert("answer")</script>',
+        answerSha256: sha256Hex('<script>alert("answer")</script>'),
+      };
+      const markup = verdictControls(
+        output,
+        {
+          ...output,
+          verdict: "rejected",
+          note: "</textarea><script>no</script>",
+          saveAsExample: true,
+        },
+        "taste-output",
+      ).value;
+      expect(markup).toContain('value="rejected" selected');
+      expect(markup).toContain('type="checkbox" checked');
+      expect(markup).toContain("&lt;script&gt;");
+      expect(markup).not.toContain("<script>");
+      expect(markup).toContain(output.answerSha256);
+      expect(trial.grading.assertions.at(-1)?.type).toBe("taste");
+    });
+
+    it.each([triggerInput, evalInput])(
+      "keeps all outputs pending, independently of feedback",
+      async (make) => {
+        const input = make();
+        const page = openPage(input, outputReview(input));
+        const record = await page.exportVerdicts();
+        expect(verdictsSchema.safeParse(record).success).toBe(true);
+        expect(record.outputs).toHaveLength(input.trials.length);
+        expect(record.outputs.every((entry) => entry.verdict === "pending")).toBe(true);
+        expect(record.outputs.every((entry) => !Object.hasOwn(entry, "saveAsExample"))).toBe(true);
+        expect(page.window.document.querySelectorAll("[data-output-review]")).toHaveLength(
+          input.trials.length,
+        );
+      },
+    );
+
+    it("enables save-as-example only after deciding and preserves notes as text", async () => {
+      const input = evalInput();
+      const page = openPage(input, outputReview(input));
+      const select = page.element("[data-output-review] select");
+      const save = page.element('[data-output-review] input[type="checkbox"]');
+      const note = page.element("[data-output-review] textarea");
+      expect(save.disabled).toBe(true);
+      const oldStatus = page.status();
+      select.value = "approved";
+      select.dispatchEvent(new page.window.Event("change", { bubbles: true }));
+      expect(save.disabled).toBe(false);
+      save.checked = true;
+      note.value = '</textarea><script>alert("no")</script>';
+      const record = await page.exportVerdicts();
+      expect(record.outputs[0]).toMatchObject({
+        verdict: "approved",
+        saveAsExample: true,
+        note: note.value,
+      });
+      expect(page.status()).toBe(oldStatus);
+      select.value = "pending";
+      select.dispatchEvent(new page.window.Event("change", { bubbles: true }));
+      expect(save.checked).toBe(false);
+      expect(save.disabled).toBe(true);
+      expect((await page.exportVerdicts()).outputs[0]).not.toHaveProperty("saveAsExample");
+      const feedback = await page.exportFeedback();
+      expect(feedbackSchema.safeParse(feedback).success).toBe(true);
+      expect(feedback).not.toHaveProperty("outputs");
+    });
+
+    it.each(["feedback", "verdicts"] as const)(
+      "keeps beforeunload dirty after downloading only %s, until both downloads finish",
+      async (first) => {
+        const input = evalInput();
+        const page = openPage(input, outputReview(input));
+        const leave = () => {
+          const event = new page.window.Event("beforeunload", { cancelable: true });
+          page.window.dispatchEvent(event);
+          return event.defaultPrevented;
+        };
+        expect(leave()).toBe(false);
+        choose(page, "review-case-1", "needs-work", "Separate case feedback.");
+        const select = page.element("[data-output-review] select");
+        select.value = "approved";
+        select.dispatchEvent(new page.window.Event("change", { bubbles: true }));
+        expect(leave()).toBe(true);
+        if (first === "feedback") {
+          await page.exportFeedback();
+          expect(leave()).toBe(true);
+          await page.exportVerdicts();
+        } else {
+          await page.exportVerdicts();
+          expect(leave()).toBe(true);
+          await page.exportFeedback();
+        }
+        expect(leave()).toBe(false);
+      },
+    );
+
+    it("imports saved decisions and resets missing outputs to pending", async () => {
+      const input = evalInput();
+      const review = outputReview(input);
+      review.verdicts = pendingVerdicts(
+        input.summary.skill,
+        input.summary.benchmarkId,
+        review.outputs ?? [],
+      );
+      for (const entry of review.verdicts.outputs) entry.verdict = "rejected";
+      const page = openPage(input, review);
+      const record = await page.exportVerdicts();
+      record.outputs = record.outputs.slice(0, 1);
+      const first = record.outputs[0];
+      if (!first) throw new Error("Missing first verdict");
+      first.verdict = "approved";
+      first.saveAsExample = true;
+      first.note = "\n<script>not markup</script>";
+      await page.loadVerdicts(JSON.stringify(record));
+      const imported = await page.exportVerdicts();
+      expect(imported.outputs[0]).toEqual(first);
+      expect(imported.outputs.slice(1).every((entry) => entry.verdict === "pending")).toBe(true);
+      expect(page.element("[data-output-review] textarea").value).toBe(first.note);
+      expect(page.window.document.querySelectorAll("script")).toHaveLength(1);
+    });
+
+    it.each([
+      [
+        "run",
+        (r: Verdicts) => {
+          r.benchmarkId = "other";
+        },
+      ],
+      [
+        "snapshot",
+        (r: Verdicts) => {
+          r.skill.snapshotSha256 = "f".repeat(64);
+        },
+      ],
+      [
+        "skill",
+        (r: Verdicts) => {
+          r.skill.name = "other";
+        },
+      ],
+      [
+        "unknown output",
+        (r: Verdicts) => {
+          if (r.outputs[0]) r.outputs[0].evalId = "unknown";
+        },
+      ],
+      [
+        "digest",
+        (r: Verdicts) => {
+          if (r.outputs[0]) r.outputs[0].answerSha256 = "e".repeat(64);
+        },
+      ],
+      [
+        "duplicate",
+        (r: Verdicts) => {
+          if (r.outputs[0]) r.outputs.push(r.outputs[0]);
+        },
+      ],
+      [
+        "note",
+        (r: Verdicts) => {
+          if (r.outputs[0]) r.outputs[0].note = "x".repeat(1001);
+        },
+      ],
+      [
+        "pending save",
+        (r: Verdicts) => {
+          if (r.outputs[0]) r.outputs[0].saveAsExample = false;
+        },
+      ],
+      [
+        "unknown field",
+        (r: Verdicts) => {
+          Object.assign(r, { typo: true });
+        },
+      ],
+      [
+        "timestamp",
+        (r: Verdicts) => {
+          r.savedAt = "2026-02-31T00:00:00Z";
+        },
+      ],
+    ])("rejects tampered %s without changing controls", async (_label, mutate) => {
+      const input = evalInput();
+      const page = openPage(input, outputReview(input));
+      const before = await page.exportVerdicts();
+      const bad = structuredClone(before);
+      mutate(bad);
+      await page.loadVerdicts(JSON.stringify(bad));
+      expect(page.element("#verdicts-status").textContent).toContain("Could not load");
+      expect((await page.exportVerdicts()).outputs).toEqual(before.outputs);
+    });
+
+    it("rejects oversized bytes before reading and malformed UTF-8 before parsing", async () => {
+      const input = evalInput();
+      const page = openPage(input, outputReview(input));
+      await page.loadVerdicts("{}", 5 * 1024 * 1024 + 1);
+      expect(page.element("#verdicts-status").textContent).toContain("byte limit");
+      page.element("#verdicts-export").click();
+      await page.loadVerdicts(new Uint8Array([0xff]));
+      expect(page.element("#verdicts-status").textContent).toContain("Could not load");
+    });
   });
 
   it("downloads feedback.json that the schema accepts, unreviewed cases included as such", async () => {

@@ -224,7 +224,7 @@ describe("reporting a benchmark that did not finish", () => {
 });
 
 describe("a long transcript", () => {
-  it("is cut in the page at 64 KiB, with the rest left in transcript.md", async () => {
+  it("caps transcript previews at 64 KiB while separately previewing the final answer for review", async () => {
     const script: FakeScript = async (ctx) => {
       ctx.usage();
       for (let part = 1; part <= 5; part += 1) {
@@ -243,7 +243,13 @@ describe("a long transcript", () => {
 
     expect(onDisk).toContain("PART-5");
     expect(html).toContain("PART-1");
-    expect(html).not.toContain("PART-5");
+    const outsideOutputControls = html.replace(
+      /<fieldset class="review output-review"[\s\S]*?<\/fieldset>/g,
+      "",
+    );
+    expect(outsideOutputControls).not.toContain("PART-5");
+    expect(html).toContain("Recorded final answer (preview)");
+    expect(html).toContain("PART-5");
     expect(html).toContain("Cut here for size; transcript.md in the trial folder has the rest.");
   });
 });

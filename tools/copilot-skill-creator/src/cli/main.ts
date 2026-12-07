@@ -11,12 +11,14 @@ import { evalRunCommand } from "./commands/eval.ts";
 import { evalExportCommand } from "./commands/eval-export.ts";
 import { evalGenerateCommand } from "./commands/eval-generate.ts";
 import { evalImportCommand } from "./commands/eval-import.ts";
+import { examplesAddCommand } from "./commands/examples-add.ts";
 import { importCommand } from "./commands/import.ts";
 import { improveCommand } from "./commands/improve.ts";
 import { installCommand } from "./commands/install.ts";
 import { optimizeDescriptionCommand } from "./commands/optimize.ts";
 import { packageCommand } from "./commands/package.ts";
 import { reportCommand } from "./commands/report.ts";
+import { reviewLoadCommand } from "./commands/review-load.ts";
 import { snapshotCreateCommand, snapshotListCommand } from "./commands/snapshot.ts";
 import { triggerTestCommand } from "./commands/trigger.ts";
 import { validateCommand } from "./commands/validate.ts";
@@ -41,6 +43,8 @@ const COMMANDS: ReadonlyMap<string, Command> = new Map([
   ["optimize description", optimizeDescriptionCommand],
   ["improve", improveCommand],
   ["report", reportCommand],
+  ["review load", reviewLoadCommand],
+  ["examples add", examplesAddCommand],
   ["analyze", analyzeCommand],
   ["compare", compareCommand],
   ["package", packageCommand],

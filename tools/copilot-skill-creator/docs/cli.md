@@ -11,6 +11,8 @@ The recorded live runs used Windows with Node 26. The [SDK compatibility report]
 | [`trigger test`](#skillforge-trigger-test-skilldir-and-skillforge-eval-run-skilldir) | Yes | Measures whether Copilot picks the skill on its own, optionally against a previous version. |
 | [`eval run`](#skillforge-trigger-test-skilldir-and-skillforge-eval-run-skilldir) | Yes | Grades output with the skill against output with no skill or with a previous version. |
 | [`report`](#skillforge-report-run-dir) | No | Rebuilds the reports of a finished or interrupted benchmark folder, and can export an evaluation for Anthropic's viewer. |
+| [`review load`](#skillforge-review-load-run) | No | Validates and saves per-output human verdicts without changing grades. |
+| [`examples add`](#skillforge-examples-add-skill) | No | Adds labelled examples from a file or explicitly selected saved review outputs. |
 | [`eval import`](#skillforge-eval-import-skilldir) | No | Turns the eval files of Anthropic's skill-creator into a suite. |
 | [`eval export`](#skillforge-eval-export-skilldir---out-dir) | No | Writes a suite in the eval formats of Anthropic's skill-creator. |
 | [`optimize description`](#skillforge-optimize-description-skill-folder---out-folder) | Yes | Searches for a better description on train and dev cases and checks the winner on held-out cases, into a new folder. |
@@ -597,6 +599,41 @@ This is covered by offline tests that simulate the failures: a fake runtime that
 
 A benchmark folder is named `<UTC date>-<UTC time>-<eval|trigger>-<skill>-<4 random hex characters>`, for example `20261115-151046-eval-stock-level-report-251b`. The date and time are UTC, so folders sort the same on every machine, and the skill name is shortened to 24 characters.
 
+## `skillforge review load <run>`
+
+```text
+skillforge review load <run> --from <verdicts.json> [--dry-run] [--json]
+```
+
+In a current review page, mark each trial output **pending**, **approved** or **rejected**, optionally add a note, and download `verdicts.json` using its separate button. Use this command to save the validated, reconciled file into the run folder. It works for ordinary execution and trigger runs, not just taste checks. It does not change `feedback.json`, grading records or report scores.
+
+The file must match the benchmark id, skill name and snapshot hash. Every output is bound to its case id, arm, trial number and SHA-256 of the **complete parsed final answer in its recorded transcript**, not a shortened or redacted preview. A missing answer has a null digest. Unknown outputs, duplicate entries, unknown fields, wrong bindings and any changed answer digest are rejected as a whole; no decision is silently carried over. Outputs omitted from an otherwise valid file become pending. Pending is never approval and cannot have `saveAsExample`, even `false`.
+
+| Option | Meaning |
+| --- | --- |
+| `--from <file>` | Required verdicts download, UTF-8 JSON, at most 5 MiB. |
+| `--dry-run` | Fully validate the source, binding, reconciliation and destination; write nothing. |
+| `--json` | Print `{ schemaVersion: 1, file, dryRun, written, record, complete, pending, problems }`. A successful result has no problems; invalid records exit before a result. |
+
+Exit codes: 0 validated (pending decisions are allowed), 2 usage error, 3 invalid input, 6 unsafe path. An identical canonical file is not rewritten. Run `skillforge report <run>` afterwards to rebuild the page with saved decisions. A saved file that fails validation is left untouched and visibly reported; the rebuilt page starts pending instead of using any of its decisions. Historical v1 reports retain their original rendering.
+
+## `skillforge examples add <skill>`
+
+```text
+skillforge examples add <skill> (--from <examples.json> | --review <run>) [--dry-run] [--json]
+```
+
+Merges labelled examples into `<skill>/evals/examples.json`, without changing skill instructions or starting sessions. Choose exactly one source:
+
+- **`--from <examples.json>`:** a complete [examples store](suite-format.md#examples-file), with the skill folder's name. All fields and limits are validated, including examples that would be skipped as duplicates.
+- **`--review <run>`:** only saved, validated decisions with `saveAsExample: true`. Save the download with `review load` first. Approved becomes `liked`; rejected becomes `not-me`. The task and parsed recorded final answer are copied exactly, with the note and review provenance. Missing, blank or oversized material is refused, never invented or truncated. No taste assertion is required.
+
+Content identity includes task, output, label and optional note, not id or provenance. Equal content is skipped even under a different id; an existing id with different content is an error. A review example gets a deterministic id from its provenance. Existing style notes are preserved. An incoming nonempty style note different from the existing one is refused (including when the existing store has none); a new store can take its style note from the file source.
+
+The merged store must fit all per-field limits, **300 records** and **5 MiB of UTF-8 JSON**, including serialization. The command prints added and skipped ids, total records and warnings. `--json` prints `{ schemaVersion: 1, file, added, skipped, warnings, total, dryRun, written }`. `--dry-run` validates the complete merge and destination but writes nothing. A zero-add merge does not rewrite the store; creating a new file containing only a supplied style note is allowed.
+
+Exit codes: 0 validated/merged, 2 usage error, 3 invalid input, 6 unsafe path. Both commands reject linked files and ancestor links/junctions, including an empty linked `evals/` destination. Writes use an exclusive sibling temporary file and rename, UTF-8 without a BOM; these host checks are not a race-proof filesystem sandbox. Keep a backup before deliberately changing a store.
+
 ## `skillforge report <run-dir>`
 
 ```text
@@ -633,6 +670,8 @@ For a **new run**, `review.html` is one self-contained file: its styles, images 
 - **About these numbers**: the statistics note.
 
 **Saving a review.** *Download feedback.json* saves the controls as a file. The browser puts it in its downloads folder: move it into the benchmark folder, beside `review.html`. The next `skillforge report <run-dir>` checks it and pre-fills the controls from it, so the review survives a rebuild. *Load a feedback.json to continue a review* fills the controls from a saved file, and refuses one made for another benchmark. The page asks before you leave it with changes that were not downloaded. A `feedback.json` that cannot be used (malformed, larger than 1 MiB, or from another benchmark) is named in a note on the page and left alone; the controls then start empty.
+
+**Per-output decisions are separate.** Each trial also has pending/approved/rejected controls, an optional note and a “Save as an example” checkbox enabled only after deciding. *Download verdicts.json* and *Import verdicts.json* do not read or change case feedback. Import validates the whole record before updating any control and resets omitted outputs to pending. Use [`review load`](#skillforge-review-load-run) to save the download beside the run and [`examples add --review`](#skillforge-examples-add-skill) to add only explicitly selected decisions. Neither action changes automatic grades.
 
 ```json
 {

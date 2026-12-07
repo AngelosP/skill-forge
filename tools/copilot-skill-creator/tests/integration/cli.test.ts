@@ -137,6 +137,8 @@ describe("skillforge: top level", () => {
       "eval run",
       "eval generate",
       "report",
+      "review load",
+      "examples add",
     ]) {
       expect(h.stdout(), command).toMatch(new RegExp(`^  ${command}\\s+\\S`, "m"));
     }
@@ -168,6 +170,8 @@ describe("skillforge: command groups", () => {
   it.each([
     ["trigger", "trigger test"],
     ["eval", "eval run"],
+    ["review", "review load"],
+    ["examples", "examples add"],
   ])(
     "answers `%s` alone with the group's commands on stderr and the usage code",
     async (group, command) => {

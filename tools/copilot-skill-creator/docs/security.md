@@ -24,6 +24,7 @@ flowchart TD
 
 - **Trusted:** you, the options you pass, and skillforge's own code and prompts.
 - **Not trusted:** the model's actions and answers; a skill's instructions and files; suites and fixtures you did not write; packages and `.skill` files from elsewhere; benchmark folders and `feedback.json` files you did not make.
+- **Offline review imports:** `verdicts.json` and example stores are untrusted data too. `review load` and `examples add` reject unknown fields, invalid bindings and all format/size violations before writing. A changed answer digest rejects the entire verdict import. Digests bind to complete parsed recorded answers, not page previews; they do not prove who supplied a human decision.
 - **Outside skillforge's control:** the Copilot runtime and the model service. Skillforge chooses what the runtime is offered and checks afterwards what it did, but it cannot change how the runtime behaves.
 
 ## The model is policed, not sandboxed
@@ -92,16 +93,20 @@ Authoring now also sends selected examples and the style note to the model servi
 - **Nothing is overwritten silently.** Record files are created once and never replaced. Derived reports are written to a temporary file and renamed over the old one, and a link or folder in their place is refused. `--out` folders must be new or empty. Inside a skill folder, `eval generate` and `eval import` write only a new suite under `evals\`, and `eval import` moves Anthropic's `evals.json` aside rather than overwriting it. Everything else in an existing skill changes only through `apply --apply` or `install --apply --replace`, which archive the old version as a snapshot first and print the command that restores it.
 - **Opening a file is not a shell command.** `--open` passes the path to `explorer.exe` as one argument. Going through `cmd /c start` would expand `%` and treat `&` as a separator.
 
+`review load` and `examples add` have stricter input-root rules than tree operations: every existing path component is checked, so user-selected roots and ancestor symlinks/junctions are refused too. An empty linked `evals/` is refused even when no store exists. Review/example text reads check byte limits before parsing, use fatal UTF-8 decoding and stop if a file grows past its limit. Writes check the destination and ancestors, then reuse the host helper's exclusive sibling temporary file and rename; no BOM is added. They do not provide operating-system isolation, a lock against another writer, or race-proof protection from simultaneous filesystem changes. The example merge preserves the old file on validation or rename failure and does not change skill instructions.
+
 ## The review page and the comparison page
 
 `review.html` and `compare.html` are single files that load nothing:
 
-- `review.html` has the policy `default-src 'none'; script-src 'sha256-…'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'`. Its one script is allowed by its hash and nothing else may run. The script only reads and fills the review controls, saves them as `feedback.json` through a download, and loads one you choose. It sets text with `value` and `textContent`, never as markup, and makes no network request. A `feedback.json` for another benchmark is refused.
+- `review.html` has the policy `default-src 'none'; script-src 'sha256-…'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'`. Its one script is allowed by its actual byte hash and nothing else may run. It reads and fills controls and provides separate download/import controls for `feedback.json` and `verdicts.json`. It sets text with `value` and `textContent`, never as markup, and makes no network request. Verdict imports are size/encoding/format checked and bound to the displayed run, snapshot, skill and complete recorded-answer digests; validation finishes before any control changes. Pending never enables saving an example. The older case-feedback behavior is unchanged.
 - `compare.html` has the same policy without a script.
 - Everything recorded is escaped as it is put into the page ([safe-html.ts](../src/reporting/safe-html.ts)): only the page's own fixed markup can be inserted unescaped. Even markup that slipped through escaping could not run, because the policy allows no other script.
 - Images are embedded as `data:` URLs, chosen by extension: `.png`, `.jpg`, `.jpeg`, `.gif` and `.webp`, up to 512 KiB each. SVG, which can carry script, is not embedded as an image.
 
 The page was checked in a real browser (VS Code's integrated browser): the policy reported no violation, and saving and loading a review worked. A browser's download was not observed, and other browsers were not tried. See [sdk-compatibility.md §15](sdk-compatibility.md#15-m4-review-comparison-packaging-and-installing).
+
+That browser observation predates per-output verdict controls. Those controls, escaping, hash-pinned script, strict imports and downloads are covered offline with jsdom; a new real-browser/download check is still needed. Verdicts and examples can contain private text: inspect them before sharing. Example imports deliberately preserve the recorded answer rather than copying the redacted page preview.
 
 ## Packages and installs
 

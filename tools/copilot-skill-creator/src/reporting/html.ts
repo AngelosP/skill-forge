@@ -16,7 +16,9 @@ import {
 } from "../schemas/feedback.ts";
 import { ARMS, BASELINE_SNAPSHOT_DIR, SKILL_SNAPSHOT_DIR } from "../schemas/run.ts";
 import type { Suite, SuiteCase } from "../schemas/suite.ts";
+import { MAX_VERDICT_NOTE_CHARS, type VerdictOutput } from "../schemas/verdicts.ts";
 import { diffPatchLines, diffStatLines, diffSummary } from "../skills/diff.ts";
+import { redactText } from "../utils/redact.ts";
 import { plural } from "../utils/text.ts";
 import {
   armLabel,
@@ -46,6 +48,7 @@ import type { ReportNotes } from "./markdown.ts";
 import type { ReviewData, VersionComparison } from "./review-data.ts";
 import { REVIEW_SCRIPT, REVIEW_SCRIPT_SOURCE } from "./review-script.ts";
 import { type Fragment, html, joinHtml, raw, type SafeHtml } from "./safe-html.ts";
+import { type ReviewOutput, reviewOutputKey } from "./verdicts.ts";
 
 /**
  * The page loads nothing and runs one script: its own review script, allowed by hash, which only
@@ -309,6 +312,38 @@ function shownCases(input: HtmlInput): Array<{ testCase: SuiteCase; anchor: stri
     .map((testCase, index) => ({ testCase, anchor: `case-${index + 1}` }));
 }
 
+/** Per-output controls are independent of case feedback and automatic grades. */
+export function verdictControls(
+  output: ReviewOutput,
+  entry: VerdictOutput | undefined,
+  id: string,
+  previewBudget = { left: MAX_EMBEDDED_PREVIEW_CHARS },
+): SafeHtml {
+  const verdict = entry?.verdict ?? "pending";
+  const shown = output.answer === null ? null : redactText(output.answer).slice(0, 10000);
+  const preview = shown === null ? null : html`<pre>${shown}</pre>`;
+  const fits = preview !== null && preview.value.length <= previewBudget.left;
+  if (fits) previewBudget.left -= preview.value.length;
+  const answer =
+    output.answer === null
+      ? html`<p class="muted">No complete recorded final answer. This output cannot become an example.</p>`
+      : html`<details><summary>Recorded final answer (preview)</summary>${fits ? preview : null}
+<p class="muted">${fits ? "Preview text may be redacted or cut after 10,000 characters." : "This page has reached its preview limit."} Read the complete final answer in the trial's transcript.md before deciding. The digest and any saved example use the complete parsed recorded answer, not this preview.</p></details>`;
+  return html`<fieldset class="review output-review" data-output-review data-eval-id="${output.evalId}" data-arm="${output.arm}" data-trial="${output.trial}" data-answer-sha256="${output.answerSha256 ?? ""}">
+<legend>Your verdict: ${output.evalId}, ${armLabel(output.arm)}, trial ${output.trial}</legend>
+${answer}
+<label for="${id}-verdict">Output verdict</label>
+<select id="${id}-verdict">${(["pending", "approved", "rejected"] as const).map(
+    (value) =>
+      html`<option value="${value}"${value === verdict ? raw(" selected") : null}>${value === "pending" ? "Pending — not reviewed" : value === "approved" ? "Approved" : "Rejected"}</option>`,
+  )}</select>
+<label for="${id}-note">Note (optional)</label>
+<textarea id="${id}-note" rows="2" maxlength="${MAX_VERDICT_NOTE_CHARS}">
+${entry?.note ?? ""}</textarea>
+<label for="${id}-save"><input id="${id}-save" type="checkbox"${entry?.saveAsExample === true && verdict !== "pending" ? raw(" checked") : null}${verdict === "pending" ? raw(" disabled") : null}> Save as an example (only after deciding)</label>
+</fieldset>`;
+}
+
 function caseSections(input: HtmlInput, review: ReviewData): SafeHtml {
   const { summary, trials, transcripts } = input;
   const { arms } = summary.settings;
@@ -316,6 +351,10 @@ function caseSections(input: HtmlInput, review: ReviewData): SafeHtml {
   const byRun = new Map(trials.map((t) => [t.run.runId, t] as const));
   const findings = new Map(review.analysis?.findings.map((f) => [f.caseId, f] as const));
   const reviews = new Map(review.feedback?.reviews.map((r) => [r.caseId, r] as const));
+  const outputs = new Map(review.outputs?.map((entry) => [reviewOutputKey(entry), entry]));
+  const verdicts = new Map(
+    review.verdicts?.outputs.map((entry) => [reviewOutputKey(entry), entry]),
+  );
   const budget = { left: MAX_EMBEDDED_TRANSCRIPT_CHARS };
   const previewBudget = { left: MAX_EMBEDDED_PREVIEW_CHARS };
   const sections: SafeHtml[] = [];
@@ -327,11 +366,22 @@ function caseSections(input: HtmlInput, review: ReviewData): SafeHtml {
         const row = rows.find((r) => r.trial === number && r.arm === arm);
         const result = row ? byRun.get(row.runId) : undefined;
         if (!row || !result) return [];
-        return [
-          trialCard(row, result, transcriptBlock(transcripts.get(row.runId), budget), arms, {
+        const card = trialCard(
+          row,
+          result,
+          transcriptBlock(transcripts.get(row.runId), budget),
+          arms,
+          {
             previews: review.previews.get(row.runId),
             budget: previewBudget,
-          }),
+          },
+        );
+        const key = reviewOutputKey(result.run);
+        const output = outputs.get(key);
+        return [
+          output === undefined
+            ? card
+            : html`<div>${card}${verdictControls(output, verdicts.get(key), `output-${anchor}-${arm}-${number}`, previewBudget)}</div>`,
         ];
       });
       return html`<div class="pair">${cards}</div>`;
@@ -459,10 +509,25 @@ ${skillFindings}
 ${analysis.notes.map((note) => html`<p class="muted">${note}</p>`)}`;
 }
 
-function reviewSection(summary: BenchmarkSummary, feedback: Feedback | null): SafeHtml {
+function reviewSection(
+  summary: BenchmarkSummary,
+  feedback: Feedback | null,
+  hasOutputs: boolean,
+): SafeHtml {
   return html`
 <section id="review" data-benchmark-id="${summary.benchmarkId}" data-skill="${summary.skill.name}" data-snapshot-sha256="${summary.skill.snapshotSha256}">
 <h2>Your review</h2>
+${
+  hasOutputs
+    ? html`<h3>Per-output verdicts</h3>
+<p>Decide each trial output above as pending, approved or rejected. These decisions never replace automatic grades or case feedback. Only decided outputs explicitly checked “Save as an example” are eligible for ${C("skillforge examples add <skill> --review <run>")}. Nothing is saved automatically.</p>
+<p><button type="button" id="verdicts-export">Download verdicts.json</button></p>
+<p><label for="verdicts-load">Import verdicts.json to continue reviewing</label> <input type="file" id="verdicts-load" accept=".json,application/json"></p>
+<p>Save the download with ${C("skillforge review load <run> --from <verdicts.json>")}. Then ${C("skillforge report <run>")} rebuilds this page with the saved decisions.</p>
+<p id="verdicts-status" class="muted" aria-live="polite"></p>
+<h3>Case feedback (separate)</h3>`
+    : null
+}
 <p>Mark each case above as good or needing work, with a comment where it helps, and give an overall verdict here. Then download ${C(FEEDBACK_FILE)} and keep it in this benchmark folder: ${C("skillforge improve --feedback <file>")} takes it into account, and this page shows it again when the report is rebuilt. A case left as not reviewed means no opinion; it is never read as approval.</p>
 ${
   feedback === null
@@ -497,7 +562,7 @@ ${invalidTrials(summary.trials, summary.settings.arms)}
 ${review.versions ? versionsSection(review.versions) : null}
 ${review.analysis ? analysisSection(review.analysis, anchors, summary.kind) : null}
 ${caseSections(input, review)}
-${reviewSection(summary, review.feedback)}
+${reviewSection(summary, review.feedback, review.outputs !== undefined)}
 <h2 id="about">About these numbers</h2>
 <p>${summary.statisticsNote}</p>
 <p class="muted">Derived from the run artifacts in this folder (manifest.json, and each trial's run.json and grading.json${summary.blindComparison ? ", and each pair's comparison.json" : ""}). <code>skillforge report</code> regenerates it. Your review never changes a number on this page.</p>`;

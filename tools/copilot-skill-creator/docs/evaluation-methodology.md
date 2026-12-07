@@ -345,7 +345,7 @@ benchmark.json         everything the reports show, as data
 benchmark.md           the Markdown report
 review.html            self-contained HTML; new runs include review controls, legacy v1 is script-free
 feedback.json          your review, downloaded from review.html and moved here; only if you saved one
-verdicts.json          per-output human verdicts for taste checks; format only in this version
+verdicts.json          per-output decisions downloaded from review.html and saved with review load
 ```
 
 To verify a number:
@@ -366,19 +366,21 @@ A results folder holds your prompts, every answer, and the files the model wrote
 
 ## Records for taste checks
 
-This version defines these formats. It does not run [taste checks](./suite-format.md#taste-checks). The commands that write these records will arrive later, with human review and the certainty check.
+Per-output human review is available now: `review.html` downloads `verdicts.json`, `skillforge review load <run> --from <file>` validates and saves it, and `skillforge report <run>` rebuilds the page with those decisions. `skillforge examples add <skill> --review <run>` imports only saved decisions explicitly selected as examples. This offline workflow does not require a taste check and does not change automatic scores. Running and scoring [taste checks](./suite-format.md#taste-checks), including pause/review/resume and the certainty check, remain separate planned work.
 
 A run with taste checks will record its judge choice under `tasteJudge` in `manifest.json`. Human mode records only `mode: "human"`. AI mode records `mode: "ai"`, the judge model and the SHA-256 digests of the judge prompt and `examples.snapshot.json`. This snapshot holds the style note and the examples shown as guidance, in prompt order, not the held-aside examples. Runs without taste checks omit `tasteJudge`.
 
 ### Human verdicts
 
-`verdicts.json` is a version 1 record in the benchmark folder, next to `feedback.json`. It records your decisions on individual outputs, not your opinion of a whole case. Each entry identifies one output by its case id (`evalId`), `arm` and `trial`. Its `verdict` is `approved`, `rejected` or `pending`. Outputs from valid trials of cases with a taste check are eligible for review. An eligible output with no entry is pending. A review is complete only when all eligible outputs are approved or rejected; the file does not declare its own completeness.
+`verdicts.json` is a version 1 record in the benchmark folder, next to the independent case-level `feedback.json`. Each entry identifies one recorded output by its case id (`evalId`), `arm` and `trial`. Its `verdict` is `approved`, `rejected` or `pending`. Current review controls cover recorded trial outputs, without requiring a taste assertion or a passing automatic grade. An output omitted from an imported file becomes pending. The loader reports a review complete only when all recorded outputs have decisions; the file does not declare its own completeness. Future taste scoring will separately determine which trials are eligible to count.
 
-The `benchmarkId` and `skill.snapshotSha256` tie the file to one run. A record for a different benchmark or snapshot cannot be used. Each entry also carries `answerSha256`, the SHA-256 digest of the UTF-8 final answer read from `transcript.md`, or `null` if no final answer can be read. An eligible output whose digest does not match its entry counts as pending.
+The `benchmarkId`, skill name and `skill.snapshotSha256` tie the file to one run. Each entry also carries `answerSha256`, the SHA-256 digest of the complete parsed UTF-8 final answer in `transcript.md`, or `null` when the transcript or final-answer block is absent. Imports reject mismatched bindings, unknown outputs and changed answer digests rather than converting those decisions to pending. A rebuilt report shows a note instead of using invalid saved verdicts.
 
-An entry can have a `note` of at most 1,000 characters. Only an approved or rejected output can be marked `saveAsExample`: approval maps to `liked`, rejection to `not-me`. The file holds at most 5,000 entries and 5 MiB.
+Full transcripts for review are limited to 5 MiB and must be readable UTF-8. If these full-answer reads fail, report generation still preserves its bounded previews and case feedback, shows a note and omits per-output verdict controls. It does not substitute an empty, apparently complete review. `review load` and `examples add --review` remain strict and refuse the same unreadable inputs without writing.
 
-In human mode these verdicts are the taste results. Pending outputs stay pending: human mode never falls back to AI judging. The trial's `grading.json` is never rewritten.
+An entry can have a `note` of at most 1,000 characters. Only an approved or rejected output can be marked `saveAsExample`: approval maps to `liked`, rejection to `not-me`. Nothing is saved as an example automatically. The importer keeps the exact recorded task, parsed answer and note, rejects absent, blank or overlong selected answers rather than truncating them, and skips duplicate examples on repeat imports. The verdicts file holds at most 5,000 entries and 5 MiB.
+
+Saving or reloading these decisions never rewrites `grading.json` or `feedback.json`. In the planned human taste-scoring mode, eligible verdicts will supply taste results; pending outputs must remain pending, without falling back to AI judging. The current review/import workflow does not implement that scoring or resume behavior.
 
 ### Certainty check
 
